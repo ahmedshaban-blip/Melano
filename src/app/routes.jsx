@@ -1,0 +1,68 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom'
+import AccountPage from '../pages/account/AccountPage.jsx'
+import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx'
+import InventoryPage from '../pages/admin/InventoryPage.jsx'
+import LoginPage from '../pages/auth/LoginPage.jsx'
+import SignUpPage from '../pages/auth/SignUpPage.jsx'
+import CartPage from '../pages/checkout/CartPage.jsx'
+import PaymentPage from '../pages/checkout/PaymentPage.jsx'
+import ShippingPage from '../pages/checkout/ShippingPage.jsx'
+import CollectionPage from '../pages/storefront/CollectionPage.jsx'
+import HomePage from '../pages/storefront/HomePage.jsx'
+import ProductDetailsPage from '../pages/storefront/ProductDetailsPage.jsx'
+import WishlistPage from '../pages/storefront/WishlistPage.jsx'
+
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <HomePage />,
+  },
+  {
+    path: '/collection',
+    element: <CollectionPage />,
+  },
+  {
+    path: '/product/:productId',
+    element: <ProductDetailsPage />,
+  },
+  {
+    path: '/wishlist',
+    element: <WishlistPage />,
+  },
+  {
+    path: '/cart',
+    element: <CartPage />,
+  },
+  {
+    path: '/checkout/shipping',
+    element: <ShippingPage />,
+  },
+  {
+    path: '/checkout/payment',
+    element: <PaymentPage />,
+  },
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/signup',
+    element: <SignUpPage />,
+  },
+  {
+    path: '/account',
+    element: <AccountPage />,
+  },
+  {
+    path: '/admin',
+    element: <AdminDashboardPage />,
+  },
+  {
+    path: '/admin/inventory',
+    element: <InventoryPage />,
+  },
+  {
+    path: '*',
+    element: <Navigate to="/" replace />,
+  },
+])
