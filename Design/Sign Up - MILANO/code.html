@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إنشاء حساب - ميلانو</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#e9c349",
+                        "secondary-fixed": "#f4dfce",
+                        "on-surface": "#1f1b13",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f8f0e2",
+                        "on-primary-fixed": "#241a00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#716155",
+                        "surface-dim": "#e1d9cc",
+                        "surface-container": "#f5eddf",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fff8f0",
+                        "on-secondary-fixed-variant": "#524438",
+                        "outline": "#7f7663",
+                        "secondary-fixed-dim": "#d7c3b3",
+                        "surface-bright": "#fff8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#6b5c4f",
+                        "surface": "#fff8f0",
+                        "on-background": "#1f1b13",
+                        "surface-variant": "#eae1d4",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#415ba4",
+                        "surface-container-highest": "#eae1d4",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary-container": "#254188",
+                        "inverse-surface": "#343027",
+                        "on-tertiary-fixed": "#00174b",
+                        "outline-variant": "#d0c5af",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#97b0ff",
+                        "surface-tint": "#735c00",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-container-low": "#fbf3e5",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "primary-container": "#d4af37",
+                        "primary": "#735c00",
+                        "on-secondary-fixed": "#241910",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "inverse-primary": "#e9c349",
+                        "surface-container-high": "#efe7da",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#f4dfce",
+                        "on-primary-container": "#554300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Noto Sans Arabic", "Playfair Display"],
+                        "body-lg": ["Noto Sans Arabic", "Inter"],
+                        "body-md": ["Noto Sans Arabic", "Inter"],
+                        "label-md": ["Noto Sans Arabic", "Inter"],
+                        "headline-md": ["Noto Sans Arabic", "Playfair Display"],
+                        "display-lg": ["Noto Sans Arabic", "Playfair Display"],
+                        "display-lg-mobile": ["Noto Sans Arabic", "Playfair Display"],
+                        "label-sm": ["Noto Sans Arabic", "Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 1px #d4af37;
+        }
+        .image-overlay {
+            background: linear-gradient(to bottom, rgba(255, 248, 240, 0.2), rgba(31, 27, 19, 0.4));
+        }
+        [dir="rtl"] .material-symbols-outlined {
+            transform: scaleX(-1);
+        }
+        /* Except for specific icons that shouldn't be flipped like visibility */
+        [dir="rtl"] .no-flip {
+            transform: scaleX(1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<main class="min-h-screen flex flex-col md:flex-row-reverse">
+<!-- Brand identity element (Mobile Only) -->
+<div class="md:hidden p-6 flex justify-center items-center bg-background">
+<h1 class="font-headline-md text-headline-md text-primary tracking-widest">MILANO</h1>
+</div>
+<!-- Left Column: High-end Imagery (Actually Right Column in RTL logic but visual placement depends on flex-row-reverse) -->
+<section class="hidden md:flex w-1/2 h-screen sticky top-0 bg-surface-container overflow-hidden relative">
+<img class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-[10000ms] hover:scale-110" data-alt="عرض مستحضرات تجميل فاخرة تضم زجاجات مصل للوجه بغطاء ذهبي وأقمشة حريرية. الإضاءة ناعمة وأثيرية مع توهج بيج دافئ، مما يؤكد على ملمس الزجاج الأملس والسائل الذهبي داخل الزجاجات. التكوين فني وبسيط، في خلفية استوديو بيضاء وكريمية تعكس هوية العلامة التجارية ميلانو في الرقي والجمال عالي الأداء." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9jovSkWbizZvMPxgAstaGENh67QqS_9Qc04BuWlUPB-oQuQzi6Qw3EMNyGNM--85KdX-C3URb3BOM3qTOIpBBHThiPu6UoMzK0QThPem6Q7rrp6kDvOQEIXUVz0GGkCfyFE85WqIm8JYx7aH1nETYFyhvQp3Ye9hc_ZlFDBOCHMoj-Uy5OiKKMGf5NVNxQ5JnUf03YcMlXn87Ias9sVEBEcvNjeT4fJqrC_FPbZGKYSmLI5TEIsgVcKpr7q05fnF4vxs5t7BFJ3k"/>
+<div class="absolute inset-0 image-overlay"></div>
+<div class="absolute bottom-margin-desktop left-margin-desktop right-margin-desktop text-surface-container-lowest z-10">
+<h2 class="font-display-lg text-display-lg mb-4">أناقة خالدة.</h2>
+<p class="font-body-lg text-body-lg opacity-90 max-w-md">انضم إلى العالم الحصري لـ MILANO واختبر ذروة الحرفية الإيطالية في عالم التجميل.</p>
+</div>
+<div class="absolute top-margin-desktop right-margin-desktop z-10">
+<span class="font-headline-md text-headline-md text-surface-container-lowest tracking-widest">MILANO</span>
+</div>
+</section>
+<!-- Right Column: Registration Form -->
+<section class="flex-1 min-h-screen flex items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-lg bg-background">
+<div class="w-full max-w-md animate-fade-in">
+<header class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">إنشاء حساب</h2>
+<p class="font-body-md text-on-surface-variant">ادخل إلى عالمنا الخاص. سجل لتبدأ رحلتك.</p>
+</header>
+<!-- Social Login -->
+<div class="space-y-4 mb-stack-md">
+<button class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-outline-variant bg-surface hover:bg-surface-container-high transition-all duration-300 rounded-lg group">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-md text-label-md text-on-surface">المتابعة باستخدام جوجل</span>
+</button>
+</div>
+<div class="relative flex items-center py-4 mb-stack-md">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-sm text-label-sm text-on-surface-variant uppercase">أو عبر البريد الإلكتروني</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Registration Form -->
+<form action="#" class="space-y-stack-sm">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="first-name">الاسم الأول</label>
+<input class="w-full bg-surface border-outline-variant py-3 px-4 rounded-lg form-input-focus transition-all text-on-surface placeholder:text-on-surface-variant/40" id="first-name" placeholder="إنزو" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="last-name">اسم العائلة</label>
+<input class="w-full bg-surface border-outline-variant py-3 px-4 rounded-lg form-input-focus transition-all text-on-surface placeholder:text-on-surface-variant/40" id="last-name" placeholder="ميلانو" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email">عنوان البريد الإلكتروني</label>
+<input class="w-full bg-surface border-outline-variant py-3 px-4 rounded-lg form-input-focus transition-all text-on-surface placeholder:text-on-surface-variant/40 text-left" dir="ltr" id="email" placeholder="example@milano.it" type="email"/>
+</div>
+<div class="space-y-2 relative">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">كلمة المرور</label>
+<input class="w-full bg-surface border-outline-variant py-3 px-4 rounded-lg form-input-focus transition-all text-on-surface placeholder:text-on-surface-variant/40 text-left" dir="ltr" id="password" placeholder="٨ رموز على الأقل" type="password"/>
+<button class="absolute left-4 bottom-3 text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined no-flip text-[20px]">visibility</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20" id="terms" type="checkbox"/>
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="terms">
+                        أوافق على <a class="text-primary hover:underline" href="#">شروط الخدمة</a> و <a class="text-primary hover:underline" href="#">سياسة الخصوصية</a>.
+                    </label>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 mt-stack-md rounded-lg font-label-md text-label-md hover:bg-primary transition-all duration-300 transform active:scale-95 shadow-sm" type="submit">
+                    إنشاء الحساب
+                </button>
+</form>
+<footer class="mt-stack-lg text-center">
+<p class="font-body-md text-on-surface-variant">
+                    لديك حساب بالفعل؟
+                    <a class="text-primary font-bold hover:underline mr-1" href="#">تسجيل الدخول من هنا</a>
+</p>
+</footer>
+</div>
+</section>
+</main>
+<!-- Floating Background Decor -->
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+<div class="absolute top-[-10%] left-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] right-[45%] w-[300px] h-[300px] bg-secondary-container/20 rounded-full blur-[80px]"></div>
+</div>
+<script>
+    // Simple animation trigger for the form
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.querySelector('.animate-fade-in');
+        form.style.opacity = '0';
+        form.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            form.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            form.style.opacity = '1';
+            form.style.transform = 'translateY(0)';
+        }, 100);
+    });
+
+    // Toggle password visibility interaction
+    const passToggle = document.querySelector('.absolute.left-4.bottom-3');
+    const passInput = document.querySelector('#password');
+    if(passToggle && passInput) {
+        passToggle.addEventListener('click', () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            passToggle.querySelector('span').innerText = isPass ? 'visibility_off' : 'visibility';
+        });
+    }
+</script>
+</body></html>

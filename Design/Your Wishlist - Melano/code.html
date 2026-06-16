@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>قائمة الأمنيات - ميلانو | MILANO LUXURY COSMETICS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#e9c349",
+                        "secondary-fixed": "#f4dfce",
+                        "on-surface": "#1f1b13",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f8f0e2",
+                        "on-primary-fixed": "#241a00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#716155",
+                        "surface-dim": "#e1d9cc",
+                        "surface-container": "#f5eddf",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fff8f0",
+                        "on-secondary-fixed-variant": "#524438",
+                        "outline": "#7f7663",
+                        "secondary-fixed-dim": "#d7c3b3",
+                        "surface-bright": "#fff8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#6b5c4f",
+                        "surface": "#fff8f0",
+                        "on-background": "#1f1b13",
+                        "surface-variant": "#eae1d4",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#415ba4",
+                        "surface-container-highest": "#eae1d4",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary-container": "#254188",
+                        "inverse-surface": "#343027",
+                        "on-tertiary-fixed": "#00174b",
+                        "outline-variant": "#d0c5af",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#97b0ff",
+                        "surface-tint": "#735c00",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-container-low": "#fbf3e5",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "primary-container": "#d4af37",
+                        "primary": "#735c00",
+                        "on-secondary-fixed": "#241910",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "inverse-primary": "#e9c349",
+                        "surface-container-high": "#efe7da",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#f4dfce",
+                        "on-primary-container": "#554300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .wishlist-item-hover:hover .wishlist-actions {
+            opacity: 1;
+        }
+        @media (min-width: 768px) {
+            .wishlist-actions {
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+        }
+        [dir="rtl"] .material-symbols-outlined {
+            transform: scaleX(-1);
+        }
+        [dir="rtl"] .material-symbols-outlined.no-mirror {
+            transform: scaleX(1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-md text-headline-md tracking-widest text-primary">ميلانو</span>
+<div class="hidden md:flex gap-gutter">
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">الرئيسية</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">المنتجات</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">الفئات</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">العلامات التجارية</a>
+</div>
+</div>
+<div class="flex items-center gap-gutter">
+<button class="material-symbols-outlined text-primary scale-95 duration-200 transition-transform hover:text-primary no-mirror">favorite</button>
+<button class="material-symbols-outlined text-primary scale-95 duration-200 transition-transform hover:text-primary no-mirror">shopping_bag</button>
+<button class="material-symbols-outlined text-primary scale-95 duration-200 transition-transform hover:text-primary no-mirror">person</button>
+</div>
+</nav>
+<main class="pt-32 pb-stack-lg max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop min-h-screen">
+<!-- Header Section -->
+<header class="mb-stack-lg border-b border-outline-variant pb-stack-sm flex flex-col md:flex-row md:items-end md:justify-between gap-stack-sm">
+<div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-primary mb-2">قائمة الأمنيات</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">العناصر التي حفظتها لاحقاً. الفخامة بانتظارك.</p>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">
+                تم حفظ 4 منتجات
+            </div>
+</header>
+<!-- Wishlist List -->
+<div class="flex flex-col gap-gutter">
+<!-- Item 1 -->
+<div class="wishlist-item-hover group relative flex flex-col md:flex-row gap-gutter p-gutter bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow duration-300 items-center">
+<div class="w-full md:w-48 aspect-[4/5] overflow-hidden bg-surface-container">
+<img alt="سيروم ميلانو" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A luxurious bottle of golden liquid serum placed on a soft silk fabric. The lighting is ethereal and warm, highlighting the glass textures and the rich amber color of the cosmetic product. The background is a cream-toned minimalist setting, evoking a high-end Italian boutique atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzo7GkVQaCdv-1t1C9xdHSAIK2Ep4f2ftUNL3dyQklH0_dmnWCDLgIpes3KYfmi955K0PaZy8ngVC7qqxHohJ-ghft123JtvD_9cBXZrpA22vtYZ7O4KvpnC6o4EUjqBkxM-H1zjWryicg4ZZhVOWdu4_x-IUUon3KLjCgSdB8-IP2fkla4fMWqU8j6QuuR54FO0dMx_zyEI1nFywbzwvK1PsHe9sNvr5Y2Fuw0qGZ-AY60XCV4YUjj0xajTo3Neqfdoa86ZZoBD8"/>
+</div>
+<div class="flex-grow flex flex-col justify-center text-center md:text-right">
+<span class="font-label-sm text-label-sm text-primary mb-1 uppercase tracking-widest">العناية بالبشرة</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">سيروم لورو ريجينيرانتي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 max-w-xl">مزيج قوي من رقائق الذهب عيار 24 والزيوت النباتية لتوهج شبابي لا مثيل له.</p>
+<div class="font-headline-sm text-headline-sm text-primary">240.00 $</div>
+</div>
+<div class="wishlist-actions flex flex-col gap-3 w-full md:w-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">shopping_cart</span>
+                        نقل إلى الحقيبة
+                    </button>
+<button class="border border-outline-variant text-on-surface-variant font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">close</span>
+                        إزالة
+                    </button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="wishlist-item-hover group relative flex flex-col md:flex-row gap-gutter p-gutter bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow duration-300 items-center">
+<div class="w-full md:w-48 aspect-[4/5] overflow-hidden bg-surface-container">
+<img alt="أحمر شفاه ميلانو" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A high-end lipstick with a sleek gold and black casing standing upright on a reflective marble surface. Soft, directional light creates elegant shadows and highlights the creamy texture of the deep crimson pigment. The scene is clean, minimalist, and exudes Italian luxury style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfQolyPdOQ1mEgQTRvhPzJE3zimTqRGISb5E8ELrg3ii1N3VzfLdTQfA_LoVMa-iYevbDszyR9Kr1k6PU6vYWcZQwVF25JqN4P8_S7Tu6E_7tjgAmjEEvCNaP2c_v8kp1_Acv8myhTTEBxD7rmJ8JPqAVdaoNFhQG0vQAF0gnvHyIjzX8OPITpRICEaP00tkS9iNY8HjxOcGQ6b4EF-W6by5x-6VqhRbRAS6X-GiTErBKG2C0SC_86DS1PulTW-HoN6sJqiW-w-1M"/>
+</div>
+<div class="flex-grow flex flex-col justify-center text-center md:text-right">
+<span class="font-label-sm text-label-sm text-primary mb-1 uppercase tracking-widest">مكياج</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">أحمر شفاه فيلفيت روسو كلاسيك</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 max-w-xl">لون أحمر عميق بلمسة مطفية تدوم لمدة 12 ساعة دون جفاف. أناقة خالصة في كل تمريرة.</p>
+<div class="font-headline-sm text-headline-sm text-primary">65.00 $</div>
+</div>
+<div class="wishlist-actions flex flex-col gap-3 w-full md:w-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">shopping_cart</span>
+                        نقل إلى الحقيبة
+                    </button>
+<button class="border border-outline-variant text-on-surface-variant font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">close</span>
+                        إزالة
+                    </button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="wishlist-item-hover group relative flex flex-col md:flex-row gap-gutter p-gutter bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow duration-300 items-center">
+<div class="w-full md:w-48 aspect-[4/5] overflow-hidden bg-surface-container">
+<img alt="عطر ميلانو" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A minimalist perfume bottle with an architectural glass design and a heavy metallic cap. The bottle is positioned amidst soft-focus Mediterranean flowers and warm sunlight filtering through a linen curtain. The color palette is composed of soft beiges, warm golds, and pure whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3OyRHJqIQyYN769c9nr5heL_ujdo92_opKPDvZ0WZnZ4mC1ne1aLqwB-CqCCeqAGZZxw1NzvROBF5km5pbEq8IL9LJLnVmXatNBFnC9TV6ESIN890-U6-EbmM7_Xupwpzm5fAN1JPhph_IgP43bZa6mvwqDP7EUGHvD5eJ4Bkls_QoqsLIgsLorWermtmkLaMRvv9onb8z80giQYaHhpHQPbfzxReMMJvTCgNOOqMJfGDbz37gauZvBt1KevK3ckTkOWkAYTCoaI"/>
+</div>
+<div class="flex-grow flex flex-col justify-center text-center md:text-right">
+<span class="font-label-sm text-label-sm text-primary mb-1 uppercase tracking-widest">عطور</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">عطر نوتي بيانكا</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 max-w-xl">مزيج سماوي من الياسمين الليلي، المسك الأبيض، ولمسة من حمضيات البحر الأبيض المتوسط.</p>
+<div class="font-headline-sm text-headline-sm text-primary">185.00 $</div>
+</div>
+<div class="wishlist-actions flex flex-col gap-3 w-full md:w-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">shopping_cart</span>
+                        نقل إلى الحقيبة
+                    </button>
+<button class="border border-outline-variant text-on-surface-variant font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">close</span>
+                        إزالة
+                    </button>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="wishlist-item-hover group relative flex flex-col md:flex-row gap-gutter p-gutter bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow duration-300 items-center">
+<div class="w-full md:w-48 aspect-[4/5] overflow-hidden bg-surface-container">
+<img alt="بودرة ميلانو" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close-up of an elegant pressed powder compact with an intricate gold filigree pattern on the lid. The compact is slightly open, revealing a flawless, finely milled beige powder. The background is a soft-focus velvet texture in a champagne hue, emphasizing a premium, tactile beauty experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPbxMsniHigM5COE6GuF_qLcyP69peISzbYfmuJczXTCxUIWj8efczoumU9uVib8tbuAbYVibsj5TLJAFALRh59NGD6D31wF5TU67-XVpvoysPtsxOw40U1rKSNqaHYTbFeOXT4DsnygrSNXRvapAPKYzyeOCXRCzPF4ipp9H5i44CYWr8XFQxFjLzU6wF2aTsoieRDtv-3nVLFzKGW5XvgjxlbRM-Q6jt6Qx61qJzgqQvxcdvPbG2c1gqWmVOlryaVAg7w8q9ycU"/>
+</div>
+<div class="flex-grow flex flex-col justify-center text-center md:text-right">
+<span class="font-label-sm text-label-sm text-primary mb-1 uppercase tracking-widest">الوجه</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">بودرة لوس إيتيرنا فينيشينج</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 max-w-xl">جزيئات عاكسة للضوء فائقة النعومة تخفي العيوب وتثبت المكياج لمسة نهائية مشرقة.</p>
+<div class="font-headline-sm text-headline-sm text-primary">90.00 $</div>
+</div>
+<div class="wishlist-actions flex flex-col gap-3 w-full md:w-auto">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">shopping_cart</span>
+                        نقل إلى الحقيبة
+                    </button>
+<button class="border border-outline-variant text-on-surface-variant font-label-md text-label-md py-4 px-8 uppercase tracking-widest hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px] no-mirror">close</span>
+                        إزالة
+                    </button>
+</div>
+</div>
+</div>
+<!-- Empty State Logic (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-24 text-center" id="empty-state">
+<span class="material-symbols-outlined text-[80px] text-outline-variant mb-6 no-mirror">heart_plus</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">قائمة الأمنيات فارغة</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-md">اكتشف مجموعاتنا المنسقة واحفظ قطعك المفضلة لوقت لاحق.</p>
+<a class="bg-primary text-on-primary font-label-md text-label-md py-4 px-12 uppercase tracking-widest hover:bg-primary/90 transition-all" href="#">استكشاف المنتجات</a>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<div class="flex flex-col gap-stack-sm">
+<span class="font-headline-sm text-headline-sm text-primary">ميلانو</span>
+<p class="font-label-md text-label-md text-on-surface-variant">جوهر الجمال الإيطالي، صُنع بدقة وشغف للمتذوق المعاصر.</p>
+</div>
+<div class="flex flex-col gap-base">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-2">روابط سريعة</h4>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">عن ميلانو</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">خدمة العملاء</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">اتصل بنا</a>
+</div>
+<div class="flex flex-col gap-base">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-2">تابعنا</h4>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">إنستغرام</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">بنتريست</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">فيسبوك</a>
+</div>
+<div class="flex flex-col gap-base">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-2">النشرة البريدية</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">انضم إلى دائرتنا الخاصة للحصول على وصول حصري.</p>
+<div class="flex border-b border-outline">
+<input class="bg-transparent border-none focus:ring-0 font-label-sm text-label-sm py-2 w-full" placeholder="عنوان البريد الإلكتروني" type="email"/>
+<button class="material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="px-margin-desktop py-stack-sm border-t border-outline-variant/30 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest">© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+<script>
+        // Simple Interaction logic for "Remove"
+        document.querySelectorAll('.wishlist-item-hover button').forEach(button => {
+            if (button.textContent.includes('إزالة')) {
+                button.addEventListener('click', function() {
+                    const item = this.closest('.wishlist-item-hover');
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.remove();
+                        checkEmpty();
+                    }, 300);
+                });
+            }
+            if (button.textContent.includes('نقل إلى الحقيبة')) {
+                button.addEventListener('click', function() {
+                    const btn = this;
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<span class="material-symbols-outlined animate-spin no-mirror">sync</span> جاري الإضافة...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerHTML = '<span class="material-symbols-outlined no-mirror">check</span> تمت الإضافة';
+                        btn.classList.replace('bg-primary', 'bg-tertiary');
+                        setTimeout(() => {
+                            const item = btn.closest('.wishlist-item-hover');
+                            item.style.opacity = '0';
+                            setTimeout(() => {
+                                item.remove();
+                                checkEmpty();
+                            }, 300);
+                        }, 800);
+                    }, 1200);
+                });
+            }
+        });
+
+        function checkEmpty() {
+            const items = document.querySelectorAll('.wishlist-item-hover');
+            if (items.length === 0) {
+                document.getElementById('empty-state').classList.remove('hidden');
+                document.getElementById('empty-state').classList.add('flex');
+            }
+            const countDisplay = document.querySelector('header .font-label-md');
+            if (countDisplay) {
+                countDisplay.textContent = `تم حفظ ${items.length} منتجات`;
+            }
+        }
+    </script>
+</body></html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ميلانو أدمن - إدارة المنتجات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#e9c349",
+                        "secondary-fixed": "#f4dfce",
+                        "on-surface": "#1f1b13",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f8f0e2",
+                        "on-primary-fixed": "#241a00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#716155",
+                        "surface-dim": "#e1d9cc",
+                        "surface-container": "#f5eddf",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fff8f0",
+                        "on-secondary-fixed-variant": "#524438",
+                        "outline": "#7f7663",
+                        "secondary-fixed-dim": "#d7c3b3",
+                        "surface-bright": "#fff8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#6b5c4f",
+                        "surface": "#fff8f0",
+                        "on-background": "#1f1b13",
+                        "surface-variant": "#eae1d4",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#415ba4",
+                        "surface-container-highest": "#eae1d4",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary-container": "#254188",
+                        "inverse-surface": "#343027",
+                        "on-tertiary-fixed": "#00174b",
+                        "outline-variant": "#d0c5af",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#97b0ff",
+                        "surface-tint": "#735c00",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-container-low": "#fbf3e5",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "primary-container": "#d4af37",
+                        "primary": "#735c00",
+                        "on-secondary-fixed": "#241910",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "inverse-primary": "#e9c349",
+                        "surface-container-high": "#efe7da",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#f4dfce",
+                        "on-primary-container": "#554300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Playfair Display", "Noto Sans Arabic"],
+                        "body-lg": ["Inter", "Noto Sans Arabic"],
+                        "body-md": ["Inter", "Noto Sans Arabic"],
+                        "label-md": ["Inter", "Noto Sans Arabic"],
+                        "headline-md": ["Playfair Display", "Noto Sans Arabic"],
+                        "display-lg": ["Playfair Display", "Noto Sans Arabic"],
+                        "label-sm": ["Inter", "Noto Sans Arabic"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .modal-overlay {
+            background-color: rgba(31, 27, 19, 0.4);
+            backdrop-filter: blur(4px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d0c5af;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- Sidebar Navigation Shell -->
+<aside class="bg-inverse-surface h-full w-64 fixed right-0 top-0 flex flex-col gap-base py-stack-sm border-l border-outline transition-transform duration-500 z-40" id="sidebar">
+<div class="px-6 py-4">
+<h1 class="font-headline-sm text-headline-sm text-primary-fixed tracking-widest">MILANO Admin</h1>
+<p class="font-label-sm text-label-sm text-inverse-on-surface/70 mt-1">بوابة الإدارة</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 font-label-sm text-label-sm hover:bg-primary-fixed-dim/20 transition-all scale-102 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+            لوحة التحكم
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-fixed text-on-primary-fixed rounded-l-full font-label-sm text-label-sm transition-all scale-102 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+            المخزون
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 font-label-sm text-label-sm hover:bg-primary-fixed-dim/20 transition-all scale-102 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+            الطلبات
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 font-label-sm text-label-sm hover:bg-primary-fixed-dim/20 transition-all scale-102 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+            العملاء
+        </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 font-label-sm text-label-sm hover:bg-primary-fixed-dim/20 transition-all scale-102 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+            التحليلات
+        </a>
+</nav>
+<div class="mt-auto px-6 py-6 border-t border-outline/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">M</div>
+<div>
+<p class="text-white font-label-md text-label-md">ماركو روسي</p>
+<p class="text-inverse-on-surface/60 text-xs">مدير المتجر</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="mr-64 p-8 min-h-screen">
+<!-- Header Section -->
+<header class="flex justify-between items-center mb-stack-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">مخزون المنتجات</h2>
+<p class="text-on-surface-variant font-body-md">إدارة كتالوج المنتجات الفاخرة ومستويات المخزون.</p>
+</div>
+<button class="bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary flex items-center gap-2 px-6 py-3 rounded-xl transition-all duration-300 font-label-md text-label-md shadow-sm" onclick="toggleModal(true)">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            إضافة منتج
+        </button>
+</header>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<p class="text-on-surface-variant font-label-sm mb-2">إجمالي المنتجات</p>
+<p class="text-3xl font-headline-sm text-primary">1,284</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<p class="text-on-surface-variant font-label-sm mb-2">العلامات التجارية النشطة</p>
+<p class="text-3xl font-headline-sm text-primary">24</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<p class="text-on-surface-variant font-label-sm mb-2">مخزون منخفض</p>
+<p class="text-3xl font-headline-sm text-error">12</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30">
+<p class="text-on-surface-variant font-label-sm mb-2">جديد هذا الشهر</p>
+<p class="text-3xl font-headline-sm text-tertiary">48</p>
+</div>
+</div>
+<!-- Table Controls -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden">
+<div class="p-6 border-b border-outline-variant/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full pr-12 pl-4 py-2 bg-surface-container-high border-none rounded-lg focus:ring-1 focus:ring-primary-container text-body-md placeholder:text-on-surface-variant/50 text-right" placeholder="ابحث بالاسم، العلامة التجارية أو SKU..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                    تصفية
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    تصدير
+                </button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">المنتج</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">السعر</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">الخصم</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">العلامة التجارية</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">الفئة</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">الحالة</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant text-left">إجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-15 bg-surface-variant rounded overflow-hidden flex-shrink-0">
+<img alt="Cosmetic Product" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnKoxFrT0Ny3uXHf-5fWrZ0oQEZxfFvRDJq_TeddFM0elWcYg7Qr6QfBRhgy_SLHC89QGr6JDFPFqKVXuQecuxeZMas2SoYAxsZBg5B3sF52Se_woAZe89ua28bsyCtRGVfLxO4gOzv9ScRQBSBAbinicBNnZxiygbtVMVaK_PpPD4kYbfnxqB_b8Wx3_o1oBqm80X80VIZIMjE6tYc0JAFLbAQ_U_vqeyuLzv_HODyulDP-121X0hMUmy8ZdYTIeMpL_h0ZlnXsY"/>
+</div>
+<div>
+<p class="font-headline-sm text-sm text-on-surface">سيروم فيلفيت سكين</p>
+<p class="text-xs text-on-surface-variant">SKU: MIL-VS-001</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface font-body-md">$125.00</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">15%</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">MILANO</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">العناية بالبشرة</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">متوفر</span>
+</td>
+<td class="px-6 py-4 text-left">
+<div class="flex items-center justify-start gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-15 bg-surface-variant rounded overflow-hidden flex-shrink-0">
+<img alt="Lipstick" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBrAvnOVbZhEOTS1Nk2WzE2_no9R7MvS_8D81_lsRIHjb-Qx3VUjhLgvrA2UJZxLX6Yx-Rfg05xOn2_iSmwMFFyLqeOUAITeVe9SkGHVxgV-DgW590YIpWOGNK1So6ldWtKCsRJD4F7qSKtKLHyb6P5SWsDoBzMeOBcqmPhWLoB_n3ND4IeUKnOXSqXjGXKEMZnjQXnfXs2Rsaunzu3OE5woxECyWa8X-KVbRUlbqVAR-ewm1u_aTaN_A_hyAOOPyqmfV7E4CUtZ8"/>
+</div>
+<div>
+<p class="font-headline-sm text-sm text-on-surface">روج باشونيت 04</p>
+<p class="text-xs text-on-surface-variant">SKU: MIL-RP-042</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface font-body-md">$45.00</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">-</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">MILANO</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">مكياج</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-semibold rounded-full">مخزون منخفض</span>
+</td>
+<td class="px-6 py-4 text-left">
+<div class="flex items-center justify-start gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-15 bg-surface-variant rounded overflow-hidden flex-shrink-0">
+<img alt="Perfume" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMMKYrq5ejCLS8mla6bSI6ci6luP1CPZfdW0DQHlb-F1ZN4QRCTw6gsoKSOC0bzPCRqqCkHkgFYVJFIWMyz9pwAkouTiJbfe0PeIqldd81iF7bmvXB4zisrUASRSba_0-2p2x3OnV-yZwhpMUP_GPGYHSiGy6tMt5Opj4UvyjIrcSIiGJFnvrJX7rNxvDNtb5cNACa81tGnhHzEnIwvoPvbF1SLHP0YB1u7cjs3WLJtyrSWB-JIOmzfH_GGCvNhC1MmvgmcuHMVE"/>
+</div>
+<div>
+<p class="font-headline-sm text-sm text-on-surface">عطر أورا 50 مل</p>
+<p class="text-xs text-on-surface-variant">SKU: MIL-AF-105</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface font-body-md">$180.00</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">20%</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">MILANO Elite</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-md">عطور</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">نفد من المخزون</span>
+</td>
+<td class="px-6 py-4 text-left">
+<div class="flex items-center justify-start gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-6 border-t border-outline-variant/20 flex items-center justify-between">
+<p class="text-on-surface-variant font-label-sm">عرض 1 إلى 10 من أصل 1,284 مدخل</p>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors disabled:opacity-50" disabled="">السابق</button>
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-colors">1</button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors">2</button>
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors">التالي</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Slide-out Add Product Modal -->
+<div class="hidden fixed inset-0 z-50 overflow-hidden" id="product-modal">
+<div class="absolute inset-0 modal-overlay" onclick="toggleModal(false)"></div>
+<div class="absolute inset-y-0 left-0 w-full max-w-xl bg-surface shadow-2xl flex flex-col transform transition-transform duration-500 -translate-x-full" id="modal-container">
+<div class="p-6 border-b border-outline-variant/30 flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">إضافة منتج جديد</h3>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors" onclick="toggleModal(false)">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-8">
+<form class="space-y-6" id="add-product-form">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">اسم المنتج</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 py-2 transition-all text-right" placeholder="مثال: كريم غولد إنفيوجن" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">السعر العادي ($)</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 py-2 transition-all text-right" placeholder="0.00" type="number"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">سعر الخصم ($)</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 py-2 transition-all text-right" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">الوصف</label>
+<textarea class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 py-2 transition-all resize-none h-24 text-right" placeholder="صف المزايا الفاخرة..."></textarea>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">صور المنتج</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-8 text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2 group-hover:scale-110 transition-transform" data-icon="cloud_upload">cloud_upload</span>
+<p class="text-on-surface-variant font-label-md">انقر للرفع أو قم بالسحب والإفلات</p>
+<p class="text-on-surface-variant/50 text-xs mt-1">PNG, JPG عالية الدقة حتى 10 ميجابايت</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">العلامة التجارية</label>
+<select class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 py-2 transition-all text-right">
+<option>MILANO</option>
+<option>MILANO Elite</option>
+<option>Luxe Essentials</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">الفئة</label>
+<select class="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary-container focus:ring-0 py-2 transition-all text-right">
+<option>العناية بالبشرة</option>
+<option>مكياج</option>
+<option>عطور</option>
+<option>إكسسوارات</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant">حالة المخزون</label>
+<div class="flex gap-4">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary-container" name="stock" type="radio"/>
+<span class="text-body-md">متوفر</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary-container" name="stock" type="radio"/>
+<span class="text-body-md">طلب مسبق</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary-container" name="stock" type="radio"/>
+<span class="text-body-md">نفد من المخزون</span>
+</label>
+</div>
+</div>
+</form>
+</div>
+<div class="p-6 border-t border-outline-variant/30 flex gap-4">
+<button class="flex-1 px-6 py-3 border border-outline text-on-surface-variant rounded-xl font-label-md hover:bg-surface-container-high transition-colors" onclick="toggleModal(false)">
+                إلغاء
+            </button>
+<button class="flex-1 px-6 py-3 bg-primary-container text-on-primary-container rounded-xl font-label-md hover:bg-primary hover:text-on-primary transition-colors shadow-sm">
+                نشر المنتج
+            </button>
+</div>
+</div>
+</div>
+<script>
+    function toggleModal(show) {
+        const modal = document.getElementById('product-modal');
+        const container = document.getElementById('modal-container');
+        
+        if (show) {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                container.classList.remove('-translate-x-full');
+            }, 10);
+        } else {
+            container.classList.add('-translate-x-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+    }
+
+    // Search highlight micro-interaction
+    const searchInput = document.querySelector('input[type="text"]');
+    searchInput.addEventListener('focus', () => {
+        searchInput.parentElement.classList.add('scale-[1.01]');
+    });
+    searchInput.addEventListener('blur', () => {
+        searchInput.parentElement.classList.remove('scale-[1.01]');
+    });
+
+    // Simple table row hover effect enhancement
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            row.style.transform = 'translateX(-4px)';
+        });
+        row.addEventListener('mouseleave', () => {
+            row.style.transform = 'translateX(0px)';
+        });
+        row.style.transition = 'transform 0.2s ease-out';
+    });
+</script>
+</body></html>

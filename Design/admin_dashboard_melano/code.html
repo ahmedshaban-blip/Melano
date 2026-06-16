@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ميلانو - لوحة التحكم</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-shadow {
+            box-shadow: 0px 4px 20px rgba(26, 26, 26, 0.05);
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 248, 240, 0) 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#e9c349",
+                        "secondary-fixed": "#f4dfce",
+                        "on-surface": "#1f1b13",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f8f0e2",
+                        "on-primary-fixed": "#241a00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#716155",
+                        "surface-dim": "#e1d9cc",
+                        "surface-container": "#f5eddf",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#574500",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fff8f0",
+                        "on-secondary-fixed-variant": "#524438",
+                        "outline": "#7f7663",
+                        "secondary-fixed-dim": "#d7c3b3",
+                        "surface-bright": "#fff8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#6b5c4f",
+                        "surface": "#fff8f0",
+                        "on-background": "#1f1b13",
+                        "surface-variant": "#eae1d4",
+                        "on-surface-variant": "#4d4635",
+                        "tertiary": "#415ba4",
+                        "surface-container-highest": "#eae1d4",
+                        "primary-fixed": "#ffe088",
+                        "on-tertiary-container": "#254188",
+                        "inverse-surface": "#343027",
+                        "on-tertiary-fixed": "#00174b",
+                        "outline-variant": "#d0c5af",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#97b0ff",
+                        "surface-tint": "#735c00",
+                        "tertiary-fixed": "#dbe1ff",
+                        "surface-container-low": "#fbf3e5",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "primary-container": "#d4af37",
+                        "primary": "#735c00",
+                        "on-secondary-fixed": "#241910",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "inverse-primary": "#e9c349",
+                        "surface-container-high": "#efe7da",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#f4dfce",
+                        "on-primary-container": "#554300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Noto Sans Arabic", "Playfair Display"],
+                        "body-lg": ["Noto Sans Arabic", "Inter"],
+                        "body-md": ["Noto Sans Arabic", "Inter"],
+                        "label-md": ["Noto Sans Arabic", "Inter"],
+                        "headline-md": ["Noto Sans Arabic", "Playfair Display"],
+                        "display-lg": ["Noto Sans Arabic", "Playfair Display"],
+                        "label-sm": ["Noto Sans Arabic", "Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="bg-inverse-surface h-full w-64 fixed right-0 top-0 border-l border-outline flex flex-col gap-base py-stack-sm z-50 transition-transform duration-150">
+<div class="px-6 py-8">
+<h1 class="font-headline-sm text-headline-sm text-primary-fixed tracking-widest">ميلانو - لوحة التحكم</h1>
+<p class="font-label-sm text-label-sm text-inverse-on-surface/60 mt-1">بوابة الإدارة</p>
+</div>
+<nav class="flex flex-col gap-1 px-2">
+<!-- Active State: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-fixed text-on-primary-fixed rounded-l-none rounded-r-full font-label-sm text-label-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                لوحة القيادة
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 font-label-sm text-label-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                المخزون
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 font-label-sm text-label-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                الطلبات
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 font-label-sm text-label-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                العملاء
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 font-label-sm text-label-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+                التحليلات
+            </a>
+</nav>
+<div class="mt-auto px-6 py-8 border-t border-outline/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">
+                    م
+                </div>
+<div>
+<p class="font-label-md text-label-md text-inverse-on-surface">المدير</p>
+<p class="text-[10px] text-inverse-on-surface/50">milano-luxury.it</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="mr-64 flex-1 p-margin-desktop bg-background min-h-screen relative overflow-y-auto">
+<!-- Header -->
+<header class="flex justify-between items-end mb-stack-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">نظرة عامة</h2>
+<p class="font-body-md text-on-surface-variant">مقاييس الأداء لشركة ميلانو لمستحضرات التجميل الفاخرة.</p>
+</div>
+<div class="flex gap-gutter">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-low border border-outline-variant/30 rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm">أكتوبر 2023 - اليوم</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm">
+                    تصدير البيانات
+                </button>
+</div>
+</header>
+<!-- Summary Statistics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Total Sales Card -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl luxury-shadow border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<span class="text-primary font-bold text-label-sm flex items-center">
+                        +12.5% <span class="material-symbols-outlined text-[16px] mr-1" data-icon="arrow_upward">arrow_upward</span>
+</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">إجمالي المبيعات</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">€ 142,850.00</h3>
+<p class="text-[11px] text-on-surface-variant/60 mt-4 italic">مقابل € 126,980.00 الشهر الماضي</p>
+</div>
+<!-- Total Orders Card -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl luxury-shadow border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<span class="text-primary font-bold text-label-sm flex items-center">
+                        +8.2% <span class="material-symbols-outlined text-[16px] mr-1" data-icon="arrow_upward">arrow_upward</span>
+</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">إجمالي الطلبات</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">1,422</h3>
+<p class="text-[11px] text-on-surface-variant/60 mt-4 italic">قيد المعالجة: 48 طلباً</p>
+</div>
+<!-- Total Customers Card -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl luxury-shadow border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="person_celebrate">person_celebrate</span>
+</div>
+<span class="text-primary font-bold text-label-sm flex items-center">
+                        +24.0% <span class="material-symbols-outlined text-[16px] mr-1" data-icon="arrow_upward">arrow_upward</span>
+</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">إجمالي العملاء</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">8,940</h3>
+<p class="text-[11px] text-on-surface-variant/60 mt-4 italic">112 تسجيل جديد اليوم</p>
+</div>
+<!-- Best-Selling Card -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl luxury-shadow border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<span class="text-primary font-bold text-label-sm">الأكثر رواجاً</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">الأكثر مبيعاً</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">أود فيلفيت</h3>
+<p class="text-[11px] text-on-surface-variant/60 mt-4 italic">فئة العطور - 452 وحدة</p>
+</div>
+</div>
+<!-- Charts and Activity Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Sales Performance Chart (Placeholder Visualization) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-stack-md rounded-xl luxury-shadow border border-outline-variant/10">
+<div class="flex justify-between items-center mb-stack-md">
+<h4 class="font-headline-sm text-[20px] text-on-surface">تحليل الإيرادات</h4>
+<select class="bg-transparent border-none font-label-sm text-label-sm text-on-surface-variant focus:ring-0">
+<option>آخر 7 أيام</option>
+<option>آخر 30 يوماً</option>
+<option>السنة الحالية</option>
+</select>
+</div>
+<div class="h-64 w-full relative overflow-hidden chart-gradient border-b border-r border-outline-variant/20 flex items-end">
+<!-- Faux SVG Chart Path -->
+<svg class="absolute bottom-0 left-0 w-full h-full preserve-3d" preserveaspectratio="none" viewbox="0 0 1000 200">
+<path d="M0,180 Q100,160 200,170 T400,100 T600,120 T800,40 T1000,60 L1000,200 L0,200 Z" fill="rgba(212, 175, 55, 0.05)"></path>
+<path d="M0,180 Q100,160 200,170 T400,100 T600,120 T800,40 T1000,60" fill="none" stroke="#d4af37" stroke-width="3"></path>
+<!-- Dynamic Point -->
+<circle class="animate-pulse" cx="800" cy="40" fill="#d4af37" r="6"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-2 left-0 w-full flex justify-between px-4 font-label-sm text-[10px] text-on-surface-variant/50">
+<span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span>
+</div>
+</div>
+<div class="mt-stack-md flex gap-stack-md">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">المبيعات عبر الإنترنت</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">شراكات التجزئة</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl luxury-shadow border border-outline-variant/10">
+<h4 class="font-headline-sm text-[20px] text-on-surface mb-stack-md">النشاط المباشر</h4>
+<div class="flex flex-col gap-stack-md">
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-[2px] h-full bg-outline-variant/30 mx-auto my-1"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">طلب جديد رقم #89212</p>
+<p class="text-[12px] text-on-surface-variant">اشترت لوسيا فيردي سيروم 'الإشراق المذهب'</p>
+<p class="text-[10px] text-on-surface-variant/60 mt-1 uppercase font-bold tracking-tight">الآن</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div class="w-[2px] h-full bg-outline-variant/30 mx-auto my-1"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">تنبيه المخزون</p>
+<p class="text-[12px] text-on-surface-variant">شمعة 'ليالي أمالفي' منخفضة في المخزون (بقي 5 قطع)</p>
+<p class="text-[10px] text-on-surface-variant/60 mt-1 uppercase font-bold tracking-tight">منذ 12 دقيقة</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-[2px] h-full bg-outline-variant/30 mx-auto my-1"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">طلب جديد رقم #89211</p>
+<p class="text-[12px] text-on-surface-variant">اشترى ماتيو روسي مجموعة هدايا العيد</p>
+<p class="text-[10px] text-on-surface-variant/60 mt-1 uppercase font-bold tracking-tight">منذ 45 دقيقة</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">تمت معالجة الدفعة</p>
+<p class="text-[12px] text-on-surface-variant">تم تحويل € 14,200.00 إلى حساب الشركة</p>
+<p class="text-[10px] text-on-surface-variant/60 mt-1 uppercase font-bold tracking-tight">منذ ساعتين</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-stack-md py-2 text-primary font-label-md text-label-md border border-primary/20 hover:bg-primary/5 transition-all">
+                    عرض جميع الإشعارات
+                </button>
+</div>
+</div>
+<!-- Featured Products Management Grid -->
+<div class="mt-stack-lg">
+<div class="flex justify-between items-end mb-stack-md">
+<h4 class="font-headline-sm text-[24px] text-on-surface">تسليط الضوء على المخزون</h4>
+<a class="text-primary font-label-md underline" href="#">إدارة المجموعة</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group relative bg-surface-container-lowest overflow-hidden border border-outline-variant/10 luxury-shadow">
+<div class="aspect-[4/5] overflow-hidden bg-surface-variant">
+<img alt="Luxury Foundation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-end studio photograph of a premium liquid foundation bottle with a gold cap, set against a soft beige minimalist background. The lighting is warm and directional, highlighting the smooth texture of the glass and the reflective gold surface. The overall mood is sophisticated, opulent, and consistent with a modern Italian luxury brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm-ykBD9w7abcmVOnWd1erIv2C2xoGUoUeHYHazXW_jQWevQEavoL9MKSRMdUPxT7oLlpFXRggmUogoptnLerTWcFER36KuhHZFeI6wjfiAcNAztNwHJnpD5ATceQBQrAWl7fq02Wo9caGs4pBNiPvLK681nitqeS0vB_RqDbSkSb1po7D7XuRnAqKHTuQksSTCC5VZZabArD9VhcFQW_3upjQnchgkVLv8NeOkZqmGM7xYB7fsii7YNGK3UiCHQ_TUm2esaZuyOY"/>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-center mb-1">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">متوفر</span>
+<span class="font-label-sm text-on-surface-variant">SKU: ML-293</span>
+</div>
+<h5 class="font-headline-sm text-[18px] text-on-surface">كريم أساس الحرير المضيء</h5>
+<p class="text-primary font-bold mt-2">€ 68.00</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 border border-outline-variant text-on-surface-variant text-[12px] hover:bg-surface transition-all">تعديل المنتج</button>
+<button class="flex-1 py-2 border border-outline-variant text-on-surface-variant text-[12px] hover:bg-surface transition-all">مستويات المخزون</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-surface-container-lowest overflow-hidden border border-outline-variant/10 luxury-shadow">
+<div class="aspect-[4/5] overflow-hidden bg-surface-variant">
+<img alt="Luxury Perfume" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up photograph of a minimalist perfume bottle featuring a heavy glass base and a sleek black cap. The bottle is placed on a marble surface with soft, cinematic lighting that creates deep shadows and brilliant highlights on the glass edges. The scene captures the essence of Italian luxury and contemporary minimalism, emphasizing artisanal quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm61FhdybFLFmBYf_1K-ej1cGdUSgUprLwyMLbfR-Q1A5P_tEJ4RiiABTZGvdWHKtFB0watoPuGGQFv8aMpP_3y4F_cNQVJBI_o2DZZ-7y0peF1x_SbnCivBFAjZGqcS7xg5yNKeQ0nC42AQDsfGXukJmoVwD1NwttmaB8vm-RdBNoqi8TLNRyUyX9WayV7HnEER61AwRUsWS_xfAINGIufFd9UAeQ3g3H-Jxtm3mDVreg5cbEfthCHw9aSONXZI81xtXhAQPPcfE"/>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-center mb-1">
+<span class="bg-primary-fixed-dim text-on-primary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">مخزون منخفض</span>
+<span class="font-label-sm text-on-surface-variant">SKU: ML-812</span>
+</div>
+<h5 class="font-headline-sm text-[18px] text-on-surface">عطر أود فيلفيت</h5>
+<p class="text-primary font-bold mt-2">€ 145.00</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 border border-outline-variant text-on-surface-variant text-[12px] hover:bg-surface transition-all">تعديل المنتج</button>
+<button class="flex-1 py-2 border border-outline-variant text-on-surface-variant text-[12px] hover:bg-surface transition-all">إعادة طلب المخزون</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-surface-container-lowest overflow-hidden border border-outline-variant/10 luxury-shadow">
+<div class="aspect-[4/5] overflow-hidden bg-surface-variant">
+<img alt="Luxury Lipstick" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of a luxurious lipstick in a polished gold casing, showing the rich velvet texture of the deep crimson red pigment. The lighting is soft and diffused, creating a creamy highlight along the side of the lipstick tube. The background is a blurred beige texture that enhances the premium feel of the product, reflecting a feminine and authoritative aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVWYaa5h_mSufbcPtUfLIpaLLXv61gsUBOhWOa2OCkdiXoyMiEEjsPaWSmLxFVnDaJh7wr8_oOQJfA2NZ0ePb3lfURUaKKiHZ6mn25I-tEEeIZkoxal4nECqLNUUYx_pabZBp6Go4JJe0v4YtqVB2eOdD1hg2UFNOvsBrntxmzEHiW3IO_mGQzyaA3SSGQDRoCD35FZApNGjCCsIypMud-CR2ylJFg4smHpbL8-UMFqG2re2eYPHa37c6PPims41iN06Lslha1YCE"/>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-center mb-1">
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest">متوفر</span>
+<span class="font-label-sm text-on-surface-variant">SKU: ML-044</span>
+</div>
+<h5 class="font-headline-sm text-[18px] text-on-surface">أحمر شفاه كرمسون فيلفيت</h5>
+<p class="text-primary font-bold mt-2">€ 42.00</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 border border-outline-variant text-on-surface-variant text-[12px] hover:bg-surface transition-all">تعديل المنتج</button>
+<button class="flex-1 py-2 border border-outline-variant text-on-surface-variant text-[12px] hover:bg-surface transition-all">مستويات المخزون</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<footer class="mt-stack-lg pt-stack-md border-t border-outline-variant/30 flex justify-between items-center opacity-60">
+<p class="font-label-sm text-label-sm uppercase tracking-widest">© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+<div class="flex gap-stack-md font-label-sm text-label-sm">
+<a class="hover:text-primary transition-colors" href="#">سياسة الخصوصية</a>
+<a class="hover:text-primary transition-colors" href="#">بوابة الدعم</a>
+<a class="hover:text-primary transition-colors" href="#">وثائق واجهة البرمجيات</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for sidebar expansion/collapse (visual feedback)
+        const sidebar = document.querySelector('aside');
+        const navItems = sidebar.querySelectorAll('a');
+
+        navItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                if(!item.classList.contains('bg-primary-fixed')) {
+                    item.style.transform = 'translateX(-4px)';
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateX(0px)';
+            });
+        });
+
+        // Simple Dashboard Counter Animation Simulation
+        const animateValue = (id, start, end, duration) => {
+            if (start === end) return;
+            const range = end - start;
+            let current = start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            const obj = document.querySelector(id);
+            if(!obj) return;
+            const timer = setInterval(() => {
+                current += increment;
+                // Basic formatting
+                if(id.includes('Sales')) {
+                    obj.textContent = '€ ' + current.toLocaleString() + '.00';
+                } else {
+                    obj.textContent = current.toLocaleString();
+                }
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        };
+        
+        console.log("تم تحميل واجهة إدارة ميلانو بنجاح.");
+    </script>
+</body></html>

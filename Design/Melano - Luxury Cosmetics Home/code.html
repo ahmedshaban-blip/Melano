@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>الصفحة الرئيسية - ميلانو</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+        /* Custom font override for better Arabic luxury feel */
+        body {
+            font-family: 'Inter', 'Amiri', serif;
+        }
+        h1, h2, h3, h4, .font-headline-md, .font-display-lg {
+            font-family: 'Playfair Display', 'Amiri', serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#e9c349",
+                      "secondary-fixed": "#f4dfce",
+                      "on-surface": "#1f1b13",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#f8f0e2",
+                      "on-primary-fixed": "#241a00",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#716155",
+                      "surface-dim": "#e1d9cc",
+                      "surface-container": "#f5eddf",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed-variant": "#574500",
+                      "on-tertiary": "#ffffff",
+                      "background": "#fff8f0",
+                      "on-secondary-fixed-variant": "#524438",
+                      "outline": "#7f7663",
+                      "secondary-fixed-dim": "#d7c3b3",
+                      "surface-bright": "#fff8f0",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary": "#6b5c4f",
+                      "surface": "#fff8f0",
+                      "on-background": "#1f1b13",
+                      "surface-variant": "#eae1d4",
+                      "on-surface-variant": "#4d4635",
+                      "tertiary": "#415ba4",
+                      "surface-container-highest": "#eae1d4",
+                      "primary-fixed": "#ffe088",
+                      "on-tertiary-container": "#254188",
+                      "inverse-surface": "#343027",
+                      "on-tertiary-fixed": "#00174b",
+                      "outline-variant": "#d0c5af",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#97b0ff",
+                      "surface-tint": "#735c00",
+                      "tertiary-fixed": "#dbe1ff",
+                      "surface-container-low": "#fbf3e5",
+                      "on-tertiary-fixed-variant": "#27438a",
+                      "primary-container": "#d4af37",
+                      "primary": "#735c00",
+                      "on-secondary-fixed": "#241910",
+                      "tertiary-fixed-dim": "#b4c5ff",
+                      "inverse-primary": "#e9c349",
+                      "surface-container-high": "#efe7da",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#f4dfce",
+                      "on-primary-container": "#554300"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "stack-md": "24px",
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "stack-sm": "12px",
+                      "margin-mobile": "20px",
+                      "base": "8px",
+                      "margin-desktop": "64px",
+                      "stack-lg": "48px"
+              },
+              "fontSize": {
+                      "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md tracking-widest text-primary">MILANO</span>
+</div>
+<div class="hidden md:flex gap-stack-md items-center">
+<a class="text-primary border-b border-primary font-label-md text-label-md py-1 transition-colors duration-300" href="#">الرئيسية</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md py-1 transition-colors duration-300" href="#">المنتجات</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md py-1 transition-colors duration-300" href="#">الفئات</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md py-1 transition-colors duration-300" href="#">العلامات التجارية</a>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="hidden lg:flex items-center bg-surface-container border border-outline-variant rounded-full px-4 py-1.5 gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-40 placeholder:text-right" placeholder="بحث..." type="text"/>
+</div>
+<div class="flex gap-stack-sm text-primary">
+<button class="hover:scale-110 transition-transform"><span class="material-symbols-outlined" data-icon="favorite">favorite</span></button>
+<button class="hover:scale-110 transition-transform relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] rounded-full w-4 h-4 flex items-center justify-center">0</span>
+</button>
+<button class="hover:scale-110 transition-transform"><span class="material-symbols-outlined" data-icon="person">person</span></button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative w-full h-screen min-h-[700px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="خلفية مستحضرات تجميل فاخرة" class="w-full h-full object-cover brightness-95" data-alt="A high-end editorial fashion photograph of luxury cosmetics arranged artistically on a soft beige silk surface. The lighting is warm and cinematic, emphasizing the golden metallic textures of lipstick cases and glass perfume bottles. Soft shadows and a shallow depth of field create an atmosphere of modern Italian opulence and exclusivity, matching a clean minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkmZEE1qwVurJY2QRq0pj_JaHGzjfGA81_Q8rW2JkljDAr4E7-wqun7HaKM1pt-KCdsHf_x0mZNhXmwoBtw31qavJ4ldp1L-7WscpqNmic1xR2mzws7emqBUlVHkj0G3FMx4YbWF6GdktwkhMWZSgiZqML73IMHOKHRqFJIBb4eY1gwu8GOwchVdMok0ixScycEqjeZJn36LpQPsEg_GuHmiyUGpO36rux99f1DKfIhLmFmFIGh3DoyIzHjXrI0x75pIiEcB_XGNE"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-l from-surface/40 to-transparent z-10"></div>
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop z-20">
+<div class="max-w-2xl space-y-stack-md">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
+                    إعادة تعريف الأناقة <br/>
+<span class="text-primary italic">الحياة الحلوة.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                    اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن الإيطالي التقليدي والابتكار التجميلي الحديث.
+                </p>
+<div class="pt-base">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-10 py-4 uppercase tracking-widest hover:bg-[#5e4b00] transition-all duration-300 shadow-lg">
+                        تسوقي المجموعة
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Categories Grid -->
+<section class="py-stack-lg bg-surface">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-baseline mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface">مجموعات مختارة</h2>
+<a class="text-primary font-label-md text-label-md flex items-center gap-1 group" href="#">
+                    عرض الكل <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform rotate-180" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Category Card 1 -->
+<div class="relative group overflow-hidden h-[500px]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A close-up shot of luxurious skin care products like serums and face creams, presented on a polished marble surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2GqSyhgaCzjm5Un7YR4GqG8EXS_qS-fIR21cT2eUsEJM8TFljmz5uQ5FuNQIdtuPhaVaZB3DUvCTgYt4U5OdCJBsUMvH7KKrXuZJZ24xYwfMG_SRfPUgyroTnm9RotuyomkBJf2uIJt-QSfgmkqkbGvwa_WYeq5j4JWR5w7exov4l0SjdX8eYSlobmushpZI0J4YKLH5sK5LbzGkIBePlHvrKdJMEWDMfgNoaOJtpgHxx9k1zKCvR04ijpYBdkITXGO7aZeop0Lc"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute bottom-10 right-10 text-white text-right">
+<h3 class="font-headline-sm text-headline-sm mb-2">العناية بالبشرة</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest border-b border-white inline-block">اكتشفي الروتين</p>
+</div>
+</div>
+<!-- Category Card 2 -->
+<div class="relative group overflow-hidden h-[500px]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An artistic arrangement of high-end makeup products, including lipsticks, palettes, and brushes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKthDri5u6x72bK5yFG7125XnoSs6zV6V9YA0F7S1LaXapN_MHvl9BX7EL4unjv62D7ZET7DTl1Ocp5LaCiKF79iEUiqpfEgOzTk60oaLs-lcuCjdTaY64txNpYKsVDbuf3CX09EpRIlcZXdJvr4eP9Nv9DJNqaMBk2as5jwDRYD-fzifM0Da6zXmGgy8UbQKU7_T19ReRe_-UPhqT93AaCEorIu3h_zyP7-DW43Thilv4NNoKHSbUZtasJIy2ri3SVgygZRXgwrg"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute bottom-10 right-10 text-white text-right">
+<h3 class="font-headline-sm text-headline-sm mb-2">المكياج</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest border-b border-white inline-block">اكتشفي الفن</p>
+</div>
+</div>
+<!-- Category Card 3 -->
+<div class="relative group overflow-hidden h-[500px]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A luxury perfume bottle made of heavy crystal glass, sitting elegantly on a soft beige silk drapery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMeLR1_Xxm2x-T8Sn7cektAjI-fNaCCxjE9yce6W_8exjLJ3vU6oEpTb20bLIuEL0szwum0LbpSvKg1ksVVr07t3BK_YTduNvOF9TlB4c0JvQSzxX4uN8vjjgrUxZzHXxWzFzqgHBcwX9W6BJvj0SfIau88OugU4stYbrpDq6GrEzo0OxO5p41ikM6c4qWdYMQaU-IhpU5tYHoykMIcG0HN_hz8EUo2lr_vSjNC0F8W9af3eVAYJeRd5A2LCJgOMDaiOgYsJYl2hU"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute bottom-10 right-10 text-white text-right">
+<h3 class="font-headline-sm text-headline-sm mb-2">العطور</h3>
+<p class="font-label-sm text-label-sm uppercase tracking-widest border-b border-white inline-block">استشعري الأناقة</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- New Arrivals / Featured Products -->
+<section class="py-stack-lg bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-[0.3em] mb-2">أحدث الابتكارات</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">وصل حديثاً</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group">
+<div class="aspect-[4/5] bg-white overflow-hidden relative mb-stack-sm shadow-sm">
+<img alt="كريم أساس حريري" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeJsQQDN5YL4Oe4sm-VhjMi_vD0KlbYtI8UibSuItYWlBs6rJPlENHsl4_4GBra2MeXZVIVsUoyEP8bUOTVHV-rFDfoZoF9lwi0qhFSGo-_2xveWrWv8sZK_211fgWBcGnkBvW_qQ92E61hTXZE_zcnfFfQWuX6qJXFlV-KhtSYChbMWZzHRM33u939Z44BeA0E9MPcLMi8W4YWgYLO7pbUrqkhNyFPnC5lI6BqZPA9QQU7HXkzIo8YI8WFECnHENPFsezqcwi4IU"/>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-sm text-[10px] uppercase tracking-widest">جديد</div>
+<div class="absolute bottom-0 left-0 w-full translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-white/90 backdrop-blur-sm py-4 text-center">
+<button class="font-label-md text-label-md text-primary uppercase tracking-widest hover:underline">شراء سريع</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">ميلانو سكين</p>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">كريم أساس سيلك لومينوس</h4>
+<p class="text-primary font-body-md">78.00 $</p>
+</div>
+<!-- Product Card 2 -->
+<div class="group">
+<div class="aspect-[4/5] bg-white overflow-hidden relative mb-stack-sm shadow-sm">
+<img alt="أحمر شفاه" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOc_eCEAC7Xhm80_pQJZ963gqxyRhJSkjVpa-q-W4QBZfGuVCOAOOBCX6WAibEzOizc1S2CLNQim6hoJdjYbWCoL4jNc0jZo5_XT1HccIDcnQxUgBT8Ga8yLH6r1np9sX1ST6f-GcUIkIw6whqYEWKYfm-xBablmrJqs9_-eNXd5wPYbb3eN_c5ZhZx8WDcA9O4VgEzQ4O-8ZeR740CfDNeL_On76fb-NHz8Lh018fZ_N14xqWHWR8djUmEf5kxQMD45GZWo2y5GQ"/>
+<div class="absolute bottom-0 left-0 w-full translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-white/90 backdrop-blur-sm py-4 text-center">
+<button class="font-label-md text-label-md text-primary uppercase tracking-widest hover:underline">شراء سريع</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">كوزميزي دارتي</p>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">أحمر شفاه فيلفيت روج</h4>
+<p class="text-primary font-body-md">45.00 $</p>
+</div>
+<!-- Product Card 3 -->
+<div class="group">
+<div class="aspect-[4/5] bg-white overflow-hidden relative mb-stack-sm shadow-sm">
+<img alt="سيروم فيتامين سي" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwgvV3KECIEF5WAh-d0GR1XZfIUuLbH8BIO0niS6c1oH5mGw7BeGdU-qA3_f-yV0tsDn6z4PfNE_OmpOYMzpGbF1WD_NvVWmvGboLLJEdOpzmohlw7OhqtGhOEWv6IxACuErrIRrQHyg6u40eDBAlJQMW5CCNsVtXssECNEk9sRvHjkO9RHqk4nP4NvAWAxWkUvMKoVf1JQLX1955Cg0Zu2gU2uUp7onIzx7-cHqK0wf75TSjMpJ0S087Biqi_joKFdtNjWqHiogw"/>
+<div class="absolute bottom-0 left-0 w-full translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-white/90 backdrop-blur-sm py-4 text-center">
+<button class="font-label-md text-label-md text-primary uppercase tracking-widest hover:underline">شراء سريع</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">فيتا بورا</p>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">نكتار فيتامين سي للإشراق</h4>
+<p class="text-primary font-body-md">120.00 $</p>
+</div>
+<!-- Product Card 4 -->
+<div class="group">
+<div class="aspect-[4/5] bg-white overflow-hidden relative mb-stack-sm shadow-sm">
+<img alt="باليت ظلال العيون" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5ZLhBXyMnPueuV9eGtTGtXmC4qu1-UFCag8_0wHRUnqy1_eR4q5AGgUioKyADH-1PNzxbwq6PZzRaGThw3lGrA8pHPziwC0GBnR5uSnZyZ5O0J8WGJHWBr7O0uLjW_uC4tXvxm_7GeHfeGUVtY5U07v3eYcniygN2l6iIyn9N0wbjzLkMELTrGiZjcIoUDn9u4XyndfGZ-zeGaomTp_-GBgQ6Gw13igYFA3wsW7j6MWA_Q-LPTSyAd3gSxf8vwc8ozQUnShVeaws"/>
+<div class="absolute bottom-0 left-0 w-full translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-white/90 backdrop-blur-sm py-4 text-center">
+<button class="font-label-md text-label-md text-primary uppercase tracking-widest hover:underline">شراء سريع</button>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">ميلانو آي</p>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface truncate">باليت ظلال عيون تيرا كوتا</h4>
+<p class="text-primary font-body-md">62.00 $</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mid-Banner Promotion -->
+<section class="h-[400px] relative overflow-hidden flex items-center">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A soft-focus, dreamy portrait of a woman with radiant skin and natural makeup, bathed in the gentle glow of golden hour sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_TssFeBgoISHBNbUoZKLyqK3dVuLCd-rCdlBU1Wb8IL9BgDBjlMtK3CO5WDsCEGSLFCYpCpn77e-TMRClQ3LPw0DuwN-7BsMihzWI-hPOzRDZ8J2ad9eyQNs3R6Qhk9pxfF21ksERe-YpbtMhO_iIT4xxKtHfJonC3eUtIfdybKGDT8YAheLpJ27yr3k86dlv8AqXWir3GZc8sMI2INcWaY-HFUOTT111QTw99oa-d3clKJh8Dwj2fSIRxm1tWnjV1bIAdS5mKPY"/>
+<div class="absolute inset-0 bg-secondary/30 backdrop-blur-[2px]"></div>
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-10 text-white text-center">
+<h2 class="font-display-lg text-headline-md md:text-display-lg mb-4">مجموعات العطلات المحدودة</h2>
+<p class="font-body-lg text-body-lg mb-stack-md max-w-xl mx-auto">أهدي جوهر الجمال الإيطالي. مجموعات حصرية متوفرة لفترة محدودة.</p>
+<button class="border border-white text-white font-label-md text-label-md px-10 py-3 uppercase tracking-widest hover:bg-white hover:text-secondary transition-colors">
+                تسوقي دليل الهدايا
+            </button>
+</div>
+</section>
+<!-- Discounted / Seasonal Sale -->
+<section class="py-stack-lg bg-surface">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-center mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface">عروض الموسم</h2>
+<a class="text-primary font-label-md text-label-md border-b border-primary" href="#">تسوقي كل التخفيضات</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Sale Item 1 -->
+<div class="flex gap-stack-md items-center bg-surface-container p-4 hover:shadow-md transition-shadow">
+<div class="w-32 h-40 bg-white overflow-hidden shrink-0">
+<img alt="زيت الجسم" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQLWE6yN8F7mIKSvbLMtWW3qsfx76b9KsZeRjVUUtk7qmSKBP_VLOB6aUZXn3aD77gqEZuYLEr3yxGYXNmMMfFGFSb2r24iV0ifYiYDmiIPZG_44OXd37uRpWCsHZrXy52lrZNQwJy27NBGmyUhEmPfUaDKXXxIJHAvGUCIfhA6v5oqfxEBQAopoRtzWLBP_C7Ygq1d3TpyguX-KBaHOUs708k-C89yXnwLAylLoFMWP0J-3hQDuowpX-ouhKRkBSZMyWCf8N_yoI"/>
+</div>
+<div class="text-right">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-sm font-label-sm text-[10px] uppercase">عرض خاص</span>
+<h4 class="font-body-md text-body-md font-bold mt-2">زيت راديانس للجسم</h4>
+<div class="flex gap-2 items-center mt-1 justify-end">
+<span class="text-primary font-body-md">52.00 $</span>
+<span class="text-on-surface-variant line-through text-sm">65.00 $</span>
+</div>
+<button class="mt-stack-sm text-primary font-label-md text-label-md uppercase tracking-wider flex items-center gap-1 group">
+                            أضيفي للحقيبة <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform rotate-180" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Sale Item 2 -->
+<div class="flex gap-stack-md items-center bg-surface-container p-4 hover:shadow-md transition-shadow">
+<div class="w-32 h-40 bg-white overflow-hidden shrink-0">
+<img alt="كريم اليدين" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMKCcTHhEsL14AFBDP3FJnZLHeMO7qLZhE2ebQPgXIQHf6CHBqUfZFRsbzduc6KmzZQA9f3rOdTm1TmmUwmBg_C2LnO55LY5xoRcM0enfTB5bAExo0YTzQIon3u3vfkxw1yocybL_UgGc6Y6vH9UdwlIO6c1dbUaYFu1AnjwnXw4RNtcDPacYB3O-mAZ66fqdgnqUBJjMqPCh0ELSYu1vSyduk-4CCKg6kMVZAdxUrM_-Vgl7IN05kd2phM5eUQtdHrGUUCpecKpQ"/>
+</div>
+<div class="text-right">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-sm font-label-sm text-[10px] uppercase">محدود</span>
+<h4 class="font-body-md text-body-md font-bold mt-2">بلسم سيلك لليدين</h4>
+<div class="flex gap-2 items-center mt-1 justify-end">
+<span class="text-primary font-body-md">28.00 $</span>
+<span class="text-on-surface-variant line-through text-sm">35.00 $</span>
+</div>
+<button class="mt-stack-sm text-primary font-label-md text-label-md uppercase tracking-wider flex items-center gap-1 group">
+                            أضيفي للحقيبة <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform rotate-180" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Sale Item 3 -->
+<div class="flex gap-stack-md items-center bg-surface-container p-4 hover:shadow-md transition-shadow lg:col-span-1 md:col-span-2">
+<div class="w-32 h-40 bg-white overflow-hidden shrink-0">
+<img alt="شمعة معطرة" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN_2W0brMt9WNnx-gR4dM1KC-ru3WZrnqpaon0h3H8KEnKKehmn3MKac4K7bwnlit3xy3jANkfpbYymU7jVFf5yCQU-yxWeQpnpBGf1xGb4PL2TyQGiGnfNYTKfr95n-pINbhrHLXyCV6zyKJrp2_WK3RBpJPBuGAAfBhLGbfsd6GCB3mRwqDf5ajUEZ4-DNBAJRtyl9VlniK5x9z7m05ogdopiPA9q8xVZ3XwuGUlahmb0dQhGaQQfilp-3IB-MBCzKsKsi2tGDc"/>
+</div>
+<div class="text-right">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-sm font-label-sm text-[10px] uppercase">تخفيضات العطور</span>
+<h4 class="font-body-md text-body-md font-bold mt-2">شمعة أمبرا المعطرة</h4>
+<div class="flex gap-2 items-center mt-1 justify-end">
+<span class="text-primary font-body-md">40.00 $</span>
+<span class="text-on-surface-variant line-through text-sm">58.00 $</span>
+</div>
+<button class="mt-stack-sm text-primary font-label-md text-label-md uppercase tracking-wider flex items-center gap-1 group">
+                            أضيفي للحقيبة <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform rotate-180" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Brands Carousel -->
+<section class="py-stack-md bg-white border-y border-outline-variant/20 overflow-hidden">
+<div class="flex animate-marquee whitespace-nowrap items-center">
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">أرماني بيوتي</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">ديور ميزون</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">غوتشي بيوتي</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">فالنتينو</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">برادا بيوتي</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">فرزاتشي</span>
+<!-- Duplicated for seamless loop -->
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">أرماني بيوتي</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">ديور ميزون</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">غوتشي بيوتي</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">فالنتينو</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">برادا بيوتي</span>
+<span class="mx-12 font-headline-sm text-headline-sm text-outline-variant opacity-50 uppercase tracking-widest">فرزاتشي</span>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="py-stack-lg bg-secondary-container/30">
+<div class="max-w-2xl mx-auto px-margin-mobile text-center">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">انضمي إلى الدائرة الخاصة</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">اشتركي لتصلك عروض حصرية، وصول مبكر للمجموعات الجديدة، وإلهام الجمال من ميلانو.</p>
+<form class="flex flex-col md:flex-row gap-base max-w-lg mx-auto">
+<input class="flex-grow bg-white border border-outline-variant focus:border-primary focus:ring-0 px-6 py-4 font-label-md text-label-md text-right" placeholder="عنوان بريدك الإلكتروني" type="email"/>
+<button class="bg-primary text-on-primary px-8 py-4 uppercase font-label-md text-label-md tracking-widest hover:bg-[#5e4b00] transition-colors" type="submit">
+                    انضمي الآن
+                </button>
+</form>
+<p class="mt-stack-sm font-label-sm text-label-sm text-on-surface-variant/70 italic">من خلال الاشتراك، أنت توافقين على سياسة الخصوصية الخاصة بنا.</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto text-right">
+<div class="flex flex-col gap-base">
+<span class="font-headline-sm text-headline-sm text-primary">MILANO</span>
+<p class="font-label-md text-label-md text-on-surface-variant max-w-xs">نرتقي بالجمال من خلال الحرفية الإيطالية والفخامة الحديثة منذ عام 1994.</p>
+<div class="flex gap-stack-sm mt-stack-sm justify-start">
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined" data-icon="instagram">camera_alt</span></a>
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined" data-icon="facebook">face_nod</span></a>
+<a class="text-primary hover:scale-110 transition-transform" href="#"><span class="material-symbols-outlined" data-icon="pinterest">featured_video</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-base">
+<h5 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-2">تسوقي</h5>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">العناية بالبشرة</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">المكياج</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">العطور</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">العناية بالجسم</a>
+</div>
+<div class="flex flex-col gap-base">
+<h5 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-2">المساعدة</h5>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">عن ميلانو</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">خدمة العملاء</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">الشحن والإرجاع</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-colors" href="#">سياسة الخصوصية</a>
+</div>
+<div class="flex flex-col gap-base">
+<h5 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-2">اتصلي بنا</h5>
+<p class="font-label-md text-label-md text-on-surface-variant">شارع مونتي نابوليوني، 27<br/>20121 ميلانو، إيطاليا</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2">contact@milanocosmetics.com</p>
+<p class="font-label-md text-label-md text-on-surface-variant" dir="ltr">+39 02 1234 5678</p>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-stack-sm px-margin-mobile md:px-margin-desktop text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant/50 uppercase tracking-widest">© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+<script>
+        // Simple header scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('h-16', 'bg-surface/95');
+                nav.classList.remove('h-20', 'bg-surface/80');
+            } else {
+                nav.classList.add('h-20', 'bg-surface/80');
+                nav.classList.remove('h-16', 'bg-surface/95');
+            }
+        });
+    </script>
+</body></html>

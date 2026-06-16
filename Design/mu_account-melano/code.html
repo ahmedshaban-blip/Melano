@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ميلانو | لوحة تحكم العميل</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#e9c349",
+                    "secondary-fixed": "#f4dfce",
+                    "on-surface": "#1f1b13",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f8f0e2",
+                    "on-primary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#716155",
+                    "surface-dim": "#e1d9cc",
+                    "surface-container": "#f5eddf",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fff8f0",
+                    "on-secondary-fixed-variant": "#524438",
+                    "outline": "#7f7663",
+                    "secondary-fixed-dim": "#d7c3b3",
+                    "surface-bright": "#fff8f0",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#6b5c4f",
+                    "surface": "#fff8f0",
+                    "on-background": "#1f1b13",
+                    "surface-variant": "#eae1d4",
+                    "on-surface-variant": "#4d4635",
+                    "tertiary": "#415ba4",
+                    "surface-container-highest": "#eae1d4",
+                    "primary-fixed": "#ffe088",
+                    "on-tertiary-container": "#254188",
+                    "inverse-surface": "#343027",
+                    "on-tertiary-fixed": "#00174b",
+                    "outline-variant": "#d0c5af",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#97b0ff",
+                    "surface-tint": "#735c00",
+                    "tertiary-fixed": "#dbe1ff",
+                    "surface-container-low": "#fbf3e5",
+                    "on-tertiary-fixed-variant": "#27438a",
+                    "primary-container": "#d4af37",
+                    "primary": "#735c00",
+                    "on-secondary-fixed": "#241910",
+                    "tertiary-fixed-dim": "#b4c5ff",
+                    "inverse-primary": "#e9c349",
+                    "surface-container-high": "#efe7da",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#f4dfce",
+                    "on-primary-container": "#554300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "24px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "stack-sm": "12px",
+                    "margin-mobile": "20px",
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Playfair Display", "Amiri", "serif"],
+                    "body-lg": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "label-md": ["Inter", "sans-serif"],
+                    "headline-md": ["Playfair Display", "Amiri", "serif"],
+                    "display-lg": ["Playfair Display", "Amiri", "serif"],
+                    "display-lg-mobile": ["Playfair Display", "Amiri", "serif"],
+                    "label-sm": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f0;
+            color: #1f1b13;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d0c5af;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            background: rgba(255, 248, 240, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(208, 197, 175, 0.3);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden text-right">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-margin-desktop h-20 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md tracking-widest text-primary">MILANO</span>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">الرئيسية</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">المنتجات</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">الفئات</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">الماركات</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">favorite</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">shopping_bag</span>
+<div class="h-8 w-8 rounded-full border border-primary flex items-center justify-center bg-primary-container text-on-primary-container font-bold text-xs ring-2 ring-white">
+            JS
+        </div>
+</div>
+</header>
+<main class="pt-24 pb-stack-lg min-h-screen max-w-container-max mx-auto px-6 md:px-margin-desktop">
+<div class="flex flex-col md:flex-row-reverse gap-gutter">
+<!-- Account Side Navigation (Flipped for RTL) -->
+<aside class="w-full md:w-72 flex-shrink-0">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 sticky top-28">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="الملف الشخصي" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnLRp7sSpJZOqe5-L1XX50C6Km5os5iiOg21Fl6dKXeg0Cgp9sNn9mT1c15OrH0ev2gYS5ke95shz8dQJK6AizEVyLtPjRHiRyjXZKh556_laMPvudnkak1FY6idLjDxiHO6qNsDHkUro8sStegR1qtuHP3hogiYaFuJvGshwReR_frwo5MjYe6xRGLK78bQvYV6xISfe7ZqIV2swOQ-_uSTNzsWiElZ-rwSblnfp_Euu2ueZfoY6yrsKWgmEhyhOlHQ6B9eMoHbQ"/>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-on-surface">جوليا سانتورو</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">عضو بلاتيني</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 rounded-lg bg-secondary-container/20 text-primary font-bold transition-all border-r-4 border-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="font-label-md text-label-md">حسابي</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">الطلبات</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">قائمة الأمنيات</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md">العناوين</span>
+</a>
+<div class="h-px bg-outline-variant/30 my-4"></div>
+<a class="flex items-center gap-3 p-3 rounded-lg text-error hover:bg-error-container/10 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">تسجيل الخروج</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Dashboard Content -->
+<div class="flex-grow space-y-stack-md">
+<!-- Personal Info Bento Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Personal Info -->
+<div class="md:col-span-2 bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant/20 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-sm text-headline-sm text-primary">المعلومات الشخصية</h2>
+<button class="text-primary font-label-md flex items-center gap-2 hover:underline">
+<span class="material-symbols-outlined text-sm">edit</span>
+                            تعديل الملف الشخصي
+                        </button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">الاسم الكامل</label>
+<p class="font-body-md text-body-md border-b border-outline-variant/40 pb-2">جوليا سانتورو</p>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">البريد الإلكتروني</label>
+<p class="font-body-md text-body-md border-b border-outline-variant/40 pb-2 text-left">julia.s@milano.it</p>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">رقم الهاتف</label>
+<p class="font-body-md text-body-md border-b border-outline-variant/40 pb-2 text-left">+39 345 678 9101</p>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">تاريخ الميلاد</label>
+<p class="font-body-md text-body-md border-b border-outline-variant/40 pb-2">12 / 05 / 1992</p>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<button class="bg-primary text-white px-8 py-3 rounded-full font-label-md hover:bg-surface-tint transition-all active:scale-95">حفظ التغييرات</button>
+<button class="border border-primary text-primary px-8 py-3 rounded-full font-label-md hover:bg-primary-container/10 transition-all">إلغاء</button>
+</div>
+</div>
+<!-- Loyalty Card -->
+<div class="bg-inverse-surface text-inverse-on-surface p-gutter rounded-xl shadow-lg relative overflow-hidden flex flex-col justify-between">
+<div class="relative z-10">
+<h3 class="font-label-md text-label-md opacity-80 uppercase tracking-widest mb-2">MILANO PRIVÉ</h3>
+<p class="font-headline-sm text-headline-sm text-primary-fixed-dim">عضوية بلاتينية</p>
+</div>
+<div class="relative z-10 mt-8">
+<p class="text-4xl font-headline-md tracking-widest mb-1">2,480</p>
+<p class="font-label-sm text-label-sm opacity-70">نقاط الولاء المتاحة</p>
+</div>
+<!-- Abstract Design Element -->
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute top-0 left-0 p-4">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim/30">auto_awesome</span>
+</div>
+</div>
+</section>
+<!-- Recent Orders Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm overflow-hidden">
+<div class="p-gutter flex justify-between items-center border-b border-outline-variant/10">
+<h2 class="font-headline-sm text-headline-sm text-primary">الطلبات الأخيرة</h2>
+<a class="text-primary font-label-md hover:underline" href="#">عرض كافة الطلبات</a>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-right">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="p-4 font-label-sm text-on-surface-variant uppercase">رقم الطلب</th>
+<th class="p-4 font-label-sm text-on-surface-variant uppercase">التاريخ</th>
+<th class="p-4 font-label-sm text-on-surface-variant uppercase">الحالة</th>
+<th class="p-4 font-label-sm text-on-surface-variant uppercase text-left">الإجمالي</th>
+<th class="p-4 font-label-sm text-on-surface-variant uppercase text-center">الإجراء</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="p-4 font-body-md text-on-surface font-medium">#MIL-92841</td>
+<td class="p-4 font-body-md text-on-surface-variant">24 أكتوبر، 2023</td>
+<td class="p-4">
+<span class="bg-primary-container/20 text-on-primary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">تم التوصيل</span>
+</td>
+<td class="p-4 font-body-md text-on-surface text-left">€245.00</td>
+<td class="p-4 text-center">
+<button class="text-primary font-label-sm hover:underline">التفاصيل</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="p-4 font-body-md text-on-surface font-medium">#MIL-87329</td>
+<td class="p-4 font-body-md text-on-surface-variant">12 سبتمبر، 2023</td>
+<td class="p-4">
+<span class="bg-primary-container/20 text-on-primary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">تم التوصيل</span>
+</td>
+<td class="p-4 font-body-md text-on-surface text-left">€112.50</td>
+<td class="p-4 text-center">
+<button class="text-primary font-label-sm hover:underline">التفاصيل</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="p-4 font-body-md text-on-surface font-medium">#MIL-72104</td>
+<td class="p-4 font-body-md text-on-surface-variant">05 أغسطس، 2023</td>
+<td class="p-4">
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">ملغى</span>
+</td>
+<td class="p-4 font-body-md text-on-surface text-left">€89.00</td>
+<td class="p-4 text-center">
+<button class="text-primary font-label-sm hover:underline">التفاصيل</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Addresses Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low p-gutter rounded-xl border border-dashed border-outline-variant hover:border-primary transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-on-surface-variant hover:text-primary min-h-[200px]">
+<span class="material-symbols-outlined text-4xl">add_location_alt</span>
+<p class="font-label-md">إضافة عنوان جديد</p>
+</div>
+<div class="bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant/20 shadow-sm relative group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-bold uppercase">افتراضي</span>
+<h3 class="font-headline-sm text-headline-sm mt-2">المنزل</h3>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div class="font-body-md text-on-surface-variant leading-relaxed">
+                        جوليا سانتورو<br/>
+                        شارع ديلا سبيغا، 45<br/>
+                        20121 ميلانو (MI)، إيطاليا<br/>
+                        +39 345 678 9101
+                    </div>
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl pointer-events-none"></div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant mt-stack-lg text-right">
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop py-stack-lg grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="space-y-4">
+<span class="font-headline-sm text-headline-sm text-primary">MILANO</span>
+<p class="font-body-md text-on-surface-variant max-w-xs">الارتقاء بالجمال من خلال الحرفية الإيطالية والابتكار العلمي الحديث منذ عام 1978.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-primary uppercase tracking-widest">العلامة التجارية</h4>
+<ul class="space-y-2">
+<li><a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">عن ميلانو</a></li>
+<li><a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">الحرفية</a></li>
+<li><a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">الاستدامة</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-primary uppercase tracking-widest">خدمة العملاء</h4>
+<ul class="space-y-2">
+<li><a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">خدمة العملاء</a></li>
+<li><a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">اتصل بنا</a></li>
+<li><a class="font-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">الشحن والمرتجعات</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-primary uppercase tracking-widest">تابعنا</h4>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="font-label-md">إنستغرام</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="font-label-md">بينتيريست</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="font-label-md">فيسبوك</span></a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-6 md:px-margin-desktop py-8 border-t border-outline-variant/10 flex flex-col md:flex-row-reverse justify-between items-center gap-4">
+<p class="font-label-sm text-on-surface-variant">© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+<div class="flex gap-6">
+<a class="font-label-sm text-on-surface-variant hover:text-primary" href="#">سياسة الخصوصية</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary" href="#">شروط الاستخدام</a>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interactions for smooth dashboard experience
+    document.querySelectorAll('nav a, button').forEach(el => {
+        el.addEventListener('mousedown', () => {
+            el.style.transform = 'scale(0.98)';
+        });
+        el.addEventListener('mouseup', () => {
+            el.style.transform = 'scale(1)';
+        });
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = 'scale(1)';
+        });
+    });
+
+    // Sticky header background shift on scroll
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 20) {
+            header.classList.add('py-4', 'shadow-md', 'bg-surface/95');
+            header.classList.remove('h-20');
+        } else {
+            header.classList.remove('py-4', 'shadow-md', 'bg-surface/95');
+            header.classList.add('h-20');
+        }
+    });
+</script>
+</body></html>
