@@ -3,8 +3,8 @@ import { Link, NavLink } from 'react-router-dom'
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true },
   { href: '/collection', label: 'المنتجات' },
-  { href: '/collection', label: 'الفئات' },
-  { href: '/collection', label: 'العلامات التجارية' },
+  { href: '/categories', label: 'الفئات' },
+  { href: '/brands', label: 'العلامات التجارية' },
 ]
 
 function navLinkClass({ isActive }) {

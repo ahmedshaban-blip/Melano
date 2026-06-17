@@ -7,6 +7,8 @@ import SignUpPage from '../pages/auth/SignUpPage.jsx'
 import CartPage from '../pages/checkout/CartPage.jsx'
 import PaymentPage from '../pages/checkout/PaymentPage.jsx'
 import ShippingPage from '../pages/checkout/ShippingPage.jsx'
+import BrandsPage from '../pages/storefront/BrandsPage.jsx'
+import CategoriesPage from '../pages/storefront/CategoriesPage.jsx'
 import CollectionPage from '../pages/storefront/CollectionPage.jsx'
 import HomePage from '../pages/storefront/HomePage.jsx'
 import ProductDetailsPage from '../pages/storefront/ProductDetailsPage.jsx'
@@ -20,6 +22,14 @@ export const router = createBrowserRouter([
   {
     path: '/collection',
     element: <CollectionPage />,
+  },
+  {
+    path: '/categories',
+    element: <CategoriesPage />,
+  },
+  {
+    path: '/brands',
+    element: <BrandsPage />,
   },
   {
     path: '/product/:productId',

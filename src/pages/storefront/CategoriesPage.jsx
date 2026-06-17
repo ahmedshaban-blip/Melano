@@ -1,0 +1,88 @@
+import { Link } from 'react-router-dom'
+import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+
+const categories = [
+    {
+        id: 'skincare',
+        title: 'العناية بالبشرة',
+        imageUrl:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuADmqENhLxY9y0Ybi_2NEbswLvQDRDFziIm4QWUH1N-NczssOtSoZ6dfswx4EtU0ijESozjn0HMa3ZjEHIFV46Vl5-9K75YGpzED0EsMecCJ8WjOJcFw9QIFYEQ0j5qorMojIjm72E99lryZUDG4mzTeUskp4AKxD3A4F4A5kY9d5n9Tvd2xhFuunXfnAr6o8pBOKak3lMqaxi45Bc2zl20WFHdBvcYDVAYaOrbQUzgAC8ONEf-J4qnnz4OKKTdUyApGytffFfNj8I',
+        imageAlt: 'زجاجات عناية بالبشرة فاخرة على سطح رخامي بإضاءة ذهبية ناعمة',
+        size: 'categories-card--wide',
+        ratio: 'categories-card__media--wide',
+    },
+    {
+        id: 'makeup',
+        title: 'المكياج',
+        imageUrl:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuBjRE2abNGkURWejcNUB1JWvenF0d31Ff1W7o9KEy07kEGPZ4gpOiJ3OjrhWtxkALsqd2gPX09DhtsRGh4MKI8qskJChNVKGVObpBTYN6UllVY81jJ7lOSVB1uMnIgnlWhDV-Xg0b6ldA2eatbLbqd8tN53e9NZ15mjZgy6Lg2ewB3rNdHz6VKyPYxHZwGsLcC1m0o8RSWSmE01Nm7j3BAYQ5ZRTBgreYejQtpB5sr-LuS7vFqO542aKpmg3vSkKDd81lo6e8xMh2M',
+        imageAlt: 'منتجات مكياج فاخرة بعلب ذهبية على قماش ناعم بلون نيود',
+        size: 'categories-card--tall',
+        ratio: 'categories-card__media--tall',
+    },
+    {
+        id: 'fragrance',
+        title: 'العطور',
+        imageUrl:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuDua4iV3DfaSHaBIXp4Ei6i2wXUhutt3OFQyam47Ty_ybAck_kUgyspl7c2mcf2QWk2TXgspxjzqRFf175xyHFVMpZhd5o9GtO52nO7niq098b2rCB6HRaW-85HeTTeUoPz4biDoXrwThZw9rC-Q8bHJaLMkRLIfvIC9dC51yJghmArx4hemsFkqVCS8x5OV9ZZbq3IV8S15d3KqWD0zxroqfVmu5d8-rC7EPrjZ41Q-_4Usb67PdqjuRDKJJAmVIyMrDJDVIWfEWo',
+        imageAlt: 'زجاجة عطر كريستالية مع بتلات زهور ولمسات ذهبية ناعمة',
+        size: 'categories-card--half',
+        ratio: 'categories-card__media--square',
+    },
+    {
+        id: 'haircare',
+        title: 'العناية بالشعر',
+        imageUrl:
+            'https://lh3.googleusercontent.com/aida-public/AB6AXuC304_JgLsT0YzXhCeYlBU724MbzBcrXnNduCJ86WICyfojxVt9iAxI7MjtqcuPAP5rrmVubSfgGiZ2Ovf2J6GaeFIKfCbf3osMvU5Uw7IdbxHTqoIei3d_P-NN4S9EtRy-IfkNWqd67p6KQuXIhJYaH9A_Yv50UJC6w-APeJMWlq1GFcZBKUBktpy_0y1u6rZQPlEUPQoT-3gYc8e1bsH-9ZxLm3XuWPESk5lzB0QpscfZitZBG90fw2h3Nt9M-W9N6ivn0ZjAkkQ',
+        imageAlt: 'زيوت علاج الشعر في زجاجات ذهبية على قماش شامبانيا حريري',
+        size: 'categories-card--half',
+        ratio: 'categories-card__media--square',
+    },
+]
+
+function CategoryCard({ category }) {
+    return (
+        <article className={`categories-card ${category.size}`}>
+            <div className={`categories-card__media ${category.ratio}`}>
+                <img src={category.imageUrl} alt={category.imageAlt} loading="lazy" />
+            </div>
+            <div className="categories-card__overlay">
+                <h2>{category.title}</h2>
+                <Link to="/collection">
+                    <span>تسوق الآن</span>
+                    <span aria-hidden="true">←</span>
+                </Link>
+            </div>
+        </article>
+    )
+}
+
+function CategoriesFeature() {
+    return (
+        <section className="categories-feature">
+            <p>إصدارات محدودة</p>
+            <h2>اكتشفي التشكيلة الصيفية الجديدة</h2>
+            <span>مجموعة حصرية مستوحاة من شواطئ ساحل أمالفي، تجمع بين الأناقة الكلاسيكية والحماية المتطورة.</span>
+            <Link to="/collection">استكشاف التشكيلة</Link>
+        </section>
+    )
+}
+
+export default function CategoriesPage() {
+    return (
+        <StorefrontLayout>
+            <main className="categories-page app-container">
+                <header className="categories-hero">
+                    <h1>استكشفي عالم ميلانو</h1>
+                    <p>مجموعة مختارة بعناية من أفضل مستحضرات التجميل والعناية، صممت لتمنحكِ تجربة جمال إيطالية فاخرة لا مثيل لها.</p>
+                </header>
+                <div className="categories-grid">
+                    {categories.map((category) => (
+                        <CategoryCard category={category} key={category.id} />
+                    ))}
+                </div>
+                <CategoriesFeature />
+            </main>
+        </StorefrontLayout>
+    )
+}

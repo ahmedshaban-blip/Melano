@@ -5,11 +5,13 @@ export const cartItems = [
     id: 'cart-luminous-silk-serum',
     product: products[0],
     quantity: 1,
+    detail: 'اللون: فينيسيان ريد',
   },
   {
     id: 'cart-velvet-rose-cream',
     product: products[1],
-    quantity: 2,
+    quantity: 1,
+    detail: 'الحجم: 30 مل',
   },
 ]
 
