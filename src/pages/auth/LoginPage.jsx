@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 
 function GoogleIcon() {
   return (
@@ -24,6 +26,47 @@ function GoogleIcon() {
 }
 
 export default function LoginPage() {
+  const navigate = useNavigate()
+  const [authErrorMessage, setAuthErrorMessage] = useState('')
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function submitLogin(event) {
+    event.preventDefault()
+    setAuthErrorMessage('')
+    setIsSubmitting(true)
+
+    const formFields = new FormData(event.currentTarget)
+    const email = formFields.get('email')
+    const password = formFields.get('password')
+
+    try {
+      const signedInUser = await signInWithEmailPassword({ email, password })
+      navigate(isAdminUser(signedInUser) ? '/admin' : '/account')
+    } catch (error) {
+      if (error instanceof Error) {
+        setAuthErrorMessage(error.message)
+      }
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  async function submitGoogleLogin() {
+    setAuthErrorMessage('')
+    setIsSubmitting(true)
+
+    try {
+      await signInWithGoogle()
+    } catch (error) {
+      if (error instanceof Error) {
+        setAuthErrorMessage(error.message)
+      }
+
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <div className="login-page" dir="rtl">
       <header className="login-header">
@@ -48,7 +91,7 @@ export default function LoginPage() {
               <p>يرجى إدخال بيانات الاعتماد الخاصة بكِ للوصول إلى جناحكِ الفاخر.</p>
             </div>
 
-            <button className="login-google-button" type="button">
+            <button className="login-google-button" type="button" onClick={submitGoogleLogin} disabled={isSubmitting}>
               <GoogleIcon />
               <span>تسجيل الدخول بواسطة جوجل</span>
             </button>
@@ -59,26 +102,42 @@ export default function LoginPage() {
               <span />
             </div>
 
-            <form className="login-form">
+            <form className="login-form" onSubmit={submitLogin}>
               <label className="login-field" htmlFor="login-email">
                 <span>عنوان البريد الإلكتروني</span>
-                <input id="login-email" name="email" placeholder="your@email.com" type="email" />
+                <input id="login-email" name="email" placeholder="your@email.com" type="email" required />
               </label>
 
               <label className="login-field login-field--password" htmlFor="login-password">
                 <span>كلمة المرور</span>
-                <input id="login-password" name="password" placeholder="••••••••" type="password" />
-                <button type="button" aria-label="إظهار كلمة المرور">
+                <input
+                  id="login-password"
+                  name="password"
+                  placeholder="••••••••"
+                  type={isPasswordVisible ? 'text' : 'password'}
+                  required
+                />
+                <button
+                  type="button"
+                  aria-label="إظهار كلمة المرور"
+                  onClick={() => setIsPasswordVisible((currentVisibility) => !currentVisibility)}
+                >
                   👁
                 </button>
               </label>
+
+              {authErrorMessage ? (
+                <p className="auth-form-message auth-form-message--error" role="alert">
+                  {authErrorMessage}
+                </p>
+              ) : null}
 
               <Link className="login-forgot-link" to="/login">
                 نسيتِ كلمة المرور؟
               </Link>
 
-              <button className="login-submit" type="submit">
-                تسجيل الدخول
+              <button className="login-submit" type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
                 <span aria-hidden="true">←</span>
               </button>
             </form>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ميلانو | إدارة الطلبات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#e9c349",
+                    "secondary-fixed": "#f4dfce",
+                    "on-surface": "#1f1b13",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f8f0e2",
+                    "on-primary-fixed": "#241a00",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#716155",
+                    "surface-dim": "#e1d9cc",
+                    "surface-container": "#f5eddf",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#574500",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fff8f0",
+                    "on-secondary-fixed-variant": "#524438",
+                    "outline": "#7f7663",
+                    "secondary-fixed-dim": "#d7c3b3",
+                    "surface-bright": "#fff8f0",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#6b5c4f",
+                    "surface": "#fff8f0",
+                    "on-background": "#1f1b13",
+                    "surface-variant": "#eae1d4",
+                    "on-surface-variant": "#4d4635",
+                    "tertiary": "#415ba4",
+                    "surface-container-highest": "#eae1d4",
+                    "primary-fixed": "#ffe088",
+                    "on-tertiary-container": "#254188",
+                    "inverse-surface": "#343027",
+                    "on-tertiary-fixed": "#00174b",
+                    "outline-variant": "#d0c5af",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#97b0ff",
+                    "surface-tint": "#735c00",
+                    "tertiary-fixed": "#dbe1ff",
+                    "surface-container-low": "#fbf3e5",
+                    "on-tertiary-fixed-variant": "#27438a",
+                    "primary-container": "#d4af37",
+                    "primary": "#735c00",
+                    "on-secondary-fixed": "#241910",
+                    "tertiary-fixed-dim": "#b4c5ff",
+                    "inverse-primary": "#e9c349",
+                    "surface-container-high": "#efe7da",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#f4dfce",
+                    "on-primary-container": "#554300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "24px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "stack-sm": "12px",
+                    "margin-mobile": "20px",
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "stack-lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Noto Sans Arabic", "Playfair Display"],
+                    "body-lg": ["Noto Sans Arabic", "Inter"],
+                    "body-md": ["Noto Sans Arabic", "Inter"],
+                    "label-md": ["Noto Sans Arabic", "Inter"],
+                    "headline-md": ["Noto Sans Arabic", "Playfair Display"],
+                    "display-lg": ["Noto Sans Arabic", "Playfair Display"],
+                    "display-lg-mobile": ["Noto Sans Arabic", "Playfair Display"],
+                    "label-sm": ["Noto Sans Arabic", "Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f0;
+            color: #1f1b13;
+            -webkit-font-smoothing: antialiased;
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fbf3e5;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d0c5af;
+            border-radius: 10px;
+        }
+        .order-row:hover {
+            background-color: rgba(244, 223, 206, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Sidebar Navigation Shell -->
+<aside class="bg-inverse-surface dark:bg-surface-container-lowest h-full w-64 fixed right-0 top-0 border-l border-outline flex flex-col gap-base py-stack-sm z-40 transition-all duration-300" id="sidebar">
+<div class="px-6 mb-stack-md">
+<h1 class="font-headline-sm text-headline-sm text-primary-fixed">ميلانو أدمن</h1>
+<p class="font-label-sm text-label-sm text-inverse-on-surface/70">بوابة الإدارة</p>
+</div>
+<nav class="flex flex-col gap-1 pl-4">
+<a class="flex items-center gap-3 px-6 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 transition-all font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                لوحة التحكم
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 transition-all font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                المخزون
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 bg-primary-fixed text-on-primary-fixed rounded-l-full font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+                الطلبات
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 transition-all font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">group</span>
+                العملاء
+            </a>
+<a class="flex items-center gap-3 px-6 py-3 text-inverse-on-surface/70 hover:bg-primary-fixed-dim/20 transition-all font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+                التحليلات
+            </a>
+</nav>
+<div class="mt-auto px-6 py-4 border-t border-outline/20">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">MA</div>
+<div class="flex flex-col">
+<span class="text-inverse-on-surface text-xs font-semibold">مستخدم المسؤول</span>
+<span class="text-inverse-on-surface/50 text-[10px]">تسجيل الخروج</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="mr-64 min-h-screen p-margin-desktop">
+<!-- Header Actions -->
+<header class="flex justify-between items-end mb-stack-lg">
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">إدارة الطلبات</h2>
+<nav class="flex items-center text-on-surface-variant font-label-sm text-label-sm gap-2">
+<span>المسؤول</span>
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+<span class="text-primary font-semibold">الطلبات</span>
+</nav>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="relative">
+<input class="bg-surface-container-low border-b border-outline-variant focus:border-primary focus:ring-0 text-body-md py-2 pr-10 pl-4 transition-all w-64" placeholder="البحث في الطلبات..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-6 py-2.5 font-label-md text-label-md rounded-lg hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">download</span>
+                    تصدير CSV
+                </button>
+</div>
+</header>
+<!-- Stats Overview -->
+<section class="grid grid-cols-4 gap-gutter mb-stack-lg">
+<div class="bg-surface-container-lowest p-6 border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-container/30 flex items-center justify-center rounded-full text-secondary">
+<span class="material-symbols-outlined">shopping_basket</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">إجمالي الطلبات</p>
+<p class="font-headline-sm text-headline-sm">1,284</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/20 flex items-center justify-center rounded-full text-primary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">قيد التنفيذ</p>
+<p class="font-headline-sm text-headline-sm">48</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-tertiary-container/30 flex items-center justify-center rounded-full text-tertiary">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">في الطريق</p>
+<p class="font-headline-sm text-headline-sm">112</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 border border-outline-variant/30 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 bg-green-100 flex items-center justify-center rounded-full text-green-700">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">مكتملة</p>
+<p class="font-headline-sm text-headline-sm">1,124</p>
+</div>
+</div>
+</section>
+<!-- Orders Table Container -->
+<section class="bg-surface-container-lowest border border-outline-variant/30 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">سجل الطلبات</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-on-surface-variant">filter_list</span></button>
+<button class="p-2 hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-on-surface-variant">more_vert</span></button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">رقم الطلب</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">العميل</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">التاريخ</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">الإجمالي</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">الحالة</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-left">الإجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- Order Row 1 -->
+<tr class="order-row transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary font-bold">#ORD-9421</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center text-xs font-bold text-on-secondary-fixed">EB</div>
+<span class="font-body-md text-on-surface">إيلينا بيانكي</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">12 أكتوبر 2024</td>
+<td class="px-6 py-4 font-semibold text-on-surface">€245.00</td>
+<td class="px-6 py-4">
+<select class="bg-blue-50 text-blue-700 text-xs font-bold py-1 px-3 border-none focus:ring-1 focus:ring-blue-500 cursor-pointer rounded-full appearance-none">
+<option selected="" value="new">جديد</option>
+<option value="processing">قيد التنفيذ</option>
+<option value="shipped">تم الشحن</option>
+<option value="delivered">تم التوصيل</option>
+</select>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="text-primary hover:underline font-label-md text-label-md group-hover:scale-105 transition-transform">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Order Row 2 -->
+<tr class="order-row transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary font-bold">#ORD-9418</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed-dim flex items-center justify-center text-xs font-bold text-on-primary-fixed">MR</div>
+<span class="font-body-md text-on-surface">ماركو روسي</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">11 أكتوبر 2024</td>
+<td class="px-6 py-4 font-semibold text-on-surface">€89.50</td>
+<td class="px-6 py-4">
+<select class="bg-orange-50 text-orange-700 text-xs font-bold py-1 px-3 border-none focus:ring-1 focus:ring-orange-500 cursor-pointer rounded-full appearance-none">
+<option value="new">جديد</option>
+<option selected="" value="processing">قيد التنفيذ</option>
+<option value="shipped">تم الشحن</option>
+<option value="delivered">تم التوصيل</option>
+</select>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="text-primary hover:underline font-label-md text-label-md group-hover:scale-105 transition-transform">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Order Row 3 -->
+<tr class="order-row transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary font-bold">#ORD-9415</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-dim flex items-center justify-center text-xs font-bold text-on-surface">SM</div>
+<span class="font-body-md text-on-surface">صوفيا موريتي</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">11 أكتوبر 2024</td>
+<td class="px-6 py-4 font-semibold text-on-surface">€412.00</td>
+<td class="px-6 py-4">
+<select class="bg-indigo-50 text-indigo-700 text-xs font-bold py-1 px-3 border-none focus:ring-1 focus:ring-indigo-500 cursor-pointer rounded-full appearance-none">
+<option value="new">جديد</option>
+<option value="processing">قيد التنفيذ</option>
+<option selected="" value="shipped">تم الشحن</option>
+<option value="delivered">تم التوصيل</option>
+</select>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="text-primary hover:underline font-label-md text-label-md group-hover:scale-105 transition-transform">عرض التفاصيل</button>
+</td>
+</tr>
+<!-- Order Row 4 -->
+<tr class="order-row transition-colors group">
+<td class="px-6 py-4 font-label-md text-primary font-bold">#ORD-9409</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center text-xs font-bold text-on-secondary-fixed">LA</div>
+<span class="font-body-md text-on-surface">لوكا أرجنتو</span>
+</div>
+</td>
+<td class="px-6 py-4 text-on-surface-variant">10 أكتوبر 2024</td>
+<td class="px-6 py-4 font-semibold text-on-surface">€1,250.00</td>
+<td class="px-6 py-4">
+<select class="bg-green-50 text-green-700 text-xs font-bold py-1 px-3 border-none focus:ring-1 focus:ring-green-500 cursor-pointer rounded-full appearance-none">
+<option value="new">جديد</option>
+<option value="processing">قيد التنفيذ</option>
+<option value="shipped">تم الشحن</option>
+<option selected="" value="delivered">تم التوصيل</option>
+</select>
+</td>
+<td class="px-6 py-4 text-left">
+<button class="text-primary hover:underline font-label-md text-label-md group-hover:scale-105 transition-transform">عرض التفاصيل</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-low/30 flex justify-between items-center border-t border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">عرض 1 إلى 5 من 1,284 طلباً</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center border border-primary bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors">3</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Detailed View Sidebar (Drawer Pattern) - Hidden by default -->
+<div class="fixed inset-y-0 left-0 w-[480px] bg-surface-container-lowest shadow-2xl z-50 transform -translate-x-full transition-transform duration-500 ease-in-out border-r border-outline-variant" id="order-drawer">
+<div class="p-margin-mobile flex flex-col h-full">
+<div class="flex justify-between items-center mb-stack-md">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">تفاصيل الطلب</h4>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors" onclick="toggleDrawer()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar pl-2">
+<!-- Order Summary -->
+<div class="bg-surface-container-low/50 p-4 mb-stack-md rounded-lg border border-outline-variant/30">
+<div class="flex justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">رقم الطلب</span>
+<span class="font-semibold text-primary">#ORD-9421</span>
+</div>
+<div class="flex justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">تاريخ الطلب</span>
+<span dir="ltr">12 أكتوبر 2024 - 14:32</span>
+</div>
+<div class="flex justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">الدفع</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-green-600">credit_card</span> فيزا تنتهي بـ 4242</span>
+</div>
+</div>
+<!-- Product List -->
+<h5 class="font-label-md text-label-md text-on-surface mb-stack-sm border-b border-outline-variant/30 pb-2">المنتجات المشتراة</h5>
+<div class="space-y-4 mb-stack-md">
+<div class="flex gap-4">
+<div class="w-20 h-24 bg-surface-container-high flex-shrink-0 relative overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZn1CAZ-TKUQwfMOPCEy_MdAXwtqw6N2YsZTYB5bcPkF4PeetDbRpzrsB4jJF6C1xRBXg3EGOExLG-AF6S46Pi9HZ8l9r0e3QWQ4KEJbvLZU-Pgyz88_Rlp1s0N0AEApHU6xJDYho1Y4Dq9Ape3MoZovC1dl82vRZTDNnscT1ShK_oLlh4SeIkxhJe9QEWmel3aLcTnlBzG-WgTY9fzur124h2tU6r5WGuGW-iqYF4qzONZtbteAfrvWNB24AW5KNrq3NU0JsGR2o"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<p class="font-semibold text-on-surface">إيسنس دي ميلانو EDP</p>
+<p class="text-xs text-on-surface-variant">50 مل | الكمية: 1</p>
+</div>
+<p class="font-semibold text-primary">€185.00</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-20 h-24 bg-surface-container-high flex-shrink-0 relative overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9V71ml8RSqEGGLXCMqRLqNeGfpuSUtmu2eqsC8LR7IiqsOy_k-W7l16i004qmLWGQeGz5sdXxsb9uaSmaXYuukeRC8HeVXs-gg-JJPi11JjQFExjpGM42I-0JQFqnIOqQxqEa_zsJqleS9vwN7TmjxkNFbBLB_JoTVKrDS2nUVdUmnqjeAOCjyKOX6B_OXr3RihDWVqwlroUQqwMGPCb2emDRjEE0cgGZFBxOx_8AiTT4TvNC1qniq6rg2qUx8Bnsn494l8Y3DEE"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div>
+<p class="font-semibold text-on-surface">أحمر شفاه فيلفيت ماتر</p>
+<p class="text-xs text-on-surface-variant">روزي كلاسيك | الكمية: 2</p>
+</div>
+<p class="font-semibold text-primary">€60.00</p>
+</div>
+</div>
+</div>
+<!-- Customer Info -->
+<h5 class="font-label-md text-label-md text-on-surface mb-stack-sm border-b border-outline-variant/30 pb-2">معلومات الشحن</h5>
+<div class="space-y-2 mb-stack-md">
+<p class="text-on-surface font-semibold">إيلينا بيانكي</p>
+<p class="text-on-surface-variant text-sm">شارع موسكوفا، 33</p>
+<p class="text-on-surface-variant text-sm">20121 ميلانو (MI)، إيطاليا</p>
+<p class="text-on-surface-variant text-sm" dir="ltr">+39 02 1234 5678</p>
+</div>
+<!-- Totals -->
+<div class="border-t border-outline-variant pt-stack-sm space-y-2">
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>المجموع الفرعي</span>
+<span>€245.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant text-sm">
+<span>الشحن</span>
+<span class="text-green-600 font-semibold">مجاني</span>
+</div>
+<div class="flex justify-between text-on-surface font-bold text-lg pt-2">
+<span>الإجمالي</span>
+<span class="text-primary">€245.00</span>
+</div>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant flex gap-4">
+<button class="flex-1 border border-primary text-primary font-label-md text-label-md py-3 hover:bg-primary/5 transition-colors">طباعة الفاتورة</button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 hover:shadow-lg transition-all">تحديث الحالة</button>
+</div>
+</div>
+</div>
+<!-- Background Overlay for Drawer -->
+<div class="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-500" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('order-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            
+            if (drawer.classList.contains('-translate-x-full')) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 500);
+            }
+        }
+
+        // Attach event listeners to "عرض التفاصيل" buttons
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText === 'عرض التفاصيل') {
+                btn.addEventListener('click', toggleDrawer);
+            }
+        });
+
+        // Dropdown styling behavior logic
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', function() {
+                const colors = {
+                    'new': 'bg-blue-50 text-blue-700',
+                    'processing': 'bg-orange-50 text-orange-700',
+                    'shipped': 'bg-indigo-50 text-indigo-700',
+                    'delivered': 'bg-green-50 text-green-700'
+                };
+                
+                // Clear old classes and map to original logic with RTL classes
+                this.className = 'text-xs font-bold py-1 px-3 border-none focus:ring-1 cursor-pointer rounded-full appearance-none ' + (colors[this.value] || 'bg-blue-50 text-blue-700');
+            });
+        });
+    </script>
+</body></html>

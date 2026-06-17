@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
 
 const signupHeroImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuA9jovSkWbizZvMPxgAstaGENh67QqS_9Qc04BuWlUPB-oQuQzi6Qw3EMNyGNM--85KdX-C3URb3BOM3qTOIpBBHThiPu6UoMzK0QThPem6Q7rrp6kDvOQEIXUVz0GGkCfyFE85WqIm8JYx7aH1nETYFyhvQp3Ye9hc_ZlFDBOCHMoj-Uy5OiKKMGf5NVNxQ5JnUf03YcMlXn87Ias9sVEBEcvNjeT4fJqrC_FPbZGKYSmLI5TEIsgVcKpr7q05fnF4vxs5t7BFJ3k'
@@ -27,6 +29,55 @@ function GoogleIcon() {
 }
 
 export default function SignUpPage() {
+  const [authErrorMessage, setAuthErrorMessage] = useState('')
+  const [authSuccessMessage, setAuthSuccessMessage] = useState('')
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function submitSignUp(event) {
+    event.preventDefault()
+    const signUpForm = event.currentTarget
+    setAuthErrorMessage('')
+    setAuthSuccessMessage('')
+    setIsSubmitting(true)
+
+    const formFields = new FormData(signUpForm)
+    const signUpFields = {
+      firstName: formFields.get('firstName'),
+      lastName: formFields.get('lastName'),
+      email: formFields.get('email'),
+      password: formFields.get('password'),
+    }
+
+    try {
+      await signUpWithEmailPassword(signUpFields)
+      setAuthSuccessMessage('تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب قبل تسجيل الدخول.')
+      signUpForm.reset()
+    } catch (error) {
+      if (error instanceof Error) {
+        setAuthErrorMessage(error.message)
+      }
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  async function submitGoogleSignUp() {
+    setAuthErrorMessage('')
+    setAuthSuccessMessage('')
+    setIsSubmitting(true)
+
+    try {
+      await signInWithGoogle()
+    } catch (error) {
+      if (error instanceof Error) {
+        setAuthErrorMessage(error.message)
+      }
+
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <main className="signup-page" dir="rtl">
       <div className="signup-mobile-logo">
@@ -52,7 +103,7 @@ export default function SignUpPage() {
             <p>ادخل إلى عالمنا الخاص. سجل لتبدأ رحلتك.</p>
           </header>
 
-          <button className="signup-google-button" type="button">
+          <button className="signup-google-button" type="button" onClick={submitGoogleSignUp} disabled={isSubmitting}>
             <GoogleIcon />
             <span>المتابعة باستخدام جوجل</span>
           </button>
@@ -63,16 +114,16 @@ export default function SignUpPage() {
             <span />
           </div>
 
-          <form className="signup-form">
+          <form className="signup-form" onSubmit={submitSignUp}>
             <div className="signup-name-grid">
               <label className="signup-field" htmlFor="first-name">
                 <span>الاسم الأول</span>
-                <input id="first-name" name="firstName" placeholder="إنزو" type="text" />
+                <input id="first-name" name="firstName" placeholder="إنزو" type="text" required />
               </label>
 
               <label className="signup-field" htmlFor="last-name">
                 <span>اسم العائلة</span>
-                <input id="last-name" name="lastName" placeholder="ميلانو" type="text" />
+                <input id="last-name" name="lastName" placeholder="ميلانو" type="text" required />
               </label>
             </div>
 
@@ -84,6 +135,7 @@ export default function SignUpPage() {
                 placeholder="example@milano.it"
                 type="email"
                 dir="ltr"
+                required
               />
             </label>
 
@@ -93,24 +145,42 @@ export default function SignUpPage() {
                 id="signup-password"
                 name="password"
                 placeholder="٨ رموز على الأقل"
-                type="password"
+                type={isPasswordVisible ? 'text' : 'password'}
                 dir="ltr"
+                minLength="8"
+                required
               />
-              <button type="button" aria-label="إظهار كلمة المرور">
+              <button
+                type="button"
+                aria-label="إظهار كلمة المرور"
+                onClick={() => setIsPasswordVisible((currentVisibility) => !currentVisibility)}
+              >
                 👁
               </button>
             </label>
 
             <label className="signup-terms" htmlFor="terms">
-              <input id="terms" name="terms" type="checkbox" />
+              <input id="terms" name="terms" type="checkbox" required />
               <span>
                 أوافق على <Link to="/signup">شروط الخدمة</Link> و{' '}
                 <Link to="/signup">سياسة الخصوصية</Link>.
               </span>
             </label>
 
-            <button className="signup-submit" type="submit">
-              إنشاء الحساب
+            {authErrorMessage ? (
+              <p className="auth-form-message auth-form-message--error" role="alert">
+                {authErrorMessage}
+              </p>
+            ) : null}
+
+            {authSuccessMessage ? (
+              <p className="auth-form-message auth-form-message--success" role="status">
+                {authSuccessMessage}
+              </p>
+            ) : null}
+
+            <button className="signup-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'جاري إنشاء الحساب...' : 'إنشاء الحساب'}
             </button>
           </form>
 

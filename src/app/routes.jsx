@@ -1,7 +1,11 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { AdminRoute } from '../components/auth/AdminRoute.jsx'
 import AccountPage from '../pages/account/AccountPage.jsx'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx'
 import InventoryPage from '../pages/admin/InventoryPage.jsx'
+import OrdersPage from '../pages/admin/OrdersPage.jsx'
+import ClientsPage from '../pages/admin/ClientsPage.jsx'
+import AuthCallbackPage from '../pages/auth/AuthCallbackPage.jsx'
 import LoginPage from '../pages/auth/LoginPage.jsx'
 import SignUpPage from '../pages/auth/SignUpPage.jsx'
 import CartPage from '../pages/checkout/CartPage.jsx'
@@ -60,16 +64,33 @@ export const router = createBrowserRouter([
     element: <SignUpPage />,
   },
   {
+    path: '/auth/callback',
+    element: <AuthCallbackPage />,
+  },
+  {
     path: '/account',
     element: <AccountPage />,
   },
   {
-    path: '/admin',
-    element: <AdminDashboardPage />,
-  },
-  {
-    path: '/admin/inventory',
-    element: <InventoryPage />,
+    element: <AdminRoute />,
+    children: [
+      {
+        path: '/admin',
+        element: <AdminDashboardPage />,
+      },
+      {
+        path: '/admin/inventory',
+        element: <InventoryPage />,
+      },
+      {
+        path: '/admin/orders',
+        element: <OrdersPage />,
+      },
+      {
+        path: '/admin/clients',
+        element: <ClientsPage />,
+      },
+    ],
   },
   {
     path: '*',

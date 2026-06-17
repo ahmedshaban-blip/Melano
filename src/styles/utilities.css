@@ -1505,6 +1505,33 @@
   background: transparent;
 }
 
+.auth-form-message {
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.auth-form-message--error {
+  color: var(--color-error);
+  background: rgba(186, 26, 26, 0.08);
+}
+
+.auth-form-message--success {
+  color: var(--color-primary);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.auth-route-status {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
 .login-forgot-link {
   justify-self: start;
   color: var(--color-primary);
