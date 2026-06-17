@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
 
 export default function InventoryPage() {
+  const navigate = useNavigate()
+
   // Mock data of products
   const [products, setProducts] = useState([
     {
@@ -43,20 +46,8 @@ export default function InventoryPage() {
   ])
 
   // UI state
-  const [isModalOpen, setIsModalOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [searchFocused, setSearchFocused] = useState(false)
-
-  // Form state
-  const [formData, setFormData] = useState({
-    title: '',
-    price: '',
-    discountPrice: '',
-    description: '',
-    brand: 'MILANO',
-    category: 'العناية بالبشرة',
-    status: 'متوفر'
-  })
 
   // Calculate stats dynamically with offsets to keep realistic big numbers
   const totalProductsCount = 1281 + products.length
@@ -86,75 +77,6 @@ export default function InventoryPage() {
     }
   }
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target
-    setFormData({
-      ...formData,
-      [name]: value
-    })
-  }
-
-  const handleAddProductSubmit = (e) => {
-    e.preventDefault()
-    if (!formData.title || !formData.price) {
-      alert('يرجى إدخال اسم المنتج والسعر العادي.')
-      return
-    }
-
-    // Determine sample image based on category
-    let sampleImg = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnKoxFrT0Ny3uXHf-5fWrZ0oQEZxfFvRDJq_TeddFM0elWcYg7Qr6QfBRhgy_SLHC89QGr6JDFPFqKVXuQecuxeZMas2SoYAxsZBg5B3sF52Se_woAZe89ua28bsyCtRGVfLxO4gOzv9ScRQBSBAbinicBNnZxiygbtVMVaK_PpPD4kYbfnxqB_b8Wx3_o1oBqm80X80VIZIMjE6tYc0JAFLbAQ_U_vqeyuLzv_HODyulDP-121X0hMUmy8ZdYTIeMpL_h0ZlnXsY'
-    if (formData.category === 'مكياج') {
-      sampleImg = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCBrAvnOVbZhEOTS1Nk2WzE2_no9R7MvS_8D81_lsRIHjb-Qx3VUjhLgvrA2UJZxLX6Yx-Rfg05xOn2_iSmwMFFyLqeOUAITeVe9SkGHVxgV-DgW590YIpWOGNK1So6ldWtKCsRJD4F7qSKtKLHyb6P5SWsDoBzMeOBcqmPhWLoB_n3ND4IeUKnOXSqXjGXKEMZnjQXnfXs2Rsaunzu3OE5woxECyWa8X-KVbRUlbqVAR-ewm1u_aTaN_A_hyAOOPyqmfV7E4CUtZ8'
-    } else if (formData.category === 'عطور') {
-      sampleImg = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqMMKYrq5ejCLS8mla6bSI6ci6luP1CPZfdW0DQHlb-F1ZN4QRCTw6gsoKSOC0bzPCRqqCkHkgFYVJFIWMyz9pwAkouTiJbfe0PeIqldd81iF7bmvXB4zisrUASRSba_0-2p2x3OnV-yZwhpMUP_GPGYHSiGy6tMt5Opj4UvyjIrcSIiGJFnvrJX7rNxvDNtb5cNACa81tGnhHzEnIwvoPvbF1SLHP0YB1u7cjs3WLJtyrSWB-JIOmzfH_GGCvNhC1MmvgmcuHMVE'
-    }
-
-    // Calculate dynamic discount percentage if sale price is provided
-    let discountStr = '-'
-    if (formData.discountPrice && parseFloat(formData.discountPrice) < parseFloat(formData.price)) {
-      const discountPct = Math.round(((parseFloat(formData.price) - parseFloat(formData.discountPrice)) / parseFloat(formData.price)) * 100)
-      discountStr = `${discountPct}%`
-    }
-
-    // Generate random SKU
-    const categoryCodes = {
-      'العناية بالبشرة': 'VS',
-      'مكياج': 'RP',
-      'عطور': 'AF',
-      'إكسسوارات': 'AC'
-    }
-    const catCode = categoryCodes[formData.category] || 'PR'
-    const randNum = Math.floor(Math.random() * 900) + 100
-    const newSku = `MIL-${catCode}-${randNum}`
-
-    const newProduct = {
-      id: Date.now(),
-      sku: newSku,
-      title: formData.title,
-      price: `$${parseFloat(formData.price).toFixed(2)}`,
-      discount: discountStr,
-      brand: formData.brand,
-      category: formData.category,
-      status: formData.status,
-      imageUrl: sampleImg,
-      isNew: true
-    }
-
-    setProducts([newProduct, ...products])
-    setIsModalOpen(false)
-
-    // Reset Form
-    setFormData({
-      title: '',
-      price: '',
-      discountPrice: '',
-      description: '',
-      brand: 'MILANO',
-      category: 'العناية بالبشرة',
-      status: 'متوفر'
-    })
-  }
-
   return (
     <AdminLayout>
       {/* Header Section */}
@@ -164,7 +86,7 @@ export default function InventoryPage() {
           <p className="text-on-surface-variant font-body-md">إدارة كتالوج المنتجات الفاخرة ومستويات المخزون.</p>
         </div>
         <div className="header-actions">
-          <button className="add-product-btn" onClick={() => setIsModalOpen(true)}>
+          <button className="add-product-btn" onClick={() => navigate('/admin/inventory/add')}>
             <span className="material-symbols-outlined">add</span>
             إضافة منتج
           </button>
@@ -307,155 +229,6 @@ export default function InventoryPage() {
           </div>
         </div>
       </section>
-
-      {/* Slide-out Add Product Drawer Modal */}
-      <div className={`product-drawer-overlay ${isModalOpen ? 'show' : ''}`} onClick={() => setIsModalOpen(false)}></div>
-      <div className={`product-drawer-container ${isModalOpen ? 'show' : ''}`}>
-        <div className="drawer-header">
-          <h3>إضافة منتج جديد</h3>
-          <button className="close-btn" onClick={() => setIsModalOpen(false)}>
-            <span className="material-symbols-outlined">close</span>
-          </button>
-        </div>
-        <div className="drawer-body">
-          <form className="drawer-form" onSubmit={handleAddProductSubmit}>
-            <div className="form-group">
-              <label>اسم المنتج</label>
-              <input 
-                className="form-input" 
-                placeholder="مثال: كريم غولد إنفيوجن" 
-                type="text"
-                name="title"
-                value={formData.title}
-                onChange={handleInputChange}
-                required
-              />
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label>السعر العادي ($)</label>
-                <input 
-                  className="form-input" 
-                  placeholder="0.00" 
-                  type="number"
-                  step="0.01"
-                  name="price"
-                  value={formData.price}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label>سعر الخصم ($)</label>
-                <input 
-                  className="form-input" 
-                  placeholder="0.00" 
-                  type="number"
-                  step="0.01"
-                  name="discountPrice"
-                  value={formData.discountPrice}
-                  onChange={handleInputChange}
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>الوصف</label>
-              <textarea 
-                className="form-input" 
-                placeholder="صف المزايا الفاخرة..."
-                name="description"
-                value={formData.description}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>صور المنتج</label>
-              <div className="image-upload-dashed" onClick={() => alert('محاكاة رفع الصور الفاخرة...')}>
-                <span className="material-symbols-outlined upload-icon">cloud_upload</span>
-                <p>انقر للرفع أو قم بالسحب والإفلات</p>
-                <p className="sub-p">PNG, JPG عالية الدقة حتى 10 ميجابايت</p>
-              </div>
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label>العلامة التجارية</label>
-                <select 
-                  className="form-input"
-                  name="brand"
-                  value={formData.brand}
-                  onChange={handleInputChange}
-                >
-                  <option value="MILANO">MILANO</option>
-                  <option value="MILANO Elite">MILANO Elite</option>
-                  <option value="Luxe Essentials">Luxe Essentials</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <label>الفئة</label>
-                <select 
-                  className="form-input"
-                  name="category"
-                  value={formData.category}
-                  onChange={handleInputChange}
-                >
-                  <option value="العناية بالبشرة">العناية بالبشرة</option>
-                  <option value="مكياج">مكياج</option>
-                  <option value="عطور">عطور</option>
-                  <option value="إكسسوارات">إكسسوارات</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>حالة المخزون</label>
-              <div className="radio-group">
-                <label className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="status"
-                    value="متوفر"
-                    checked={formData.status === 'متوفر'}
-                    onChange={handleInputChange}
-                  />
-                  <span>متوفر</span>
-                </label>
-                <label className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="status"
-                    value="مخزون منخفض"
-                    checked={formData.status === 'مخزون منخفض'}
-                    onChange={handleInputChange}
-                  />
-                  <span>مخزون منخفض</span>
-                </label>
-                <label className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="status"
-                    value="نفد من المخزون"
-                    checked={formData.status === 'نفد من المخزون'}
-                    onChange={handleInputChange}
-                  />
-                  <span>نفد من المخزون</span>
-                </label>
-              </div>
-            </div>
-          </form>
-        </div>
-        <div className="drawer-footer">
-          <button className="cancel-btn" onClick={() => setIsModalOpen(false)}>
-            إلغاء
-          </button>
-          <button className="submit-btn" onClick={handleAddProductSubmit}>
-            نشر المنتج
-          </button>
-        </div>
-      </div>
     </AdminLayout>
   )
 }
