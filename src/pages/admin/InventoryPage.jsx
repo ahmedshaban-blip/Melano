@@ -1,61 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
+import {
+  deleteProduct,
+  inventoryProductFromRow,
+  productRows,
+} from '../../services/productService.js'
 
 export default function InventoryPage() {
   const navigate = useNavigate()
-
-  // Mock data of products
-  const [products, setProducts] = useState([
-    {
-      id: 1,
-      sku: 'MIL-VS-001',
-      title: 'سيروم فيلفيت سكين',
-      price: '$125.00',
-      discount: '15%',
-      brand: 'MILANO',
-      category: 'العناية بالبشرة',
-      status: 'متوفر',
-      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnKoxFrT0Ny3uXHf-5fWrZ0oQEZxfFvRDJq_TeddFM0elWcYg7Qr6QfBRhgy_SLHC89QGr6JDFPFqKVXuQecuxeZMas2SoYAxsZBg5B3sF52Se_woAZe89ua28bsyCtRGVfLxO4gOzv9ScRQBSBAbinicBNnZxiygbtVMVaK_PpPD4kYbfnxqB_b8Wx3_o1oBqm80X80VIZIMjE6tYc0JAFLbAQ_U_vqeyuLzv_HODyulDP-121X0hMUmy8ZdYTIeMpL_h0ZlnXsY',
-      isNew: false
-    },
-    {
-      id: 2,
-      sku: 'MIL-RP-042',
-      title: 'روج باشونيت 04',
-      price: '$45.00',
-      discount: '-',
-      brand: 'MILANO',
-      category: 'مكياج',
-      status: 'مخزون منخفض',
-      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCBrAvnOVbZhEOTS1Nk2WzE2_no9R7MvS_8D81_lsRIHjb-Qx3VUjhLgvrA2UJZxLX6Yx-Rfg05xOn2_iSmwMFFyLqeOUAITeVe9SkGHVxgV-DgW590YIpWOGNK1So6ldWtKCsRJD4F7qSKtKLHyb6P5SWsDoBzMeOBcqmPhWLoB_n3ND4IeUKnOXSqXjGXKEMZnjQXnfXs2Rsaunzu3OE5woxECyWa8X-KVbRUlbqVAR-ewm1u_aTaN_A_hyAOOPyqmfV7E4CUtZ8',
-      isNew: false
-    },
-    {
-      id: 3,
-      sku: 'MIL-AF-105',
-      title: 'عطر أورا 50 مل',
-      price: '$180.00',
-      discount: '20%',
-      brand: 'MILANO Elite',
-      category: 'عطور',
-      status: 'نفد من المخزون',
-      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBqMMKYrq5ejCLS8mla6bSI6ci6luP1CPZfdW0DQHlb-F1ZN4QRCTw6gsoKSOC0bzPCRqqCkHkgFYVJFIWMyz9pwAkouTiJbfe0PeIqldd81iF7bmvXB4zisrUASRSba_0-2p2x3OnV-yZwhpMUP_GPGYHSiGy6tMt5Opj4UvyjIrcSIiGJFnvrJX7rNxvDNtb5cNACa81tGnhHzEnIwvoPvbF1SLHP0YB1u7cjs3WLJtyrSWB-JIOmzfH_GGCvNhC1MmvgmcuHMVE',
-      isNew: false
-    }
-  ])
-
-  // UI state
+  const [products, setProducts] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
   const [searchFocused, setSearchFocused] = useState(false)
+  const [deletingProductId, setDeletingProductId] = useState(null)
 
-  // Calculate stats dynamically with offsets to keep realistic big numbers
-  const totalProductsCount = 1281 + products.length
-  const activeBrandsCount = 22 + new Set(products.map(p => p.brand)).size
-  const lowStockCount = 11 + products.filter(p => p.status === 'مخزون منخفض').length
-  const newThisMonthCount = 47 + products.filter(p => p.isNew).length
+  const totalProductsCount = products.length
+  const activeBrandsCount = new Set(products.map(p => p.brand)).size
+  const lowStockCount = products.filter(p => p.status === 'مخزون منخفض').length
+  const newThisMonthCount = products.filter(p => p.isNew).length
 
-  // Filter products based on search term
   const filteredProducts = products.filter((prod) => {
     const term = searchTerm.toLowerCase()
     return (
@@ -66,14 +31,51 @@ export default function InventoryPage() {
     )
   })
 
-  // Handlers
-  const handleSearchChange = (e) => {
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadProducts() {
+      try {
+        const inventoryRows = await productRows()
+
+        if (isMounted) {
+          setProducts(inventoryRows.map(inventoryProductFromRow))
+        }
+      } catch (productsLoadError) {
+        if (isMounted) {
+          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات من Supabase.')
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadProducts()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const searchChanged = (e) => {
     setSearchTerm(e.target.value)
   }
 
-  const handleDeleteProduct = (id, name) => {
+  const productDeleted = async (id, name) => {
     if (confirm(`هل أنت متأكد من حذف المنتج "${name}"؟`)) {
-      setProducts(products.filter((p) => p.id !== id))
+      setDeletingProductId(id)
+      setErrorMessage('')
+
+      try {
+        await deleteProduct(id)
+        setProducts(products.filter((p) => p.id !== id))
+      } catch (productDeleteError) {
+        setErrorMessage(productDeleteError.message || 'تعذر حذف المنتج من Supabase.')
+      } finally {
+        setDeletingProductId(null)
+      }
     }
   }
 
@@ -92,6 +94,12 @@ export default function InventoryPage() {
           </button>
         </div>
       </header>
+
+      {errorMessage ? (
+        <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
+          {errorMessage}
+        </div>
+      ) : null}
 
       {/* Stats Overview */}
       <section className="metrics-grid-container">
@@ -119,12 +127,12 @@ export default function InventoryPage() {
         <div className="controls-bar">
           <div className={`search-input-wrapper ${searchFocused ? 'focused' : ''}`}>
             <span className="material-symbols-outlined search-icon">search</span>
-            <input 
-              className="search-input" 
-              placeholder="ابحث بالاسم، العلامة التجارية أو SKU..." 
+            <input
+              className="search-input"
+              placeholder="ابحث بالاسم، العلامة التجارية أو SKU..."
               type="text"
               value={searchTerm}
-              onChange={handleSearchChange}
+              onChange={searchChanged}
               onFocus={() => setSearchFocused(true)}
               onBlur={() => setSearchFocused(false)}
             />
@@ -156,15 +164,21 @@ export default function InventoryPage() {
               </tr>
             </thead>
             <tbody>
-              {filteredProducts.length > 0 ? (
+              {isLoading ? (
+                <tr>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
+                    جاري تحميل المنتجات من Supabase...
+                  </td>
+                </tr>
+              ) : filteredProducts.length > 0 ? (
                 filteredProducts.map((prod) => (
                   <tr key={prod.id}>
                     <td>
                       <div className="product-info-cell">
-                        <img 
-                          className="product-table-img" 
-                          src={prod.imageUrl} 
-                          alt={prod.title} 
+                        <img
+                          className="product-table-img"
+                          src={prod.imageUrl}
+                          alt={prod.title}
                         />
                         <div>
                           <p className="product-name-txt">{prod.title}</p>
@@ -177,29 +191,29 @@ export default function InventoryPage() {
                     <td>{prod.brand}</td>
                     <td>{prod.category}</td>
                     <td>
-                      <span className={`status-badge-pill ${
-                        prod.status === 'متوفر' 
-                          ? 'badge-available' 
-                          : prod.status === 'مخزون منخفض'
+                      <span className={`status-badge-pill ${prod.status === 'متوفر'
+                        ? 'badge-available'
+                        : prod.status === 'مخزون منخفض'
                           ? 'badge-low-stock'
                           : 'badge-out-of-stock'
-                      }`}>
+                        }`}>
                         {prod.status}
                       </span>
                     </td>
                     <td>
                       <div className="action-icons-wrapper">
-                        <button 
-                          className="edit-btn" 
-                          onClick={() => alert(`تعديل المنتج "${prod.title}"`)}
+                        <button
+                          className="edit-btn"
+                          onClick={() => navigate(`/admin/inventory/${prod.id}/edit`)}
                         >
                           <span className="material-symbols-outlined">edit</span>
                         </button>
-                        <button 
-                          className="delete-btn" 
-                          onClick={() => handleDeleteProduct(prod.id, prod.title)}
+                        <button
+                          className="delete-btn"
+                          onClick={() => productDeleted(prod.id, prod.title)}
+                          disabled={deletingProductId === prod.id}
                         >
-                          <span className="material-symbols-outlined">delete</span>
+                          <span className="material-symbols-outlined">{deletingProductId === prod.id ? 'hourglass_empty' : 'delete'}</span>
                         </button>
                       </div>
                     </td>

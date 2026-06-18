@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
-import { products } from '../../data/products.js'
+import {
+  activeProductRows,
+  productCardFromRow,
+} from '../../services/productService.js'
 
 const categoryFilters = ['العناية بالبشرة', 'المكياج', 'العطور', 'العناية بالشعر']
 const brandFilters = ['ميلانو أتيليه', 'توسكاني جلو', 'فينيس فيلفيت']
@@ -16,14 +20,12 @@ function CollectionBreadcrumbs() {
   )
 }
 
-function CollectionToolbar() {
-  const visibleProductCount = products.length * 2
-
+function CollectionToolbar({ visibleProductCount }) {
   return (
     <div className="collection-toolbar">
       <CollectionBreadcrumbs />
       <div className="collection-toolbar__controls">
-        <span>عرض {visibleProductCount} من 48 منتجاً</span>
+        <span>عرض {visibleProductCount} من {visibleProductCount} منتجاً</span>
         <select aria-label="ترتيب المنتجات" defaultValue="popular">
           <option value="popular">الأكثر شعبية</option>
           <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
@@ -65,8 +67,8 @@ function CollectionFilters() {
         <h2>نطاق السعر</h2>
         <input className="collection-price-range" type="range" min="0" max="1000" step="10" aria-label="نطاق السعر" />
         <div className="collection-price-labels">
-          <span>$0</span>
-          <span>$1000+</span>
+          <span>٠ ج.م</span>
+          <span>١٠٠٠+ ج.م</span>
         </div>
       </section>
       <button className="collection-clear-filters" type="button">
@@ -101,18 +103,61 @@ function CollectionPagination() {
 }
 
 export default function CollectionPage() {
+  const [products, setProducts] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState('')
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadActiveProducts() {
+      try {
+        const activeProducts = await activeProductRows()
+
+        if (isMounted) {
+          setProducts(activeProducts.map(productCardFromRow))
+        }
+      } catch (productsLoadError) {
+        if (isMounted) {
+          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات.')
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadActiveProducts()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   return (
     <StorefrontLayout>
       <section className="collection-page app-container">
-        <CollectionToolbar />
+        <CollectionToolbar visibleProductCount={products.length} />
         <div className="collection-layout">
           <CollectionFilters />
           <div className="collection-products">
-            <div className="collection-grid">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {isLoading ? (
+              <p className="text-on-surface-variant font-body-md">جاري تحميل المنتجات...</p>
+            ) : null}
+            {errorMessage ? (
+              <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
+            ) : null}
+            {!isLoading && !errorMessage && products.length === 0 ? (
+              <p className="text-on-surface-variant font-body-md">لا توجد منتجات متاحة حالياً.</p>
+            ) : null}
+            {!isLoading && !errorMessage && products.length > 0 ? (
+              <div className="collection-grid">
+                {products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : null}
             <CollectionPagination />
           </div>
         </div>

@@ -88,6 +88,10 @@ export const router = createBrowserRouter([
         element: <AddProductPage />,
       },
       {
+        path: '/admin/inventory/:productId/edit',
+        element: <AddProductPage />,
+      },
+      {
         path: '/admin/orders',
         element: <OrdersPage />,
       },

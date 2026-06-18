@@ -1,0 +1,276 @@
+import { supabase } from '../lib/supabaseClient.js'
+
+const productImagesBucket = 'product-images'
+const fallbackProductImageUrl = 'https://placehold.co/600x800/f7f0e3/735c00?text=Melano'
+
+function numericField(inputValue) {
+    if (inputValue === '' || inputValue === null || inputValue === undefined) {
+        return null
+    }
+
+    return Number(inputValue)
+}
+
+function productStatus(productRow) {
+    if (productRow.quantity === 0) {
+        return 'نفد من المخزون'
+    }
+
+    if (productRow.quantity <= 10) {
+        return 'مخزون منخفض'
+    }
+
+    return 'متوفر'
+}
+
+function discountLabel(productRow) {
+    if (!productRow.original_price || productRow.original_price <= productRow.price) {
+        return '-'
+    }
+
+    const percentage = Math.round(((productRow.original_price - productRow.price) / productRow.original_price) * 100)
+    return `${percentage}%`
+}
+
+function imageUrlFromProduct(productRow) {
+    return productRow.image_urls?.[0] || fallbackProductImageUrl
+}
+
+function productInsertPayload(productForm, createdByUserId) {
+    return {
+        title: productForm.title.trim(),
+        category: productForm.category,
+        brand: productForm.brand,
+        description: productForm.description.trim(),
+        price: Number(productForm.price),
+        original_price: numericField(productForm.originalPrice),
+        quantity: Number(productForm.quantity || 0),
+        sku: productForm.sku.trim(),
+        collection: productForm.collection,
+        status: productForm.status,
+        tags: productForm.tags,
+        image_urls: productForm.imageUrls,
+        image_source_type: productForm.imageSourceType,
+        created_by: createdByUserId,
+    }
+}
+
+function productPayload(productForm) {
+    return {
+        title: productForm.title.trim(),
+        category: productForm.category,
+        brand: productForm.brand,
+        description: productForm.description.trim(),
+        price: Number(productForm.price),
+        original_price: numericField(productForm.originalPrice),
+        quantity: Number(productForm.quantity || 0),
+        sku: productForm.sku.trim(),
+        collection: productForm.collection,
+        status: productForm.status,
+        tags: productForm.tags,
+        image_urls: productForm.imageUrls,
+        image_source_type: productForm.imageSourceType,
+    }
+}
+
+async function currentUserId() {
+    const { data: sessionUser, error: userError } = await supabase.auth.getUser()
+
+    if (userError) {
+        throw userError
+    }
+
+    return sessionUser.user?.id ?? null
+}
+
+export function productImageUrlFallback() {
+    return fallbackProductImageUrl
+}
+
+export function formatCurrency(amount) {
+    return new Intl.NumberFormat('ar-EG', {
+        style: 'currency',
+        currency: 'EGP',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    }).format(amount)
+}
+
+export function productCardFromRow(productRow) {
+    return {
+        id: productRow.id,
+        brand: productRow.brand,
+        title: productRow.title,
+        price: Number(productRow.price),
+        originalPrice: productRow.original_price ? Number(productRow.original_price) : null,
+        imageUrl: imageUrlFromProduct(productRow),
+        imageAlt: productRow.title,
+        badge: productRow.tags?.[0] || null,
+    }
+}
+
+export function inventoryProductFromRow(productRow) {
+    return {
+        id: productRow.id,
+        sku: productRow.sku,
+        title: productRow.title,
+        price: formatCurrency(Number(productRow.price)),
+        discount: discountLabel(productRow),
+        brand: productRow.brand,
+        category: productRow.category,
+        status: productStatus(productRow),
+        imageUrl: imageUrlFromProduct(productRow),
+        isNew: new Date(productRow.created_at).getMonth() === new Date().getMonth(),
+        rawStatus: productRow.status,
+    }
+}
+
+export function productFormFromRow(productRow) {
+    return {
+        title: productRow.title || '',
+        category: productRow.category || 'العناية بالبشرة',
+        brand: productRow.brand || 'Milano Heritage',
+        description: productRow.description || '',
+        price: productRow.price ? String(productRow.price) : '',
+        originalPrice: productRow.original_price ? String(productRow.original_price) : '',
+        quantity: String(productRow.quantity ?? 0),
+        sku: productRow.sku || '',
+        collection: productRow.collection || 'مجموعة الصيف',
+        status: productRow.status || 'نشط',
+    }
+}
+
+export function dashboardProductFromRow(productRow) {
+    const status = productStatus(productRow)
+
+    return {
+        sku: productRow.sku,
+        title: productRow.title,
+        price: formatCurrency(Number(productRow.price)),
+        status,
+        statusClass: status === 'مخزون منخفض' ? 'status-low' : 'status-available',
+        actionText: status === 'مخزون منخفض' ? 'إعادة طلب المخزون' : 'مستويات المخزون',
+        imageUrl: imageUrlFromProduct(productRow),
+    }
+}
+
+export async function uploadedProductImageUrl(imageFile) {
+    const fileExtension = imageFile.name.split('.').pop()
+    const imagePath = `${crypto.randomUUID()}.${fileExtension}`
+
+    const { data: uploadedImage, error: uploadError } = await supabase.storage
+        .from(productImagesBucket)
+        .upload(imagePath, imageFile, {
+            cacheControl: '3600',
+            upsert: false,
+        })
+
+    if (uploadError) {
+        throw uploadError
+    }
+
+    const { data: publicImage } = supabase.storage
+        .from(productImagesBucket)
+        .getPublicUrl(uploadedImage.path)
+
+    return publicImage.publicUrl
+}
+
+export async function createProduct(productForm) {
+    const createdByUserId = await currentUserId()
+
+    const { data: createdProduct, error: createError } = await supabase
+        .from('products')
+        .insert(productInsertPayload(productForm, createdByUserId))
+        .select()
+        .single()
+
+    if (createError) {
+        throw createError
+    }
+
+    return createdProduct
+}
+
+export async function productRow(productId) {
+    const { data: product, error: productError } = await supabase
+        .from('products')
+        .select('*')
+        .eq('id', productId)
+        .single()
+
+    if (productError) {
+        throw productError
+    }
+
+    return product
+}
+
+export async function updateProduct(productId, productForm) {
+    const { data: updatedProduct, error: updateError } = await supabase
+        .from('products')
+        .update(productPayload(productForm))
+        .eq('id', productId)
+        .select()
+        .single()
+
+    if (updateError) {
+        throw updateError
+    }
+
+    return updatedProduct
+}
+
+export async function productRows() {
+    const { data: productList, error: listError } = await supabase
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false })
+
+    if (listError) {
+        throw listError
+    }
+
+    return productList
+}
+
+export async function activeProductRows() {
+    const { data: activeProducts, error: listError } = await supabase
+        .from('products')
+        .select('*')
+        .eq('status', 'نشط')
+        .order('created_at', { ascending: false })
+
+    if (listError) {
+        throw listError
+    }
+
+    return activeProducts
+}
+
+export async function dashboardProductRows() {
+    const { data: spotlightProducts, error: listError } = await supabase
+        .from('products')
+        .select('*')
+        .eq('status', 'نشط')
+        .order('quantity', { ascending: true })
+        .order('created_at', { ascending: false })
+        .limit(3)
+
+    if (listError) {
+        throw listError
+    }
+
+    return spotlightProducts
+}
+
+export async function deleteProduct(productId) {
+    const { error: deleteError } = await supabase
+        .from('products')
+        .delete()
+        .eq('id', productId)
+
+    if (deleteError) {
+        throw deleteError
+    }
+}

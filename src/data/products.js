@@ -63,7 +63,7 @@ export const featuredProduct = products[0]
 export function formatCurrency(amount) {
   return new Intl.NumberFormat('ar-EG', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'EGP',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(amount)

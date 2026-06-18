@@ -1,4 +1,4 @@
-import { formatCurrency } from '../../data/products.js'
+import { formatCurrency } from '../../services/productService.js'
 
 function ProductImage({ product }) {
   return (
