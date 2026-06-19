@@ -300,17 +300,20 @@ export default function PaymentPage() {
                   <div className="payment-wallet-details">
                     <div className="payment-wallet-grid">
                       <div className="payment-wallet-box">
-                        <span>رقم المحفظة</span>
+                        <span>رقم المحفظة / إنستا باي</span>
                         <div>
-                          <button aria-label="نسخ رقم المحفظة" type="button" onClick={() => navigator.clipboard.writeText('+20 10 999 888 77')}>
+                          <button aria-label="نسخ رقم المحفظة" type="button" onClick={() => navigator.clipboard.writeText('01013857887')}>
                             <Icon>content_copy</Icon>
                           </button>
-                          <strong dir="ltr">+20 10 999 888 77</strong>
+                          <strong dir="ltr">010 1385 7887</strong>
                         </div>
                       </div>
                       <div className="payment-wallet-box payment-wallet-box--soft">
-                        <span>اسم الحساب</span>
-                        <strong>MILANO LUXURY BEAUTY</strong>
+                        <span>طريقة التحويل</span>
+                        <strong>أرسل عبر إنستا باي على الرقم</strong>
+                        <small style={{ display: 'block', marginTop: 'var(--space-1)', fontWeight: 400, fontSize: '0.82rem', lineHeight: 1.5 }}>
+                          عند إتمام الطلب سيظهر لك رقم الطلب — برجاء الاحتفاظ به وأخذ لقطة شاشة
+                        </small>
                       </div>
                     </div>
 
@@ -337,7 +340,7 @@ export default function PaymentPage() {
                       <span>{proofFileName || 'JPEG, PNG أو PDF (بحد أقصى 5 ميجابايت)'}</span>
                     </label>
 
-                    <a className="payment-whatsapp" href="https://wa.me/201099988877">
+                    <a className="payment-whatsapp" href="https://wa.me/201013857887">
                       تأكيد عبر واتساب
                     </a>
                   </div>
