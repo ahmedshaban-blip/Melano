@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import {
@@ -6,9 +7,8 @@ import {
   productCardFromRow,
 } from '../../services/productService.js'
 
-const categoryFilters = ['العناية بالبشرة', 'المكياج', 'العطور', 'العناية بالشعر']
-const brandFilters = ['ميلانو أتيليه', 'توسكاني جلو', 'فينيس فيلفيت']
 const paginationPages = ['١', '٢', '٣']
+
 
 function CollectionBreadcrumbs() {
   return (
@@ -37,31 +37,30 @@ function CollectionToolbar({ visibleProductCount }) {
   )
 }
 
-function FilterList({ filters, selectedFilter }) {
-  return (
-    <ul className="collection-filter-list">
-      {filters.map((filterName) => (
-        <li key={filterName}>
-          <label className="collection-filter-option">
-            <input type="checkbox" defaultChecked={filterName === selectedFilter} />
-            <span>{filterName}</span>
-          </label>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function CollectionFilters() {
+function CollectionFilters({
+  availableCategories,
+  selectedCategories,
+  onCategoryToggle,
+  onClearFilters,
+}) {
   return (
     <aside className="collection-sidebar" aria-label="فلاتر المنتجات">
       <section className="collection-filter-group">
         <h2>الفئة</h2>
-        <FilterList filters={categoryFilters} selectedFilter="المكياج" />
-      </section>
-      <section className="collection-filter-group">
-        <h2>العلامة التجارية</h2>
-        <FilterList filters={brandFilters} />
+        <ul className="collection-filter-list">
+          {availableCategories.map((catName) => (
+            <li key={catName}>
+              <label className="collection-filter-option">
+                <input
+                  type="checkbox"
+                  checked={selectedCategories.includes(catName)}
+                  onChange={() => onCategoryToggle(catName)}
+                />
+                <span>{catName}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="collection-filter-group">
         <h2>نطاق السعر</h2>
@@ -71,12 +70,13 @@ function CollectionFilters() {
           <span>١٠٠٠+ ج.م</span>
         </div>
       </section>
-      <button className="collection-clear-filters" type="button">
+      <button className="collection-clear-filters" type="button" onClick={onClearFilters}>
         مسح جميع الفلاتر
       </button>
     </aside>
   )
 }
+
 
 function CollectionPagination() {
   const activePage = '١'
@@ -106,6 +106,19 @@ export default function CollectionPage() {
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const [selectedCategories, setSelectedCategories] = useState([])
+
+  // Parse categories from URL search parameters on load/change
+  useEffect(() => {
+    const categoryParam = searchParams.get('category')
+    if (categoryParam) {
+      setSelectedCategories(categoryParam.split(',').map((c) => decodeURIComponent(c)))
+    } else {
+      setSelectedCategories([])
+    }
+  }, [searchParams])
 
   useEffect(() => {
     let isMounted = true
@@ -115,7 +128,7 @@ export default function CollectionPage() {
         const activeProducts = await activeProductRows()
 
         if (isMounted) {
-          setProducts(activeProducts.map(productCardFromRow))
+          setProducts(activeProducts)
         }
       } catch (productsLoadError) {
         if (isMounted) {
@@ -135,12 +148,49 @@ export default function CollectionPage() {
     }
   }, [])
 
+  // Extract all unique categories present in the products
+  const availableCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
+
+  // Toggle category and update URL search params
+  const handleCategoryToggle = (categoryName) => {
+    const nextCategories = selectedCategories.includes(categoryName)
+      ? selectedCategories.filter((c) => c !== categoryName)
+      : [...selectedCategories, categoryName]
+
+    setSelectedCategories(nextCategories)
+
+    if (nextCategories.length > 0) {
+      setSearchParams({ category: nextCategories.join(',') })
+    } else {
+      setSearchParams({})
+    }
+  }
+
+  // Clear all filters
+  const handleClearFilters = () => {
+    setSelectedCategories([])
+    setSearchParams({})
+  }
+
+  // Filter products by selected categories
+  const filteredProducts = selectedCategories.length > 0
+    ? products.filter((p) => selectedCategories.includes(p.category))
+    : products
+
+  // Map to the card format required by ProductCard
+  const formattedProducts = filteredProducts.map(productCardFromRow)
+
   return (
     <StorefrontLayout>
       <section className="collection-page app-container">
-        <CollectionToolbar visibleProductCount={products.length} />
+        <CollectionToolbar visibleProductCount={formattedProducts.length} />
         <div className="collection-layout">
-          <CollectionFilters />
+          <CollectionFilters
+            availableCategories={availableCategories}
+            selectedCategories={selectedCategories}
+            onCategoryToggle={handleCategoryToggle}
+            onClearFilters={handleClearFilters}
+          />
           <div className="collection-products">
             {isLoading ? (
               <p className="text-on-surface-variant font-body-md">جاري تحميل المنتجات...</p>
@@ -148,12 +198,12 @@ export default function CollectionPage() {
             {errorMessage ? (
               <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
             ) : null}
-            {!isLoading && !errorMessage && products.length === 0 ? (
-              <p className="text-on-surface-variant font-body-md">لا توجد منتجات متاحة حالياً.</p>
+            {!isLoading && !errorMessage && formattedProducts.length === 0 ? (
+              <p className="text-on-surface-variant font-body-md">لا توجد منتجات متاحة حالياً في هذه المجموعة.</p>
             ) : null}
-            {!isLoading && !errorMessage && products.length > 0 ? (
+            {!isLoading && !errorMessage && formattedProducts.length > 0 ? (
               <div className="collection-grid">
-                {products.map((product) => (
+                {formattedProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>

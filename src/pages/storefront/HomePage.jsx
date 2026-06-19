@@ -1,6 +1,12 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StorefrontNav } from '../../components/layout/StorefrontNav.jsx'
-import { formatCurrency } from '../../services/productService.js'
+import {
+  activeProductRows,
+  formatCurrency,
+  productImageUrlFallback,
+} from '../../services/productService.js'
+
 
 const heroImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCkmZEE1qwVurJY2QRq0pj_JaHGzjfGA81_Q8rW2JkljDAr4E7-wqun7HaKM1pt-KCdsHf_x0mZNhXmwoBtw31qavJ4ldp1L-7WscpqNmic1xR2mzws7emqBUlVHkj0G3FMx4YbWF6GdktwkhMWZSgiZqML73IMHOKHRqFJIBb4eY1gwu8GOwchVdMok0ixScycEqjeZJn36LpQPsEg_GuHmiyUGpO36rux99f1DKfIhLmFmFIGh3DoyIzHjXrI0x75pIiEcB_XGNE'
@@ -8,95 +14,15 @@ const heroImage =
 const promoImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuD_TssFeBgoISHBNbUoZKLyqK3dVuLCd-rCdlBU1Wb8IL9BgDBjlMtK3CO5WDsCEGSLFCYpCpn77e-TMRClQ3LPw0DuwN-7BsMihzWI-hPOzRDZ8J2ad9eyQNs3R6Qhk9pxfF21ksERe-YpbtMhO_iIT4xxKtHfJonC3eUtIfdybKGDT8YAheLpJ27yr3k86dlv8AqXWir3GZc8sMI2INcWaY-HFUOTT111QTw99oa-d3clKJh8Dwj2fSIRxm1tWnjV1bIAdS5mKPY'
 
-const categories = [
-  {
-    id: 'skin-care',
-    title: 'العناية بالبشرة',
-    cta: 'اكتشفي الروتين',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuA2GqSyhgaCzjm5Un7YR4GqG8EXS_qS-fIR21cT2eUsEJM8TFljmz5uQ5FuNQIdtuPhaVaZB3DUvCTgYt4U5OdCJBsUMvH7KKrXuZJZ24xYwfMG_SRfPUgyroTnm9RotuyomkBJf2uIJt-QSfgmkqkbGvwa_WYeq5j4JWR5w7exov4l0SjdX8eYSlobmushpZI0J4YKLH5sK5LbzGkIBePlHvrKdJMEWDMfgNoaOJtpgHxx9k1zKCvR04ijpYBdkITXGO7aZeop0Lc',
-  },
-  {
-    id: 'makeup',
-    title: 'المكياج',
-    cta: 'اكتشفي الفن',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBKthDri5u6x72bK5yFG7125XnoSs6zV6V9YA0F7S1LaXapN_MHvl9BX7EL4unjv62D7ZET7DTl1Ocp5LaCiKF79iEUiqpfEgOzTk60oaLs-lcuCjdTaY64txNpYKsVDbuf3CX09EpRIlcZXdJvr4eP9Nv9DJNqaMBk2as5jwDRYD-fzifM0Da6zXmGgy8UbQKU7_T19ReRe_-UPhqT93AaCEorIu3h_zyP7-DW43Thilv4NNoKHSbUZtasJIy2ri3SVgygZRXgwrg',
-  },
-  {
-    id: 'fragrance',
-    title: 'العطور',
-    cta: 'استشعري الأناقة',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAMeLR1_Xxm2x-T8Sn7cektAjI-fNaCCxjE9yce6W_8exjLJ3vU6oEpTb20bLIuEL0szwum0LbpSvKg1ksVVr07t3BK_YTduNvOF9TlB4c0JvQSzxX4uN8vjjgrUxZzHXxWzFzqgHBcwX9W6BJvj0SfIau88OugU4stYbrpDq6GrEzo0OxO5p41ikM6c4qWdYMQaU-IhpU5tYHoykMIcG0HN_hz8EUo2lr_vSjNC0F8W9af3eVAYJeRd5A2LCJgOMDaiOgYsJYl2hU',
-  },
-]
+const categoryImageMap = {
+  'العناية بالبشرة': 'https://lh3.googleusercontent.com/aida-public/AB6AXuA2GqSyhgaCzjm5Un7YR4GqG8EXS_qS-fIR21cT2eUsEJM8TFljmz5uQ5FuNQIdtuPhaVaZB3DUvCTgYt4U5OdCJBsUMvH7KKrXuZJZ24xYwfMG_SRfPUgyroTnm9RotuyomkBJf2uIJt-QSfgmkqkbGvwa_WYeq5j4JWR5w7exov4l0SjdX8eYSlobmushpZI0J4YKLH5sK5LbzGkIBePlHvrKdJMEWDMfgNoaOJtpgHxx9k1zKCvR04ijpYBdkITXGO7aZeop0Lc',
+  'المكياج': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBKthDri5u6x72bK5yFG7125XnoSs6zV6V9YA0F7S1LaXapN_MHvl9BX7EL4unjv62D7ZET7DTl1Ocp5LaCiKF79iEUiqpfEgOzTk60oaLs-lcuCjdTaY64txNpYKsVDbuf3CX09EpRIlcZXdJvr4eP9Nv9DJNqaMBk2as5jwDRYD-fzifM0Da6zXmGgy8UbQKU7_T19ReRe_-UPhqT93AaCEorIu3h_zyP7-DW43Thilv4NNoKHSbUZtasJIy2ri3SVgygZRXgwrg',
+  'العطور': 'https://lh3.googleusercontent.com/aida-public/AB6AXuAMeLR1_Xxm2x-T8Sn7cektAjI-fNaCCxjE9yce6W_8exjLJ3vU6oEpTb20bLIuEL0szwum0LbpSvKg1ksVVr07t3BK_YTduNvOF9TlB4c0JvQSzxX4uN8vjjgrUxZzHXxWzFzqgHBcwX9W6BJvj0SfIau88OugU4stYbrpDq6GrEzo0OxO5p41ikM6c4qWdYMQaU-IhpU5tYHoykMIcG0HN_hz8EUo2lr_vSjNC0F8W9af3eVAYJeRd5A2LCJgOMDaiOgYsJYl2hU',
+  'العناية بالشعر': 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=600&auto=format&fit=crop',
+}
 
-const arrivals = [
-  {
-    id: 'silk-foundation',
-    brand: 'ميلانو سكين',
-    title: 'كريم أساس سيلك لومينوس',
-    price: 78.00,
-    badge: 'جديد',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCeJsQQDN5YL4Oe4sm-VhjMi_vD0KlbYtI8UibSuItYWlBs6rJPlENHsl4_4GBra2MeXZVIVsUoyEP8bUOTVHV-rFDfoZoF9lwi0qhFSGo-_2xveWrWv8sZK_211fgWBcGnkBvW_qQ92E61hTXZE_zcnfFfQWuX6qJXFlV-KhtSYChbMWZzHRM33u939Z44BeA0E9MPcLMi8W4YWgYLO7pbUrqkhNyFPnC5lI6BqZPA9QQU7HXkzIo8YI8WFECnHENPFsezqcwi4IU',
-  },
-  {
-    id: 'velvet-lipstick',
-    brand: 'كوزميزي دارتي',
-    title: 'أحمر شفاه فيلفيت روج',
-    price: 45.00,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAOc_eCEAC7Xhm80_pQJZ963gqxyRhJSkjVpa-q-W4QBZfGuVCOAOOBCX6WAibEzOizc1S2CLNQim6hoJdjYbWCoL4jNc0jZo5_XT1HccIDcnQxUgBT8Ga8yLH6r1np9sX1ST6f-GcUIkIw6whqYEWKYfm-xBablmrJqs9_-eNXd5wPYbb3eN_c5ZhZx8WDcA9O4VgEzQ4O-8ZeR740CfDNeL_On76fb-NHz8Lh018fZ_N14xqWHWR8djUmEf5kxQMD45GZWo2y5GQ',
-  },
-  {
-    id: 'vitamin-nectar',
-    brand: 'فيتا بورا',
-    title: 'نكتار فيتامين سي للإشراق',
-    price: 120.00,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBwgvV3KECIEF5WAh-d0GR1XZfIUuLbH8BIO0niS6c1oH5mGw7BeGdU-qA3_f-yV0tsDn6z4PfNE_OmpOYMzpGbF1WD_NvVWmvGboLLJEdOpzmohlw7OhqtGhOEWv6IxACuErrIRrQHyg6u40eDBAlJQMW5CCNsVtXssECNEk9sRvHjkO9RHqk4nP4NvAWAxWkUvMKoVf1JQLX1955Cg0Zu2gU2uUp7onIzx7-cHqK0wf75TSjMpJ0S087Biqi_joKFdtNjWqHiogw',
-  },
-  {
-    id: 'terracotta-palette',
-    brand: 'ميلانو آي',
-    title: 'باليت ظلال عيون تيرا كوتا',
-    price: 62.00,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuA5ZLhBXyMnPueuV9eGtTGtXmC4qu1-UFCag8_0wHRUnqy1_eR4q5AGgUioKyADH-1PNzxbwq6PZzRaGThw3lGrA8pHPziwC0GBnR5uSnZyZ5O0J8WGJHWBr7O0uLjW_uC4tXvxm_7GeHfeGUVtY5U07v3eYcniygN2l6iIyn9N0wbjzLkMELTrGiZjcIoUDn9u4XyndfGZ-zeGaomTp_-GBgQ6Gw13igYFA3wsW7j6MWA_Q-LPTSyAd3gSxf8vwc8ozQUnShVeaws',
-  },
-]
 
-const saleItems = [
-  {
-    id: 'body-oil',
-    tag: 'عرض خاص',
-    title: 'زيت راديانس للجسم',
-    price: 52.00,
-    oldPrice: 65.00,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBQLWE6yN8F7mIKSvbLMtWW3qsfx76b9KsZeRjVUUtk7qmSKBP_VLOB6aUZXn3aD77gqEZuYLEr3yxGYXNmMMfFGFSb2r24iV0ifYiYDmiIPZG_44OXd37uRpWCsHZrXy52lrZNQwJy27NBGmyUhEmPfUaDKXXxIJHAvGUCIfhA6v5oqfxEBQAopoRtzWLBP_C7Ygq1d3TpyguX-KBaHOUs708k-C89yXnwLAylLoFMWP0J-3hQDuowpX-ouhKRkBSZMyWCf8N_yoI',
-  },
-  {
-    id: 'hand-cream',
-    tag: 'محدود',
-    title: 'بلسم سيلك لليدين',
-    price: 28.00,
-    oldPrice: 35.00,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAMKCcTHhEsL14AFBDP3FJnZLHeMO7qLZhE2ebQPgXIQHf6CHBqUfZFRsbzduc6KmzZQA9f3rOdTm1TmmUwmBg_C2LnO55LY5xoRcM0enfTB5bAExo0YTzQIon3u3vfkxw1yocybL_UgGc6Y6vH9UdwlIO6c1dbUaYFu1AnjwnXw4RNtcDPacYB3O-mAZ66fqdgnqUBJjMqPCh0ELSYu1vSyduk-4CCKg6kMVZAdxUrM_-Vgl7IN05kd2phM5eUQtdHrGUUCpecKpQ',
-  },
-  {
-    id: 'amber-candle',
-    tag: 'تخفيضات العطور',
-    title: 'شمعة أمبرا المعطرة',
-    price: 40.00,
-    oldPrice: 58.00,
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAN_2W0brMt9WNnx-gR4dM1KC-ru3WZrnqpaon0h3H8KEnKKehmn3MKac4K7bwnlit3xy3jANkfpbYymU7jVFf5yCQU-yxWeQpnpBGf1xGb4PL2TyQGiGnfNYTKfr95n-pINbhrHLXyCV6zyKJrp2_WK3RBpJPBuGAAfBhLGbfsd6GCB3mRwqDf5ajUEZ4-DNBAJRtyl9VlniK5x9z7m05ogdopiPA9q8xVZ3XwuGUlahmb0dQhGaQQfilp-3IB-MBCzKsKsi2tGDc',
-  },
-]
+
 
 const brandNames = [
   'أرماني بيوتي',
@@ -107,7 +33,7 @@ const brandNames = [
   'فرزاتشي',
 ]
 
-function CategoryCards() {
+function CategoryCards({ categories, isLoading }) {
   return (
     <section className="home-section">
       <div className="home-container">
@@ -115,24 +41,30 @@ function CategoryCards() {
           <h2>مجموعات مختارة</h2>
           <Link to="/collection">عرض الكل ←</Link>
         </div>
-        <div className="home-category-grid">
-          {categories.map((category) => (
-            <Link className="home-category-card" key={category.id} to="/collection">
-              <img src={category.image} alt={category.title} loading="lazy" />
-              <span className="home-card-shade" />
-              <div>
-                <h3>{category.title}</h3>
-                <p>{category.cta}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        {isLoading ? (
+          <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل المجموعات...</p>
+        ) : categories.length === 0 ? (
+          <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>لا توجد مجموعات متوفرة حالياً.</p>
+        ) : (
+          <div className="home-category-grid">
+            {categories.map((category) => (
+              <Link className="home-category-card" key={category.id} to={`/collection?category=${encodeURIComponent(category.title)}`}>
+                <img src={category.image} alt={category.title} loading="lazy" />
+                <span className="home-card-shade" />
+                <div>
+                  <h3>{category.title}</h3>
+                  <p>{category.cta}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
 }
 
-function ArrivalGrid() {
+function ArrivalGrid({ products, isLoading }) {
   return (
     <section className="home-section home-section--muted">
       <div className="home-container">
@@ -140,24 +72,31 @@ function ArrivalGrid() {
           <p>أحدث الابتكارات</p>
           <h2>وصل حديثاً</h2>
         </header>
-        <div className="home-arrivals-grid">
-          {arrivals.map((product) => (
-            <article className="home-product" key={product.id}>
-              <div className="home-product__media">
-                <img src={product.image} alt={product.title} loading="lazy" />
-                {product.badge ? <span>{product.badge}</span> : null}
-                <button type="button">شراء سريع</button>
-              </div>
-              <p>{product.brand}</p>
-              <h3>{product.title}</h3>
-              <strong>{formatCurrency(product.price)}</strong>
-            </article>
-          ))}
-        </div>
+        {isLoading ? (
+          <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل المنتجات...</p>
+        ) : products.length === 0 ? (
+          <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>لا توجد منتجات حديثة متوفرة حالياً.</p>
+        ) : (
+          <div className="home-arrivals-grid">
+            {products.map((product) => (
+              <article className="home-product" key={product.id}>
+                <div className="home-product__media">
+                  <img src={product.image} alt={product.title} loading="lazy" />
+                  {product.badge ? <span>{product.badge}</span> : null}
+                  <button type="button">شراء سريع</button>
+                </div>
+                <p>{product.brand}</p>
+                <h3>{product.title}</h3>
+                <strong>{formatCurrency(product.price)}</strong>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
 }
+
 
 function PromotionBanner() {
   return (
@@ -173,7 +112,7 @@ function PromotionBanner() {
   )
 }
 
-function SaleGrid() {
+function SaleGrid({ products, isLoading }) {
   return (
     <section className="home-section">
       <div className="home-container">
@@ -181,26 +120,33 @@ function SaleGrid() {
           <h2>عروض الموسم</h2>
           <Link to="/collection">تسوقي كل التخفيضات</Link>
         </div>
-        <div className="home-sale-grid">
-          {saleItems.map((product) => (
-            <article className="home-sale-card" key={product.id}>
-              <img src={product.image} alt={product.title} loading="lazy" />
-              <div>
-                <span>{product.tag}</span>
-                <h3>{product.title}</h3>
-                <p>
-                  <strong>{formatCurrency(product.price)}</strong>
-                  <del>{formatCurrency(product.oldPrice)}</del>
-                </p>
-                <button type="button">أضيفي للحقيبة +</button>
-              </div>
-            </article>
-          ))}
-        </div>
+        {isLoading ? (
+          <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل العروض...</p>
+        ) : products.length === 0 ? (
+          <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>لا توجد عروض متوفرة حالياً.</p>
+        ) : (
+          <div className="home-sale-grid">
+            {products.map((product) => (
+              <article className="home-sale-card" key={product.id}>
+                <img src={product.image} alt={product.title} loading="lazy" />
+                <div>
+                  <span>{product.tag}</span>
+                  <h3>{product.title}</h3>
+                  <p>
+                    <strong>{formatCurrency(product.price)}</strong>
+                    <del>{formatCurrency(product.oldPrice)}</del>
+                  </p>
+                  <button type="button">أضيفي للحقيبة +</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )
 }
+
 
 function BrandsMarquee() {
   return (
@@ -270,6 +216,84 @@ function HomeFooter() {
 }
 
 export default function HomePage() {
+  const [products, setProducts] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadProducts() {
+      try {
+        const activeProducts = await activeProductRows()
+        if (isMounted) {
+          setProducts(activeProducts)
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'تعذر تحميل المنتجات.')
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadProducts()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  // Process arrivals (newest 4 products)
+  const dynamicArrivals = products.slice(0, 4).map((p) => ({
+    id: p.id,
+    brand: p.brand,
+    title: p.title,
+    price: Number(p.price),
+    badge: p.tags?.includes('جديد') ? 'جديد' : (p.tags?.[0] || null),
+    image: p.image_urls?.[0] || productImageUrlFallback(),
+  }))
+
+  // Process sale items (products with original_price > price, max 3)
+  const dynamicSaleItems = products
+    .filter((p) => p.original_price && Number(p.original_price) > Number(p.price))
+    .slice(0, 3)
+    .map((p) => ({
+      id: p.id,
+      tag: p.tags?.[0] || 'عرض خاص',
+      title: p.title,
+      price: Number(p.price),
+      oldPrice: Number(p.original_price),
+      image: p.image_urls?.[0] || productImageUrlFallback(),
+    }))
+
+  // Extract unique categories from products
+  const uniqueCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
+
+  const dynamicCategories = uniqueCategories.map((catName) => {
+    const image = categoryImageMap[catName] || 'https://images.unsplash.com/photo-1522335939887-82a15e21106a?q=80&w=600&auto=format&fit=crop'
+    let cta = 'اكتشفي المجموعة'
+    if (catName.includes('بشرة') || catName.includes('البشرة')) {
+      cta = 'اكتشفي الروتين'
+    } else if (catName.includes('مكياج') || catName.includes('المكياج')) {
+      cta = 'اكتشفي الفن'
+    } else if (catName.includes('عطور') || catName.includes('العطور')) {
+      cta = 'استشعري الأناقة'
+    } else if (catName.includes('شعر') || catName.includes('الشعر')) {
+      cta = 'تألقي بجمال شعرك'
+    }
+
+    return {
+      id: catName,
+      title: catName,
+      cta,
+      image,
+    }
+  })
+
   return (
     <div className="home-page" dir="rtl">
       <StorefrontNav />
@@ -287,10 +311,10 @@ export default function HomePage() {
           <Link to="/collection">تسوقي المجموعة</Link>
         </div>
       </header>
-      <CategoryCards />
-      <ArrivalGrid />
+      <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
+      <ArrivalGrid products={dynamicArrivals} isLoading={isLoading} />
       <PromotionBanner />
-      <SaleGrid />
+      <SaleGrid products={dynamicSaleItems} isLoading={isLoading} />
       <BrandsMarquee />
       <Newsletter />
       <HomeFooter />
