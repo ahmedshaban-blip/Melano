@@ -6,6 +6,7 @@ import InventoryPage from '../pages/admin/InventoryPage.jsx'
 import OrdersPage from '../pages/admin/OrdersPage.jsx'
 import ClientsPage from '../pages/admin/ClientsPage.jsx'
 import AddProductPage from '../pages/admin/AddProductPage.jsx'
+import AnalyticsPage from '../pages/admin/AnalyticsPage.jsx'
 import AuthCallbackPage from '../pages/auth/AuthCallbackPage.jsx'
 import LoginPage from '../pages/auth/LoginPage.jsx'
 import SignUpPage from '../pages/auth/SignUpPage.jsx'
@@ -98,6 +99,10 @@ export const router = createBrowserRouter([
       {
         path: '/admin/clients',
         element: <ClientsPage />,
+      },
+      {
+        path: '/admin/analytics',
+        element: <AnalyticsPage />,
       },
     ],
   },

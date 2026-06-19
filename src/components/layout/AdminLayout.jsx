@@ -82,10 +82,13 @@ export function AdminLayout({ children, title }) {
             العملاء
           </NavLink>
           
-          <a className="sidebar-link" href="#" onClick={(e) => e.preventDefault()}>
+          <NavLink 
+            to="/admin/analytics" 
+            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+          >
             <span className="material-symbols-outlined">trending_up</span>
             التحليلات
-          </a>
+          </NavLink>
         </nav>
         
         <div className="sidebar-footer" style={{ position: 'relative' }}>
