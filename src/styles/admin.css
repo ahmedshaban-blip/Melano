@@ -960,7 +960,8 @@
 
 .product-drawer-container {
   position: fixed;
-  inset-y: 0;
+  top: 0;
+  bottom: 0;
   left: 0; /* slide out from left */
   width: 100%;
   max-width: 576px;

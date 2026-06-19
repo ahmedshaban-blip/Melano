@@ -1,4 +1,7 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { supabase } from '../../lib/supabaseClient.js'
+
 
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true },
@@ -12,6 +15,14 @@ function navLinkClass({ isActive }) {
 }
 
 export function StorefrontNav() {
+  const { isLoadingSession, user } = useAuthSession()
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    navigate('/login')
+  }
+
   return (
     <nav className="home-nav" aria-label="التنقل الرئيسي">
       <Link className="home-logo" to="/">
@@ -39,9 +50,28 @@ export function StorefrontNav() {
         <Link to="/account" aria-label="حسابي">
           ♙
         </Link>
-        <Link className="home-login-link" to="/login">
-          تسجيل الدخول
-        </Link>
+        {!isLoadingSession && user ? (
+          <button
+            className="home-login-link"
+            type="button"
+            onClick={handleLogout}
+            style={{
+              border: 0,
+              background: 'transparent',
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              fontSize: 'inherit',
+              color: 'inherit',
+              padding: 0,
+            }}
+          >
+            تسجيل الخروج
+          </button>
+        ) : (
+          <Link className="home-login-link" to="/login">
+            تسجيل الدخول
+          </Link>
+        )}
       </div>
     </nav>
   )

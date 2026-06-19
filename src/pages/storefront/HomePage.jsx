@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { StorefrontNav } from '../../components/layout/StorefrontNav.jsx'
 import {
   activeProductRows,
@@ -69,6 +69,7 @@ function CategoryCards({ categories, isLoading }) {
 }
 
 function ArrivalGrid({ products, isLoading }) {
+  const navigate = useNavigate()
   return (
     <section className="home-section home-section--muted">
       <div className="home-container">
@@ -87,11 +88,17 @@ function ArrivalGrid({ products, isLoading }) {
                 <div className="home-product__media">
                   <img src={product.image} alt={product.title} loading="lazy" />
                   {product.badge ? <span>{product.badge}</span> : null}
-                  <button type="button">شراء سريع</button>
+                  {product.discountPercent ? (
+                    <em className="home-product__discount">خصم {product.discountPercent}%</em>
+                  ) : null}
+                  <button type="button" onClick={() => navigate(`/checkout/payment?quick_buy=${product.id}`)}>شراء سريع</button>
                 </div>
                 <p>{product.brand}</p>
                 <h3>{product.title}</h3>
-                <strong>{formatCurrency(product.price)}</strong>
+                <div className="home-product__price-row">
+                  <strong>{formatCurrency(product.price)}</strong>
+                  {product.oldPrice ? <del>{formatCurrency(product.oldPrice)}</del> : null}
+                </div>
               </article>
             ))}
           </div>
@@ -222,7 +229,7 @@ function HomeFooter() {
 export default function HomePage() {
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [homeErrorMessage, setHomeErrorMessage] = useState('')
 
   useEffect(() => {
     let isMounted = true
@@ -235,7 +242,7 @@ export default function HomePage() {
         }
       } catch (err) {
         if (isMounted) {
-          setError(err.message || 'تعذر تحميل المنتجات.')
+          setHomeErrorMessage(err.message || 'تعذر تحميل المنتجات.')
         }
       } finally {
         if (isMounted) {
@@ -252,14 +259,22 @@ export default function HomePage() {
   }, [])
 
   // Process arrivals (newest 4 products)
-  const dynamicArrivals = products.slice(0, 4).map((p) => ({
-    id: p.id,
-    brand: p.brand,
-    title: p.title,
-    price: Number(p.price),
-    badge: p.tags?.includes('جديد') ? 'جديد' : (p.tags?.[0] || null),
-    image: p.image_urls?.[0] || productImageUrlFallback(),
-  }))
+  const dynamicArrivals = products.slice(0, 4).map((p) => {
+    const price = Number(p.price)
+    const oldPrice = Number(p.original_price)
+    const hasDiscount = oldPrice > price
+
+    return {
+      id: p.id,
+      brand: p.brand,
+      title: p.title,
+      price,
+      oldPrice: hasDiscount ? oldPrice : null,
+      discountPercent: hasDiscount ? Math.round(((oldPrice - price) / oldPrice) * 100) : null,
+      badge: p.tags?.includes('جديد') ? 'جديد' : (p.tags?.[0] || null),
+      image: p.image_urls?.[0] || productImageUrlFallback(),
+    }
+  })
 
   // Process sale items (products with original_price > price, max 3)
   const dynamicSaleItems = products
@@ -315,6 +330,9 @@ export default function HomePage() {
           <Link to="/collection">تسوقي المجموعة</Link>
         </div>
       </header>
+      {homeErrorMessage ? (
+        <p className="home-container text-on-surface-variant font-body-md">{homeErrorMessage}</p>
+      ) : null}
       <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
       <ArrivalGrid products={dynamicArrivals} isLoading={isLoading} />
       <PromotionBanner />

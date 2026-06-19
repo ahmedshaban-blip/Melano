@@ -40,7 +40,7 @@ export function customerFromRow(customerRow, index = 0) {
         spentRaw: ordersTotal(orders),
         status: orders.length > 0 ? 'نشط' : 'غير نشط',
         phone: customerRow.phone || '-',
-        address: orders[0]?.shipping_address || '-',
+        address: customerRow.address || orders[0]?.shipping_address || '-',
         avatar: customerRow.avatar_initials || initialsFromName(customerRow.full_name),
         avatarClass: avatarClasses[index % avatarClasses.length],
         isNew: new Date(customerRow.created_at).toDateString() === new Date().toDateString(),
@@ -90,4 +90,64 @@ export async function deleteCustomer(customerId) {
     if (deleteError) {
         throw deleteError
     }
+}
+
+export async function getOrCreateCustomerProfile(user) {
+    const { data: customer, error: fetchError } = await supabase
+        .from('customers')
+        .select('*, orders(*, order_items(*))')
+        .eq('id', user.id)
+        .maybeSingle()
+
+    if (fetchError) {
+        throw fetchError
+    }
+
+    if (customer) {
+        return customer
+    }
+
+    // Create a new customer profile row
+    const { data: newCustomer, error: insertError } = await supabase
+        .from('customers')
+        .insert({
+            id: user.id,
+            full_name: user.user_metadata?.full_name || user.email.split('@')[0],
+            email: user.email,
+            phone: user.phone || '',
+            avatar_initials: (user.user_metadata?.full_name || user.email)[0].toUpperCase(),
+            loyalty_tier: 'نشط'
+        })
+        .select('*, orders(*, order_items(*))')
+        .single()
+
+    if (insertError) {
+        throw insertError
+    }
+
+    return newCustomer
+}
+
+export async function updateCustomerProfile(customerId, profileForm) {
+    const updatePayload = {
+        full_name: profileForm.name.trim(),
+        phone: profileForm.phone.trim(),
+    }
+
+    if (profileForm.address !== undefined) {
+        updatePayload.address = profileForm.address.trim()
+    }
+
+    const { data, error } = await supabase
+        .from('customers')
+        .update(updatePayload)
+        .eq('id', customerId)
+        .select('*, orders(*, order_items(*))')
+        .single()
+
+    if (error) {
+        throw error
+    }
+
+    return data
 }

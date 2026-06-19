@@ -11,16 +11,31 @@ function ProductImage({ product }) {
   )
 }
 
-export function ProductCard({ product }) {
+export function ProductCard({
+  product,
+  isWishlisted = false,
+  isWishlistDisabled = false,
+  onQuickBuyClick,
+  onWishlistClick,
+}) {
+  const wishlistLabel = isWishlisted ? 'موجود في المفضلة' : 'أضيفي للمفضلة'
+
   return (
     <article className="product-card">
       <div className="product-card__media">
         <ProductImage product={product} />
-        <button className="product-card__wishlist" type="button" aria-label="أضيفي للمفضلة">
-          ♡
+        <button
+          className={`product-card__wishlist${isWishlisted ? ' product-card__wishlist--active' : ''}`}
+          type="button"
+          aria-label={wishlistLabel}
+          aria-pressed={isWishlisted}
+          disabled={isWishlistDisabled}
+          onClick={() => onWishlistClick?.(product)}
+        >
+          {isWishlisted ? '♥' : '♡'}
         </button>
         {product.badge ? <span className="product-card__badge">{product.badge}</span> : null}
-        <button className="product-card__quick-buy" type="button">
+        <button className="product-card__quick-buy" type="button" onClick={() => onQuickBuyClick?.(product)}>
           شراء سريع
         </button>
       </div>

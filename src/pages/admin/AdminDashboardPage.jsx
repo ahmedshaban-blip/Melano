@@ -3,6 +3,7 @@ import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
 import { useEffect, useState } from 'react'
 import { dashboardOverview, trendLabel } from '../../services/dashboardService.js'
 import { formatCurrency } from '../../services/productService.js'
+import { supabase } from '../../lib/supabaseClient.js'
 
 const defaultMetrics = {
   totalSales: 0,
@@ -40,6 +41,8 @@ export default function AdminDashboardPage() {
   const [spotlightProducts, setSpotlightProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [dashboardError, setDashboardError] = useState('')
+  const [shippingFeeInput, setShippingFeeInput] = useState('50')
+  const [isSavingFee, setIsSavingFee] = useState(false)
 
   useEffect(() => {
     let isMounted = true
@@ -52,6 +55,16 @@ export default function AdminDashboardPage() {
           setMetrics(overview.metrics)
           setActivityEvents(overview.activities)
           setSpotlightProducts(overview.spotlightProducts)
+        }
+
+        const { data: shippingData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'shipping_fee')
+          .maybeSingle()
+
+        if (isMounted && shippingData) {
+          setShippingFeeInput(shippingData.value)
         }
       } catch (dashboardLoadError) {
         if (isMounted) {
@@ -70,6 +83,24 @@ export default function AdminDashboardPage() {
       isMounted = false
     }
   }, [])
+
+  const handleSaveShippingFee = async () => {
+    setIsSavingFee(true)
+    setDashboardError('')
+    try {
+      const { error } = await supabase
+        .from('settings')
+        .upsert({ key: 'shipping_fee', value: shippingFeeInput })
+
+      if (error) throw error
+      alert('تم حفظ تكلفة الشحن بنجاح.')
+    } catch (err) {
+      console.error(err)
+      setDashboardError('تعذر حفظ تكلفة الشحن: ' + err.message)
+    } finally {
+      setIsSavingFee(false)
+    }
+  }
 
   const periodChanged = (e) => {
     setTimePeriod(e.target.value)
@@ -99,6 +130,40 @@ export default function AdminDashboardPage() {
           {dashboardError}
         </div>
       ) : null}
+
+      {/* Shipping Fee Management Panel */}
+      <section className="luxury-dashboard-card" style={{ padding: '20px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+        <div>
+          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>مصاريف الشحن الافتراضية</h4>
+          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل تكلفة شحن الطلبات المطبقة في صفحة الدفع للعملاء.</p>
+        </div>
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+          <input
+            type="number"
+            value={shippingFeeInput}
+            onChange={(e) => setShippingFeeInput(e.target.value)}
+            style={{
+              padding: '8px 12px',
+              border: '1px solid var(--color-outline-variant)',
+              borderRadius: 'var(--radius-md)',
+              width: '100px',
+              textAlign: 'center',
+              fontWeight: 'bold',
+              background: 'var(--color-surface-container-lowest)',
+              color: 'var(--color-on-surface)'
+            }}
+          />
+          <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
+          <button
+            onClick={handleSaveShippingFee}
+            disabled={isSavingFee}
+            className="export-btn"
+            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
+          >
+            {isSavingFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
+          </button>
+        </div>
+      </section>
 
       <section className="metrics-grid-container">
         <article className="luxury-dashboard-card">

@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
+import { useAuthSession } from '../../hooks/useAuthSession.js'
 import {
   activeProductRows,
   productCardFromRow,
 } from '../../services/productService.js'
+import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 
 const paginationPages = ['١', '٢', '٣']
 
@@ -60,6 +62,9 @@ function CollectionFilters({
   selectedCategories,
   onCategoryToggle,
   onClearFilters,
+  maxPrice,
+  maxLimit,
+  onPriceChange,
 }) {
   return (
     <aside className="collection-sidebar" aria-label="فلاتر المنتجات">
@@ -82,10 +87,19 @@ function CollectionFilters({
       </section>
       <section className="collection-filter-group">
         <h2>نطاق السعر</h2>
-        <input className="collection-price-range" type="range" min="0" max="1000" step="10" aria-label="نطاق السعر" />
+        <input
+          className="collection-price-range"
+          type="range"
+          min="0"
+          max={maxLimit}
+          step="10"
+          value={maxPrice}
+          onChange={(e) => onPriceChange(Number(e.target.value))}
+          aria-label="نطاق السعر"
+        />
         <div className="collection-price-labels">
           <span>٠ ج.م</span>
-          <span>١٠٠٠+ ج.م</span>
+          <span>{maxPrice} ج.م</span>
         </div>
       </section>
       <button className="collection-clear-filters" type="button" onClick={onClearFilters}>
@@ -120,23 +134,51 @@ function CollectionPagination() {
   )
 }
 
+function LoginRequiredWindow({ onClose, onLoginClick }) {
+  return (
+    <div className="login-required-window" role="presentation">
+      <div className="login-required-window__backdrop" onClick={onClose} />
+      <section className="login-required-window__panel" role="dialog" aria-modal="true" aria-labelledby="login-required-title">
+        <button className="login-required-window__close" type="button" aria-label="إغلاق" onClick={onClose}>
+          ×
+        </button>
+        <span className="login-required-window__icon" aria-hidden="true">♡</span>
+        <h2 id="login-required-title">تسجيل الدخول مطلوب</h2>
+        <p>لازم تسجل دخول الأول عشان تضيف المنتج لقائمة المفضلة الخاصة بك.</p>
+        <button className="button button--primary" type="button" onClick={onLoginClick}>
+          تسجيل الدخول
+        </button>
+      </section>
+    </div>
+  )
+}
+
 export default function CollectionPage() {
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
+  const [wishlistMessage, setWishlistMessage] = useState('')
+  const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
+  const [showLoginWindow, setShowLoginWindow] = useState(false)
   const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { isLoadingSession, user } = useAuthSession()
 
-  const [selectedCategories, setSelectedCategories] = useState([])
+  // Calculate dynamic maxLimit from actual products in database
+  const maxLimit = products.length > 0
+    ? Math.ceil(Math.max(...products.map((p) => Number(p.price))) / 100) * 100
+    : 1000
 
-  // Parse categories from URL search parameters on load/change
-  useEffect(() => {
+  const selectedCategories = useMemo(() => {
     const categoryParam = searchParams.get('category')
-    if (categoryParam) {
-      setSelectedCategories(categoryParam.split(',').map((c) => decodeURIComponent(c)))
-    } else {
-      setSelectedCategories([])
-    }
+
+    return categoryParam
+      ? categoryParam.split(',').map((categoryName) => decodeURIComponent(categoryName))
+      : []
   }, [searchParams])
+
+  const priceParam = searchParams.get('maxPrice')
+  const maxPrice = priceParam ? Number(priceParam) : maxLimit
 
   useEffect(() => {
     let isMounted = true
@@ -166,33 +208,109 @@ export default function CollectionPage() {
     }
   }, [])
 
+  useEffect(() => {
+    let isMounted = true
 
+    async function loadWishlistItems() {
+      if (!user) {
+        setWishlistProductIdSet(new Set())
+        return
+      }
 
-  // Toggle category and update URL search params
+      try {
+        const productIds = await wishlistProductIds(user.id)
+
+        if (isMounted) {
+          setWishlistProductIdSet(new Set(productIds))
+        }
+      } catch (wishlistLoadError) {
+        if (isMounted) {
+          setWishlistMessage(wishlistLoadError.message || 'تعذر تحميل قائمة المفضلة.')
+        }
+      }
+    }
+
+    loadWishlistItems()
+
+    return () => {
+      isMounted = false
+    }
+  }, [user])
+
+  // Toggle category and update URL search params preserving others
   const handleCategoryToggle = (categoryName) => {
     const nextCategories = selectedCategories.includes(categoryName)
       ? selectedCategories.filter((c) => c !== categoryName)
       : [...selectedCategories, categoryName]
 
-    setSelectedCategories(nextCategories)
-
+    const currentParams = Object.fromEntries(searchParams.entries())
     if (nextCategories.length > 0) {
-      setSearchParams({ category: nextCategories.join(',') })
+      setSearchParams({ ...currentParams, category: nextCategories.join(',') })
     } else {
-      setSearchParams({})
+      const rest = { ...currentParams }
+      delete rest.category
+      setSearchParams(rest)
+    }
+  }
+
+  // Handle price change slider and update URL search params preserving others
+  const handlePriceChange = (val) => {
+    const currentParams = Object.fromEntries(searchParams.entries())
+    if (val < maxLimit) {
+      setSearchParams({ ...currentParams, maxPrice: val })
+    } else {
+      const rest = { ...currentParams }
+      delete rest.maxPrice
+      setSearchParams(rest)
     }
   }
 
   // Clear all filters
   const handleClearFilters = () => {
-    setSelectedCategories([])
     setSearchParams({})
   }
 
-  // Filter products by selected categories
-  const filteredProducts = selectedCategories.length > 0
-    ? products.filter((p) => selectedCategories.includes(p.category))
-    : products
+  const handleWishlistClick = async (product) => {
+    setWishlistMessage('')
+
+    if (isLoadingSession) {
+      setWishlistMessage('جاري التحقق من تسجيل الدخول...')
+      return
+    }
+
+    if (!user) {
+      setShowLoginWindow(true)
+      return
+    }
+
+    if (wishlistProductIdSet.has(product.id)) {
+      setWishlistMessage('المنتج موجود بالفعل في المفضلة.')
+      return
+    }
+
+    try {
+      await addWishlistItem({ productId: product.id, userId: user.id })
+      setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+      setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
+    } catch (wishlistError) {
+      setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
+    }
+  }
+
+  const handleQuickBuyClick = (product) => {
+    navigate(`/checkout/payment?quick_buy=${product.id}`)
+  }
+
+  const handleLoginClick = () => {
+    navigate('/login')
+  }
+
+  // Filter products by selected categories and price range
+  const filteredProducts = products.filter((p) => {
+    const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(p.category)
+    const matchesPrice = Number(p.price) <= maxPrice
+    return matchesCategory && matchesPrice
+  })
 
   // Map to the card format required by ProductCard
   const formattedProducts = filteredProducts.map(productCardFromRow)
@@ -206,8 +324,14 @@ export default function CollectionPage() {
             selectedCategories={selectedCategories}
             onCategoryToggle={handleCategoryToggle}
             onClearFilters={handleClearFilters}
+            maxPrice={maxPrice}
+            maxLimit={maxLimit}
+            onPriceChange={handlePriceChange}
           />
           <div className="collection-products">
+            {wishlistMessage ? (
+              <p className="collection-status-message text-on-surface-variant font-body-md">{wishlistMessage}</p>
+            ) : null}
             {isLoading ? (
               <p className="text-on-surface-variant font-body-md">جاري تحميل المنتجات...</p>
             ) : null}
@@ -236,7 +360,14 @@ export default function CollectionPage() {
             {!isLoading && !errorMessage && formattedProducts.length > 0 ? (
               <div className="collection-grid">
                 {formattedProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    isWishlisted={wishlistProductIdSet.has(product.id)}
+                    isWishlistDisabled={isLoadingSession}
+                    onQuickBuyClick={handleQuickBuyClick}
+                    onWishlistClick={handleWishlistClick}
+                  />
                 ))}
               </div>
             ) : null}
@@ -244,6 +375,9 @@ export default function CollectionPage() {
           </div>
         </div>
       </section>
+      {showLoginWindow ? (
+        <LoginRequiredWindow onClose={() => setShowLoginWindow(false)} onLoginClick={handleLoginClick} />
+      ) : null}
     </StorefrontLayout>
   )
 }

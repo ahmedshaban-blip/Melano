@@ -292,20 +292,28 @@ export default function OrdersPage() {
                             <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
                                 معلومات الشحن
                             </h5>
-                            <div className="drawer-address-block" style={{ marginBottom: '24px' }}>
-                                <p className="address-name">{selectedOrder.client}</p>
-                                <p style={{ margin: '4px 0' }}>{selectedOrder.address}</p>
-                                <p style={{ margin: '4px 0' }} dir="ltr">{selectedOrder.phone}</p>
-                            </div>
+                            {(() => {
+                                const parts = selectedOrder.address.split('|').map(p => p.trim());
+                                const hasParts = parts.length >= 3;
+                                return (
+                                    <div className="drawer-address-block" style={{ marginBottom: '24px' }}>
+                                        <p className="address-name">{hasParts ? parts[0] : selectedOrder.client}</p>
+                                        <p style={{ margin: '4px 0' }}>{hasParts ? parts[2] : selectedOrder.address}</p>
+                                        <p style={{ margin: '4px 0' }} dir="ltr">{hasParts ? parts[1] : (selectedOrder.phone || 'غير مسجل')}</p>
+                                    </div>
+                                );
+                            })()}
 
                             <div className="drawer-totals-block">
                                 <div className="totals-row">
                                     <span>المجموع الفرعي</span>
-                                    <span>{selectedOrder.total}</span>
+                                    <span>{selectedOrder.subtotal}</span>
                                 </div>
                                 <div className="totals-row">
                                     <span>الشحن</span>
-                                    <span style={{ color: '#065f46', fontWeight: '600' }}>مجاني</span>
+                                    <span style={selectedOrder.shippingFee === 'مجاني' ? { color: '#065f46', fontWeight: '600' } : { color: 'var(--color-primary)', fontWeight: '600' }}>
+                                        {selectedOrder.shippingFee}
+                                    </span>
                                 </div>
                                 <div className="totals-row grand-total">
                                     <span>الإجمالي</span>
