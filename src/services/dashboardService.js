@@ -3,6 +3,7 @@ import {
     dashboardProductFromRow,
     formatCurrency,
 } from './productService.js'
+import * as XLSX from 'xlsx'
 
 function emptyDashboardMetrics() {
     return {
@@ -69,14 +70,53 @@ function salesTotal(orders) {
     return orders.reduce((sum, order) => sum + Number(order.total_amount), 0)
 }
 
-function metricTrends({ customers, orders }) {
+function getPeriodRanges(period, customStart = null, customEnd = null) {
     const now = new Date()
-    const currentStartDate = dateDaysAgo(30)
-    const previousStartDate = dateDaysAgo(60)
-    const currentOrders = valuesInsidePeriod(orders, 'placed_at', currentStartDate, now)
-    const previousOrders = valuesInsidePeriod(orders, 'placed_at', previousStartDate, currentStartDate)
-    const currentCustomers = valuesInsidePeriod(customers, 'created_at', currentStartDate, now)
-    const previousCustomers = valuesInsidePeriod(customers, 'created_at', previousStartDate, currentStartDate)
+    let currentStart, currentEnd, previousStart, previousEnd
+
+    currentEnd = now
+    if (period === '7-days') {
+        currentStart = dateDaysAgo(7)
+        previousEnd = currentStart
+        previousStart = dateDaysAgo(14)
+    } else if (period === '30-days') {
+        currentStart = dateDaysAgo(30)
+        previousEnd = currentStart
+        previousStart = dateDaysAgo(60)
+    } else if (period === 'year') {
+        const currentYear = now.getFullYear()
+        currentStart = new Date(currentYear, 0, 1)
+        previousEnd = new Date(currentYear - 1, 11, 31, 23, 59, 59)
+        previousStart = new Date(currentYear - 1, 0, 1)
+    } else if (period === 'custom' && customStart) {
+        currentStart = new Date(customStart)
+        if (customEnd) {
+            const end = new Date(customEnd)
+            end.setHours(23, 59, 59, 999)
+            currentEnd = end
+        } else {
+            currentEnd = now
+        }
+        const diffTime = Math.abs(currentEnd - currentStart)
+        previousEnd = new Date(currentStart.getTime() - 1)
+        previousStart = new Date(currentStart.getTime() - diffTime)
+    } else {
+        // 'all' or default -> last 30 days vs previous 30 days for trend comparison
+        currentStart = dateDaysAgo(30)
+        previousEnd = currentStart
+        previousStart = dateDaysAgo(60)
+    }
+
+    return { currentStart, currentEnd, previousStart, previousEnd }
+}
+
+function metricTrends({ customers, orders }, period, customStart = null, customEnd = null) {
+    const { currentStart, currentEnd, previousStart, previousEnd } = getPeriodRanges(period, customStart, customEnd)
+    
+    const currentOrders = valuesInsidePeriod(orders, 'placed_at', currentStart, currentEnd)
+    const previousOrders = valuesInsidePeriod(orders, 'placed_at', previousStart, previousEnd)
+    const currentCustomers = valuesInsidePeriod(customers, 'created_at', currentStart, currentEnd)
+    const previousCustomers = valuesInsidePeriod(customers, 'created_at', previousStart, previousEnd)
 
     return {
         sales: trendSummary(salesTotal(currentOrders), salesTotal(previousOrders)),
@@ -100,7 +140,7 @@ function bestSellerFromItems(orderItems) {
     return [...productSales.values()].sort((first, second) => second.quantity - first.quantity)[0]
 }
 
-function metricSummary({ products, customers, orders, orderItems }) {
+function metricSummary({ products, customers, orders, orderItems }, period, customStart = null, customEnd = null) {
     const metrics = emptyDashboardMetrics()
     const bestSeller = bestSellerFromItems(orderItems)
 
@@ -114,7 +154,7 @@ function metricSummary({ products, customers, orders, orderItems }) {
     metrics.inventoryValue = products.reduce((sum, product) => sum + Number(product.price) * product.quantity, 0)
     metrics.bestSellerName = bestSeller?.name || metrics.bestSellerName
     metrics.bestSellerFooter = bestSeller ? `${bestSeller.quantity} وحدة مباعة` : metrics.bestSellerFooter
-    metrics.trends = metricTrends({ customers, orders })
+    metrics.trends = metricTrends({ customers, orders }, period, customStart, customEnd)
 
     return metrics
 }
@@ -174,12 +214,57 @@ async function dashboardTables() {
     }
 }
 
-export async function dashboardOverview() {
+export async function dashboardOverview(period = 'all', customStart = null, customEnd = null) {
     const tables = await dashboardTables()
     const activeProducts = tables.products.filter((product) => product.status === 'نشط')
 
+    // Filter orders and customers by period
+    let filteredOrders = tables.orders
+    let filteredCustomers = tables.customers
+    let filteredOrderItems = tables.orderItems
+
+    const now = new Date()
+    let startDate = null
+    let endDate = now
+
+    if (period === '7-days') {
+        startDate = dateDaysAgo(7)
+    } else if (period === '30-days') {
+        startDate = dateDaysAgo(30)
+    } else if (period === 'year') {
+        startDate = new Date(now.getFullYear(), 0, 1)
+    } else if (period === 'custom' && customStart) {
+        startDate = new Date(customStart)
+        if (customEnd) {
+            const end = new Date(customEnd)
+            end.setHours(23, 59, 59, 999)
+            endDate = end
+        }
+    }
+
+    if (startDate) {
+        filteredOrders = tables.orders.filter(order => {
+            const date = new Date(order.placed_at)
+            return date >= startDate && date <= endDate
+        })
+        filteredCustomers = tables.customers.filter(customer => {
+            const date = new Date(customer.created_at)
+            return date >= startDate && date <= endDate
+        })
+        
+        const orderIds = new Set(filteredOrders.map(o => o.id))
+        filteredOrderItems = tables.orderItems.filter(item => orderIds.has(item.order_id))
+    }
+
+    const filteredTables = {
+        ...tables,
+        orders: filteredOrders,
+        customers: filteredCustomers,
+        orderItems: filteredOrderItems
+    }
+
     return {
-        metrics: metricSummary(tables),
+        metrics: metricSummary(filteredTables, period, customStart, customEnd),
         activities: [
             ...orderActivities(tables.orders),
             ...lowStockActivities(tables.products),
@@ -187,4 +272,103 @@ export async function dashboardOverview() {
         ].slice(0, 6),
         spotlightProducts: activeProducts.slice(0, 3).map(dashboardProductFromRow),
     }
+}
+
+export async function exportDashboardToExcel(period = 'all', customStart = null, customEnd = null) {
+    const tables = await dashboardTables()
+    
+    // Filter orders and customers by period
+    let filteredOrders = tables.orders
+    let filteredCustomers = tables.customers
+
+    const now = new Date()
+    let startDate = null
+    let endDate = now
+
+    if (period === '7-days') {
+        startDate = dateDaysAgo(7)
+    } else if (period === '30-days') {
+        startDate = dateDaysAgo(30)
+    } else if (period === 'year') {
+        startDate = new Date(now.getFullYear(), 0, 1)
+    } else if (period === 'custom' && customStart) {
+        startDate = new Date(customStart)
+        if (customEnd) {
+            const end = new Date(customEnd)
+            end.setHours(23, 59, 59, 999)
+            endDate = end
+        }
+    }
+
+    if (startDate) {
+        filteredOrders = tables.orders.filter(order => {
+            const date = new Date(order.placed_at)
+            return date >= startDate && date <= endDate
+        })
+        filteredCustomers = tables.customers.filter(customer => {
+            const date = new Date(customer.created_at)
+            return date >= startDate && date <= endDate
+        })
+    }
+
+    // Compute metrics for overview sheet
+    const metrics = metricSummary({ ...tables, orders: filteredOrders, customers: filteredCustomers }, period, customStart, customEnd)
+    
+    const overviewData = [
+        { 'المقياس': 'إجمالي المبيعات', 'القيمة': `${metrics.totalSales} ج.م.`, 'الوصف': 'مجموع قيم الطلبات الناجحة بالفترة المحددة' },
+        { 'المقياس': 'إجمالي الطلبات', 'القيمة': `${metrics.totalOrders} طلب`, 'الوصف': 'عدد الطلبات المسجلة بالفترة المحددة' },
+        { 'المقياس': 'إجمالي العملاء الجدد', 'القيمة': `${metrics.totalCustomers} عميل`, 'الوصف': 'العملاء المسجلين بالفترة المحددة' },
+        { 'المقياس': 'المنتج الأكثر مبيعاً', 'القيمة': metrics.bestSellerName, 'الوصف': metrics.bestSellerFooter },
+        { 'المقياس': 'المنتجات النشطة حالياً', 'القيمة': `${metrics.activeProducts} منتج`, 'الوصف': 'حالة المتجر الحالية' },
+        { 'المقياس': 'قيمة المخزون الحالي', 'القيمة': `${metrics.inventoryValue} ج.م.`, 'الوصف': 'إجمالي سعر الكميات المتوفرة بالمخازن' }
+    ]
+
+    // Prepare Orders Sheet
+    const ordersData = filteredOrders.map(order => ({
+        'رقم الطلب': order.order_number || order.id.slice(0, 8),
+        'العميل': order.customers?.full_name || 'غير معروف',
+        'قيمة الطلب': `${order.total_amount} ج.م.`,
+        'حالة الطلب': order.status === 'new' ? 'جديد' : order.status === 'processing' ? 'قيد التحضير' : order.status === 'completed' ? 'مكتمل' : order.status === 'cancelled' ? 'ملغي' : order.status,
+        'تاريخ الطلب': new Date(order.placed_at).toLocaleDateString('ar-EG')
+    }))
+
+    // Prepare Customers Sheet
+    const customersData = filteredCustomers.map(cust => ({
+        'الاسم بالكامل': cust.full_name,
+        'البريد الإلكتروني': cust.email || '-',
+        'رقم الهاتف': cust.phone || '-',
+        'تاريخ التسجيل': new Date(cust.created_at).toLocaleDateString('ar-EG')
+    }))
+
+    // Create Workbook
+    const wb = XLSX.utils.book_new()
+    
+    // Overview Sheet
+    const wsOverview = XLSX.utils.json_to_sheet(overviewData)
+    wsOverview['!dir'] = 'rtl'
+    XLSX.utils.book_append_sheet(wb, wsOverview, 'نظرة عامة')
+
+    // Orders Sheet
+    const wsOrders = XLSX.utils.json_to_sheet(ordersData)
+    wsOrders['!dir'] = 'rtl'
+    XLSX.utils.book_append_sheet(wb, wsOrders, 'سجل الطلبات')
+
+    // Customers Sheet
+    const wsCustomers = XLSX.utils.json_to_sheet(customersData)
+    wsCustomers['!dir'] = 'rtl'
+    XLSX.utils.book_append_sheet(wb, wsCustomers, 'قائمة العملاء')
+
+    // Set Right-To-Left view options
+    if (!wb.Workbook) wb.Workbook = {}
+    if (!wb.Workbook.Views) wb.Workbook.Views = [{}]
+    wb.Workbook.Views[0].RTL = true
+
+    // Write file and trigger download
+    let filename = `تقرير_لوحة_التحكم_${period}`
+    if (period === 'custom' && customStart) {
+        filename += `_من_${customStart}_إلى_${customEnd || 'اليوم'}`
+    }
+    filename += '.xlsx'
+
+    XLSX.writeFile(wb, filename)
 }

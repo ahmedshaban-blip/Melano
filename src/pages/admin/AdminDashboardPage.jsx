@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
 import { useEffect, useState } from 'react'
-import { dashboardOverview, trendLabel } from '../../services/dashboardService.js'
+import { dashboardOverview, trendLabel, exportDashboardToExcel } from '../../services/dashboardService.js'
 import { formatCurrency } from '../../services/productService.js'
 import { supabase } from '../../lib/supabaseClient.js'
 
@@ -23,6 +23,19 @@ const defaultMetrics = {
   },
 }
 
+function formatArabicDate(dateStr) {
+  if (!dateStr) return ''
+  try {
+    return new Intl.DateTimeFormat('ar-EG', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(dateStr))
+  } catch (e) {
+    return dateStr
+  }
+}
+
 function TrendIndicator({ trend }) {
   const icon = trend.direction === 'down' ? 'arrow_downward' : trend.direction === 'up' ? 'arrow_upward' : 'remove'
   const color = trend.direction === 'down' ? 'var(--color-error)' : undefined
@@ -35,7 +48,13 @@ function TrendIndicator({ trend }) {
 }
 
 export default function AdminDashboardPage() {
-  const [timePeriod, setTimePeriod] = useState('7-days')
+  const [timePeriod, setTimePeriod] = useState('all')
+  const [customStart, setCustomStart] = useState('')
+  const [customEnd, setCustomEnd] = useState('')
+  const [appliedCustomStart, setAppliedCustomStart] = useState(null)
+  const [appliedCustomEnd, setAppliedCustomEnd] = useState(null)
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false)
+
   const [metrics, setMetrics] = useState(defaultMetrics)
   const [activityEvents, setActivityEvents] = useState([])
   const [spotlightProducts, setSpotlightProducts] = useState([])
@@ -43,13 +62,15 @@ export default function AdminDashboardPage() {
   const [dashboardError, setDashboardError] = useState('')
   const [shippingFeeInput, setShippingFeeInput] = useState('50')
   const [isSavingFee, setIsSavingFee] = useState(false)
+  const [isExporting, setIsExporting] = useState(false)
 
   useEffect(() => {
     let isMounted = true
+    setIsLoading(true)
 
     async function loadDashboard() {
       try {
-        const overview = await dashboardOverview()
+        const overview = await dashboardOverview(timePeriod, appliedCustomStart, appliedCustomEnd)
 
         if (isMounted) {
           setMetrics(overview.metrics)
@@ -82,7 +103,19 @@ export default function AdminDashboardPage() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [timePeriod, appliedCustomStart, appliedCustomEnd])
+
+  const handleExport = async () => {
+    setIsExporting(true)
+    try {
+      await exportDashboardToExcel(timePeriod, appliedCustomStart, appliedCustomEnd)
+    } catch (err) {
+      console.error(err)
+      alert('حدث خطأ أثناء تصدير البيانات.')
+    } finally {
+      setIsExporting(false)
+    }
+  }
 
   const handleSaveShippingFee = async () => {
     setIsSavingFee(true)
@@ -103,7 +136,26 @@ export default function AdminDashboardPage() {
   }
 
   const periodChanged = (e) => {
-    setTimePeriod(e.target.value)
+    const val = e.target.value
+    setTimePeriod(val)
+    if (val !== 'custom') {
+      setAppliedCustomStart(null)
+      setAppliedCustomEnd(null)
+    }
+  }
+
+  const getPeriodLabel = () => {
+    if (timePeriod === 'all') return 'أكتوبر 2023 - اليوم'
+    if (timePeriod === '7-days') return 'آخر 7 أيام'
+    if (timePeriod === '30-days') return 'آخر 30 يوماً'
+    if (timePeriod === 'year') return 'السنة الحالية'
+    if (timePeriod === 'custom' && appliedCustomStart) {
+      if (appliedCustomEnd) {
+        return `${formatArabicDate(appliedCustomStart)} - ${formatArabicDate(appliedCustomEnd)}`
+      }
+      return `منذ ${formatArabicDate(appliedCustomStart)}`
+    }
+    return 'تحديد الفترة'
   }
 
   return (
@@ -114,13 +166,229 @@ export default function AdminDashboardPage() {
           <h2>نظرة عامة</h2>
           <p className="font-body-md text-on-surface-variant">مقاييس الأداء لشركة ميلانو لمستحضرات التجميل الفاخرة.</p>
         </div>
-        <div className="header-actions">
-          <div className="date-badge">
+        <div className="header-actions" style={{ position: 'relative' }}>
+          <button 
+            className="date-badge" 
+            onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
+            style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '8px', 
+              cursor: 'pointer',
+              background: 'var(--color-surface-container-low)',
+              border: '1px solid rgba(208, 197, 175, 0.3)',
+              padding: '8px 16px',
+              borderRadius: 'var(--radius-lg)',
+              color: 'var(--color-on-surface)',
+              fontFamily: 'inherit',
+              fontSize: 'inherit',
+              fontWeight: '500'
+            }}
+          >
             <span className="material-symbols-outlined text-[20px]">calendar_today</span>
-            <span>أكتوبر 2023 - اليوم</span>
-          </div>
-          <button className="export-btn" onClick={() => alert('تم بدء تصدير البيانات بنجاح.')}>
-            تصدير البيانات
+            <span>{getPeriodLabel()}</span>
+            <span className="material-symbols-outlined text-[16px]" style={{ marginRight: '4px' }}>
+              expand_more
+            </span>
+          </button>
+
+          {isDatePickerOpen && (
+            <>
+              {/* Overlay Backdrop to close Popover */}
+              <div 
+                style={{
+                  position: 'fixed',
+                  inset: 0,
+                  zIndex: 998,
+                  background: 'transparent'
+                }}
+                onClick={() => setIsDatePickerOpen(false)}
+              />
+              
+              {/* Popover container */}
+              <div 
+                style={{
+                  position: 'absolute',
+                  top: '100%',
+                  left: 0,
+                  marginTop: '8px',
+                  backgroundColor: 'var(--color-surface-container-lowest)',
+                  border: '1px solid rgba(208, 197, 175, 0.25)',
+                  borderRadius: 'var(--radius-xl)',
+                  boxShadow: 'var(--admin-shadow-luxury)',
+                  padding: '20px',
+                  zIndex: 999,
+                  minWidth: '320px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px'
+                }}
+              >
+                <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 'bold', color: 'var(--color-on-surface)' }}>تصفية حسب التاريخ</h4>
+                
+                {/* Presets Grid */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  <button 
+                    onClick={() => { setTimePeriod('all'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
+                    style={{
+                      padding: '8px 12px',
+                      background: timePeriod === 'all' ? 'var(--color-primary-container)' : 'transparent',
+                      color: timePeriod === 'all' ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
+                      border: '1px solid rgba(208, 197, 175, 0.2)',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      fontSize: '12px',
+                      fontWeight: timePeriod === 'all' ? '600' : 'normal'
+                    }}
+                  >
+                    أكتوبر 2023 - اليوم
+                  </button>
+                  <button 
+                    onClick={() => { setTimePeriod('7-days'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
+                    style={{
+                      padding: '8px 12px',
+                      background: timePeriod === '7-days' ? 'var(--color-primary-container)' : 'transparent',
+                      color: timePeriod === '7-days' ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
+                      border: '1px solid rgba(208, 197, 175, 0.2)',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      fontSize: '12px',
+                      fontWeight: timePeriod === '7-days' ? '600' : 'normal'
+                    }}
+                  >
+                    آخر 7 أيام
+                  </button>
+                  <button 
+                    onClick={() => { setTimePeriod('30-days'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
+                    style={{
+                      padding: '8px 12px',
+                      background: timePeriod === '30-days' ? 'var(--color-primary-container)' : 'transparent',
+                      color: timePeriod === '30-days' ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
+                      border: '1px solid rgba(208, 197, 175, 0.2)',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      fontSize: '12px',
+                      fontWeight: timePeriod === '30-days' ? '600' : 'normal'
+                    }}
+                  >
+                    آخر 30 يوماً
+                  </button>
+                  <button 
+                    onClick={() => { setTimePeriod('year'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
+                    style={{
+                      padding: '8px 12px',
+                      background: timePeriod === 'year' ? 'var(--color-primary-container)' : 'transparent',
+                      color: timePeriod === 'year' ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
+                      border: '1px solid rgba(208, 197, 175, 0.2)',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      fontSize: '12px',
+                      fontWeight: timePeriod === 'year' ? '600' : 'normal'
+                    }}
+                  >
+                    السنة الحالية
+                  </button>
+                </div>
+
+                {/* Custom Date Form */}
+                <div style={{ borderTop: '1px solid rgba(208, 197, 175, 0.15)', paddingTop: '16px' }}>
+                  <p style={{ margin: '0 0 8px 0', fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)' }}>أو اختر فترة مخصصة:</p>
+                  <div style={{ display: 'flex', gap: '8px', flexDirection: 'column' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '12px' }}>من:</span>
+                      <input 
+                        type="date" 
+                        value={customStart}
+                        onChange={(e) => setCustomStart(e.target.value)}
+                        style={{
+                          padding: '6px 12px',
+                          border: '1px solid var(--color-outline-variant)',
+                          borderRadius: 'var(--radius-md)',
+                          fontSize: '12px',
+                          fontFamily: 'inherit',
+                          background: 'var(--color-surface-container-lowest)',
+                          color: 'var(--color-on-surface)'
+                        }}
+                      />
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '12px' }}>إلى:</span>
+                      <input 
+                        type="date" 
+                        value={customEnd}
+                        onChange={(e) => setCustomEnd(e.target.value)}
+                        style={{
+                          padding: '6px 12px',
+                          border: '1px solid var(--color-outline-variant)',
+                          borderRadius: 'var(--radius-md)',
+                          fontSize: '12px',
+                          fontFamily: 'inherit',
+                          background: 'var(--color-surface-container-lowest)',
+                          color: 'var(--color-on-surface)'
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Popover Action Buttons */}
+                <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
+                  <button 
+                    onClick={() => {
+                      if (!customStart) {
+                        alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
+                        return
+                      }
+                      setTimePeriod('custom')
+                      setAppliedCustomStart(customStart)
+                      setAppliedCustomEnd(customEnd)
+                      setIsDatePickerOpen(false)
+                    }}
+                    style={{
+                      flex: 1,
+                      padding: '8px 16px',
+                      background: 'var(--color-primary)',
+                      color: 'var(--color-on-primary)',
+                      border: 'none',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      fontSize: '12px',
+                      fontWeight: 'bold'
+                    }}
+                  >
+                    تطبيق مخصص
+                  </button>
+                  <button 
+                    onClick={() => {
+                      setCustomStart('')
+                      setCustomEnd('')
+                      setAppliedCustomStart(null)
+                      setAppliedCustomEnd(null)
+                      setTimePeriod('all')
+                      setIsDatePickerOpen(false)
+                    }}
+                    style={{
+                      padding: '8px 12px',
+                      background: 'transparent',
+                      color: 'var(--color-on-surface-variant)',
+                      border: '1px solid var(--color-outline-variant)',
+                      borderRadius: 'var(--radius-md)',
+                      cursor: 'pointer',
+                      fontSize: '12px'
+                    }}
+                  >
+                    إعادة تعيين
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+          <button 
+            className="export-btn" 
+            onClick={handleExport}
+            disabled={isExporting}
+          >
+            {isExporting ? 'جاري التصدير...' : 'تصدير البيانات'}
           </button>
         </div>
       </header>
@@ -244,9 +512,13 @@ export default function AdminDashboardPage() {
               value={timePeriod}
               onChange={periodChanged}
             >
+              <option value="all">أكتوبر 2023 - اليوم</option>
               <option value="7-days">آخر 7 أيام</option>
               <option value="30-days">آخر 30 يوماً</option>
               <option value="year">السنة الحالية</option>
+              {timePeriod === 'custom' && (
+                <option value="custom">فترة مخصصة</option>
+              )}
             </select>
           </div>
           <div className="chart-canvas">
