@@ -1,6 +1,44 @@
+import { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
+import { currentUser } from '../../services/authService.js'
+import { supabase } from '../../lib/supabaseClient.js'
 
 export function AdminLayout({ children, title }) {
+  const [user, setUser] = useState(null)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  useEffect(() => {
+    let isMounted = true
+    async function loadUser() {
+      try {
+        const u = await currentUser()
+        if (isMounted) {
+          setUser(u)
+        }
+      } catch (err) {
+        console.error('Error fetching admin user:', err)
+      }
+    }
+    loadUser()
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const handleSignOut = async () => {
+    try {
+      await supabase.auth.signOut()
+      window.location.href = '/'
+    } catch (err) {
+      console.error('Error signing out:', err)
+    }
+  }
+
+  // Fallback defaults
+  const displayName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'المدير'
+  const displayEmail = user?.email || 'milano-luxury.it'
+  const avatarLetter = displayName[0].toUpperCase()
+
   return (
     <div className="admin-layout-root" dir="rtl">
       {/* Sidebar Navigation */}
@@ -50,14 +88,136 @@ export function AdminLayout({ children, title }) {
           </a>
         </nav>
         
-        <div className="sidebar-footer">
-          <div className="user-profile">
-            <div className="profile-avatar">م</div>
-            <div className="profile-details">
-              <p className="profile-name">المدير</p>
-              <p className="profile-email">milano-luxury.it</p>
+        <div className="sidebar-footer" style={{ position: 'relative' }}>
+          <div 
+            className="user-profile" 
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            style={{ 
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '8px 12px',
+              borderRadius: 'var(--radius-md)',
+              transition: 'background-color 150ms ease',
+              backgroundColor: isMenuOpen ? 'rgba(255, 255, 255, 0.05)' : 'transparent'
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)'}
+            onMouseLeave={(e) => {
+              if (!isMenuOpen) {
+                e.currentTarget.style.backgroundColor = 'transparent'
+              }
+            }}
+          >
+            <div className="profile-avatar" style={{
+              width: '42px',
+              height: '42px',
+              borderRadius: '50%',
+              background: 'linear-gradient(135deg, #d4af37 0%, #735c00 100%)',
+              color: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontWeight: '700',
+              fontSize: '18px',
+              boxShadow: 'inset 0 1px 3px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.3)',
+              border: '1px solid rgba(255,255,255,0.2)',
+              flexShrink: 0
+            }}>
+              {avatarLetter}
             </div>
+            <div className="profile-details" style={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
+              <p className="profile-name" style={{ 
+                margin: 0, 
+                fontWeight: '600', 
+                color: 'var(--admin-color-inverse-on-surface)', 
+                fontSize: '14px', 
+                lineHeight: '1.3',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}>
+                {displayName}
+              </p>
+              <p className="profile-email" style={{ 
+                margin: 0, 
+                fontSize: '11px', 
+                color: 'rgba(248, 240, 242, 0.45)', 
+                overflow: 'hidden', 
+                textOverflow: 'ellipsis', 
+                whiteSpace: 'nowrap' 
+              }}>
+                {displayEmail}
+              </p>
+            </div>
+            <span className="material-symbols-outlined text-[16px]" style={{ color: 'rgba(248, 240, 242, 0.5)', flexShrink: 0 }}>
+              unfold_more
+            </span>
           </div>
+
+          {isMenuOpen && (
+            <>
+              {/* Click outside to close */}
+              <div 
+                style={{
+                  position: 'fixed',
+                  inset: 0,
+                  zIndex: 998,
+                  background: 'transparent'
+                }}
+                onClick={() => setIsMenuOpen(false)}
+              />
+              
+              {/* Dropdown Menu Card */}
+              <div 
+                style={{
+                  position: 'absolute',
+                  bottom: '100%',
+                  right: '12px',
+                  left: '12px',
+                  marginBottom: '8px',
+                  backgroundColor: 'var(--admin-color-inverse-surface)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: 'var(--radius-lg)',
+                  boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.3)',
+                  padding: '8px 0',
+                  zIndex: 999,
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}
+              >
+                <div style={{ padding: '12px 16px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                  <p style={{ margin: 0, fontSize: '11px', color: 'rgba(248, 240, 242, 0.4)', fontWeight: 'bold' }}>دخول بصفتك</p>
+                  <p style={{ margin: '4px 0 0 0', fontSize: '13px', fontWeight: 'bold', color: 'var(--admin-color-primary-fixed)' }}>
+                    {displayName}
+                  </p>
+                </div>
+                <button 
+                  onClick={handleSignOut}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    width: '100%',
+                    padding: '12px 16px',
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#f87171',
+                    textAlign: 'right',
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    transition: 'background-color 150ms ease'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(220, 38, 38, 0.1)'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                >
+                  <span className="material-symbols-outlined text-[18px]">logout</span>
+                  تسجيل الخروج
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </aside>
       
