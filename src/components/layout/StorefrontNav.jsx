@@ -1,5 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 
 
@@ -16,7 +17,9 @@ function navLinkClass({ isActive }) {
 
 export function StorefrontNav() {
   const { isLoadingSession, user } = useAuthSession()
+  const { cartItems } = useCart()
   const navigate = useNavigate()
+  const cartCount = cartItems.length
 
   const handleLogout = async () => {
     await supabase.auth.signOut()
@@ -43,9 +46,9 @@ export function StorefrontNav() {
         <Link to="/wishlist" aria-label="المفضلة">
           ♡
         </Link>
-        <Link className="home-bag-link" to="/cart" aria-label="سلة التسوق">
+        <Link className="home-bag-link" to="/cart" aria-label={`سلة التسوق (${cartCount})`}>
           🛍
-          <span>0</span>
+          <span>{cartCount}</span>
         </Link>
         <Link to="/account" aria-label="حسابي">
           ♙

@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
 import { SectionHeader } from '../../components/common/SectionHeader.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { wishlistProducts } from '../../services/wishlistService.js'
+import { useCart } from '../../context/CartContext.jsx'
+import { removeWishlistItem, wishlistProducts } from '../../services/wishlistService.js'
 
 export default function WishlistPage() {
   const navigate = useNavigate()
@@ -13,9 +14,29 @@ export default function WishlistPage() {
   const [isLoadingWishlist, setIsLoadingWishlist] = useState(true)
   const [wishlistErrorMessage, setWishlistErrorMessage] = useState('')
   const { isLoadingSession, user } = useAuthSession()
+  const { addItem, cartItems, addingProductId } = useCart()
+  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
   const handleQuickBuyClick = (product) => {
     navigate(`/checkout/payment?quick_buy=${product.id}`)
+  }
+
+  const handleAddToCartClick = (product) => {
+    addItem(product)
+    setWishlistErrorMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+  }
+
+  const handleRemoveFromWishlist = async (product) => {
+    if (!user) return
+    // Optimistic remove
+    setWishlistItems((prev) => prev.filter((p) => p.id !== product.id))
+    try {
+      await removeWishlistItem({ productId: product.id, userId: user.id })
+    } catch {
+      // Rollback on failure
+      setWishlistItems((prev) => [product, ...prev])
+      setWishlistErrorMessage('تعذر حذف المنتج من المفضلة.')
+    }
   }
 
   useEffect(() => {
@@ -82,13 +103,17 @@ export default function WishlistPage() {
               <ProductCard
                 key={product.id}
                 product={product}
+                isInCart={cartProductIdSet.has(product.id)}
+                isAddingToCart={addingProductId === product.id}
                 onQuickBuyClick={handleQuickBuyClick}
+                onAddToCartClick={handleAddToCartClick}
+                onRemoveFromWishlistClick={handleRemoveFromWishlist}
               />
             ))}
           </div>
         ) : null}
         {!isLoadingSession && !isLoadingWishlist && user && wishlistItems.length === 0 ? (
-          <EmptyState title="لا توجد منتجات" description="أضيفي منتجاتك المفضلة من صفحة المجموعة." />
+          <EmptyState title="لا توجد منتجات" description="أضيفي منتجاتك المفضلة من صفحة المنتجات." />
         ) : null}
       </section>
     </StorefrontLayout>

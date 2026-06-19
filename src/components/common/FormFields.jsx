@@ -31,12 +31,12 @@ export function RadioCard({ label, name, value }) {
   )
 }
 
-export function QuantityStepper({ quantity }) {
+export function QuantityStepper({ quantity, onDecrease, onIncrease, min = 1, max = 99 }) {
   return (
     <div className="quantity-stepper" aria-label="كمية المنتج">
-      <button type="button">−</button>
+      <button type="button" onClick={onDecrease} disabled={quantity <= min} aria-label="تقليل الكمية">−</button>
       <span>{quantity}</span>
-      <button type="button">+</button>
+      <button type="button" onClick={onIncrease} disabled={quantity >= max} aria-label="زيادة الكمية">+</button>
     </div>
   )
 }

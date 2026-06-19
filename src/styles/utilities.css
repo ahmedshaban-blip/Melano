@@ -288,6 +288,26 @@
   background: var(--color-primary);
 }
 
+.collection-filter-show-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-block-start: var(--space-1);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.collection-filter-show-more:hover {
+  opacity: 0.7;
+}
+
 .collection-products {
   flex: 1;
   min-width: 0;
@@ -426,6 +446,44 @@
   color: var(--color-primary);
 }
 
+.product-card__remove-wishlist {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.product-card__remove-wishlist svg {
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+}
+
+.product-card__remove-wishlist:hover {
+  color: var(--color-error);
+  background: rgba(255, 255, 255, 0.96);
+  transform: scale(1.1);
+}
+
+.product-card__remove-wishlist:active {
+  transform: scale(0.93);
+}
+
 .product-card__badge {
   position: absolute;
   z-index: 1;
@@ -438,29 +496,100 @@
   font-weight: 600;
 }
 
-.product-card__quick-buy {
-  inset-inline: var(--space-2);
-  inset-block-end: var(--space-2);
-  min-height: 48px;
+.product-card__quick-buy,
+.product-card__add-to-cart {
+  position: absolute;
+  z-index: 1;
+  border: 0;
   border-radius: 0;
-  color: var(--color-on-primary);
-  background: var(--color-primary);
+  min-height: 48px;
   font-size: var(--font-size-label-md);
   font-weight: 700;
-  box-shadow: 0 0.5rem 1rem rgba(26, 26, 26, 0.12);
-  transform: translateY(4rem);
   transition:
     background-color 180ms ease,
     transform 240ms ease;
 }
 
+.product-card__quick-buy {
+  inset-inline: var(--space-2);
+  inset-block-end: var(--space-2);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  box-shadow: 0 0.5rem 1rem rgba(26, 26, 26, 0.12);
+  transform: translateY(4rem);
+}
+
+.product-card__add-to-cart {
+  inset-inline: var(--space-2);
+  inset-block-end: calc(var(--space-2) + 48px + 0.5rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  box-shadow: 0 0.5rem 1rem rgba(26, 26, 26, 0.12);
+  transform: translateY(4rem);
+}
+
 .product-card:hover .product-card__quick-buy,
-.product-card__quick-buy:focus-visible {
+.product-card:hover .product-card__add-to-cart,
+.product-card__quick-buy:focus-visible,
+.product-card__add-to-cart:focus-visible {
   transform: translateY(0);
 }
 
-.product-card__quick-buy:hover {
+.product-card__quick-buy:hover,
+.product-card__add-to-cart:hover {
   background: var(--color-primary-container);
+}
+
+.product-card__quick-buy:active,
+.product-card__add-to-cart:active {
+  transform: scale(0.98);
+}
+
+.product-card__add-to-cart:disabled,
+.product-card__add-to-cart[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.product-card__add-to-cart--in {
+  color: var(--color-primary);
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--color-outline-variant);
+}
+
+.product-card__add-to-cart--in:hover {
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+}
+
+.product-card__add-to-cart--loading {
+  cursor: wait;
+  opacity: 0.82;
+}
+
+.product-card__add-to-cart-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.product-card__spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--color-on-primary);
+  border-radius: var(--radius-full);
+  animation: product-card-spin 600ms linear infinite;
+}
+
+@keyframes product-card-spin {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 .collection-status-message {
@@ -564,17 +693,32 @@
   color: var(--color-on-surface);
   background: transparent;
   font-weight: 700;
-  transition: border-color 180ms ease;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
 }
 
-.collection-pagination button:hover {
+.collection-pagination button:hover:not(:disabled) {
   border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.collection-pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .collection-pagination .collection-pagination__active {
   border-color: var(--color-primary);
   color: var(--color-on-primary);
   background: var(--color-primary);
+}
+
+.collection-pagination .collection-pagination__active:hover {
+  color: var(--color-on-primary);
 }
 
 .categories-page {
@@ -1701,18 +1845,42 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  border: 0;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
   padding: 0;
-  color: var(--color-error);
+  color: var(--color-on-surface-variant);
   background: transparent;
-  font-size: var(--font-size-label-sm);
-  font-weight: 700;
-  transition: opacity 180ms ease;
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.shopping-cart-line__remove svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  pointer-events: none;
+  transition: transform 200ms ease;
 }
 
 .shopping-cart-line__remove:hover {
-  opacity: 0.7;
+  color: var(--color-error);
+  background: rgba(186, 26, 26, 0.08);
+  border-color: rgba(186, 26, 26, 0.35);
+  transform: scale(1.1);
+}
+
+.shopping-cart-line__remove:hover svg {
+  transform: scale(1.05);
+}
+
+.shopping-cart-line__remove:active {
+  transform: scale(0.94);
 }
 
 .shopping-cart-line__total {
@@ -4331,4 +4499,4 @@
 .order-status-badge--danger {
   background: #ffdad6;
   color: #ba1a1a;
-}
+}

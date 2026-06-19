@@ -274,3 +274,19 @@ export async function deleteProduct(productId) {
         throw deleteError
     }
 }
+
+export async function fetchAllBrands() {
+    const { data, error } = await supabase
+        .from('products')
+        .select('brand')
+        .not('brand', 'is', null)
+        .order('brand', { ascending: true })
+
+    if (error) {
+        throw error
+    }
+
+    // Deduplicate and sort
+    const unique = [...new Set((data || []).map((row) => row.brand).filter(Boolean))].sort()
+    return unique
+}

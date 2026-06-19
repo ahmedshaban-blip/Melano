@@ -3,13 +3,15 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useCart } from '../../context/CartContext.jsx'
 import {
   activeProductRows,
+  fetchAllBrands,
   productCardFromRow,
 } from '../../services/productService.js'
 import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 
-const paginationPages = ['١', '٢', '٣']
+const PRODUCTS_PER_PAGE = 6
 
 const ALL_CATEGORIES = [
   'العناية بالبشرة',
@@ -58,14 +60,23 @@ function CollectionToolbar({ visibleProductCount }) {
   )
 }
 
+const BRANDS_VISIBLE_LIMIT = 7
+
 function CollectionFilters({
   selectedCategories,
   onCategoryToggle,
+  allBrands,
+  selectedBrands,
+  onBrandToggle,
   onClearFilters,
   maxPrice,
   maxLimit,
   onPriceChange,
 }) {
+  const [showAllBrands, setShowAllBrands] = useState(false)
+  const visibleBrands = showAllBrands ? allBrands : allBrands.slice(0, BRANDS_VISIBLE_LIMIT)
+  const hasMore = allBrands.length > BRANDS_VISIBLE_LIMIT
+
   return (
     <aside className="collection-sidebar" aria-label="فلاتر المنتجات">
       <section className="collection-filter-group">
@@ -85,6 +96,36 @@ function CollectionFilters({
           ))}
         </ul>
       </section>
+      {allBrands.length > 0 ? (
+        <section className="collection-filter-group">
+          <h2>العلامة التجارية</h2>
+          <ul className="collection-filter-list">
+            {visibleBrands.map((brand) => (
+              <li key={brand}>
+                <label className="collection-filter-option">
+                  <input
+                    type="checkbox"
+                    checked={selectedBrands.includes(brand)}
+                    onChange={() => onBrandToggle(brand)}
+                  />
+                  <span>{brand}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          {hasMore ? (
+            <button
+              type="button"
+              className="collection-filter-show-more"
+              onClick={() => setShowAllBrands((prev) => !prev)}
+            >
+              {showAllBrands
+                ? `عرض أقل ▴`
+                : `عرض أكثر (${allBrands.length - BRANDS_VISIBLE_LIMIT}) ▾`}
+            </button>
+          ) : null}
+        </section>
+      ) : null}
       <section className="collection-filter-group">
         <h2>نطاق السعر</h2>
         <input
@@ -110,24 +151,60 @@ function CollectionFilters({
 }
 
 
-function CollectionPagination() {
-  const activePage = '١'
+function CollectionPagination({ currentPage, totalPages, onPageChange }) {
+  if (totalPages <= 1) return null
+
+  // Build page range: always show first, last, current ±1, with ellipsis gaps
+  const range = []
+  const delta = 1
+  const left = currentPage - delta
+  const right = currentPage + delta
+
+  let prev = null
+  for (let page = 1; page <= totalPages; page++) {
+    if (page === 1 || page === totalPages || (page >= left && page <= right)) {
+      if (prev !== null && page - prev > 1) {
+        range.push('...')
+      }
+      range.push(page)
+      prev = page
+    }
+  }
 
   return (
     <nav className="collection-pagination" aria-label="صفحات المنتجات">
-      <button type="button" aria-label="الصفحة السابقة">
+      <button
+        type="button"
+        aria-label="الصفحة السابقة"
+        disabled={currentPage === 1}
+        onClick={() => onPageChange(currentPage - 1)}
+      >
         ‹
       </button>
       <div className="collection-pagination__pages">
-        {paginationPages.map((pageNumber) => (
-          <button className={pageNumber === activePage ? 'collection-pagination__active' : undefined} key={pageNumber} type="button">
-            {pageNumber}
-          </button>
-        ))}
-        <span>...</span>
-        <button type="button">٨</button>
+        {range.map((item, index) =>
+          item === '...' ? (
+            <span key={`ellipsis-${index}`} aria-hidden="true">…</span>
+          ) : (
+            <button
+              key={item}
+              type="button"
+              className={item === currentPage ? 'collection-pagination__active' : undefined}
+              aria-label={`صفحة ${item}`}
+              aria-current={item === currentPage ? 'page' : undefined}
+              onClick={() => onPageChange(item)}
+            >
+              {item}
+            </button>
+          )
+        )}
       </div>
-      <button type="button" aria-label="الصفحة التالية">
+      <button
+        type="button"
+        aria-label="الصفحة التالية"
+        disabled={currentPage === totalPages}
+        onClick={() => onPageChange(currentPage + 1)}
+      >
         ›
       </button>
     </nav>
@@ -155,6 +232,7 @@ function LoginRequiredWindow({ onClose, onLoginClick }) {
 
 export default function CollectionPage() {
   const [products, setProducts] = useState([])
+  const [allBrands, setAllBrands] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [wishlistMessage, setWishlistMessage] = useState('')
@@ -163,11 +241,15 @@ export default function CollectionPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
+  const { addItem, cartItems, addingProductId } = useCart()
+  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
   // Calculate dynamic maxLimit from actual products in database
   const maxLimit = products.length > 0
     ? Math.ceil(Math.max(...products.map((p) => Number(p.price))) / 100) * 100
     : 1000
+
+  // Derive unique sorted brands from loaded products (removed — now loaded from DB directly)
 
   const selectedCategories = useMemo(() => {
     const categoryParam = searchParams.get('category')
@@ -177,8 +259,24 @@ export default function CollectionPage() {
       : []
   }, [searchParams])
 
+  const selectedBrands = useMemo(() => {
+    const brandParam = searchParams.get('brand')
+
+    return brandParam
+      ? brandParam.split(',').map((b) => decodeURIComponent(b))
+      : []
+  }, [searchParams])
+
   const priceParam = searchParams.get('maxPrice')
   const maxPrice = priceParam ? Number(priceParam) : maxLimit
+
+  const currentPage = Math.max(1, Number(searchParams.get('page') || 1))
+
+  useEffect(() => {
+    fetchAllBrands()
+      .then(setAllBrands)
+      .catch(() => setAllBrands([]))
+  }, [])
 
   useEffect(() => {
     let isMounted = true
@@ -244,24 +342,43 @@ export default function CollectionPage() {
       : [...selectedCategories, categoryName]
 
     const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page // reset to page 1 when filter changes
     if (nextCategories.length > 0) {
-      setSearchParams({ ...currentParams, category: nextCategories.join(',') })
+      setSearchParams({ ...next, category: nextCategories.join(',') })
     } else {
-      const rest = { ...currentParams }
-      delete rest.category
-      setSearchParams(rest)
+      delete next.category
+      setSearchParams(next)
+    }
+  }
+
+  // Toggle brand and update URL search params
+  const handleBrandToggle = (brand) => {
+    const nextBrands = selectedBrands.includes(brand)
+      ? selectedBrands.filter((b) => b !== brand)
+      : [...selectedBrands, brand]
+
+    const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page // reset to page 1 when filter changes
+    if (nextBrands.length > 0) {
+      setSearchParams({ ...next, brand: nextBrands.join(',') })
+    } else {
+      delete next.brand
+      setSearchParams(next)
     }
   }
 
   // Handle price change slider and update URL search params preserving others
   const handlePriceChange = (val) => {
     const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page // reset to page 1 when filter changes
     if (val < maxLimit) {
-      setSearchParams({ ...currentParams, maxPrice: val })
+      setSearchParams({ ...next, maxPrice: val })
     } else {
-      const rest = { ...currentParams }
-      delete rest.maxPrice
-      setSearchParams(rest)
+      delete next.maxPrice
+      setSearchParams(next)
     }
   }
 
@@ -301,28 +418,50 @@ export default function CollectionPage() {
     navigate(`/checkout/payment?quick_buy=${product.id}`)
   }
 
+  const handleAddToCartClick = (product) => {
+    addItem(product)
+    setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+  }
+
   const handleLoginClick = () => {
     navigate('/login')
   }
 
-  // Filter products by selected categories and price range
+  // Filter products by selected categories, brands and price range
   const filteredProducts = products.filter((p) => {
     const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(p.category)
+    const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(p.brand)
     const matchesPrice = Number(p.price) <= maxPrice
-    return matchesCategory && matchesPrice
+    return matchesCategory && matchesBrand && matchesPrice
   })
 
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE))
+  const safePage = Math.min(currentPage, totalPages)
+  const pageStart = (safePage - 1) * PRODUCTS_PER_PAGE
+  const pageEnd = pageStart + PRODUCTS_PER_PAGE
+  const pagedProducts = filteredProducts.slice(pageStart, pageEnd)
+
   // Map to the card format required by ProductCard
-  const formattedProducts = filteredProducts.map(productCardFromRow)
+  const formattedProducts = pagedProducts.map(productCardFromRow)
+
+  const handlePageChange = (page) => {
+    const currentParams = Object.fromEntries(searchParams.entries())
+    setSearchParams({ ...currentParams, page })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <StorefrontLayout>
       <section className="collection-page app-container">
-        <CollectionToolbar visibleProductCount={formattedProducts.length} />
+        <CollectionToolbar visibleProductCount={filteredProducts.length} />
         <div className="collection-layout">
           <CollectionFilters
             selectedCategories={selectedCategories}
             onCategoryToggle={handleCategoryToggle}
+            allBrands={allBrands}
+            selectedBrands={selectedBrands}
+            onBrandToggle={handleBrandToggle}
             onClearFilters={handleClearFilters}
             maxPrice={maxPrice}
             maxLimit={maxLimit}
@@ -338,26 +477,34 @@ export default function CollectionPage() {
             {errorMessage ? (
               <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
             ) : null}
-            {!isLoading && !errorMessage && formattedProducts.length === 0 ? (
-              <div style={{
-                display: 'grid',
-                placeItems: 'center',
-                textAlign: 'center',
-                padding: 'var(--space-8) var(--space-4)',
-                border: '1px dashed rgba(208, 197, 175, 0.4)',
-                background: 'var(--color-surface-container-low)',
-                color: 'var(--color-on-surface-variant)',
-                borderRadius: 'var(--radius-md)',
-                gap: 'var(--space-2)',
-                marginBlock: 'var(--space-4)',
-                width: '100%'
-              }}>
-                <span style={{ fontSize: '3rem', color: 'var(--color-primary)' }}>✧</span>
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--font-size-headline-sm)', color: 'var(--color-primary)' }}>قريباً في ميلانو</h3>
-                <p style={{ maxWidth: '24rem', fontSize: 'var(--font-size-body-md)', lineHeight: 1.6 }}>لا توجد منتجات متوفرة حالياً في هذه المجموعة. نحن نعمل على توفير تشكيلة حصرية من أفضل المستحضرات قريباً.</p>
-              </div>
-            ) : null}
-            {!isLoading && !errorMessage && formattedProducts.length > 0 ? (
+            {!isLoading && !errorMessage && filteredProducts.length === 0 ? (
+          <div style={{
+            display: 'grid',
+            placeItems: 'center',
+            textAlign: 'center',
+            padding: 'var(--space-8) var(--space-4)',
+            border: '1px dashed rgba(208, 197, 175, 0.4)',
+            background: 'var(--color-surface-container-low)',
+            color: 'var(--color-on-surface-variant)',
+            borderRadius: 'var(--radius-md)',
+            gap: 'var(--space-2)',
+            marginBlock: 'var(--space-4)',
+            width: '100%'
+          }}>
+            <span style={{ fontSize: '3rem', color: 'var(--color-primary)' }}>✧</span>
+            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--font-size-headline-sm)', color: 'var(--color-primary)' }}>
+              {selectedBrands.length > 0 || selectedCategories.length > 0
+                ? 'لا توجد منتجات حالياً'
+                : 'قريباً في ميلانو'}
+            </h3>
+            <p style={{ maxWidth: '24rem', fontSize: 'var(--font-size-body-md)', lineHeight: 1.6 }}>
+              {selectedBrands.length > 0 || selectedCategories.length > 0
+                ? 'لا يوجد منتجات تطابق الفلتر المختار؟ جرب تغيير الفلتر أو مسحه والبحث في كل المنتجات.'
+                : 'لا توجد منتجات متوفرة حالياً في هذه المجموعة. نحن نعمل على توفير تشكيلة حصرية من أفضل المستحضرات قريباً.'}
+            </p>
+          </div>
+        ) : null}
+            {!isLoading && !errorMessage && filteredProducts.length > 0 ? (
               <div className="collection-grid">
                 {formattedProducts.map((product) => (
                   <ProductCard
@@ -365,13 +512,20 @@ export default function CollectionPage() {
                     product={product}
                     isWishlisted={wishlistProductIdSet.has(product.id)}
                     isWishlistDisabled={isLoadingSession}
+                    isInCart={cartProductIdSet.has(product.id)}
+                    isAddingToCart={addingProductId === product.id}
                     onQuickBuyClick={handleQuickBuyClick}
                     onWishlistClick={handleWishlistClick}
+                    onAddToCartClick={handleAddToCartClick}
                   />
                 ))}
               </div>
             ) : null}
-            <CollectionPagination />
+            <CollectionPagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
           </div>
         </div>
       </section>

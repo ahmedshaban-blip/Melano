@@ -1,0 +1,199 @@
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { useAuthSession } from '../hooks/useAuthSession.js'
+import {
+    addCartItem,
+    clearCart,
+    fetchCartItems,
+    fetchShippingFee,
+    removeCartItem,
+    setCartItemSelection,
+    updateCartItemQuantity,
+} from '../services/cartService.js'
+
+const CartContext = createContext(null)
+
+export function CartProvider({ children }) {
+    const { isLoadingSession, user } = useAuthSession()
+    const [cartItems, setCartItems] = useState([])
+    const [selectedIds, setSelectedIds] = useState(() => new Set())
+    const [isLoadingCart, setIsLoadingCart] = useState(false)
+    const [cartError, setCartError] = useState('')
+    const [shippingFee, setShippingFee] = useState(0)
+    const [addingProductId, setAddingProductId] = useState(null)
+
+    useEffect(() => {
+        if (isLoadingSession) return
+        if (!user) {
+            setCartItems([])
+            setSelectedIds(new Set())
+            return
+        }
+
+        let isMounted = true
+        setIsLoadingCart(true)
+        setCartError('')
+
+        fetchCartItems(user.id)
+            .then((items) => {
+                if (!isMounted) return
+                setCartItems(items)
+                setSelectedIds(new Set(items.map((item) => item.id)))
+            })
+            .catch((err) => {
+                if (isMounted) {
+                    setCartError(err.message || 'تعذر تحميل حقيبة التسوق.')
+                }
+            })
+            .finally(() => {
+                if (isMounted) {
+                    setIsLoadingCart(false)
+                }
+            })
+
+        return () => {
+            isMounted = false
+        }
+    }, [isLoadingSession, user])
+
+    useEffect(() => {
+        fetchShippingFee()
+            .then((fee) => setShippingFee(fee))
+            .catch(() => setShippingFee(0))
+    }, [])
+
+    const addItem = async (product) => {
+        if (!user) {
+            setCartError('يرجى تسجيل الدخول لإضافة منتجات إلى حقيبة التسوق.')
+            return
+        }
+
+        setCartError('')
+        setAddingProductId(product.id)
+        try {
+            const newItem = await addCartItem({ userId: user.id, productId: product.id })
+            setCartItems((prev) => [newItem, ...prev])
+            setSelectedIds((prev) => new Set(prev).add(newItem.id))
+        } catch (err) {
+            setCartError(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
+        } finally {
+            setAddingProductId(null)
+        }
+    }
+
+    const removeItem = async (itemId) => {
+        setCartError('')
+        try {
+            await removeCartItem(itemId)
+        } catch (err) {
+            setCartError(err.message || 'تعذر حذف المنتج من حقيبة التسوق.')
+        }
+
+        setCartItems((prev) => prev.filter((item) => item.id !== itemId))
+        setSelectedIds((prev) => {
+            const next = new Set(prev)
+            next.delete(itemId)
+            return next
+        })
+    }
+
+    const updateQuantity = async (itemId, quantity) => {
+        if (quantity <= 0) {
+            await removeItem(itemId)
+            return
+        }
+
+        setCartError('')
+        try {
+            const updated = await updateCartItemQuantity(itemId, quantity)
+            setCartItems((prev) =>
+                prev.map((item) => (item.id === itemId ? updated : item)),
+            )
+        } catch (err) {
+            setCartError(err.message || 'تعذر تحديث كمية المنتج.')
+        }
+    }
+
+    const toggleSelection = async (itemId) => {
+        const item = cartItems.find((entry) => entry.id === itemId)
+        if (!item) return
+
+        const nextSelected = !selectedIds.has(itemId)
+        setSelectedIds((prev) => {
+            const next = new Set(prev)
+            if (nextSelected) {
+                next.add(itemId)
+            } else {
+                next.delete(itemId)
+            }
+            return next
+        })
+
+        try {
+            await setCartItemSelection(itemId, nextSelected)
+        } catch (err) {
+            setCartError(err.message || 'تعذر تحديث حالة التحديد.')
+        }
+    }
+
+    const selectAll = async () => {
+        setSelectedIds(new Set(cartItems.map((item) => item.id)))
+        try {
+            await Promise.all(cartItems.map((item) => setCartItemSelection(item.id, true)))
+        } catch (err) {
+            setCartError(err.message || 'تعذر تحديد جميع المنتجات.')
+        }
+    }
+
+    const clearSelection = async () => {
+        setSelectedIds(new Set())
+        try {
+            await Promise.all(cartItems.map((item) => setCartItemSelection(item.id, false)))
+        } catch (err) {
+            setCartError(err.message || 'تعذر إلغاء تحديد المنتجات.')
+        }
+    }
+
+    const clearAll = async () => {
+        if (!user) return
+        setCartError('')
+        try {
+            await clearCart(user.id)
+            setCartItems([])
+            setSelectedIds(new Set())
+        } catch (err) {
+            setCartError(err.message || 'تعذر تفريغ حقيبة التسوق.')
+        }
+    }
+
+    const selectedItems = useMemo(
+        () => cartItems.filter((item) => selectedIds.has(item.id)),
+        [cartItems, selectedIds],
+    )
+
+    const value = {
+        cartItems,
+        selectedIds,
+        selectedItems,
+        isLoadingCart,
+        cartError,
+        shippingFee,
+        addingProductId,
+        addItem,
+        removeItem,
+        updateQuantity,
+        toggleSelection,
+        selectAll,
+        clearSelection,
+        clearAll,
+    }
+
+    return <CartContext.Provider value={value}>{children}</CartContext.Provider>
+}
+
+export function useCart() {
+    const context = useContext(CartContext)
+    if (!context) {
+        throw new Error('useCart must be used within a CartProvider')
+    }
+    return context
+}

@@ -1,16 +1,11 @@
 import { Link } from 'react-router-dom'
 import { QuantityStepper } from '../../components/common/FormFields.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { cartItems } from '../../data/orders.js'
-import { formatCurrency } from '../../data/products.js'
+import { useCart } from '../../context/CartContext.jsx'
+import { formatCurrency } from '../../services/productService.js'
 
-const shippingCost = 15
 const taxAmount = 0
 const paymentMethods = ['credit_card', 'account_balance_wallet', 'contactless']
-
-function cartSubtotal() {
-  return cartItems.reduce((subtotal, cartLine) => subtotal + cartLine.product.price * cartLine.quantity, 0)
-}
 
 function CartHeader() {
   return (
@@ -32,42 +27,70 @@ function CartTableHeader() {
   )
 }
 
-function CartLine({ cartLine }) {
+function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }) {
   const lineTotal = cartLine.product.price * cartLine.quantity
 
   return (
     <article className="shopping-cart-line">
       <div className="shopping-cart-line__product">
+        <label className="shopping-cart-line__select">
+          <input
+            type="checkbox"
+            checked={isSelected}
+            onChange={() => onSelect(cartLine.id)}
+          />
+          <span className="shopping-cart-line__checkbox" aria-hidden="true" />
+        </label>
         <div className="shopping-cart-line__image-frame">
           <img src={cartLine.product.imageUrl} alt={cartLine.product.imageAlt} loading="lazy" />
         </div>
         <div className="shopping-cart-line__copy">
           <h2>{cartLine.product.title}</h2>
           <p>{cartLine.detail}</p>
-          <button type="button" className="shopping-cart-line__remove">
-            <span aria-hidden="true">⌫</span>
-            حذف
+          <button
+            type="button"
+            className="shopping-cart-line__remove"
+            onClick={() => onRemove(cartLine.id)}
+            aria-label={`حذف ${cartLine.product.title} من السلة`}
+            title="حذف المنتج"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14H6L5 6" />
+              <path d="M10 11v6M14 11v6" />
+              <path d="M9 6V4h6v2" />
+            </svg>
           </button>
         </div>
       </div>
       <p className="shopping-cart-line__price">{formatCurrency(cartLine.product.price)}</p>
-      <QuantityStepper quantity={cartLine.quantity} />
+      <QuantityStepper
+        quantity={cartLine.quantity}
+        onDecrease={() => onQuantityChange(cartLine.id, cartLine.quantity - 1)}
+        onIncrease={() => onQuantityChange(cartLine.id, cartLine.quantity + 1)}
+      />
       <p className="shopping-cart-line__total">{formatCurrency(lineTotal)}</p>
     </article>
   )
 }
 
-function CartActions() {
+function CartActions({ selectedCount, onSelectAll, onClearSelection }) {
   return (
     <div className="shopping-cart-actions">
       <Link to="/collection">
         <span aria-hidden="true">→</span>
         مواصلة التسوق
       </Link>
-      <button type="button">
-        <span aria-hidden="true">↻</span>
-        تحديث الحقيبة
+      <button type="button" onClick={onSelectAll}>
+        <span aria-hidden="true">☑</span>
+        تحديد الكل
       </button>
+      {selectedCount > 0 ? (
+        <button type="button" onClick={onClearSelection}>
+          <span aria-hidden="true">↺</span>
+          إلغاء التحديد ({selectedCount})
+        </button>
+      ) : null}
     </div>
   )
 }
@@ -81,14 +104,18 @@ function SummaryRow({ label, amount }) {
   )
 }
 
-function CartSummary() {
-  const subtotal = cartSubtotal()
+function CartSummary({ selectedItems, selectedCount, shippingCost }) {
+  const subtotal = selectedItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
   const orderTotal = subtotal + shippingCost + taxAmount
 
   return (
     <aside className="shopping-cart-summary" aria-label="ملخص الطلب">
       <h2>ملخص الطلب</h2>
       <div className="shopping-cart-summary__totals">
+        <div className="shopping-cart-summary__row">
+          <span>المنتجات المحددة</span>
+          <span>{selectedCount} منتج</span>
+        </div>
         <SummaryRow label="المجموع الفرعي" amount={subtotal} />
         <SummaryRow label="الشحن المقدر" amount={shippingCost} />
         <SummaryRow label="الضريبة" amount={taxAmount} />
@@ -100,8 +127,17 @@ function CartSummary() {
           </div>
         </div>
       </div>
-      <Link className="shopping-cart-checkout" to="/shipping">
-        إتمام عملية الشراء
+      <Link
+        className="shopping-cart-checkout"
+        to="/checkout/payment"
+        aria-disabled={selectedCount === 0}
+        onClick={(event) => {
+          if (selectedCount === 0) {
+            event.preventDefault()
+          }
+        }}
+      >
+        {selectedCount === 0 ? 'حددي منتجات للشراء' : 'إتمام عملية الشراء'}
       </Link>
       <div className="shopping-cart-shipping-note">
         <p>
@@ -125,20 +161,63 @@ function CartSummary() {
 }
 
 export default function CartPage() {
+  const {
+    cartItems,
+    selectedIds,
+    selectedItems,
+    isLoadingCart,
+    cartError,
+    shippingFee,
+    updateQuantity,
+    removeItem,
+    toggleSelection,
+    selectAll,
+    clearSelection,
+  } = useCart()
+
   return (
     <StorefrontLayout>
       <section className="shopping-cart-page app-container">
         <CartHeader />
-        <div className="shopping-cart-layout">
-          <section className="shopping-cart-lines" aria-label="منتجات الحقيبة">
-            <CartTableHeader />
-            {cartItems.map((cartLine) => (
-              <CartLine cartLine={cartLine} key={cartLine.id} />
-            ))}
-            <CartActions />
-          </section>
-          <CartSummary />
-        </div>
+        {isLoadingCart ? (
+          <p className="text-on-surface-variant font-body-md">جاري تحميل حقيبة التسوق...</p>
+        ) : null}
+        {cartError ? (
+          <p style={{ color: 'var(--color-error)', marginBottom: 'var(--space-3)' }}>{cartError}</p>
+        ) : null}
+        {!isLoadingCart && cartItems.length === 0 ? (
+          <div className="empty-state">
+            <p>حقيبة التسوق فارغة حالياً.</p>
+            <Link to="/collection">تصفحي المنتجات</Link>
+          </div>
+        ) : null}
+        {!isLoadingCart && cartItems.length > 0 ? (
+          <div className="shopping-cart-layout">
+            <section className="shopping-cart-lines" aria-label="منتجات الحقيبة">
+              <CartTableHeader />
+              {cartItems.map((cartLine) => (
+                <CartLine
+                  key={cartLine.id}
+                  cartLine={cartLine}
+                  isSelected={selectedIds.has(cartLine.id)}
+                  onSelect={toggleSelection}
+                  onRemove={removeItem}
+                  onQuantityChange={updateQuantity}
+                />
+              ))}
+              <CartActions
+                selectedCount={selectedIds.size}
+                onSelectAll={selectAll}
+                onClearSelection={clearSelection}
+              />
+            </section>
+            <CartSummary
+              selectedItems={selectedItems}
+              selectedCount={selectedIds.size}
+              shippingCost={shippingFee}
+            />
+          </div>
+        ) : null}
       </section>
     </StorefrontLayout>
   )

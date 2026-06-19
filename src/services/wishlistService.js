@@ -47,3 +47,14 @@ export async function wishlistProducts(userId) {
         .filter(Boolean)
         .map(productCardFromRow)
 }
+export async function removeWishlistItem({ productId, userId }) {
+    const { error } = await supabase
+        .from('wishlist_items')
+        .delete()
+        .eq('product_id', productId)
+        .eq('user_id', userId)
+
+    if (error) {
+        throw error
+    }
+}

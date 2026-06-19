@@ -15,29 +15,71 @@ export function ProductCard({
   product,
   isWishlisted = false,
   isWishlistDisabled = false,
+  isInCart = false,
+  isAddingToCart = false,
   onQuickBuyClick,
   onWishlistClick,
+  onAddToCartClick,
+  onRemoveFromWishlistClick,
 }) {
   const wishlistLabel = isWishlisted ? 'موجود في المفضلة' : 'أضيفي للمفضلة'
+  const cartLabel = isInCart ? 'في الحقيبة' : 'أضيفي إلى عربة التسوق'
+  const isDisabled = isAddingToCart || isInCart
 
   return (
     <article className="product-card">
       <div className="product-card__media">
         <ProductImage product={product} />
-        <button
-          className={`product-card__wishlist${isWishlisted ? ' product-card__wishlist--active' : ''}`}
-          type="button"
-          aria-label={wishlistLabel}
-          aria-pressed={isWishlisted}
-          disabled={isWishlistDisabled}
-          onClick={() => onWishlistClick?.(product)}
-        >
-          {isWishlisted ? '♥' : '♡'}
-        </button>
+        {onRemoveFromWishlistClick ? (
+          <button
+            className="product-card__remove-wishlist"
+            type="button"
+            aria-label={`حذف ${product.title} من المفضلة`}
+            title="حذف من المفضلة"
+            onClick={() => onRemoveFromWishlistClick(product)}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14H6L5 6" />
+              <path d="M10 11v6M14 11v6" />
+              <path d="M9 6V4h6v2" />
+            </svg>
+          </button>
+        ) : (
+          <button
+            className={`product-card__wishlist${isWishlisted ? ' product-card__wishlist--active' : ''}`}
+            type="button"
+            aria-label={wishlistLabel}
+            aria-pressed={isWishlisted}
+            disabled={isWishlistDisabled}
+            onClick={() => onWishlistClick?.(product)}
+          >
+            {isWishlisted ? '♥' : '♡'}
+          </button>
+        )}
         {product.badge ? <span className="product-card__badge">{product.badge}</span> : null}
-        <button className="product-card__quick-buy" type="button" onClick={() => onQuickBuyClick?.(product)}>
-          شراء سريع
-        </button>
+        <div className="product-card__actions">
+          <button className="product-card__quick-buy" type="button" onClick={() => onQuickBuyClick?.(product)}>
+            شراء سريع
+          </button>
+          <button
+            className={`product-card__add-to-cart${isInCart ? ' product-card__add-to-cart--in' : ''}${isAddingToCart ? ' product-card__add-to-cart--loading' : ''}`}
+            type="button"
+            aria-label={cartLabel}
+            aria-disabled={isDisabled}
+            disabled={isDisabled}
+            onClick={() => {
+              if (!isDisabled) {
+                onAddToCartClick?.(product)
+              }
+            }}
+          >
+            {isAddingToCart ? (
+              <span className="product-card__spinner" aria-hidden="true" />
+            ) : null}
+            <span>{isInCart ? 'في الحقيبة' : isAddingToCart ? 'جاري الإضافة...' : 'أضيفي إلى عربة التسوق'}</span>
+          </button>
+        </div>
       </div>
       <div className="product-card__body">
         <span className="eyebrow-label">{product.brand}</span>

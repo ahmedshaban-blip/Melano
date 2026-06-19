@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { cartItems } from '../../data/orders.js'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
@@ -75,23 +75,24 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total }) {
 export default function PaymentPage() {
   const [searchParams] = useSearchParams()
   const quickBuyId = searchParams.get('quick_buy')
-  
+
   const { isLoadingSession, user } = useAuthSession()
+  const { selectedItems, shippingFee: cartShippingFee } = useCart()
   const [paymentMethod, setPaymentMethod] = useState('cash')
   const [proofFileName, setProofFileName] = useState('')
   const [isConfirming, setIsConfirming] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
-  
+
   const [isLoadingProduct, setIsLoadingProduct] = useState(false)
   const [quickBuyProduct, setQuickBuyProduct] = useState(null)
-  
+
   const [addressForm, setAddressForm] = useState({
     name: '',
     phone: '',
     address: '',
   })
   const [isEditingAddress, setIsEditingAddress] = useState(true)
-  
+
   const [confirmedOrderNumber, setConfirmedOrderNumber] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -157,7 +158,7 @@ export default function PaymentPage() {
     }
   }, [isLoadingSession, user])
 
-  // Determine active checkout items
+  // Determine active checkout items — use selected items from cart, or quick buy product
   const activeItems = useMemo(() => {
     if (quickBuyId) {
       if (quickBuyProduct) {
@@ -172,27 +173,10 @@ export default function PaymentPage() {
       }
       return []
     }
-    return cartItems
-  }, [quickBuyId, quickBuyProduct])
+    return selectedItems
+  }, [quickBuyId, quickBuyProduct, selectedItems])
 
-  const [shippingFee, setShippingFee] = useState(50)
-
-  // Load shipping fee from settings table
-  useEffect(() => {
-    supabase
-      .from('settings')
-      .select('value')
-      .eq('key', 'shipping_fee')
-      .maybeSingle()
-      .then(({ data }) => {
-        if (data && data.value) {
-          setShippingFee(Number(data.value))
-        }
-      })
-      .catch((err) => {
-        console.error('Failed to load shipping fee:', err)
-      })
-  }, [])
+  const shippingFee = cartShippingFee
 
   const subtotal = useMemo(
     () => activeItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
