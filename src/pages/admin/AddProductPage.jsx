@@ -305,6 +305,8 @@ export default function AddProductPage() {
                     onChange={inputChanged}
                   >
                     <option value="العناية بالبشرة">العناية بالبشرة</option>
+                    <option value="العناية بالشعر">العناية بالشعر</option>
+                    <option value="مستلزمات الأطفال">مستلزمات الأطفال</option>
                     <option value="مكياج">المكياج</option>
                     <option value="عطور">العطور</option>
                     <option value="إكسسوارات">الإكسسوارات</option>

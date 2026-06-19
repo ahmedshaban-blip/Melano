@@ -9,6 +9,25 @@ import {
 
 const paginationPages = ['١', '٢', '٣']
 
+const ALL_CATEGORIES = [
+  'العناية بالبشرة',
+  'العناية بالشعر',
+  'مستلزمات الأطفال',
+  'مكياج',
+  'عطور',
+  'إكسسوارات',
+]
+
+const CATEGORY_LABELS = {
+  'العناية بالبشرة': 'العناية بالبشرة',
+  'العناية بالشعر': 'العناية بالشعر',
+  'مستلزمات الأطفال': 'مستلزمات الأطفال',
+  'مكياج': 'المكياج',
+  'عطور': 'العطور',
+  'إكسسوارات': 'الإكسسوارات',
+}
+
+
 
 function CollectionBreadcrumbs() {
   return (
@@ -38,7 +57,6 @@ function CollectionToolbar({ visibleProductCount }) {
 }
 
 function CollectionFilters({
-  availableCategories,
   selectedCategories,
   onCategoryToggle,
   onClearFilters,
@@ -48,7 +66,7 @@ function CollectionFilters({
       <section className="collection-filter-group">
         <h2>الفئة</h2>
         <ul className="collection-filter-list">
-          {availableCategories.map((catName) => (
+          {ALL_CATEGORIES.map((catName) => (
             <li key={catName}>
               <label className="collection-filter-option">
                 <input
@@ -56,7 +74,7 @@ function CollectionFilters({
                   checked={selectedCategories.includes(catName)}
                   onChange={() => onCategoryToggle(catName)}
                 />
-                <span>{catName}</span>
+                <span>{CATEGORY_LABELS[catName] || catName}</span>
               </label>
             </li>
           ))}
@@ -148,8 +166,7 @@ export default function CollectionPage() {
     }
   }, [])
 
-  // Extract all unique categories present in the products
-  const availableCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
+
 
   // Toggle category and update URL search params
   const handleCategoryToggle = (categoryName) => {
@@ -186,7 +203,6 @@ export default function CollectionPage() {
         <CollectionToolbar visibleProductCount={formattedProducts.length} />
         <div className="collection-layout">
           <CollectionFilters
-            availableCategories={availableCategories}
             selectedCategories={selectedCategories}
             onCategoryToggle={handleCategoryToggle}
             onClearFilters={handleClearFilters}
@@ -199,7 +215,23 @@ export default function CollectionPage() {
               <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
             ) : null}
             {!isLoading && !errorMessage && formattedProducts.length === 0 ? (
-              <p className="text-on-surface-variant font-body-md">لا توجد منتجات متاحة حالياً في هذه المجموعة.</p>
+              <div style={{
+                display: 'grid',
+                placeItems: 'center',
+                textAlign: 'center',
+                padding: 'var(--space-8) var(--space-4)',
+                border: '1px dashed rgba(208, 197, 175, 0.4)',
+                background: 'var(--color-surface-container-low)',
+                color: 'var(--color-on-surface-variant)',
+                borderRadius: 'var(--radius-md)',
+                gap: 'var(--space-2)',
+                marginBlock: 'var(--space-4)',
+                width: '100%'
+              }}>
+                <span style={{ fontSize: '3rem', color: 'var(--color-primary)' }}>✧</span>
+                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--font-size-headline-sm)', color: 'var(--color-primary)' }}>قريباً في ميلانو</h3>
+                <p style={{ maxWidth: '24rem', fontSize: 'var(--font-size-body-md)', lineHeight: 1.6 }}>لا توجد منتجات متوفرة حالياً في هذه المجموعة. نحن نعمل على توفير تشكيلة حصرية من أفضل المستحضرات قريباً.</p>
+              </div>
             ) : null}
             {!isLoading && !errorMessage && formattedProducts.length > 0 ? (
               <div className="collection-grid">
