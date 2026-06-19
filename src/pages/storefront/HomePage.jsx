@@ -15,22 +15,26 @@ const promoImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuD_TssFeBgoISHBNbUoZKLyqK3dVuLCd-rCdlBU1Wb8IL9BgDBjlMtK3CO5WDsCEGSLFCYpCpn77e-TMRClQ3LPw0DuwN-7BsMihzWI-hPOzRDZ8J2ad9eyQNs3R6Qhk9pxfF21ksERe-YpbtMhO_iIT4xxKtHfJonC3eUtIfdybKGDT8YAheLpJ27yr3k86dlv8AqXWir3GZc8sMI2INcWaY-HFUOTT111QTw99oa-d3clKJh8Dwj2fSIRxm1tWnjV1bIAdS5mKPY'
 
 const categoryImageMap = {
-  'العناية بالبشرة': 'https://lh3.googleusercontent.com/aida-public/AB6AXuA2GqSyhgaCzjm5Un7YR4GqG8EXS_qS-fIR21cT2eUsEJM8TFljmz5uQ5FuNQIdtuPhaVaZB3DUvCTgYt4U5OdCJBsUMvH7KKrXuZJZ24xYwfMG_SRfPUgyroTnm9RotuyomkBJf2uIJt-QSfgmkqkbGvwa_WYeq5j4JWR5w7exov4l0SjdX8eYSlobmushpZI0J4YKLH5sK5LbzGkIBePlHvrKdJMEWDMfgNoaOJtpgHxx9k1zKCvR04ijpYBdkITXGO7aZeop0Lc',
-  'المكياج': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBKthDri5u6x72bK5yFG7125XnoSs6zV6V9YA0F7S1LaXapN_MHvl9BX7EL4unjv62D7ZET7DTl1Ocp5LaCiKF79iEUiqpfEgOzTk60oaLs-lcuCjdTaY64txNpYKsVDbuf3CX09EpRIlcZXdJvr4eP9Nv9DJNqaMBk2as5jwDRYD-fzifM0Da6zXmGgy8UbQKU7_T19ReRe_-UPhqT93AaCEorIu3h_zyP7-DW43Thilv4NNoKHSbUZtasJIy2ri3SVgygZRXgwrg',
-  'العطور': 'https://lh3.googleusercontent.com/aida-public/AB6AXuAMeLR1_Xxm2x-T8Sn7cektAjI-fNaCCxjE9yce6W_8exjLJ3vU6oEpTb20bLIuEL0szwum0LbpSvKg1ksVVr07t3BK_YTduNvOF9TlB4c0JvQSzxX4uN8vjjgrUxZzHXxWzFzqgHBcwX9W6BJvj0SfIau88OugU4stYbrpDq6GrEzo0OxO5p41ikM6c4qWdYMQaU-IhpU5tYHoykMIcG0HN_hz8EUo2lr_vSjNC0F8W9af3eVAYJeRd5A2LCJgOMDaiOgYsJYl2hU',
-  'العناية بالشعر': 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=600&auto=format&fit=crop',
+  'العناية بالبشرة': 'https://lh3.googleusercontent.com/aida-public/AB6AXuADmqENhLxY9y0Ybi_2NEbswLvQDRDFziIm4QWUH1N-NczssOtSoZ6dfswx4EtU0ijESozjn0HMa3ZjEHIFV46Vl5-9K75YGpzED0EsMecCJ8WjOJcFw9QIFYEQ0j5qorMojIjm72E99lryZUDG4mzTeUskp4AKxD3A4F4A5kY9d5n9Tvd2xhFuunXfnAr6o8pBOKak3lMqaxi45Bc2zl20WFHdBvcYDVAYaOrbQUzgAC8ONEf-J4qnnz4OKKTdUyApGytffFfNj8I',
+  'مكياج': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBjRE2abNGkURWejcNUB1JWvenF0d31Ff1W7o9KEy07kEGPZ4gpOiJ3OjrhWtxkALsqd2gPX09DhtsRGh4MKI8qskJChNVKGVObpBTYN6UllVY81jJ7lOSVB1uMnIgnlWhDV-Xg0b6ldA2eatbLbqd8tN53e9NZ15mjZgy6Lg2ewB3rNdHz6VKyPYxHZwGsLcC1m0o8RSWSmE01Nm7j3BAYQ5ZRTBgreYejQtpB5sr-LuS7vFqO542aKpmg3vSkKDd81lo6e8xMh2M',
+  'المكياج': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBjRE2abNGkURWejcNUB1JWvenF0d31Ff1W7o9KEy07kEGPZ4gpOiJ3OjrhWtxkALsqd2gPX09DhtsRGh4MKI8qskJChNVKGVObpBTYN6UllVY81jJ7lOSVB1uMnIgnlWhDV-Xg0b6ldA2eatbLbqd8tN53e9NZ15mjZgy6Lg2ewB3rNdHz6VKyPYxHZwGsLcC1m0o8RSWSmE01Nm7j3BAYQ5ZRTBgreYejQtpB5sr-LuS7vFqO542aKpmg3vSkKDd81lo6e8xMh2M',
+  'عطور': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDua4iV3DfaSHaBIXp4Ei6i2wXUhutt3OFQyam47Ty_ybAck_kUgyspl7c2mcf2QWk2TXgspxjzqRFf175xyHFVMpZhd5o9GtO52nO7niq098b2rCB6HRaW-85HeTTeUoPz4biDoXrwThZw9rC-Q8bHJaLMkRLIfvIC9dC51yJghmArx4hemsFkqVCS8x5OV9ZZbq3IV8S15d3KqWD0zxroqfVmu5d8-rC7EPrjZ41Q-_4Usb67PdqjuRDKJJAmVIyMrDJDVIWfEWo',
+  'العطور': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDua4iV3DfaSHaBIXp4Ei6i2wXUhutt3OFQyam47Ty_ybAck_kUgyspl7c2mcf2QWk2TXgspxjzqRFf175xyHFVMpZhd5o9GtO52nO7niq098b2rCB6HRaW-85HeTTeUoPz4biDoXrwThZw9rC-Q8bHJaLMkRLIfvIC9dC51yJghmArx4hemsFkqVCS8x5OV9ZZbq3IV8S15d3KqWD0zxroqfVmu5d8-rC7EPrjZ41Q-_4Usb67PdqjuRDKJJAmVIyMrDJDVIWfEWo',
+  'العناية بالشعر': 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=600&auto=format&fit=crop',
+  'مستلزمات الأطفال': 'https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600&auto=format&fit=crop',
+  'مستلزمات الاطفال': 'https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600&auto=format&fit=crop',
+  'إكسسوارات': 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600&auto=format&fit=crop',
+  'الإكسسوارات': 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600&auto=format&fit=crop',
 }
 
 
 
 
 const brandNames = [
-  'أرماني بيوتي',
-  'ديور ميزون',
-  'غوتشي بيوتي',
-  'فالنتينو',
-  'برادا بيوتي',
-  'فرزاتشي',
+  'شيجلام',
+  'فيكتوريا سيكريت',
+  'باث اند بودي',
+  'لوريال',
 ]
 
 function CategoryCards({ categories, isLoading }) {
@@ -101,12 +105,12 @@ function ArrivalGrid({ products, isLoading }) {
 function PromotionBanner() {
   return (
     <section className="home-promo">
-      <img src={promoImage} alt="إطلالة مشرقة بمكياج طبيعي" loading="lazy" />
+      <img src={promoImage} alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" loading="lazy" />
       <span />
       <div className="home-promo__content">
-        <h2>مجموعات العطلات المحدودة</h2>
-        <p>أهدي جوهر الجمال الإيطالي. مجموعات حصرية متوفرة لفترة محدودة.</p>
-        <Link to="/collection">تسوقي دليل الهدايا</Link>
+        <h2>اختيارات ميلانو اليومية</h2>
+        <p>اكتشفي منتجات العناية والمكياج والعطور المتوفرة الآن، واختاري ما يناسب روتينك من أحدث إضافات المتجر.</p>
+        <Link to="/collection">تسوقي المنتجات المتوفرة</Link>
       </div>
     </section>
   )

@@ -16,6 +16,15 @@ const saveMessages = {
   success: 'تم الحفظ بنجاح',
 }
 
+const defaultBrandOptions = [
+  'شيجلام',
+  'فيكتوريا سيكريت',
+  'باث اند بودي',
+  'لوريال',
+]
+
+const customBrandOptionValue = '__custom_brand__'
+
 function imageSourceType(uploadedImageFile, externalImageUrl) {
   if (uploadedImageFile && externalImageUrl) {
     return 'mixed'
@@ -53,7 +62,7 @@ export default function AddProductPage() {
   const [formData, setFormData] = useState({
     title: '',
     category: 'العناية بالبشرة',
-    brand: 'Milano Heritage',
+    brand: 'شيجلام',
     description: '',
     price: '',
     originalPrice: '',
@@ -70,6 +79,7 @@ export default function AddProductPage() {
   const [imagePreviewUrl, setImagePreviewUrl] = useState(productImageUrlFallback())
   const [errorMessage, setErrorMessage] = useState('')
   const [isLoadingProduct, setIsLoadingProduct] = useState(isEditMode)
+  const [isCustomBrand, setIsCustomBrand] = useState(false)
 
   const [saveStatus, setSaveStatus] = useState('idle')
 
@@ -86,7 +96,9 @@ export default function AddProductPage() {
 
         if (isMounted) {
           const firstImageUrl = existingProduct.image_urls?.[0] || ''
-          setFormData(productFormFromRow(existingProduct))
+          const existingProductForm = productFormFromRow(existingProduct)
+          setFormData(existingProductForm)
+          setIsCustomBrand(!defaultBrandOptions.includes(existingProductForm.brand))
           setTags(existingProduct.tags || [])
           setExternalImageUrl(firstImageUrl)
           setImagePreviewUrl(firstImageUrl || productImageUrlFallback())
@@ -114,6 +126,25 @@ export default function AddProductPage() {
     setFormData({
       ...formData,
       [name]: value
+    })
+  }
+
+  const brandSelectionChanged = (e) => {
+    const { value } = e.target
+
+    if (value === customBrandOptionValue) {
+      setIsCustomBrand(true)
+      setFormData({
+        ...formData,
+        brand: '',
+      })
+      return
+    }
+
+    setIsCustomBrand(false)
+    setFormData({
+      ...formData,
+      brand: value,
     })
   }
 
@@ -190,6 +221,11 @@ export default function AddProductPage() {
 
     if (!formData.price) {
       setErrorMessage('يرجى تحديد سعر المنتج.')
+      return
+    }
+
+    if (!formData.brand.trim()) {
+      setErrorMessage('يرجى اختيار العلامة التجارية أو كتابة اسم براند جديد.')
       return
     }
 
@@ -318,13 +354,26 @@ export default function AddProductPage() {
                   <select
                     className="form-input"
                     name="brand"
-                    value={formData.brand}
-                    onChange={inputChanged}
+                    value={isCustomBrand ? customBrandOptionValue : formData.brand}
+                    onChange={brandSelectionChanged}
                   >
-                    <option value="Milano Heritage">Milano Heritage</option>
-                    <option value="Luce di Milano">Luce di Milano</option>
-                    <option value="Luxe Essentials">Luxe Essentials</option>
+                    {defaultBrandOptions.map((brand) => (
+                      <option key={brand} value={brand}>{brand}</option>
+                    ))}
+                    <option value={customBrandOptionValue}>إدخال براند جديد كتابة</option>
                   </select>
+
+                  {isCustomBrand ? (
+                    <input
+                      className="form-input"
+                      placeholder="اكتب اسم البراند الجديد"
+                      type="text"
+                      name="brand"
+                      value={formData.brand}
+                      onChange={inputChanged}
+                      required
+                    />
+                  ) : null}
                 </div>
               </div>
 
