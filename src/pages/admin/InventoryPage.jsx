@@ -6,6 +6,7 @@ import {
   inventoryProductFromRow,
   productRows,
 } from '../../services/productService.js'
+import * as XLSX from 'xlsx'
 
 export default function InventoryPage() {
   const navigate = useNavigate()
@@ -16,20 +17,74 @@ export default function InventoryPage() {
   const [searchFocused, setSearchFocused] = useState(false)
   const [deletingProductId, setDeletingProductId] = useState(null)
 
+  // Filter & Sort States
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState('all')
+  const [selectedStatus, setSelectedStatus] = useState('all')
+  const [selectedBrand, setSelectedBrand] = useState('all')
+  const [sortBy, setSortBy] = useState('none')
+  const [isExporting, setIsExporting] = useState(false)
+
+  // Pagination States
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 10
+
   const totalProductsCount = products.length
-  const activeBrandsCount = new Set(products.map(p => p.brand)).size
+  const activeBrandsCount = new Set(products.map(p => p.brand).filter(Boolean)).size
   const lowStockCount = products.filter(p => p.status === 'مخزون منخفض').length
   const newThisMonthCount = products.filter(p => p.isNew).length
 
+  // Dynamically extract unique categories and brands from loaded products
+  const categoriesList = ['all', ...new Set(products.map(p => p.category).filter(Boolean))].sort()
+  const brandsList = ['all', ...new Set(products.map(p => p.brand).filter(Boolean))].sort()
+
   const filteredProducts = products.filter((prod) => {
     const term = searchTerm.toLowerCase()
-    return (
+    
+    // Search Term Filter
+    const matchesSearch = (
       prod.title.toLowerCase().includes(term) ||
       prod.sku.toLowerCase().includes(term) ||
-      prod.brand.toLowerCase().includes(term) ||
-      prod.category.toLowerCase().includes(term)
+      (prod.brand && prod.brand.toLowerCase().includes(term)) ||
+      (prod.category && prod.category.toLowerCase().includes(term))
     )
+
+    // Category Filter
+    const matchesCategory = selectedCategory === 'all' || prod.category === selectedCategory
+
+    // Status Filter
+    const matchesStatus = selectedStatus === 'all' || prod.status === selectedStatus
+
+    // Brand Filter
+    const matchesBrand = selectedBrand === 'all' || prod.brand === selectedBrand
+
+    return matchesSearch && matchesCategory && matchesStatus && matchesBrand
   })
+
+  // Apply Sorting
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    if (sortBy === 'price-asc') {
+      return a.priceRaw - b.priceRaw
+    }
+    if (sortBy === 'price-desc') {
+      return b.priceRaw - a.priceRaw
+    }
+    if (sortBy === 'name-asc') {
+      return a.title.localeCompare(b.title, 'ar')
+    }
+    return 0
+  })
+
+  // Pagination Math
+  const totalPages = Math.ceil(sortedProducts.length / itemsPerPage)
+  const startIndex = (currentPage - 1) * itemsPerPage
+  const endIndex = startIndex + itemsPerPage
+  const paginatedProducts = sortedProducts.slice(startIndex, endIndex)
+
+  // Auto-reset page when filtering
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy])
 
   useEffect(() => {
     let isMounted = true
@@ -61,6 +116,47 @@ export default function InventoryPage() {
 
   const searchChanged = (e) => {
     setSearchTerm(e.target.value)
+  }
+
+  const handleExport = () => {
+    setIsExporting(true)
+    try {
+      const exportData = sortedProducts.map((prod) => ({
+        'اسم المنتج': prod.title,
+        'الرمز (SKU)': prod.sku,
+        'العلامة التجارية': prod.brand || '-',
+        'الفئة': prod.category || '-',
+        'السعر': prod.price,
+        'الخصم': prod.discount,
+        'الكمية المتوفرة': prod.quantity,
+        'الحالة': prod.status
+      }))
+
+      const wb = XLSX.utils.book_new()
+      const ws = XLSX.utils.json_to_sheet(exportData)
+
+      ws['!dir'] = 'rtl'
+      XLSX.utils.book_append_sheet(wb, ws, 'تقرير المخزون')
+
+      if (!wb.Workbook) wb.Workbook = {}
+      if (!wb.Workbook.Views) wb.Workbook.Views = [{}]
+      wb.Workbook.Views[0].RTL = true
+
+      XLSX.writeFile(wb, 'تقرير_المخزون_ميلانو.xlsx')
+    } catch (err) {
+      console.error('Error exporting inventory:', err)
+      alert('حدث خطأ أثناء تصدير المخزون.')
+    } finally {
+      setIsExporting(false)
+    }
+  }
+
+  const handleResetFilters = () => {
+    setSelectedCategory('all')
+    setSelectedBrand('all')
+    setSelectedStatus('all')
+    setSortBy('none')
+    setSearchTerm('')
   }
 
   const productDeleted = async (id, name) => {
@@ -138,16 +234,175 @@ export default function InventoryPage() {
             />
           </div>
           <div className="action-buttons">
-            <button className="action-btn" onClick={() => alert('تم تفعيل واجهة التصفية.')}>
+            <button 
+              className={`action-btn ${isFilterOpen ? 'active' : ''}`}
+              onClick={() => setIsFilterOpen(!isFilterOpen)}
+              style={{
+                backgroundColor: isFilterOpen ? 'var(--color-primary-container)' : 'var(--color-surface-container-high)',
+                color: isFilterOpen ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 16px',
+                borderRadius: 'var(--radius-lg)',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: '500',
+                fontSize: '14px'
+              }}
+            >
               <span className="material-symbols-outlined">filter_list</span>
               تصفية
             </button>
-            <button className="action-btn" onClick={() => alert('تم تصدير المخزون كملف Excel.')}>
+            <button 
+              className="action-btn" 
+              onClick={handleExport}
+              disabled={isExporting}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 16px',
+                borderRadius: 'var(--radius-lg)',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: '500',
+                fontSize: '14px',
+                backgroundColor: 'var(--color-surface-container-high)',
+                color: 'var(--color-on-surface-variant)'
+              }}
+            >
               <span className="material-symbols-outlined">download</span>
-              تصدير
+              {isExporting ? 'جاري التصدير...' : 'تصدير'}
             </button>
           </div>
         </div>
+
+        {/* Dropdown filter options */}
+        {isFilterOpen && (
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: '16px',
+            padding: '20px 24px',
+            backgroundColor: 'var(--color-surface-container-low)',
+            borderBottom: '1px solid rgba(208, 197, 175, 0.15)',
+            alignItems: 'flex-end'
+          }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>الفئة</label>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--color-outline-variant)',
+                  background: 'var(--color-surface-container-lowest)',
+                  color: 'var(--color-on-surface)',
+                  fontSize: '13px',
+                  direction: 'rtl'
+                }}
+              >
+                <option value="all">كل الفئات</option>
+                {categoriesList.filter(c => c !== 'all').map(cat => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>العلامة التجارية</label>
+              <select
+                value={selectedBrand}
+                onChange={(e) => setSelectedBrand(e.target.value)}
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--color-outline-variant)',
+                  background: 'var(--color-surface-container-lowest)',
+                  color: 'var(--color-on-surface)',
+                  fontSize: '13px',
+                  direction: 'rtl'
+                }}
+              >
+                <option value="all">كل العلامات</option>
+                {brandsList.filter(b => b !== 'all').map(brd => (
+                  <option key={brd} value={brd}>{brd}</option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>حالة التوفر</label>
+              <select
+                value={selectedStatus}
+                onChange={(e) => setSelectedStatus(e.target.value)}
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--color-outline-variant)',
+                  background: 'var(--color-surface-container-lowest)',
+                  color: 'var(--color-on-surface)',
+                  fontSize: '13px',
+                  direction: 'rtl'
+                }}
+              >
+                <option value="all">كل الحالات</option>
+                <option value="متوفر">متوفر</option>
+                <option value="مخزون منخفض">مخزون منخفض</option>
+                <option value="نفد من المخزون">نفد من المخزون</option>
+              </select>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>الترتيب حسب</label>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--color-outline-variant)',
+                  background: 'var(--color-surface-container-lowest)',
+                  color: 'var(--color-on-surface)',
+                  fontSize: '13px',
+                  direction: 'rtl'
+                }}
+              >
+                <option value="none">الترتيب الافتراضي</option>
+                <option value="price-asc">السعر: من الأقل للأعلى</option>
+                <option value="price-desc">السعر: من الأعلى للأقل</option>
+                <option value="name-asc">الاسم: أ - ي</option>
+              </select>
+            </div>
+
+            <div>
+              <button
+                onClick={handleResetFilters}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--color-outline-variant)',
+                  backgroundColor: 'transparent',
+                  color: 'var(--color-on-surface-variant)',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  width: '100%',
+                  height: '38px',
+                  fontWeight: '600'
+                }}
+              >
+                <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+                إعادة ضبط
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Responsive Table */}
         <div className="table-responsive">
@@ -170,8 +425,8 @@ export default function InventoryPage() {
                     جاري تحميل المنتجات من Supabase...
                   </td>
                 </tr>
-              ) : filteredProducts.length > 0 ? (
-                filteredProducts.map((prod) => (
+              ) : paginatedProducts.length > 0 ? (
+                paginatedProducts.map((prod) => (
                   <tr key={prod.id}>
                     <td>
                       <div className="product-info-cell">
@@ -231,17 +486,43 @@ export default function InventoryPage() {
         </div>
 
         {/* Pagination Bar */}
-        <div className="pagination-bar">
-          <p className="pagination-info">
-            عرض 1 إلى {filteredProducts.length} من أصل {totalProductsCount} مدخل
-          </p>
-          <div className="pagination-controls">
-            <button className="page-btn" disabled>السابق</button>
-            <button className="page-btn active-page">1</button>
-            <button className="page-btn" onClick={() => alert('تحميل الصفحة الثانية...')}>2</button>
-            <button className="page-btn" onClick={() => alert('تحميل الصفحة التالية...')}>التالي</button>
+        {sortedProducts.length > 0 && (
+          <div className="pagination-bar">
+            <p className="pagination-info">
+              عرض {startIndex + 1} إلى {Math.min(endIndex, sortedProducts.length)} من إجمالي {sortedProducts.length} منتج
+            </p>
+            <div className="pagination-controls">
+              <button 
+                className="page-btn" 
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(prev => prev - 1)}
+              >
+                السابق
+              </button>
+              
+              {Array.from({ length: totalPages }, (_, index) => {
+                const pageNum = index + 1
+                return (
+                  <button 
+                    key={pageNum}
+                    className={`page-btn ${currentPage === pageNum ? 'active-page' : ''}`}
+                    onClick={() => setCurrentPage(pageNum)}
+                  >
+                    {pageNum}
+                  </button>
+                )
+              })}
+
+              <button 
+                className="page-btn" 
+                disabled={currentPage === totalPages || totalPages === 0}
+                onClick={() => setCurrentPage(prev => prev + 1)}
+              >
+                التالي
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </section>
     </AdminLayout>
   )

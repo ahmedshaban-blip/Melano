@@ -115,6 +115,7 @@ export function inventoryProductFromRow(productRow) {
         sku: productRow.sku,
         title: productRow.title,
         price: formatCurrency(Number(productRow.price)),
+        priceRaw: Number(productRow.price),
         discount: discountLabel(productRow),
         brand: productRow.brand,
         category: productRow.category,
@@ -122,6 +123,7 @@ export function inventoryProductFromRow(productRow) {
         imageUrl: imageUrlFromProduct(productRow),
         isNew: new Date(productRow.created_at).getMonth() === new Date().getMonth(),
         rawStatus: productRow.status,
+        quantity: productRow.quantity ?? 0,
     }
 }
 
