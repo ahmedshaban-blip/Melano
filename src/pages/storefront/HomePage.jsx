@@ -8,8 +8,6 @@ import { useCart } from '../../context/CartContext.jsx'
 import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import {
   activeProductRows,
-  formatCurrency,
-  productImageUrlFallback,
   productCardFromRow,
 } from '../../services/productService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'

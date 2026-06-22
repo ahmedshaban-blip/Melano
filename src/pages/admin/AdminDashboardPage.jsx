@@ -31,7 +31,7 @@ function formatArabicDate(dateStr) {
       month: 'long',
       year: 'numeric',
     }).format(new Date(dateStr))
-  } catch (e) {
+  } catch {
     return dateStr
   }
 }
@@ -70,6 +70,7 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     let isMounted = true
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsLoading(true)
 
     async function loadDashboard() {

@@ -141,16 +141,16 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
       </Link>
       <div className="shopping-cart-shipping-note">
         <p>
-          <span aria-hidden="true">✦</span>
+          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>local_shipping</span>
           توصيل مجاني
         </p>
-        <span>استمتع بشحن مجاني على جميع الطلبات التي تزيد عن 250 دولارًا. يتوفر التوصيل السريع خلال 24 ساعة.</span>
+        <span>استمتع بشحن مجاني على جميع الطلبات التي تزيد عن 250 جنيه. يتوفر التوصيل السريع خلال 24 ساعة.</span>
       </div>
       <div className="shopping-cart-payment-methods">
         <p>نقبل الدفع عبر</p>
         <div>
           {paymentMethods.map((paymentMethod) => (
-            <span key={paymentMethod} aria-hidden="true">
+            <span className="material-symbols-outlined" key={paymentMethod} aria-hidden="true" style={{ fontSize: '24px' }}>
               {paymentMethod}
             </span>
           ))}

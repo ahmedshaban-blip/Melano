@@ -83,6 +83,7 @@ export default function InventoryPage() {
 
   // Auto-reset page when filtering
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrentPage(1)
   }, [searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy])
 

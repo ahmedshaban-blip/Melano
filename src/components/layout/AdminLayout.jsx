@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabaseClient.js'
 export function AdminLayout({ children, title }) {
   const [user, setUser] = useState(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   useEffect(() => {
     let isMounted = true
@@ -42,10 +43,21 @@ export function AdminLayout({ children, title }) {
   return (
     <div className="admin-layout-root" dir="rtl">
       {/* Sidebar Navigation */}
-      <aside className="admin-sidebar">
+      <aside className={`admin-sidebar ${isSidebarOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
-          <h1>ميلانو - لوحة التحكم</h1>
-          <p className="font-label-sm text-inverse-on-surface/60 mt-1">بوابة الإدارة</p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h1>ميلانو - لوحة التحكم</h1>
+              <p className="font-label-sm text-inverse-on-surface/60 mt-1">بوابة الإدارة</p>
+            </div>
+            <button 
+              className="admin-sidebar-close" 
+              onClick={() => setIsSidebarOpen(false)}
+              aria-label="إغلاق القائمة"
+            >
+              ✕
+            </button>
+          </div>
         </div>
         
         <nav className="sidebar-nav">
@@ -53,6 +65,7 @@ export function AdminLayout({ children, title }) {
             to="/admin" 
             end
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">dashboard</span>
             لوحة القيادة
@@ -61,6 +74,7 @@ export function AdminLayout({ children, title }) {
           <NavLink 
             to="/admin/inventory" 
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">inventory_2</span>
             المخزون
@@ -69,6 +83,7 @@ export function AdminLayout({ children, title }) {
           <NavLink 
             to="/admin/orders" 
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">receipt_long</span>
             الطلبات
@@ -77,6 +92,7 @@ export function AdminLayout({ children, title }) {
           <NavLink 
             to="/admin/clients" 
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">group</span>
             العملاء
@@ -85,6 +101,7 @@ export function AdminLayout({ children, title }) {
           <NavLink 
             to="/admin/analytics" 
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">trending_up</span>
             التحليلات
@@ -223,6 +240,26 @@ export function AdminLayout({ children, title }) {
           )}
         </div>
       </aside>
+
+      {/* Backdrop overlay for mobile sidebar */}
+      {isSidebarOpen && (
+        <div 
+          className="admin-sidebar-backdrop" 
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
+      {/* Mobile Top Header */}
+      <header className="admin-mobile-header">
+        <button 
+          className="admin-mobile-toggle"
+          onClick={() => setIsSidebarOpen(true)}
+          aria-label="فتح القائمة"
+        >
+          <span className="material-symbols-outlined">menu</span>
+        </button>
+        <span className="mobile-header-brand">ميلانو - لوحة التحكم</span>
+      </header>
       
       {/* Main Content Area */}
       <main className="admin-main-content">

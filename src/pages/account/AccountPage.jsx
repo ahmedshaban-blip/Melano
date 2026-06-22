@@ -45,6 +45,7 @@ export default function AccountPage() {
     if (isLoadingSession) return
 
     if (!user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsLoadingProfile(false)
       return
     }

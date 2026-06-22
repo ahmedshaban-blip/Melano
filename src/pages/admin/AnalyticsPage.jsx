@@ -613,7 +613,7 @@ export default function AnalyticsPage() {
       </section>
 
       {/* Row 2: Distribution panels (Order status + Customer loyalty tiers) */}
-      <section className="dashboard-details-grid" style={{ gridTemplateColumns: '1fr 1fr', marginBottom: '24px' }}>
+      <section className="dashboard-details-grid dashboard-details-grid--equal" style={{ marginBottom: '24px' }}>
         {/* Order Status Card */}
         <div className="revenue-chart-card-wrapper" style={{ padding: '24px' }}>
           <h4>حالة الطلبات الفترية</h4>

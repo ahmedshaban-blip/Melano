@@ -102,7 +102,6 @@ export default function PaymentPage() {
   const { isLoadingSession, user } = useAuthSession()
   const { selectedItems, shippingFee: cartShippingFee } = useCart()
   const [paymentMethod, setPaymentMethod] = useState('cash')
-  const [proofFileName, setProofFileName] = useState('')
   const [isConfirming, setIsConfirming] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
 
