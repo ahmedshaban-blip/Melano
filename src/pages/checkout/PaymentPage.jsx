@@ -5,7 +5,23 @@ import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
-import { fetchCodFee } from '../../services/cartService.js'
+import { fetchCodFee, fetchCustomerServicePhone } from '../../services/cartService.js'
+
+function getWhatsAppPhone(rawPhone) {
+  const cleaned = (rawPhone || '').replace(/\s+/g, '')
+  if (cleaned.startsWith('0')) {
+    return '2' + cleaned
+  }
+  return cleaned
+}
+
+function formatPhoneDisplay(phone) {
+  const cleaned = (phone || '').replace(/\s+/g, '')
+  if (cleaned.length === 11 && cleaned.startsWith('0')) {
+    return `${cleaned.slice(0, 3)} ${cleaned.slice(3, 7)} ${cleaned.slice(7)}`
+  }
+  return phone
+}
 
 const paymentInstructions = [
   'قم بتحويل إجمالي مبلغ الطلب إلى رقم المحفظة الموضح أعلاه.',
@@ -91,11 +107,16 @@ export default function PaymentPage() {
   const [isConfirmed, setIsConfirmed] = useState(false)
 
   const [codFee, setCodFee] = useState(0)
+  const [customerPhone, setCustomerPhone] = useState('01013857887')
 
   useEffect(() => {
     fetchCodFee()
       .then((fee) => setCodFee(fee))
       .catch((err) => console.error('Failed to load COD fee:', err))
+
+    fetchCustomerServicePhone()
+      .then((phone) => setCustomerPhone(phone))
+      .catch((err) => console.error('Failed to load phone number:', err))
   }, [])
 
   const [isLoadingProduct, setIsLoadingProduct] = useState(!!quickBuyId)
@@ -338,10 +359,10 @@ export default function PaymentPage() {
                       <div className="payment-wallet-box">
                         <span>رقم المحفظة / إنستا باي</span>
                         <div>
-                          <button aria-label="نسخ رقم المحفظة" type="button" onClick={() => navigator.clipboard.writeText('01013857887')}>
+                          <button aria-label="نسخ رقم المحفظة" type="button" onClick={() => navigator.clipboard.writeText(customerPhone)}>
                             <Icon>content_copy</Icon>
                           </button>
-                          <strong dir="ltr">010 1385 7887</strong>
+                          <strong dir="ltr">{formatPhoneDisplay(customerPhone)}</strong>
                         </div>
                       </div>
                       <div className="payment-wallet-box payment-wallet-box--soft">
@@ -376,7 +397,7 @@ export default function PaymentPage() {
                       <span>{proofFileName || 'JPEG, PNG أو PDF (بحد أقصى 5 ميجابايت)'}</span>
                     </label> */}
 
-                    <a className="payment-whatsapp" href="https://wa.me/201013857887">
+                    <a className="payment-whatsapp" href={`https://wa.me/${getWhatsAppPhone(customerPhone)}`}>
                       تأكيد عبر واتساب
                     </a>
                   </div>
@@ -545,7 +566,7 @@ export default function PaymentPage() {
                 </p>
                 <a
                   className="payment-whatsapp"
-                  href={`https://wa.me/201013857887?text=${encodeURIComponent(`مرحباً خدمة العملاء، أود تأكيد طلبي رقم: ${confirmedOrderNumber} (الدفع عند الاستلام)`)}`}
+                  href={`https://wa.me/${getWhatsAppPhone(customerPhone)}?text=${encodeURIComponent(`مرحباً خدمة العملاء، أود تأكيد طلبي رقم: ${confirmedOrderNumber} (الدفع عند الاستلام)`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
@@ -602,7 +623,7 @@ export default function PaymentPage() {
                 </p>
                 <a
                   className="payment-whatsapp"
-                  href={`https://wa.me/201013857887?text=${encodeURIComponent(`مرحباً خدمة العملاء، أود تأكيد الدفع لطلبي رقم: ${confirmedOrderNumber} (المحافظ الإلكترونية). مرفق صورة التحويل:`)}`}
+                  href={`https://wa.me/${getWhatsAppPhone(customerPhone)}?text=${encodeURIComponent(`مرحباً خدمة العملاء، أود تأكيد الدفع لطلبي رقم: ${confirmedOrderNumber} (المحافظ الإلكترونية). مرفق صورة التحويل:`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{

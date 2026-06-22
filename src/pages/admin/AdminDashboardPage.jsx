@@ -64,6 +64,8 @@ export default function AdminDashboardPage() {
   const [isSavingFee, setIsSavingFee] = useState(false)
   const [codFeeInput, setCodFeeInput] = useState('15')
   const [isSavingCodFee, setIsSavingCodFee] = useState(false)
+  const [phoneInput, setPhoneInput] = useState('01013857887')
+  const [isSavingPhone, setIsSavingPhone] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
 
   useEffect(() => {
@@ -98,6 +100,16 @@ export default function AdminDashboardPage() {
 
         if (isMounted && codData) {
           setCodFeeInput(codData.value)
+        }
+
+        const { data: phoneData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'customer_service_phone')
+          .maybeSingle()
+
+        if (isMounted && phoneData) {
+          setPhoneInput(phoneData.value)
         }
       } catch (dashboardLoadError) {
         if (isMounted) {
@@ -162,6 +174,24 @@ export default function AdminDashboardPage() {
       setDashboardError('تعذر حفظ رسوم الدفع عند الاستلام: ' + err.message)
     } finally {
       setIsSavingCodFee(false)
+    }
+  }
+
+  const handleSavePhone = async () => {
+    setIsSavingPhone(true)
+    setDashboardError('')
+    try {
+      const { error } = await supabase
+        .from('settings')
+        .upsert({ key: 'customer_service_phone', value: phoneInput })
+
+      if (error) throw error
+      alert('تم حفظ رقم خدمة العملاء بنجاح.')
+    } catch (err) {
+      console.error(err)
+      setDashboardError('تعذر حفظ رقم خدمة العملاء: ' + err.message)
+    } finally {
+      setIsSavingPhone(false)
     }
   }
 
@@ -495,6 +525,40 @@ export default function AdminDashboardPage() {
               style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
             >
               {isSavingCodFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
+            </button>
+          </div>
+        </section>
+
+        {/* Customer Service Phone Management Panel */}
+        <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ flex: 1, minWidth: '200px' }}>
+            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>رقم خدمة العملاء (واتساب)</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل رقم واتساب خدمة العملاء المستخدم لتأكيد الطلبات والدفع.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <input
+              type="text"
+              value={phoneInput}
+              onChange={(e) => setPhoneInput(e.target.value)}
+              style={{
+                padding: '8px 12px',
+                border: '1px solid var(--color-outline-variant)',
+                borderRadius: 'var(--radius-md)',
+                width: '130px',
+                textAlign: 'center',
+                fontWeight: 'bold',
+                background: 'var(--color-surface-container-lowest)',
+                color: 'var(--color-on-surface)',
+                direction: 'ltr'
+              }}
+            />
+            <button
+              onClick={handleSavePhone}
+              disabled={isSavingPhone}
+              className="export-btn"
+              style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
+            >
+              {isSavingPhone ? 'جاري الحفظ...' : 'حفظ التعديل'}
             </button>
           </div>
         </section>

@@ -155,3 +155,17 @@ export async function fetchCodFee() {
 
     return Number(data?.value || 0)
 }
+
+export async function fetchCustomerServicePhone() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'customer_service_phone')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return data?.value || '01013857887'
+}
