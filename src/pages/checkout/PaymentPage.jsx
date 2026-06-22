@@ -83,15 +83,43 @@ export default function PaymentPage() {
   const [isConfirming, setIsConfirming] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
 
-  const [isLoadingProduct, setIsLoadingProduct] = useState(false)
+  const [isLoadingProduct, setIsLoadingProduct] = useState(!!quickBuyId)
   const [quickBuyProduct, setQuickBuyProduct] = useState(null)
 
-  const [addressForm, setAddressForm] = useState({
-    name: '',
-    phone: '',
-    address: '',
+  const [addressForm, setAddressForm] = useState(() => {
+    const saved = localStorage.getItem('melano_guest_address')
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved)
+        return {
+          name: parsed.name || '',
+          phone: parsed.phone || '',
+          address: parsed.address || '',
+        }
+      } catch {
+        // Ignore
+      }
+    }
+    return {
+      name: '',
+      phone: '',
+      address: '',
+    }
   })
-  const [isEditingAddress, setIsEditingAddress] = useState(true)
+  const [isEditingAddress, setIsEditingAddress] = useState(() => {
+    const saved = localStorage.getItem('melano_guest_address')
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved)
+        if (parsed.address && parsed.phone && parsed.name) {
+          return false
+        }
+      } catch {
+        // Ignore
+      }
+    }
+    return true
+  })
 
   const [confirmedOrderNumber, setConfirmedOrderNumber] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
@@ -99,7 +127,6 @@ export default function PaymentPage() {
   // Load single product if in quick buy mode
   useEffect(() => {
     if (quickBuyId) {
-      setIsLoadingProduct(true)
       productRow(quickBuyId)
         .then((data) => {
           if (data) {
@@ -138,23 +165,6 @@ export default function PaymentPage() {
             }
           }
         })
-    } else {
-      const saved = localStorage.getItem('melano_guest_address')
-      if (saved) {
-        try {
-          const parsed = JSON.parse(saved)
-          setAddressForm({
-            name: parsed.name || '',
-            phone: parsed.phone || '',
-            address: parsed.address || '',
-          })
-          if (parsed.address && parsed.phone && parsed.name) {
-            setIsEditingAddress(false)
-          }
-        } catch (e) {
-          // Ignore
-        }
-      }
     }
   }, [isLoadingSession, user])
 
@@ -292,9 +302,17 @@ export default function PaymentPage() {
                 </div>
 
                 {paymentMethod === 'cash' ? (
-                  <div className="payment-cash-note">
-                    <Icon>payments</Icon>
-                    <p>ستقوم بدفع قيمة طلبك نقداً في لحظة التسليم. يرجى التأكد من توفر المبلغ المطلوب لتسهيل عملية الاستلام.</p>
+                  <div className="payment-cash-note" style={{ display: 'grid', gap: 'var(--space-2)' }}>
+                    <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'flex-start' }}>
+                      <Icon>payments</Icon>
+                      <p style={{ margin: 0 }}>ستقوم بدفع قيمة طلبك نقداً في لحظة التسليم. يرجى التأكد من توفر المبلغ المطلوب لتسهيل عملية الاستلام.</p>
+                    </div>
+                    <div style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'flex-start', borderTop: '1px solid var(--color-outline-variant)', paddingTop: 'var(--space-2)', marginTop: 'var(--space-1)' }}>
+                      <Icon style={{ color: 'var(--color-primary)' }}>info</Icon>
+                      <p style={{ margin: 0, fontWeight: '600', color: 'var(--color-primary)' }}>
+                        برجاء ارسال رسالة الي خدمة العملاء لتاكيد الطلب وارسال رقم الطلب. (يرجى الاحتفاظ برقم الطلب عند إتمامه لتأكيده).
+                      </p>
+                    </div>
                   </div>
                 ) : (
                   <div className="payment-wallet-details">
@@ -446,12 +464,88 @@ export default function PaymentPage() {
 
       {isConfirmed ? (
         <div className="payment-success" role="status" aria-live="polite">
-          <div className="payment-success__backdrop" />
+          <div className="payment-success__backdrop" onClick={() => setIsConfirmed(false)} />
           <section className="payment-success__dialog">
+            <button
+              type="button"
+              onClick={() => setIsConfirmed(false)}
+              aria-label="إغلاق النافذة"
+              style={{
+                position: 'absolute',
+                top: 'var(--space-2)',
+                right: 'var(--space-2)',
+                border: 0,
+                background: 'transparent',
+                cursor: 'pointer',
+                padding: 'var(--space-1)',
+                display: 'inline-flex',
+                color: 'var(--color-on-surface-variant)'
+              }}
+            >
+              <Icon>close</Icon>
+            </button>
             <Icon>check_circle</Icon>
             <h2>تم تأكيد الطلب</h2>
-            <p>شكراً لاختياركم ميلانو. تم تقديم طلبكم رقم {confirmedOrderNumber} بنجاح.</p>
-            <a href="/collection">العودة للتسوق</a>
+            <p>شكراً لاختياركم ميلانو. تم تقديم طلبكم رقم <strong style={{ color: 'var(--color-primary)', fontSize: '1.1em' }}>{confirmedOrderNumber}</strong> بنجاح.</p>
+            
+            {paymentMethod === 'cash' && (
+              <div style={{
+                background: 'var(--color-surface-container-low)',
+                border: '1px solid var(--color-outline-variant)',
+                padding: 'var(--space-3)',
+                borderRadius: 'var(--radius-md)',
+                marginBlock: 'var(--space-2)',
+                width: '100%',
+                display: 'grid',
+                gap: 'var(--space-2)',
+                textAlign: 'center'
+              }}>
+                <div style={{ display: 'flex', gap: 'var(--space-1)', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)' }}>
+                  <Icon>info</Icon>
+                  <strong style={{ fontSize: 'var(--font-size-label-md)' }}>تأكيد الطلب مطلوب:</strong>
+                </div>
+                <p style={{ margin: 0, color: 'var(--color-on-surface)', fontSize: 'var(--font-size-body-md)', fontWeight: '600', lineHeight: 1.5 }}>
+                  برجاء ارسال رسالة الي خدمة العملاء لتاكيد الطلب وارسال رقم الطلب
+                </p>
+                <div style={{
+                  fontSize: 'var(--font-size-headline-sm)',
+                  fontWeight: 'bold',
+                  color: 'var(--color-primary)',
+                  letterSpacing: '0.05em',
+                  fontFamily: 'var(--font-heading)',
+                  paddingBlock: 'var(--space-1)',
+                  background: 'var(--color-surface-container-high)',
+                  borderRadius: 'var(--radius-sm)',
+                  border: '1px dashed var(--color-outline-variant)'
+                }}>
+                  {confirmedOrderNumber}
+                </div>
+                <p style={{ margin: 0, color: 'var(--color-on-surface-variant)', fontSize: 'var(--font-size-label-sm)' }}>
+                  (يرجى الاحتفاظ برقم الطلب لتأكيده مع خدمة العملاء)
+                </p>
+                <a
+                  className="payment-whatsapp"
+                  href={`https://wa.me/201013857887?text=${encodeURIComponent(`مرحباً خدمة العملاء، أود تأكيد طلبي رقم: ${confirmedOrderNumber} (الدفع عند الاستلام)`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    marginTop: 'var(--space-1)',
+                    textDecoration: 'none',
+                    borderRadius: 'var(--radius-md)',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    minHeight: '2.75rem',
+                    width: '100%'
+                  }}
+                >
+                  <Icon style={{ marginLeft: 'var(--space-1)' }}>chat</Icon>
+                  تأكيد رقم الطلب عبر واتساب
+                </a>
+              </div>
+            )}
+            
+            <a href="/collection" style={{ width: '100%', marginTop: 'var(--space-2)' }}>العودة للتسوق</a>
           </section>
         </div>
       ) : null}

@@ -43,13 +43,17 @@ function CollectionBreadcrumbs() {
   )
 }
 
-function CollectionToolbar({ visibleProductCount }) {
+function CollectionToolbar({ visibleProductCount, sortBy, onSortChange }) {
   return (
     <div className="collection-toolbar">
       <CollectionBreadcrumbs />
       <div className="collection-toolbar__controls">
         <span>عرض {visibleProductCount} من {visibleProductCount} منتجاً</span>
-        <select aria-label="ترتيب المنتجات" defaultValue="popular">
+        <select 
+          aria-label="ترتيب المنتجات" 
+          value={sortBy} 
+          onChange={(e) => onSortChange(e.target.value)}
+        >
           <option value="popular">الأكثر شعبية</option>
           <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
           <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
@@ -271,6 +275,7 @@ export default function CollectionPage() {
   const maxPrice = priceParam ? Number(priceParam) : maxLimit
 
   const currentPage = Math.max(1, Number(searchParams.get('page') || 1))
+  const sortBy = searchParams.get('sortBy') || 'popular'
 
   useEffect(() => {
     fetchAllBrands()
@@ -382,6 +387,19 @@ export default function CollectionPage() {
     }
   }
 
+  // Handle sorting change and update URL search params
+  const handleSortChange = (val) => {
+    const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page // reset page to 1 when sort changes
+    if (val !== 'popular') {
+      setSearchParams({ ...next, sortBy: val })
+    } else {
+      delete next.sortBy
+      setSearchParams(next)
+    }
+  }
+
   // Clear all filters
   const handleClearFilters = () => {
     setSearchParams({})
@@ -435,12 +453,27 @@ export default function CollectionPage() {
     return matchesCategory && matchesBrand && matchesPrice
   })
 
+  // Sort products
+  const sortedProducts = useMemo(() => {
+    const productsCopy = [...filteredProducts]
+    if (sortBy === 'price-asc') {
+      return productsCopy.sort((a, b) => Number(a.price) - Number(b.price))
+    }
+    if (sortBy === 'price-desc') {
+      return productsCopy.sort((a, b) => Number(b.price) - Number(a.price))
+    }
+    if (sortBy === 'newest') {
+      return productsCopy.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    }
+    return productsCopy
+  }, [filteredProducts, sortBy])
+
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE))
+  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE))
   const safePage = Math.min(currentPage, totalPages)
   const pageStart = (safePage - 1) * PRODUCTS_PER_PAGE
   const pageEnd = pageStart + PRODUCTS_PER_PAGE
-  const pagedProducts = filteredProducts.slice(pageStart, pageEnd)
+  const pagedProducts = sortedProducts.slice(pageStart, pageEnd)
 
   // Map to the card format required by ProductCard
   const formattedProducts = pagedProducts.map(productCardFromRow)
@@ -454,7 +487,11 @@ export default function CollectionPage() {
   return (
     <StorefrontLayout>
       <section className="collection-page app-container">
-        <CollectionToolbar visibleProductCount={filteredProducts.length} />
+        <CollectionToolbar 
+          visibleProductCount={filteredProducts.length} 
+          sortBy={sortBy} 
+          onSortChange={handleSortChange} 
+        />
         <div className="collection-layout">
           <CollectionFilters
             selectedCategories={selectedCategories}
