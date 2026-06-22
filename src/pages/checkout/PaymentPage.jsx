@@ -247,12 +247,15 @@ export default function PaymentPage() {
       if (user) {
         await supabase
           .from('customers')
-          .update({
+          .upsert({
+            id: user.id,
             full_name: addressForm.name.trim(),
+            email: user.email,
             phone: addressForm.phone.trim(),
             address: addressForm.address.trim(),
+            avatar_initials: (user.user_metadata?.full_name || addressForm.name || user.email)[0].toUpperCase(),
+            loyalty_tier: 'نشط'
           })
-          .eq('id', user.id)
       } else {
         localStorage.setItem('melano_guest_address', JSON.stringify(addressForm))
       }
