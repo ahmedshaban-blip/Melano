@@ -5,7 +5,7 @@ export function AuthLayout({ children, title }) {
     <main className="auth-layout" dir="rtl">
       <section className="auth-editorial">
         <Link className="site-logo" to="/">
-          MILANO
+          MELANO
         </Link>
         <h1>{title}</h1>
         <p>تجربة شخصية راقية لعالم ميلانو للعناية والجمال.</p>

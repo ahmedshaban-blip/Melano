@@ -1,11 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { StorefrontNav } from '../../components/layout/StorefrontNav.jsx'
+import { ProductCard } from '../../components/product/ProductCard.jsx'
+import { LoginRequiredWindow } from './CollectionPage.jsx'
+import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useCart } from '../../context/CartContext.jsx'
+import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import {
   activeProductRows,
   formatCurrency,
   productImageUrlFallback,
+  productCardFromRow,
 } from '../../services/productService.js'
+import { fetchCustomerServicePhone } from '../../services/cartService.js'
 
 
 const heroImage =
@@ -68,8 +75,17 @@ function CategoryCards({ categories, isLoading }) {
   )
 }
 
-function ArrivalGrid({ products, isLoading }) {
-  const navigate = useNavigate()
+function ArrivalGrid({
+  products,
+  isLoading,
+  wishlistProductIdSet,
+  isLoadingSession,
+  cartProductIdSet,
+  addingProductId,
+  onQuickBuyClick,
+  onWishlistClick,
+  onAddToCartClick
+}) {
   return (
     <section className="home-section home-section--muted">
       <div className="home-container">
@@ -84,22 +100,17 @@ function ArrivalGrid({ products, isLoading }) {
         ) : (
           <div className="home-arrivals-grid">
             {products.map((product) => (
-              <article className="home-product" key={product.id}>
-                <div className="home-product__media">
-                  <img src={product.image} alt={product.title} loading="lazy" />
-                  {product.badge ? <span>{product.badge}</span> : null}
-                  {product.discountPercent ? (
-                    <em className="home-product__discount">خصم {product.discountPercent}%</em>
-                  ) : null}
-                  <button type="button" onClick={() => navigate(`/checkout/payment?quick_buy=${product.id}`)}>شراء سريع</button>
-                </div>
-                <p>{product.brand}</p>
-                <h3>{product.title}</h3>
-                <div className="home-product__price-row">
-                  <strong>{formatCurrency(product.price)}</strong>
-                  {product.oldPrice ? <del>{formatCurrency(product.oldPrice)}</del> : null}
-                </div>
-              </article>
+              <ProductCard
+                key={product.id}
+                product={product}
+                isWishlisted={wishlistProductIdSet.has(product.id)}
+                isWishlistDisabled={isLoadingSession}
+                isInCart={cartProductIdSet.has(product.id)}
+                isAddingToCart={addingProductId === product.id}
+                onQuickBuyClick={onQuickBuyClick}
+                onWishlistClick={onWishlistClick}
+                onAddToCartClick={onAddToCartClick}
+              />
             ))}
           </div>
         )}
@@ -123,7 +134,17 @@ function PromotionBanner() {
   )
 }
 
-function SaleGrid({ products, isLoading }) {
+function SaleGrid({
+  products,
+  isLoading,
+  wishlistProductIdSet,
+  isLoadingSession,
+  cartProductIdSet,
+  addingProductId,
+  onQuickBuyClick,
+  onWishlistClick,
+  onAddToCartClick
+}) {
   return (
     <section className="home-section">
       <div className="home-container">
@@ -138,18 +159,17 @@ function SaleGrid({ products, isLoading }) {
         ) : (
           <div className="home-sale-grid">
             {products.map((product) => (
-              <article className="home-sale-card" key={product.id}>
-                <img src={product.image} alt={product.title} loading="lazy" />
-                <div>
-                  <span>{product.tag}</span>
-                  <h3>{product.title}</h3>
-                  <p>
-                    <strong>{formatCurrency(product.price)}</strong>
-                    <del>{formatCurrency(product.oldPrice)}</del>
-                  </p>
-                  <button type="button">أضيفي للحقيبة +</button>
-                </div>
-              </article>
+              <ProductCard
+                key={product.id}
+                product={product}
+                isWishlisted={wishlistProductIdSet.has(product.id)}
+                isWishlistDisabled={isLoadingSession}
+                isInCart={cartProductIdSet.has(product.id)}
+                isAddingToCart={addingProductId === product.id}
+                onQuickBuyClick={onQuickBuyClick}
+                onWishlistClick={onWishlistClick}
+                onAddToCartClick={onAddToCartClick}
+              />
             ))}
           </div>
         )}
@@ -157,7 +177,6 @@ function SaleGrid({ products, isLoading }) {
     </section>
   )
 }
-
 
 function BrandsMarquee() {
   return (
@@ -171,33 +190,61 @@ function BrandsMarquee() {
   )
 }
 
-function Newsletter() {
+function getWhatsAppPhone(rawPhone) {
+  const cleaned = (rawPhone || '').replace(/\s+/g, '')
+  if (cleaned.startsWith('0')) {
+    return '2' + cleaned
+  }
+  return cleaned
+}
+
+function BeautyConsultation({ customerPhone }) {
   return (
     <section className="home-newsletter">
       <div>
-        <h2>انضمي إلى الدائرة الخاصة</h2>
-        <p>اشتركي لتصلك عروض حصرية، وصول مبكر للمجموعات الجديدة، وإلهام الجمال من ميلانو.</p>
-        <form>
-          <input placeholder="عنوان بريدك الإلكتروني" type="email" />
-          <button type="submit">انضمي الآن</button>
-        </form>
-        <small>من خلال الاشتراك، أنت توافقين على سياسة الخصوصية الخاصة بنا.</small>
+        <h2>استشارة جمالية مخصصة</h2>
+        <p>هل تحتاجين لمساعدة في اختيار المنتجات المناسبة لنوع بشرتك؟ تواصلين مع خبيرات التجميل لدينا للحصول على استشارة فورية ومجانية.</p>
+        <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
+          <a
+            href={`https://wa.me/${getWhatsAppPhone(customerPhone)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              padding: '1rem 2.5rem',
+              border: '1px solid var(--color-primary, #735c00)',
+              color: '#ffffff',
+              background: 'var(--color-primary, #735c00)',
+              fontSize: 'var(--font-size-label-md)',
+              fontWeight: '700',
+              letterSpacing: '0.12em',
+              textDecoration: 'none',
+              transition: 'background-color 180ms ease'
+            }}
+            onMouseOver={(e) => e.currentTarget.style.background = '#5e4b00'}
+            onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-primary, #735c00)'}
+          >
+            استشيري خبيراتنا الآن عبر واتساب
+          </a>
+        </div>
       </div>
     </section>
   )
 }
 
-function HomeFooter() {
+function HomeFooter({ customerPhone }) {
   return (
     <footer className="home-footer">
       <div className="home-footer__grid">
         <section>
-          <h2>MILANO</h2>
-          <p>نرتقي بالجمال من خلال الحرفية الإيطالية والفخامة الحديثة منذ عام 1994.</p>
+          <h2>MELANO</h2>
+          <p>نرتقي بالجمال والفخامة الحديثة.</p>
           <div className="home-socials">
-            <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
-            <a href="https://www.facebook.com/" aria-label="Facebook">ف</a>
-            <a href="https://www.pinterest.com/" aria-label="Pinterest">ⓟ</a>
+            <a href="https://www.instagram.com/milanoaccessories1?igsh=cHYycWxjZWZ30Xpy" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1CrKpjG7uF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+            </a>
           </div>
         </section>
         <section>
@@ -209,19 +256,16 @@ function HomeFooter() {
         </section>
         <section>
           <h3>المساعدة</h3>
-          <Link to="/account">عن ميلانو</Link>
-          <Link to="/account">خدمة العملاء</Link>
-          <Link to="/checkout/shipping">الشحن والإرجاع</Link>
-          <Link to="/account">سياسة الخصوصية</Link>
+          <a href={`https://wa.me/${getWhatsAppPhone(customerPhone)}`} target="_blank" rel="noopener noreferrer">خدمة العملاء</a>
         </section>
         <section>
           <h3>اتصلي بنا</h3>
-          <p>شارع مونتي نابوليوني، 27<br />20121 ميلانو، إيطاليا</p>
-          <p>contact@milanocosmetics.com</p>
-          <p dir="ltr">+39 02 1234 5678</p>
+          <p>شارع معمل الشمس المتفرع من شارع الجمهورية او السلام بجوار المدرسة الانجيلية</p>
+          <p>contact@melanocosmetics.com</p>
+          <p dir="ltr">{customerPhone}</p>
         </section>
       </div>
-      <p className="home-footer__copyright">© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+      <p className="home-footer__copyright">© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
     </footer>
   )
 }
@@ -230,9 +274,23 @@ export default function HomePage() {
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [homeErrorMessage, setHomeErrorMessage] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('01013857887')
+  const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
+  const [showLoginWindow, setShowLoginWindow] = useState(false)
+
+  const navigate = useNavigate()
+  const { isLoadingSession, user } = useAuthSession()
+  const { addItem, cartItems, addingProductId } = useCart()
+  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
   useEffect(() => {
     let isMounted = true
+
+    fetchCustomerServicePhone()
+      .then((phone) => {
+        if (isMounted) setCustomerPhone(phone)
+      })
+      .catch((err) => console.error('Failed to load phone number:', err))
 
     async function loadProducts() {
       try {
@@ -258,36 +316,68 @@ export default function HomePage() {
     }
   }, [])
 
-  // Process arrivals (newest 4 products)
-  const dynamicArrivals = products.slice(0, 4).map((p) => {
-    const price = Number(p.price)
-    const oldPrice = Number(p.original_price)
-    const hasDiscount = oldPrice > price
+  useEffect(() => {
+    let isMounted = true
 
-    return {
-      id: p.id,
-      brand: p.brand,
-      title: p.title,
-      price,
-      oldPrice: hasDiscount ? oldPrice : null,
-      discountPercent: hasDiscount ? Math.round(((oldPrice - price) / oldPrice) * 100) : null,
-      badge: p.tags?.includes('جديد') ? 'جديد' : (p.tags?.[0] || null),
-      image: p.image_urls?.[0] || productImageUrlFallback(),
+    async function loadWishlistItems() {
+      if (!user) {
+        setWishlistProductIdSet(new Set())
+        return
+      }
+
+      try {
+        const productIds = await wishlistProductIds(user.id)
+        if (isMounted) {
+          setWishlistProductIdSet(new Set(productIds))
+        }
+      } catch (err) {
+        console.error('Failed to load wishlist items:', err)
+      }
     }
-  })
+
+    loadWishlistItems()
+
+    return () => {
+      isMounted = false
+    }
+  }, [user])
+
+  const handleWishlistClick = async (product) => {
+    if (isLoadingSession) return
+
+    if (!user) {
+      setShowLoginWindow(true)
+      return
+    }
+
+    if (wishlistProductIdSet.has(product.id)) {
+      return
+    }
+
+    try {
+      await addWishlistItem({ productId: product.id, userId: user.id })
+      setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  const handleQuickBuyClick = (product) => {
+    navigate(`/checkout/payment?quick_buy=${product.id}`)
+  }
+
+  const handleAddToCartClick = (product) => {
+    addItem(product)
+  }
+
+  // Process arrivals (newest 4 products)
+  const dynamicArrivals = products.slice(0, 4).map(productCardFromRow)
 
   // Process sale items (products with original_price > price, max 3)
   const dynamicSaleItems = products
     .filter((p) => p.original_price && Number(p.original_price) > Number(p.price))
     .slice(0, 3)
-    .map((p) => ({
-      id: p.id,
-      tag: p.tags?.[0] || 'عرض خاص',
-      title: p.title,
-      price: Number(p.price),
-      oldPrice: Number(p.original_price),
-      image: p.image_urls?.[0] || productImageUrlFallback(),
-    }))
+    .map(productCardFromRow)
 
   // Extract unique categories from products
   const uniqueCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
@@ -334,12 +424,39 @@ export default function HomePage() {
         <p className="home-container text-on-surface-variant font-body-md">{homeErrorMessage}</p>
       ) : null}
       <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
-      <ArrivalGrid products={dynamicArrivals} isLoading={isLoading} />
+      <ArrivalGrid
+        products={dynamicArrivals}
+        isLoading={isLoading}
+        wishlistProductIdSet={wishlistProductIdSet}
+        isLoadingSession={isLoadingSession}
+        cartProductIdSet={cartProductIdSet}
+        addingProductId={addingProductId}
+        onQuickBuyClick={handleQuickBuyClick}
+        onWishlistClick={handleWishlistClick}
+        onAddToCartClick={handleAddToCartClick}
+      />
       <PromotionBanner />
-      <SaleGrid products={dynamicSaleItems} isLoading={isLoading} />
+      <SaleGrid
+        products={dynamicSaleItems}
+        isLoading={isLoading}
+        wishlistProductIdSet={wishlistProductIdSet}
+        isLoadingSession={isLoadingSession}
+        cartProductIdSet={cartProductIdSet}
+        addingProductId={addingProductId}
+        onQuickBuyClick={handleQuickBuyClick}
+        onWishlistClick={handleWishlistClick}
+        onAddToCartClick={handleAddToCartClick}
+      />
       <BrandsMarquee />
-      <Newsletter />
-      <HomeFooter />
+      <BeautyConsultation customerPhone={customerPhone} />
+      <HomeFooter customerPhone={customerPhone} />
+
+      {showLoginWindow ? (
+        <LoginRequiredWindow
+          onClose={() => setShowLoginWindow(false)}
+          onLoginClick={() => navigate('/login')}
+        />
+      ) : null}
     </div>
   )
 }

@@ -81,18 +81,18 @@ export default function SignUpPage() {
   return (
     <main className="signup-page" dir="rtl">
       <div className="signup-mobile-logo">
-        <Link to="/">MILANO</Link>
+        <Link to="/">MELANO</Link>
       </div>
 
       <section className="signup-visual" aria-label="عرض مستحضرات تجميل ميلانو الفاخرة">
         <img src={signupHeroImage} alt="عرض مستحضرات تجميل فاخرة بزجاجات مصل وغطاء ذهبي" />
         <div className="signup-visual__overlay" />
         <Link className="signup-visual__logo" to="/">
-          MILANO
+          MELANO
         </Link>
         <div className="signup-visual__copy">
           <h1>أناقة خالدة.</h1>
-          <p>انضم إلى العالم الحصري لـ MILANO واختبر ذروة الحرفية الإيطالية في عالم التجميل.</p>
+          <p>انضم إلى العالم الحصري لـ MELANO واختبر ذروة الحرفية الإيطالية في عالم التجميل.</p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@ export default function SignUpPage() {
               <input
                 id="signup-email"
                 name="email"
-                placeholder="example@milano.it"
+                placeholder="example@melano.it"
                 type="email"
                 dir="ltr"
                 required

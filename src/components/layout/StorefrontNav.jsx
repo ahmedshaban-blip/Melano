@@ -29,7 +29,7 @@ export function StorefrontNav() {
   return (
     <nav className="home-nav" aria-label="التنقل الرئيسي">
       <Link className="home-logo" to="/">
-        MILANO
+        MELANO
       </Link>
       <div className="home-nav__links">
         {primaryNavLinks.map((navLink) => (

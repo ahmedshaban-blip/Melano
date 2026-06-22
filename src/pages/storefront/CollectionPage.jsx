@@ -215,7 +215,7 @@ function CollectionPagination({ currentPage, totalPages, onPageChange }) {
   )
 }
 
-function LoginRequiredWindow({ onClose, onLoginClick }) {
+export function LoginRequiredWindow({ onClose, onLoginClick }) {
   return (
     <div className="login-required-window" role="presentation">
       <div className="login-required-window__backdrop" onClick={onClose} />

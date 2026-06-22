@@ -315,7 +315,7 @@ export default function AccountPage() {
                   <div className="loyalty-card-glow"></div>
                   <div className="loyalty-card-content">
                     <div className="loyalty-header">
-                      <h3>MILANO PRIVÉ</h3>
+                      <h3>MELANO PRIVÉ</h3>
                       <p>{profile.loyaltyTier || 'عضو Privé'}</p>
                     </div>
                     <div className="loyalty-stats">
@@ -375,8 +375,8 @@ export default function AccountPage() {
                                 className={`order-status-badge ${order.status === 'delivered' || order.status === 'completed' || order.status === 'تم التوصيل'
                                   ? 'order-status-badge--success'
                                   : order.status === 'cancelled' || order.status === 'ملغي'
-                                  ? 'order-status-badge--danger'
-                                  : 'order-status-badge--pending'
+                                    ? 'order-status-badge--danger'
+                                    : 'order-status-badge--pending'
                                   }`}
                               >
                                 {orderStatusLabels[order.status] || order.status}
@@ -448,12 +448,12 @@ function OrderDetailsModal({ order, onClose }) {
   const statusLabel = orderStatusLabels[order.status] || order.status
   const isCompleted = order.status === 'delivered' || order.status === 'completed'
   const isCancelled = order.status === 'cancelled'
-  
+
   // Calculate subtotal and shipping dynamically based on order items
   const subtotal = order.order_items
     ? order.order_items.reduce((sum, item) => sum + Number(item.unit_price) * item.quantity, 0)
     : Number(order.total_amount)
-  
+
   const shippingFee = Number(order.total_amount) - subtotal
 
   return (
@@ -464,7 +464,7 @@ function OrderDetailsModal({ order, onClose }) {
           <h2 id="order-modal-title">تفاصيل الطلب #{order.order_number || order.id.slice(0, 8)}</h2>
           <button className="order-details-modal__close" type="button" aria-label="إغلاق" onClick={onClose}>×</button>
         </header>
-        
+
         <div className="order-details-modal__body" dir="rtl">
           <div className="order-details-info-grid">
             <div className="order-info-block">

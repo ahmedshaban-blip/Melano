@@ -71,7 +71,7 @@ export default function LoginPage() {
     <div className="login-page" dir="rtl">
       <header className="login-header">
         <Link className="login-logo" to="/">
-          MILANO
+          MELANO
         </Link>
       </header>
       <main className="login-main">

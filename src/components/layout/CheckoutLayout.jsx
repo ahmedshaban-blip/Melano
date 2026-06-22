@@ -6,7 +6,7 @@ export function CheckoutLayout({ children, step }) {
     <div className="page-shell" dir="rtl">
       <header className="checkout-header app-container">
         <Link className="site-logo" to="/">
-          MILANO
+          MELANO
         </Link>
         <span>{step}</span>
       </header>
