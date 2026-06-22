@@ -5,6 +5,7 @@ import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
+import { fetchCodFee } from '../../services/cartService.js'
 
 const paymentInstructions = [
   'قم بتحويل إجمالي مبلغ الطلب إلى رقم المحفظة الموضح أعلاه.',
@@ -36,7 +37,7 @@ function PaymentOption({ active, description, icon, label, onClick }) {
   )
 }
 
-function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total }) {
+function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, paymentMethod }) {
   return (
     <aside className="payment-summary" aria-label="ملخص الطلب">
       <h2>ملخص الطلب</h2>
@@ -63,6 +64,12 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total }) {
           <dt>الشحن</dt>
           <dd>{formatCurrency(shippingFee)}</dd>
         </div>
+        {paymentMethod === 'cash' && codFee > 0 && (
+          <div>
+            <dt>رسوم الدفع عند الاستلام</dt>
+            <dd>{formatCurrency(codFee)}</dd>
+          </div>
+        )}
         <div className="payment-totals__grand">
           <dt>الإجمالي</dt>
           <dd>{formatCurrency(total)}</dd>
@@ -82,6 +89,14 @@ export default function PaymentPage() {
   const [proofFileName, setProofFileName] = useState('')
   const [isConfirming, setIsConfirming] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
+
+  const [codFee, setCodFee] = useState(0)
+
+  useEffect(() => {
+    fetchCodFee()
+      .then((fee) => setCodFee(fee))
+      .catch((err) => console.error('Failed to load COD fee:', err))
+  }, [])
 
   const [isLoadingProduct, setIsLoadingProduct] = useState(!!quickBuyId)
   const [quickBuyProduct, setQuickBuyProduct] = useState(null)
@@ -192,7 +207,7 @@ export default function PaymentPage() {
     () => activeItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
     [activeItems],
   )
-  const total = subtotal + shippingFee
+  const total = subtotal + shippingFee + (paymentMethod === 'cash' ? codFee : 0)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -448,6 +463,8 @@ export default function PaymentPage() {
                 shippingFee={shippingFee}
                 subtotal={subtotal}
                 total={total}
+                codFee={codFee}
+                paymentMethod={paymentMethod}
               />
               <button className="payment-confirm" disabled={isConfirming} type="submit">
                 {isConfirming ? 'جاري المعالجة...' : 'تأكيد الطلب'}

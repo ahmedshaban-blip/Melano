@@ -62,6 +62,8 @@ export default function AdminDashboardPage() {
   const [dashboardError, setDashboardError] = useState('')
   const [shippingFeeInput, setShippingFeeInput] = useState('50')
   const [isSavingFee, setIsSavingFee] = useState(false)
+  const [codFeeInput, setCodFeeInput] = useState('15')
+  const [isSavingCodFee, setIsSavingCodFee] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
 
   useEffect(() => {
@@ -86,6 +88,16 @@ export default function AdminDashboardPage() {
 
         if (isMounted && shippingData) {
           setShippingFeeInput(shippingData.value)
+        }
+
+        const { data: codData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'cod_fee')
+          .maybeSingle()
+
+        if (isMounted && codData) {
+          setCodFeeInput(codData.value)
         }
       } catch (dashboardLoadError) {
         if (isMounted) {
@@ -132,6 +144,24 @@ export default function AdminDashboardPage() {
       setDashboardError('تعذر حفظ تكلفة الشحن: ' + err.message)
     } finally {
       setIsSavingFee(false)
+    }
+  }
+
+  const handleSaveCodFee = async () => {
+    setIsSavingCodFee(true)
+    setDashboardError('')
+    try {
+      const { error } = await supabase
+        .from('settings')
+        .upsert({ key: 'cod_fee', value: codFeeInput })
+
+      if (error) throw error
+      alert('تم حفظ رسوم الدفع عند الاستلام بنجاح.')
+    } catch (err) {
+      console.error(err)
+      setDashboardError('تعذر حفظ رسوم الدفع عند الاستلام: ' + err.message)
+    } finally {
+      setIsSavingCodFee(false)
     }
   }
 
@@ -399,39 +429,76 @@ export default function AdminDashboardPage() {
         </div>
       ) : null}
 
-      {/* Shipping Fee Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>مصاريف الشحن الافتراضية</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل تكلفة شحن الطلبات المطبقة في صفحة الدفع للعملاء.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <input
-            type="number"
-            value={shippingFeeInput}
-            onChange={(e) => setShippingFeeInput(e.target.value)}
-            style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-outline-variant)',
-              borderRadius: 'var(--radius-md)',
-              width: '100px',
-              textAlign: 'center',
-              fontWeight: 'bold',
-              background: 'var(--color-surface-container-lowest)',
-              color: 'var(--color-on-surface)'
-            }}
-          />
-          <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
-          <button
-            onClick={handleSaveShippingFee}
-            disabled={isSavingFee}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
-          >
-            {isSavingFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
-          </button>
-        </div>
-      </section>
+      {/* Settings Management Panels */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px', marginBottom: '24px' }}>
+        {/* Shipping Fee Management Panel */}
+        <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ flex: 1, minWidth: '200px' }}>
+            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>مصاريف الشحن الافتراضية</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل تكلفة شحن الطلبات المطبقة في صفحة الدفع للعملاء.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <input
+              type="number"
+              value={shippingFeeInput}
+              onChange={(e) => setShippingFeeInput(e.target.value)}
+              style={{
+                padding: '8px 12px',
+                border: '1px solid var(--color-outline-variant)',
+                borderRadius: 'var(--radius-md)',
+                width: '100px',
+                textAlign: 'center',
+                fontWeight: 'bold',
+                background: 'var(--color-surface-container-lowest)',
+                color: 'var(--color-on-surface)'
+              }}
+            />
+            <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
+            <button
+              onClick={handleSaveShippingFee}
+              disabled={isSavingFee}
+              className="export-btn"
+              style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
+            >
+              {isSavingFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
+            </button>
+          </div>
+        </section>
+
+        {/* COD Fee Management Panel */}
+        <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ flex: 1, minWidth: '200px' }}>
+            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>رسوم الدفع عند الاستلام (COD)</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل الرسوم الإضافية المطبقة عند اختيار الدفع عند الاستلام.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <input
+              type="number"
+              value={codFeeInput}
+              onChange={(e) => setCodFeeInput(e.target.value)}
+              style={{
+                padding: '8px 12px',
+                border: '1px solid var(--color-outline-variant)',
+                borderRadius: 'var(--radius-md)',
+                width: '100px',
+                textAlign: 'center',
+                fontWeight: 'bold',
+                background: 'var(--color-surface-container-lowest)',
+                color: 'var(--color-on-surface)'
+              }}
+            />
+            <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
+            <button
+              onClick={handleSaveCodFee}
+              disabled={isSavingCodFee}
+              className="export-btn"
+              style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
+            >
+              {isSavingCodFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
+            </button>
+          </div>
+        </section>
+      </div>
 
       <section className="metrics-grid-container">
         <article className="luxury-dashboard-card">

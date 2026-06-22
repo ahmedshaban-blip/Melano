@@ -141,3 +141,17 @@ export async function fetchShippingFee() {
 
     return Number(data?.value || 0)
 }
+
+export async function fetchCodFee() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'cod_fee')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return Number(data?.value || 0)
+}
