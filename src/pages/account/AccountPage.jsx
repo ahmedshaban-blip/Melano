@@ -42,6 +42,7 @@ export default function AccountPage() {
     phone: '',
     isDefault: false
   })
+  const [addressToDeleteId, setAddressToDeleteId] = useState(null)
 
   // Prepare addresses list using database address if available
   let userAddresses = []
@@ -239,11 +240,15 @@ export default function AccountPage() {
   }
 
   const handleDeleteAddress = async (addressId) => {
-    if (!window.confirm('هل أنت متأكد من حذف هذا العنوان؟')) return
+    setAddressToDeleteId(addressId)
+  }
+
+  const handleConfirmDeleteAddress = async () => {
+    if (!addressToDeleteId) return
     setErrorMessage('')
 
     try {
-      let updatedAddresses = userAddresses.filter(addr => addr.id !== addressId)
+      let updatedAddresses = userAddresses.filter(addr => addr.id !== addressToDeleteId)
 
       if (updatedAddresses.length > 0 && !updatedAddresses.some(addr => addr.isDefault)) {
         updatedAddresses[0].isDefault = true
@@ -257,6 +262,7 @@ export default function AccountPage() {
 
       const formatted = customerFromRow(updated)
       setProfile(formatted)
+      setAddressToDeleteId(null)
     } catch (err) {
       setErrorMessage(err.message || 'تعذر حذف العنوان.')
     }
@@ -344,7 +350,7 @@ export default function AccountPage() {
                 </button>
                 <Link to="/wishlist" className="account-nav-item">
                   <span className="material-symbols-outlined">favorite</span>
-                  <span>قائمة الأمنيات</span>
+                  <span>قائمة المفضلة</span>
                 </Link>
                 <button
                   onClick={() => setActiveSection('addresses')}
@@ -555,8 +561,8 @@ export default function AccountPage() {
                           <h3>{address.title}</h3>
                         </div>
                         <div className="address-card-actions" style={{ display: 'flex', gap: '0.5rem' }}>
-                          <button 
-                            onClick={() => handleOpenEditAddress(address)} 
+                          <button
+                            onClick={() => handleOpenEditAddress(address)}
                             style={{
                               background: 'transparent',
                               border: '0',
@@ -570,8 +576,8 @@ export default function AccountPage() {
                           >
                             <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>edit</span>
                           </button>
-                          <button 
-                            onClick={() => handleDeleteAddress(address.id)} 
+                          <button
+                            onClick={() => handleDeleteAddress(address.id)}
                             style={{
                               background: 'transparent',
                               border: '0',
@@ -736,6 +742,34 @@ export default function AccountPage() {
                 </button>
               </div>
             </form>
+          </section>
+        </div>
+      )}
+      {addressToDeleteId && (
+        <div className="order-details-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
+          <div className="order-details-modal__backdrop" onClick={() => setAddressToDeleteId(null)} />
+          <section className="order-details-modal__panel" style={{ maxWidth: '400px', padding: '2rem', textAlign: 'center', borderRadius: 'var(--radius-xl)' }}>
+            <span className="material-symbols-outlined" style={{ fontSize: '3.5rem', color: '#ba1a1a', marginBottom: '1rem' }}>delete_forever</span>
+            <h2 id="delete-confirm-title" style={{ fontSize: 'var(--font-size-headline-sm)', marginBottom: '0.75rem', fontFamily: 'var(--font-heading)' }}>حذف العنوان</h2>
+            <p style={{ color: 'var(--color-on-surface-variant)', fontSize: 'var(--font-size-body-md)', marginBottom: '2rem', lineHeight: 1.6 }}>
+              هل أنتِ متأكدة من رغبتكِ في حذف هذا العنوان؟ لا يمكن التراجع عن هذا الإجراء بعد إتمامه.
+            </p>
+            <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+              <button
+                onClick={handleConfirmDeleteAddress}
+                className="button button--primary"
+                style={{ flex: 1, minHeight: '48px', background: '#ba1a1a', borderColor: '#ba1a1a', color: '#ffffff' }}
+              >
+                نعم، احذف
+              </button>
+              <button
+                onClick={() => setAddressToDeleteId(null)}
+                className="button button--outline"
+                style={{ flex: 1, minHeight: '48px', border: '1px solid var(--color-outline)', background: 'transparent', color: 'var(--color-on-surface)' }}
+              >
+                إلغاء
+              </button>
+            </div>
           </section>
         </div>
       )}

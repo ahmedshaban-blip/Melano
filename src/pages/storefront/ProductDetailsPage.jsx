@@ -451,7 +451,7 @@ export default function ProductDetailsPage() {
                 <span className="material-symbols-outlined" style={{ fontVariationSettings: isMainProductWishlisted ? "'FILL' 1" : "'FILL' 0" }}>
                   favorite
                 </span>
-                {isMainProductWishlisted ? 'موجود في قائمة الأمنيات' : 'أضف إلى قائمة الأمنيات'}
+                {isMainProductWishlisted ? 'موجود في قائمة المفضلة' : 'أضف إلى قائمة المفضلة'}
               </button>
             </div>
           </div>
