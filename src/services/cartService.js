@@ -34,6 +34,24 @@ export async function fetchCartItems(userId) {
 }
 
 export async function addCartItem({ userId, productId, quantity = 1 }) {
+    const { data: product, error: productError } = await supabase
+        .from('products')
+        .select('quantity, status')
+        .eq('id', productId)
+        .single()
+
+    if (productError) {
+        throw productError
+    }
+
+    if (!product || product.status !== 'نشط') {
+        throw new Error('المنتج غير متوفر حالياً.')
+    }
+
+    if (product.quantity <= 0) {
+        throw new Error('المنتج نفد من المخزون.')
+    }
+
     const { data: existing, error: fetchError } = await supabase
         .from('cart')
         .select('id, quantity')
@@ -46,9 +64,14 @@ export async function addCartItem({ userId, productId, quantity = 1 }) {
     }
 
     if (existing) {
+        const targetQuantity = existing.quantity + quantity
+        if (targetQuantity > product.quantity) {
+            throw new Error(`الكمية الإجمالية في العربة (${targetQuantity}) تتجاوز المخزون المتاح (${product.quantity}).`)
+        }
+
         const { data, error } = await supabase
             .from('cart')
-            .update({ quantity: existing.quantity + quantity })
+            .update({ quantity: targetQuantity })
             .eq('id', existing.id)
             .select('*, products(*)')
             .single()
@@ -58,6 +81,10 @@ export async function addCartItem({ userId, productId, quantity = 1 }) {
         }
 
         return cartItemFromRow(data)
+    }
+
+    if (quantity > product.quantity) {
+        throw new Error(`الكمية المطلوبة (${quantity}) تتجاوز المخزون المتاح (${product.quantity}).`)
     }
 
     const { data, error } = await supabase

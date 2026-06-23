@@ -82,6 +82,7 @@ export function CartProvider({ children }) {
             setSelectedIds((prev) => new Set(prev).add(newItem.id))
         } catch (err) {
             setCartError(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
+            throw err
         } finally {
             setAddingProductId(null)
         }

@@ -5,7 +5,7 @@ import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useCart } from '../../context/CartContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import {
   activeProductRows,
   formatCurrency,
@@ -24,11 +24,10 @@ export default function ProductDetailsPage() {
   const [error, setError] = useState('')
   const [relatedProducts, setRelatedProducts] = useState([])
   const [activeImageIndex, setActiveImageIndex] = useState(0)
-  const [selectedSize, setSelectedSize] = useState('30 مل')
   const [quantity, setQuantity] = useState(1)
-  const [activeTab, setActiveTab] = useState('description')
   const [statusMessage, setStatusMessage] = useState('')
   const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
+  const [isWishlistPending, setIsWishlistPending] = useState(false)
 
   // Context & Session Hooks
   const { user, isLoadingSession } = useAuthSession()
@@ -70,6 +69,12 @@ export default function ProductDetailsPage() {
       try {
         const prodData = await productRow(productId)
         if (!isMounted) return
+
+        if (!prodData || prodData.status !== 'نشط') {
+          setError('عذراً، هذا المنتج غير متوفر حالياً.')
+          setProduct(null)
+          return
+        }
 
         const formatted = {
           ...prodData,
@@ -147,66 +152,104 @@ export default function ProductDetailsPage() {
 
   // Stepper functions
   const handleQuantityChange = (val) => {
+    const maxStock = product?.quantity ?? 0
+    if (maxStock <= 0) {
+      setQuantity(1)
+      return
+    }
     const parsed = parseInt(val, 10)
-    if (!isNaN(parsed) && parsed >= 1) {
-      setQuantity(parsed)
+    if (!isNaN(parsed)) {
+      const constrained = Math.max(1, Math.min(maxStock, parsed))
+      setQuantity(constrained)
     }
   }
 
   const adjustQuantity = (amount) => {
-    setQuantity((prev) => Math.max(1, prev + amount))
+    const maxStock = product?.quantity ?? 0
+    if (maxStock <= 0) return
+    setQuantity((prev) => {
+      const next = prev + amount
+      return Math.max(1, Math.min(maxStock, next))
+    })
   }
 
   // Action handlers
   const handleMainAddToCart = () => {
     if (!product) return
     setStatusMessage('')
-    handleAction('ADD_TO_CART', product, () => {
-      addItem(product, quantity)
-      setStatusMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    handleAction('ADD_TO_CART', product, async () => {
+      try {
+        await addItem(product, quantity)
+        setStatusMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+      } catch (err) {
+        setStatusMessage(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
+      }
     })
   }
 
   const handleMainWishlistToggle = () => {
-    if (!product) return
+    if (!product || isWishlistPending) return
     setStatusMessage('')
     handleAction('ADD_TO_WISHLIST', product, async () => {
-      if (isMainProductWishlisted) {
-        setStatusMessage('المنتج موجود بالفعل في المفضلة.')
-        return
-      }
+      setIsWishlistPending(true)
       try {
-        await addWishlistItem({ productId: product.id, userId: user.id })
-        setWishlistProductIdSet((prev) => new Set(prev).add(product.id))
-        setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
+        if (isMainProductWishlisted) {
+          await removeWishlistItem({ productId: product.id, userId: user.id })
+          setWishlistProductIdSet((prev) => {
+            const next = new Set(prev)
+            next.delete(product.id)
+            return next
+          })
+          setStatusMessage('تمت إزالة المنتج من المفضلة.')
+        } else {
+          await addWishlistItem({ productId: product.id, userId: user.id })
+          setWishlistProductIdSet((prev) => new Set(prev).add(product.id))
+          setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
+        }
       } catch (err) {
-        setStatusMessage(err.message || 'تعذر إضافة المنتج إلى المفضلة.')
+        setStatusMessage(err.message || 'تعذر تحديث المفضلة.')
+      } finally {
+        setIsWishlistPending(false)
       }
     })
   }
 
   const handleRelatedAddToCart = (targetProduct) => {
     setStatusMessage('')
-    handleAction('ADD_TO_CART', targetProduct, () => {
-      addItem(targetProduct)
-      setStatusMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    handleAction('ADD_TO_CART', targetProduct, async () => {
+      try {
+        await addItem(targetProduct, 1)
+        setStatusMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+      } catch (err) {
+        setStatusMessage(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
+      }
     })
   }
 
   const handleRelatedWishlistToggle = (targetProduct) => {
+    if (isWishlistPending) return
     setStatusMessage('')
     const isWishlisted = wishlistProductIdSet.has(targetProduct.id)
     handleAction('ADD_TO_WISHLIST', targetProduct, async () => {
-      if (isWishlisted) {
-        setStatusMessage('المنتج موجود بالفعل في المفضلة.')
-        return
-      }
+      setIsWishlistPending(true)
       try {
-        await addWishlistItem({ productId: targetProduct.id, userId: user.id })
-        setWishlistProductIdSet((prev) => new Set(prev).add(targetProduct.id))
-        setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
+        if (isWishlisted) {
+          await removeWishlistItem({ productId: targetProduct.id, userId: user.id })
+          setWishlistProductIdSet((prev) => {
+            const next = new Set(prev)
+            next.delete(targetProduct.id)
+            return next
+          })
+          setStatusMessage('تمت إزالة المنتج من المفضلة.')
+        } else {
+          await addWishlistItem({ productId: targetProduct.id, userId: user.id })
+          setWishlistProductIdSet((prev) => new Set(prev).add(targetProduct.id))
+          setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
+        }
       } catch (err) {
-        setStatusMessage(err.message || 'تعذر إضافة المنتج إلى المفضلة.')
+        setStatusMessage(err.message || 'تعذر تحديث المفضلة.')
+      } finally {
+        setIsWishlistPending(false)
       }
     })
   }
@@ -299,20 +342,24 @@ export default function ProductDetailsPage() {
 
           {/* Left Column: Product Information */}
           <div className="product-info">
-            <span className="brand-eyebrow">{product.brand || 'ميلانو'}</span>
+            {product.brand && <span className="brand-eyebrow">{product.brand}</span>}
             <h1>{product.title}</h1>
 
-            {/* Ratings & Category */}
-            <div className="rating-summary">
-              <div className="stars">
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined">star_half</span>
-              </div>
-              <span className="rating-count">(128 تقييم)</span>
-              <span className="category-badge">الفئة: {product.category}</span>
+            {/* Metadata (Category, Collection, SKU) */}
+            <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
+              {product.category && (
+                <span className="category-badge">الفئة: {product.category}</span>
+              )}
+              {product.collection && (
+                <span className="category-badge" style={{ background: 'var(--color-surface-container-high)', border: '1px solid var(--color-outline-variant)' }}>
+                  المجموعة: {product.collection}
+                </span>
+              )}
+              {product.sku && (
+                <span className="category-badge" style={{ background: 'var(--color-surface-container-high)', border: '1px solid var(--color-outline-variant)', direction: 'ltr' }}>
+                  SKU: {product.sku}
+                </span>
+              )}
             </div>
 
             {/* Pricing Details */}
@@ -327,32 +374,41 @@ export default function ProductDetailsPage() {
             </div>
 
             {/* Description */}
-            <p className="description-text">{product.description}</p>
+            {product.description && <p className="description-text">{product.description}</p>}
 
-            {/* Sizes selector */}
-            <div className="sizes-section">
-              <span className="title">الحجم</span>
-              <div className="size-buttons">
-                <button
-                  className={selectedSize === '30 مل' ? 'active' : ''}
-                  onClick={() => setSelectedSize('30 مل')}
-                >
-                  30 مل
-                </button>
-                <button
-                  className={selectedSize === '50 مل' ? 'active' : ''}
-                  onClick={() => setSelectedSize('50 مل')}
-                >
-                  50 مل
-                </button>
+            {/* Tags */}
+            {product.tags && product.tags.length > 0 && (
+              <div style={{ display: 'flex', gap: 'var(--space-1)', flexWrap: 'wrap', marginTop: 'var(--space-1)' }}>
+                {product.tags.map((tag, idx) => (
+                  <span key={idx} style={{
+                    fontSize: 'var(--font-size-label-sm)',
+                    color: 'var(--color-primary)',
+                    background: 'rgba(115, 92, 0, 0.05)',
+                    padding: '0.1rem 0.5rem',
+                    borderRadius: 'var(--radius-sm)'
+                  }}>
+                    #{tag}
+                  </span>
+                ))}
               </div>
+            )}
+
+            {/* Stock Level display */}
+            <div style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #b3261e)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
+              {product.quantity <= 0 ? (
+                'نفد من المخزون'
+              ) : product.quantity <= 10 ? (
+                `مخزون منخفض: متبقي ${product.quantity} فقط!`
+              ) : (
+                `المخزون المتاح: ${product.quantity} قطعة`
+              )}
             </div>
 
             {/* Action buttons and Quantity Stepper */}
             <div className="action-block">
               <div className="stepper-row">
                 <div className="quantity-stepper">
-                  <button onClick={() => adjustQuantity(-1)} aria-label="تقليل الكمية">
+                  <button onClick={() => adjustQuantity(-1)} disabled={product.quantity <= 0} aria-label="تقليل الكمية">
                     <span className="material-symbols-outlined">remove</span>
                   </button>
                   <input
@@ -360,9 +416,11 @@ export default function ProductDetailsPage() {
                     value={quantity}
                     onChange={(e) => handleQuantityChange(e.target.value)}
                     min="1"
+                    max={product.quantity}
+                    disabled={product.quantity <= 0}
                     aria-label="الكمية المطلوب شراؤها"
                   />
-                  <button onClick={() => adjustQuantity(1)} aria-label="زيادة الكمية">
+                  <button onClick={() => adjustQuantity(1)} disabled={product.quantity <= 0} aria-label="زيادة الكمية">
                     <span className="material-symbols-outlined">add</span>
                   </button>
                 </div>
@@ -370,9 +428,11 @@ export default function ProductDetailsPage() {
                 <button
                   className="add-to-cart-btn"
                   onClick={handleMainAddToCart}
-                  disabled={addingProductId === product.id}
+                  disabled={product.quantity <= 0 || addingProductId === product.id}
                 >
-                  {addingProductId === product.id ? (
+                  {product.quantity <= 0 ? (
+                    'نفد من المخزون'
+                  ) : addingProductId === product.id ? (
                     'جاري الإضافة...'
                   ) : (
                     <>
@@ -386,191 +446,13 @@ export default function ProductDetailsPage() {
               <button
                 className="wishlist-btn"
                 onClick={handleMainWishlistToggle}
-                disabled={isLoadingSession}
+                disabled={isLoadingSession || isWishlistPending}
               >
                 <span className="material-symbols-outlined" style={{ fontVariationSettings: isMainProductWishlisted ? "'FILL' 1" : "'FILL' 0" }}>
                   favorite
                 </span>
                 {isMainProductWishlisted ? 'موجود في قائمة الأمنيات' : 'أضف إلى قائمة الأمنيات'}
               </button>
-            </div>
-
-            {/* Product Benefits list */}
-            <div className="benefits-section">
-              <div className="benefit-item">
-                <span className="material-symbols-outlined">verified</span>
-                <div>
-                  <strong>مختبر جلدياً</strong>
-                  <span>لا يسبب الحساسية ومناسب لأنواع البشرة الحساسة.</span>
-                </div>
-              </div>
-              <div className="benefit-item">
-                <span className="material-symbols-outlined">local_shipping</span>
-                <div>
-                  <strong>شحن سريع مجاني</strong>
-                  <span>على جميع الطلبات التي تزيد عن 150 EGP. يتم التسليم في تغليف فاخر.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Detailed Tabs Section */}
-        <div className="product-tabs-wrapper">
-          <div className="tabs-nav">
-            <button
-              className={activeTab === 'description' ? 'active' : ''}
-              onClick={() => setActiveTab('description')}
-            >
-              الوصف
-            </button>
-            <button
-              className={activeTab === 'ingredients' ? 'active' : ''}
-              onClick={() => setActiveTab('ingredients')}
-            >
-              المكونات
-            </button>
-            <button
-              className={activeTab === 'usage' ? 'active' : ''}
-              onClick={() => setActiveTab('usage')}
-            >
-              طريقة الاستخدام
-            </button>
-          </div>
-
-          <div className="tabs-layout">
-            {activeTab === 'description' && (
-              <div className="tab-text-content">
-                <h3>فن النضارة</h3>
-                <p>
-                  تم ابتكاره في أتيليه ميلانو الخاص بنا، ويمثل هذا المنتج الفاخر ركيزة أساسية في روتين العناية بالبشرة
-                  الحديث. صُمم لاستعادة النضارة وشد ملمس البشرة وتوفير ترطيب عميق لمظهر شبابي متجدد مستوحى من الحرفية
-                  الإيطالية الفائقة.
-                </p>
-                <ul>
-                  <li>98% لاحظن ترطيباً فورياً ونعومة فائقة.</li>
-                  <li>85% لاحظن تقليلاً مرئياً للخطوط الدقيقة والتجاعيد خلال 14 يوماً.</li>
-                  <li>100% أبلغن عن تعزيز ملحوظ في إشراقة وتوهج البشرة.</li>
-                </ul>
-              </div>
-            )}
-
-            {activeTab === 'ingredients' && (
-              <div className="tab-text-content">
-                <h3>المكونات النشطة الفاخرة</h3>
-                <p>
-                  يحتوي هذا المستحضر على تركيبة حصرية غنية بجزيئات الذهب النقي عيار 24 لتعزيز نضارة البشرة، وحمض
-                  الهيالورونيك ثلاثي الأبعاد لترطيب طبقات البشرة المختلفة بعمق. بالإضافة إلى خلاصة زهرة الفاوانيا البيضاء
-                  وببتيدات الكولاجين النباتية لمرونة مضاعفة.
-                </p>
-                <ul>
-                  <li>ذهب خالص عيار 24 قيراط للإشراق والتوهج.</li>
-                  <li>حمض الهيالورونيك ثلاثي الأبعاد لترطيب فوري وعميق.</li>
-                  <li>خلاصة زهرة الفاوانيا البيضاء والنياسيناميد لتوحيد لون البشرة.</li>
-                </ul>
-              </div>
-            )}
-
-            {activeTab === 'usage' && (
-              <div className="tab-text-content">
-                <h3>طقوس الجمال اليومية</h3>
-                <p>
-                  للحصول على أفضل النتائج التجميلية والعلاجية، اتبعي طقوس العناية اليومية التالية صباحاً ومساءً على بشرة
-                  نظيفة تماماً.
-                </p>
-                <ul>
-                  <li>ضعي 3-4 قطرات من السيروم/المستحضر على راحة يدكِ.</li>
-                  <li>وزعي السيروم بلطف على كامل الوجه والرقبة بحركات دائرية تصاعدية.</li>
-                  <li>انتظري دقيقة واحدة للامتصاص الكامل قبل وضع كريم الترطيب المفضل لديكِ.</li>
-                </ul>
-              </div>
-            )}
-
-            <div className="tab-image-frame">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6QqHlEa2nOKfYsirEhJ3zRse7GUSTfe535yzRqSPpocL6AWHjAy2O8vNREsDQTlO8KhGkZq6naDgK2PZHsjD4__DH7ObdvwL9lCzbafRG2BkVGb23nXs6D0CLckLGSON-cGwAdiw2UVpk5jqjh38GnMCZo-NOSC0vQix3-2jGWvHVi2TwvES41aJHAsnbcnvgKADMmfvhuIvXw5hO4jhwExbIo5VvIHVvv4Jmj3uWQmED8u1bzdZFs_5RWyOJd4nosNwr2Cv9P98"
-                alt="قوام المستحضر الفاخر"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Customer Reviews Section */}
-        <div className="reviews-section">
-          <div className="reviews-header">
-            <div>
-              <h2>تقييمات العملاء</h2>
-              <div className="rating-aggregate">
-                <span className="rating-average">4.8</span>
-                <div className="stars">
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                  <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                </div>
-                <span className="rating-total">بناءً على 128 تقييم</span>
-              </div>
-            </div>
-            <button className="write-review-btn">اكتب تقييماً</button>
-          </div>
-
-          <div className="reviews-grid">
-            {/* Review 1 */}
-            <div className="review-card">
-              <div className="review-header-info">
-                <span className="reviewer-name">أليساندرا م.</span>
-                <span className="reviewer-status">مشتري مؤكد</span>
-              </div>
-              <div className="stars">
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-              </div>
-              <span className="review-title">تحول كامل!</span>
-              <p className="review-text">
-                "لقد جربت العديد من السيرومات الفاخرة، ولكن مستحضرات ميلانو في مستوى آخر تماماً. بشرتي تبدو كالحرير والنضارة لا تنكر."
-              </p>
-            </div>
-
-            {/* Review 2 */}
-            <div className="review-card">
-              <div className="review-header-info">
-                <span className="reviewer-name">جوفانا ل.</span>
-                <span className="reviewer-status">مشتري مؤكد</span>
-              </div>
-              <div className="stars">
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }}>star</span>
-              </div>
-              <span className="review-title">يستحق كل جنيه</span>
-              <p className="review-text">
-                "القوام غني ومع ذلك يمتص بشكل رائع. التركيبة تعطي توهجاً رائعاً للبشرة تحت المكياج."
-              </p>
-            </div>
-
-            {/* Review 3 */}
-            <div className="review-card">
-              <div className="review-header-info">
-                <span className="reviewer-name">بياتريس ف.</span>
-                <span className="reviewer-status">مشتري مؤكد</span>
-              </div>
-              <div className="stars">
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-              </div>
-              <span className="review-title">التميز الإيطالي</span>
-              <p className="review-text">
-                "أحب التغليف الفاخر بقدر ما أحب المنتج نفسه. يبدو مذهلاً على طاولة الزينة الخاصة بي ويعمل العجائب لبشرتي المتعبة."
-              </p>
             </div>
           </div>
         </div>
