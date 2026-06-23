@@ -265,7 +265,7 @@ export default function AdminDashboardPage() {
   }
 
   const getPeriodLabel = () => {
-    if (timePeriod === 'all') return 'أكتوبر 2023 - اليوم'
+    if (timePeriod === 'all') return 'جميع الأوقات'
     if (timePeriod === '7-days') return 'آخر 7 أيام'
     if (timePeriod === '30-days') return 'آخر 30 يوماً'
     if (timePeriod === 'year') return 'السنة الحالية'
@@ -287,13 +287,13 @@ export default function AdminDashboardPage() {
           <p className="font-body-md text-on-surface-variant">مقاييس الأداء لشركة ميلانو لمستحضرات التجميل الفاخرة.</p>
         </div>
         <div className="header-actions" style={{ position: 'relative' }}>
-          <button 
-            className="date-badge" 
+          <button
+            className="date-badge"
             onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '8px', 
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
               cursor: 'pointer',
               background: 'var(--color-surface-container-low)',
               border: '1px solid rgba(208, 197, 175, 0.3)',
@@ -315,7 +315,7 @@ export default function AdminDashboardPage() {
           {isDatePickerOpen && (
             <>
               {/* Overlay Backdrop to close Popover */}
-              <div 
+              <div
                 style={{
                   position: 'fixed',
                   inset: 0,
@@ -324,9 +324,9 @@ export default function AdminDashboardPage() {
                 }}
                 onClick={() => setIsDatePickerOpen(false)}
               />
-              
+
               {/* Popover container */}
-              <div 
+              <div
                 style={{
                   position: 'absolute',
                   top: '100%',
@@ -345,10 +345,10 @@ export default function AdminDashboardPage() {
                 }}
               >
                 <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 'bold', color: 'var(--color-on-surface)' }}>تصفية حسب التاريخ</h4>
-                
+
                 {/* Presets Grid */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                  <button 
+                  <button
                     onClick={() => { setTimePeriod('all'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
                     style={{
                       padding: '8px 12px',
@@ -361,9 +361,9 @@ export default function AdminDashboardPage() {
                       fontWeight: timePeriod === 'all' ? '600' : 'normal'
                     }}
                   >
-                    أكتوبر 2023 - اليوم
+                    جميع الأوقات
                   </button>
-                  <button 
+                  <button
                     onClick={() => { setTimePeriod('7-days'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
                     style={{
                       padding: '8px 12px',
@@ -378,7 +378,7 @@ export default function AdminDashboardPage() {
                   >
                     آخر 7 أيام
                   </button>
-                  <button 
+                  <button
                     onClick={() => { setTimePeriod('30-days'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
                     style={{
                       padding: '8px 12px',
@@ -393,7 +393,7 @@ export default function AdminDashboardPage() {
                   >
                     آخر 30 يوماً
                   </button>
-                  <button 
+                  <button
                     onClick={() => { setTimePeriod('year'); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
                     style={{
                       padding: '8px 12px',
@@ -416,8 +416,8 @@ export default function AdminDashboardPage() {
                   <div style={{ display: 'flex', gap: '8px', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
                       <span style={{ fontSize: '12px' }}>من:</span>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={customStart}
                         onChange={(e) => setCustomStart(e.target.value)}
                         style={{
@@ -433,8 +433,8 @@ export default function AdminDashboardPage() {
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
                       <span style={{ fontSize: '12px' }}>إلى:</span>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={customEnd}
                         onChange={(e) => setCustomEnd(e.target.value)}
                         style={{
@@ -453,7 +453,7 @@ export default function AdminDashboardPage() {
 
                 {/* Popover Action Buttons */}
                 <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                  <button 
+                  <button
                     onClick={() => {
                       if (!customStart) {
                         alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
@@ -478,7 +478,7 @@ export default function AdminDashboardPage() {
                   >
                     تطبيق مخصص
                   </button>
-                  <button 
+                  <button
                     onClick={() => {
                       setCustomStart('')
                       setCustomEnd('')
@@ -503,8 +503,8 @@ export default function AdminDashboardPage() {
               </div>
             </>
           )}
-          <button 
-            className="export-btn" 
+          <button
+            className="export-btn"
             onClick={handleExport}
             disabled={isExporting}
           >
@@ -737,7 +737,7 @@ export default function AdminDashboardPage() {
               value={timePeriod}
               onChange={periodChanged}
             >
-              <option value="all">أكتوبر 2023 - اليوم</option>
+              <option value="all">جميع الأوقات</option>
               <option value="7-days">آخر 7 أيام</option>
               <option value="30-days">آخر 30 يوماً</option>
               <option value="year">السنة الحالية</option>
@@ -872,12 +872,12 @@ export default function AdminDashboardPage() {
       </footer>
 
       {/* Quick Restock Drawer */}
-      <div 
-        className={`product-drawer-overlay ${selectedRestockProduct ? 'show' : ''}`} 
+      <div
+        className={`product-drawer-overlay ${selectedRestockProduct ? 'show' : ''}`}
         onClick={() => setSelectedRestockProduct(null)}
       ></div>
-      <div 
-        className={`product-drawer-container ${selectedRestockProduct ? 'show' : ''}`} 
+      <div
+        className={`product-drawer-container ${selectedRestockProduct ? 'show' : ''}`}
         style={{ maxWidth: '480px' }}
       >
         <div className="drawer-header">
@@ -890,10 +890,10 @@ export default function AdminDashboardPage() {
           {selectedRestockProduct && (
             <div>
               <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '24px', backgroundColor: 'var(--color-surface-container-low)', padding: '16px', borderRadius: 'var(--radius-lg)' }}>
-                <img 
-                  src={selectedRestockProduct.imageUrl} 
-                  alt={selectedRestockProduct.title} 
-                  style={{ width: '64px', height: '80px', objectFit: 'cover', borderRadius: 'var(--radius-md)' }} 
+                <img
+                  src={selectedRestockProduct.imageUrl}
+                  alt={selectedRestockProduct.title}
+                  style={{ width: '64px', height: '80px', objectFit: 'cover', borderRadius: 'var(--radius-md)' }}
                 />
                 <div>
                   <h4 className="font-headline-xs" style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, color: 'var(--color-primary)' }}>{selectedRestockProduct.title}</h4>
@@ -912,26 +912,26 @@ export default function AdminDashboardPage() {
               <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
                 تعديل كمية المخزون
               </h5>
-              
+
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>الكمية المضافة للمخزون</label>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center', direction: 'ltr' }}>
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       onClick={() => setRestockAmount(prev => Math.max(1, prev - 1))}
                       style={{ width: '40px', height: '40px', borderRadius: '50%', border: '1px solid var(--color-outline-variant)', backgroundColor: 'var(--color-surface)', fontSize: '18px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                       -
                     </button>
-                    <input 
-                      type="number" 
-                      value={restockAmount} 
+                    <input
+                      type="number"
+                      value={restockAmount}
                       onChange={(e) => setRestockAmount(Math.max(1, parseInt(e.target.value) || 0))}
-                      style={{ flex: 1, height: '40px', border: '1px solid var(--color-outline-variant)', borderRadius: 'var(--radius-md)', textAlign: 'center', fontSize: '16px', fontWeight: 'bold' }} 
+                      style={{ flex: 1, height: '40px', border: '1px solid var(--color-outline-variant)', borderRadius: 'var(--radius-md)', textAlign: 'center', fontSize: '16px', fontWeight: 'bold' }}
                     />
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       onClick={() => setRestockAmount(prev => prev + 1)}
                       style={{ width: '40px', height: '40px', borderRadius: '50%', border: '1px solid var(--color-outline-variant)', backgroundColor: 'var(--color-surface)', fontSize: '18px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
