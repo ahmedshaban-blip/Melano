@@ -70,6 +70,7 @@ export default function OrdersPage() {
     }, [])
 
     const statusChanged = async (orderId, status) => {
+        setErrorMessage('')
         const previousOrders = orders
         const updatedOrders = orders.map((order) => (order.rowId === orderId ? { ...order, status } : order))
         setOrders(updatedOrders)
@@ -82,6 +83,10 @@ export default function OrdersPage() {
             await updateOrderStatus(orderId, status)
         } catch (statusError) {
             setOrders(previousOrders)
+            if (selectedOrder?.rowId === orderId) {
+                const originalOrder = previousOrders.find((o) => o.rowId === orderId)
+                setSelectedOrder(originalOrder || selectedOrder)
+            }
             setErrorMessage(statusError.message || 'تعذر تحديث حالة الطلب.')
         }
     }
