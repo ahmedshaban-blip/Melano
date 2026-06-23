@@ -5,7 +5,9 @@ export function StorefrontLayout({ children }) {
     <div className="page-shell" dir="rtl">
       <StorefrontNav />
       <main className="storefront-main">{children}</main>
-      <footer className="site-footer app-container">Modern Italian Opulence</footer>
+      <footer className="site-footer app-container">
+        © 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.
+      </footer>
     </div>
   )
 }

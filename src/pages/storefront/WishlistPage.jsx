@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
 import { SectionHeader } from '../../components/common/SectionHeader.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
@@ -96,12 +96,11 @@ export default function WishlistPage() {
         ) : null}
         {!isLoadingSession && !user ? (
           <EmptyState
+            icon="♡"
             title="تسجيل الدخول مطلوب"
-            description={(
-              <>
-                سجل دخولك لعرض قائمة المفضلة الخاصة بك. <Link to="/login">تسجيل الدخول</Link>
-              </>
-            )}
+            description="سجل دخولك لعرض قائمة المفضلة الخاصة بك."
+            ctaText="تسجيل الدخول"
+            ctaLink="/login"
           />
         ) : null}
         {!isLoadingSession && !isLoadingWishlist && user && wishlistItems.length > 0 ? (
@@ -120,7 +119,7 @@ export default function WishlistPage() {
           </div>
         ) : null}
         {!isLoadingSession && !isLoadingWishlist && user && wishlistItems.length === 0 ? (
-          <EmptyState title="لا توجد منتجات" description="أضيفي منتجاتك المفضلة من صفحة المنتجات." />
+          <EmptyState icon="✧" title="لا توجد منتجات" description="أضيفي منتجاتك المفضلة من صفحة المنتجات." />
         ) : null}
       </section>
     </StorefrontLayout>

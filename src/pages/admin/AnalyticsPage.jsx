@@ -23,7 +23,7 @@ export default function AnalyticsPage() {
   const [appliedCustomStart, setAppliedCustomStart] = useState(null)
   const [appliedCustomEnd, setAppliedCustomEnd] = useState(null)
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false)
-  
+
   const [chartMode, setChartMode] = useState('sales') // 'sales' or 'orders'
   const [hoveredPointIndex, setHoveredPointIndex] = useState(null)
 
@@ -42,7 +42,7 @@ export default function AnalyticsPage() {
 
   useEffect(() => {
     let isMounted = true
-    
+
     // Defer state updates to avoid synchronous cascading renders warning in effect
     const timer = setTimeout(() => {
       if (isMounted) {
@@ -94,7 +94,7 @@ export default function AnalyticsPage() {
   // Calculate SVG line points
   const trends = data.salesTrends || []
   const maxVal = trends.length > 0 ? Math.max(...trends.map(t => chartMode === 'sales' ? t.sales : t.orders), 1) : 1
-  
+
   const chartPoints = trends.map((t, idx) => {
     const x = trends.length > 1 ? (idx / (trends.length - 1)) * 880 + 60 : 500
     const value = chartMode === 'sales' ? t.sales : t.orders
@@ -119,13 +119,13 @@ export default function AnalyticsPage() {
           <p className="font-body-md text-on-surface-variant">تقارير المبيعات، الفئات، تفضيلات العملاء وتحليلات المنتجات.</p>
         </div>
         <div className="header-actions" style={{ position: 'relative' }}>
-          <button 
-            className="date-badge" 
+          <button
+            className="date-badge"
             onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '8px', 
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
               cursor: 'pointer',
               background: 'var(--color-surface-container-low)',
               border: '1px solid rgba(208, 197, 175, 0.3)',
@@ -146,12 +146,12 @@ export default function AnalyticsPage() {
 
           {isDatePickerOpen && (
             <>
-              <div 
+              <div
                 style={{ position: 'fixed', inset: 0, zIndex: 998, background: 'transparent' }}
                 onClick={() => setIsDatePickerOpen(false)}
               />
-              
-              <div 
+
+              <div
                 style={{
                   position: 'absolute',
                   top: '100%',
@@ -170,7 +170,7 @@ export default function AnalyticsPage() {
                 }}
               >
                 <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 'bold', color: 'var(--color-on-surface)' }}>تصفية حسب التاريخ</h4>
-                
+
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   {[
                     { key: 'all', label: 'جميع الأوقات' },
@@ -178,7 +178,7 @@ export default function AnalyticsPage() {
                     { key: '30-days', label: 'آخر 30 يوماً' },
                     { key: 'year', label: 'السنة الحالية' }
                   ].map(p => (
-                    <button 
+                    <button
                       key={p.key}
                       onClick={() => { setTimePeriod(p.key); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
                       style={{
@@ -202,8 +202,8 @@ export default function AnalyticsPage() {
                   <div style={{ display: 'flex', gap: '8px', flexDirection: 'column' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
                       <span style={{ fontSize: '12px' }}>من:</span>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={customStart}
                         onChange={(e) => setCustomStart(e.target.value)}
                         style={{
@@ -219,8 +219,8 @@ export default function AnalyticsPage() {
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
                       <span style={{ fontSize: '12px' }}>إلى:</span>
-                      <input 
-                        type="date" 
+                      <input
+                        type="date"
                         value={customEnd}
                         onChange={(e) => setCustomEnd(e.target.value)}
                         style={{
@@ -238,7 +238,7 @@ export default function AnalyticsPage() {
                 </div>
 
                 <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                  <button 
+                  <button
                     onClick={() => {
                       if (!customStart) {
                         alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
@@ -263,7 +263,7 @@ export default function AnalyticsPage() {
                   >
                     تطبيق مخصص
                   </button>
-                  <button 
+                  <button
                     onClick={() => {
                       setCustomStart('')
                       setCustomEnd('')
@@ -364,7 +364,7 @@ export default function AnalyticsPage() {
               padding: '4px',
               borderRadius: 'var(--radius-lg)'
             }}>
-              <button 
+              <button
                 onClick={() => setChartMode('sales')}
                 style={{
                   padding: '6px 16px',
@@ -380,7 +380,7 @@ export default function AnalyticsPage() {
               >
                 الإيرادات (ج.م.)
               </button>
-              <button 
+              <button
                 onClick={() => setChartMode('orders')}
                 style={{
                   padding: '6px 16px',
@@ -417,19 +417,19 @@ export default function AnalyticsPage() {
                       <stop offset="100%" stopColor="#d4af37" stopOpacity="0.00" />
                     </linearGradient>
                   </defs>
-                  
+
                   {/* Grid Lines */}
                   {[0, 0.25, 0.5, 0.75, 1].map((r, i) => {
                     const y = 30 + r * 140
                     return (
-                      <line 
-                        key={i} 
-                        x1="40" 
-                        y1={y} 
-                        x2="960" 
-                        y2={y} 
-                        stroke="rgba(208, 197, 175, 0.12)" 
-                        strokeWidth="1" 
+                      <line
+                        key={i}
+                        x1="40"
+                        y1={y}
+                        x2="960"
+                        y2={y}
+                        stroke="rgba(208, 197, 175, 0.12)"
+                        strokeWidth="1"
                       />
                     )
                   })}
@@ -446,37 +446,37 @@ export default function AnalyticsPage() {
 
                   {/* Intersecting vertical hover line */}
                   {hoveredPointIndex !== null && chartPoints[hoveredPointIndex] && (
-                    <line 
-                      x1={chartPoints[hoveredPointIndex].x} 
-                      y1="30" 
-                      x2={chartPoints[hoveredPointIndex].x} 
-                      y2="200" 
-                      stroke="rgba(115, 92, 0, 0.3)" 
-                      strokeDasharray="4 4" 
-                      strokeWidth="1.5" 
+                    <line
+                      x1={chartPoints[hoveredPointIndex].x}
+                      y1="30"
+                      x2={chartPoints[hoveredPointIndex].x}
+                      y2="200"
+                      stroke="rgba(115, 92, 0, 0.3)"
+                      strokeDasharray="4 4"
+                      strokeWidth="1.5"
                     />
                   )}
 
                   {/* Interaction circles */}
                   {chartPoints.map((p, idx) => (
                     <g key={idx}>
-                      <circle 
-                        cx={p.x} 
-                        cy={p.y} 
-                        r={hoveredPointIndex === idx ? 7 : 4} 
-                        fill={hoveredPointIndex === idx ? "#ffe088" : "#d4af37"} 
-                        stroke="#735c00" 
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r={hoveredPointIndex === idx ? 7 : 4}
+                        fill={hoveredPointIndex === idx ? "#ffe088" : "#d4af37"}
+                        stroke="#735c00"
                         strokeWidth={hoveredPointIndex === idx ? 3 : 1.5}
                         style={{ cursor: 'pointer', transition: 'r 0.15s ease' }}
                         onMouseEnter={() => setHoveredPointIndex(idx)}
                         onMouseLeave={() => setHoveredPointIndex(null)}
                       />
                       {/* Bigger invisible circle for easier hovering */}
-                      <circle 
-                        cx={p.x} 
-                        cy={p.y} 
-                        r="20" 
-                        fill="transparent" 
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r="20"
+                        fill="transparent"
                         style={{ cursor: 'pointer' }}
                         onMouseEnter={() => setHoveredPointIndex(idx)}
                         onMouseLeave={() => setHoveredPointIndex(null)}
@@ -530,8 +530,8 @@ export default function AnalyticsPage() {
                       {chartPoints[hoveredPointIndex].label}
                     </div>
                     <div>
-                      {chartMode === 'sales' 
-                        ? `${formatCurrency(chartPoints[hoveredPointIndex].value)}` 
+                      {chartMode === 'sales'
+                        ? `${formatCurrency(chartPoints[hoveredPointIndex].value)}`
                         : `${chartPoints[hoveredPointIndex].value} طلبات`
                       }
                     </div>
@@ -539,7 +539,7 @@ export default function AnalyticsPage() {
                 )}
               </div>
             )}
-            
+
             {/* Chart Legend */}
             <div style={{
               display: 'flex',
@@ -712,7 +712,7 @@ export default function AnalyticsPage() {
 
       {/* Row 3: Product sales, Top Customers & Wishlist Intent */}
       <section className="dashboard-details-grid" style={{ gridTemplateColumns: '1fr', gap: '24px', marginBottom: '24px' }}>
-        
+
         {/* Table 1: Top Products */}
         <div className="table-controls-wrapper">
           <div className="controls-bar" style={{ padding: '20px 24px' }}>
@@ -877,14 +877,14 @@ export default function AnalyticsPage() {
                           borderRadius: 'var(--radius-sm)',
                           fontSize: '11px',
                           fontWeight: 'bold',
-                          backgroundColor: 
+                          backgroundColor:
                             cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? 'rgba(212, 175, 55, 0.15)' :
-                            cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? 'rgba(229, 228, 226, 0.3)' :
-                            cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? 'rgba(192, 192, 192, 0.2)' : 'rgba(205, 127, 50, 0.15)',
+                              cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? 'rgba(229, 228, 226, 0.3)' :
+                                cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? 'rgba(192, 192, 192, 0.2)' : 'rgba(205, 127, 50, 0.15)',
                           color:
                             cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? '#735c00' :
-                            cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? '#4d4635' :
-                            cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? '#524438' : '#7f7663'
+                              cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? '#4d4635' :
+                                cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? '#524438' : '#7f7663'
                         }}>
                           {cust.loyaltyTier}
                         </span>
@@ -898,12 +898,12 @@ export default function AnalyticsPage() {
             </table>
           </div>
         </div>
-        
+
       </section>
 
       {/* Footer Info */}
       <footer className="admin-footer-copyright">
-        <p>© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
         <div className="footer-links">
           <a href="#" onClick={(e) => { e.preventDefault(); alert('تحليلات أمنة ومحمية'); }}>سياسة البيانات الإدارية</a>
           <a href="#" onClick={(e) => { e.preventDefault(); alert('بوابة الدعم الفني'); }}>دعم المشرفين</a>

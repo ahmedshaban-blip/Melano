@@ -126,12 +126,11 @@ export default function AccountPage() {
       <StorefrontLayout>
         <section className="account-page app-container" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
           <EmptyState
+            icon="👤"
             title="تسجيل الدخول مطلوب"
-            description={(
-              <>
-                يرجى تسجيل الدخول أولاً للوصول إلى حسابك. <Link to="/login">تسجيل الدخول</Link>
-              </>
-            )}
+            description="يرجى تسجيل الدخول أولاً للوصول إلى حسابك."
+            ctaText="تسجيل الدخول"
+            ctaLink="/login"
           />
         </section>
       </StorefrontLayout>

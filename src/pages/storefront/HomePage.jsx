@@ -201,7 +201,7 @@ function BeautyConsultation({ customerPhone }) {
     <section className="home-newsletter">
       <div>
         <h2>استشارة جمالية مخصصة</h2>
-        <p>هل تحتاجين لمساعدة في اختيار المنتجات المناسبة لنوع بشرتك؟ تواصلين مع خبيرات التجميل لدينا للحصول على استشارة فورية ومجانية.</p>
+        <p>هل تحتاجين لمساعدة في اختيار المنتجات المناسبة لنوع بشرتك؟ تواصلي معنا فوراً للحصول على استشارة فورية ومجانية.</p>
         <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
           <a
             href={`https://wa.me/${getWhatsAppPhone(customerPhone)}`}
@@ -221,7 +221,7 @@ function BeautyConsultation({ customerPhone }) {
             onMouseOver={(e) => e.currentTarget.style.background = '#5e4b00'}
             onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-primary, #735c00)'}
           >
-            استشيري خبيراتنا الآن عبر واتساب
+            اطلب الاستشارة الآن عبر واتساب
           </a>
         </div>
       </div>
