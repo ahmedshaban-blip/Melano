@@ -904,10 +904,10 @@ export default function AnalyticsPage() {
       {/* Footer Info */}
       <footer className="admin-footer-copyright">
         <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
-        <div className="footer-links">
+        {/* <div className="footer-links">
           <a href="#" onClick={(e) => { e.preventDefault(); alert('تحليلات أمنة ومحمية'); }}>سياسة البيانات الإدارية</a>
           <a href="#" onClick={(e) => { e.preventDefault(); alert('بوابة الدعم الفني'); }}>دعم المشرفين</a>
-        </div>
+        </div> */}
       </footer>
     </AdminLayout>
   )

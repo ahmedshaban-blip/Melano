@@ -864,11 +864,11 @@ export default function AdminDashboardPage() {
       {/* Footer Info */}
       <footer className="admin-footer-copyright">
         <p>© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
-        <div className="footer-links">
+        {/* <div className="footer-links">
           <a href="#" onClick={(e) => { e.preventDefault(); alert('سياسة الخصوصية'); }}>سياسة الخصوصية</a>
           <a href="#" onClick={(e) => { e.preventDefault(); alert('بوابة الدعم'); }}>بوابة الدعم</a>
           <a href="#" onClick={(e) => { e.preventDefault(); alert('وثائق واجهة البرمجيات'); }}>وثائق واجهة البرمجيات</a>
-        </div>
+        </div> */}
       </footer>
 
       {/* Quick Restock Drawer */}

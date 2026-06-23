@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
+import { fetchCustomerServicePhone } from '../../services/cartService.js'
 
 function GoogleIcon() {
   return (
@@ -30,6 +31,21 @@ export default function LoginPage() {
   const [authErrorMessage, setAuthErrorMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [supportPhone, setSupportPhone] = useState('01013857887')
+
+  useEffect(() => {
+    fetchCustomerServicePhone()
+      .then((phone) => setSupportPhone(phone))
+      .catch((err) => console.error('Failed to load support phone:', err))
+  }, [])
+
+  function getWhatsAppPhone(rawPhone) {
+    const cleaned = (rawPhone || '').replace(/\s+/g, '')
+    if (cleaned.startsWith('0')) {
+      return '2' + cleaned
+    }
+    return cleaned
+  }
 
   async function submitLogin(event) {
     event.preventDefault()
@@ -151,9 +167,9 @@ export default function LoginPage() {
       <footer className="login-footer">
         <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
         <nav aria-label="روابط تسجيل الدخول المساعدة">
-          <Link to="/login">سياسة الخصوصية</Link>
-          <Link to="/login">شروط الخدمة</Link>
-          <Link to="/login">الدعم الفني</Link>
+          {/* <Link to="/login">سياسة الخصوصية</Link> */}
+          {/* <Link to="/login">شروط الخدمة</Link> */}
+          <a href={`https://wa.me/${getWhatsAppPhone(supportPhone)}`} target="_blank" rel="noopener noreferrer">الدعم الفني</a>
         </nav>
       </footer>
     </div>

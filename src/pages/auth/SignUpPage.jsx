@@ -92,7 +92,7 @@ export default function SignUpPage() {
         </Link>
         <div className="signup-visual__copy">
           <h1>أناقة خالدة.</h1>
-          <p>انضم إلى العالم الحصري لـ MELANO واختبر ذروة الحرفية الإيطالية في عالم التجميل.</p>
+          <p>انضم إلى العالم الحصري لـ MELANO واختبر ذروة الحرفية في عالم التجميل.</p>
         </div>
       </section>
 
