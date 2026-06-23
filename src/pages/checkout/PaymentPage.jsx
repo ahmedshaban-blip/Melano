@@ -95,6 +95,8 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
   )
 }
 
+const generateAddressId = () => `address-${Date.now()}`
+
 export default function PaymentPage() {
   const [searchParams] = useSearchParams()
   const quickBuyId = searchParams.get('quick_buy')
@@ -120,6 +122,20 @@ export default function PaymentPage() {
 
   const [isLoadingProduct, setIsLoadingProduct] = useState(!!quickBuyId)
   const [quickBuyProduct, setQuickBuyProduct] = useState(null)
+
+  // Multiple Addresses States
+  const [addresses, setAddresses] = useState([])
+  const [selectedAddressId, setSelectedAddressId] = useState(null)
+  const [addressModalOpen, setAddressModalOpen] = useState(false)
+  const [editingAddress, setEditingAddress] = useState(null)
+  const [addressModalForm, setAddressModalForm] = useState({
+    title: '',
+    recipient: '',
+    street: '',
+    city: 'القاهرة',
+    phone: '',
+    isDefault: false
+  })
 
   const [addressForm, setAddressForm] = useState(() => {
     const saved = localStorage.getItem('melano_guest_address')
@@ -190,18 +206,201 @@ export default function PaymentPage() {
         .maybeSingle()
         .then(({ data, error }) => {
           if (!error && data) {
-            setAddressForm({
-              name: data.full_name || '',
-              phone: data.phone || '',
-              address: data.address || '',
-            })
-            if (data.address && data.phone && data.full_name) {
+            const rawAddress = data.address || ''
+            let parsedAddresses = []
+            if (rawAddress.trim().startsWith('[')) {
+              try {
+                parsedAddresses = JSON.parse(rawAddress)
+              } catch (e) {
+                console.error(e)
+              }
+            } else if (rawAddress && rawAddress !== '-') {
+              // Legacy single address
+              parsedAddresses = [
+                {
+                  id: 'default',
+                  title: 'عنوان الشحن الافتراضي',
+                  recipient: data.full_name || '',
+                  street: rawAddress,
+                  city: 'مصر',
+                  phone: data.phone || '',
+                  isDefault: true
+                }
+              ]
+            }
+
+            setAddresses(parsedAddresses)
+
+            // Select default address if exists, otherwise first one
+            const defaultAddress = parsedAddresses.find(a => a.isDefault) || parsedAddresses[0]
+            if (defaultAddress) {
+              setSelectedAddressId(defaultAddress.id)
+              setAddressForm({
+                name: defaultAddress.recipient,
+                phone: defaultAddress.phone,
+                address: `${defaultAddress.street}, ${defaultAddress.city}`,
+              })
               setIsEditingAddress(false)
+            } else {
+              setAddressForm({
+                name: data.full_name || '',
+                phone: data.phone || '',
+                address: '',
+              })
+              setIsEditingAddress(true)
             }
           }
         })
     }
   }, [isLoadingSession, user])
+
+  // Address Handlers
+  const handleSelectAddress = (address) => {
+    setSelectedAddressId(address.id)
+    setAddressForm({
+      name: address.recipient,
+      phone: address.phone,
+      address: `${address.street}, ${address.city}`,
+    })
+    setIsEditingAddress(false)
+  }
+
+  const handleOpenAddAddress = () => {
+    setEditingAddress(null)
+    setAddressModalForm({
+      title: '',
+      recipient: user?.user_metadata?.full_name || addressForm.name || '',
+      street: '',
+      city: 'القاهرة',
+      phone: addressForm.phone || '',
+      isDefault: addresses.length === 0
+    })
+    setAddressModalOpen(true)
+  }
+
+  const handleOpenEditAddress = (address, e) => {
+    e.stopPropagation()
+    setEditingAddress(address)
+    setAddressModalForm({
+      title: address.title,
+      recipient: address.recipient,
+      street: address.street,
+      city: address.city,
+      phone: address.phone,
+      isDefault: address.isDefault
+    })
+    setAddressModalOpen(true)
+  }
+
+  const handleSaveAddress = async (e) => {
+    e.preventDefault()
+    setErrorMessage('')
+
+    if (!addressModalForm.recipient.trim() || !addressModalForm.street.trim() || !addressModalForm.phone.trim()) {
+      setErrorMessage('يرجى ملء جميع الحقول المطلوبة للعنوان.')
+      return
+    }
+
+    try {
+      let updatedAddresses = [...addresses]
+      let savedAddressId = ''
+
+      if (editingAddress) {
+        savedAddressId = editingAddress.id
+        updatedAddresses = updatedAddresses.map(addr => {
+          if (addr.id === editingAddress.id) {
+            return {
+              ...addr,
+              title: addressModalForm.title.trim() || 'عنوان شحن',
+              recipient: addressModalForm.recipient.trim(),
+              street: addressModalForm.street.trim(),
+              city: addressModalForm.city.trim(),
+              phone: addressModalForm.phone.trim(),
+              isDefault: addressModalForm.isDefault
+            }
+          }
+          return addressModalForm.isDefault ? { ...addr, isDefault: false } : addr
+        })
+      } else {
+        savedAddressId = generateAddressId()
+        const newAddress = {
+          id: savedAddressId,
+          title: addressModalForm.title.trim() || 'عنوان شحن',
+          recipient: addressModalForm.recipient.trim(),
+          street: addressModalForm.street.trim(),
+          city: addressModalForm.city.trim(),
+          phone: addressModalForm.phone.trim(),
+          isDefault: addressModalForm.isDefault
+        }
+
+        if (newAddress.isDefault) {
+          updatedAddresses = updatedAddresses.map(addr => ({ ...addr, isDefault: false }))
+        }
+        updatedAddresses.push(newAddress)
+      }
+
+      if (updatedAddresses.length === 1) {
+        updatedAddresses[0].isDefault = true
+      }
+
+      if (user) {
+        await supabase
+          .from('customers')
+          .update({
+            address: JSON.stringify(updatedAddresses)
+          })
+          .eq('id', user.id)
+      }
+
+      setAddresses(updatedAddresses)
+      setAddressModalOpen(false)
+
+      const savedAddressObj = updatedAddresses.find(a => a.id === savedAddressId)
+      if (savedAddressObj) {
+        handleSelectAddress(savedAddressObj)
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'تعذر حفظ العنوان.')
+    }
+  }
+
+  const handleDeleteAddress = async (addressId, e) => {
+    e.stopPropagation()
+    if (!window.confirm('هل أنت متأكد من حذف هذا العنوان؟')) return
+    setErrorMessage('')
+
+    try {
+      let updatedAddresses = addresses.filter(addr => addr.id !== addressId)
+
+      if (updatedAddresses.length > 0 && !updatedAddresses.some(addr => addr.isDefault)) {
+        updatedAddresses[0].isDefault = true
+      }
+
+      if (user) {
+        await supabase
+          .from('customers')
+          .update({
+            address: updatedAddresses.length > 0 ? JSON.stringify(updatedAddresses) : '-'
+          })
+          .eq('id', user.id)
+      }
+
+      setAddresses(updatedAddresses)
+
+      if (selectedAddressId === addressId) {
+        const nextDefault = updatedAddresses.find(a => a.isDefault) || updatedAddresses[0]
+        if (nextDefault) {
+          handleSelectAddress(nextDefault)
+        } else {
+          setSelectedAddressId(null)
+          setAddressForm({ name: '', phone: '', address: '' })
+          setIsEditingAddress(true)
+        }
+      }
+    } catch (err) {
+      setErrorMessage(err.message || 'تعذر حذف العنوان.')
+    }
+  }
 
   // Determine active checkout items — use selected items from cart, or quick buy product
   const activeItems = useMemo(() => {
@@ -265,17 +464,35 @@ export default function PaymentPage() {
 
       // Update customer address in DB or LocalStorage
       if (user) {
+        let updatedAddresses = [...addresses]
+        const formAddressClean = addressForm.address.trim()
+        const matchedIndex = updatedAddresses.findIndex(addr => 
+          addr.recipient === addressForm.name.trim() && 
+          addr.phone === addressForm.phone.trim() && 
+          (`${addr.street}, ${addr.city}` === formAddressClean || addr.street === formAddressClean)
+        )
+
+        if (matchedIndex === -1) {
+          const newAddress = {
+            id: generateAddressId(),
+            title: `عنوان شحن - ${new Date().toLocaleDateString('ar-EG')}`,
+            recipient: addressForm.name.trim(),
+            street: addressForm.address.trim(),
+            city: '',
+            phone: addressForm.phone.trim(),
+            isDefault: updatedAddresses.length === 0
+          }
+          updatedAddresses.push(newAddress)
+        }
+
         await supabase
           .from('customers')
-          .upsert({
-            id: user.id,
+          .update({
             full_name: addressForm.name.trim(),
-            email: user.email,
             phone: addressForm.phone.trim(),
-            address: addressForm.address.trim(),
-            avatar_initials: (user.user_metadata?.full_name || addressForm.name || user.email)[0].toUpperCase(),
-            loyalty_tier: 'نشط'
+            address: JSON.stringify(updatedAddresses)
           })
+          .eq('id', user.id)
       } else {
         localStorage.setItem('melano_guest_address', JSON.stringify(addressForm))
       }
@@ -402,9 +619,98 @@ export default function PaymentPage() {
                   </div>
                 )}
               </section>
-
               <section className="payment-address" aria-labelledby="shipping-address-title">
                 <h2 id="shipping-address-title">عنوان الشحن</h2>
+                
+                {user && (
+                  <div className="checkout-addresses-block" style={{ marginBottom: 'var(--space-3)', display: 'grid', gap: 'var(--space-2)' }}>
+                    <p style={{ fontWeight: '600', margin: 0 }}>اختر من عناوينك المسجلة:</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 'var(--space-2)' }}>
+                      {addresses.map((address) => {
+                        const isSelected = selectedAddressId === address.id
+                        return (
+                          <div 
+                            key={address.id} 
+                            onClick={() => handleSelectAddress(address)}
+                            style={{
+                              border: isSelected ? '2px solid var(--color-primary)' : '1px solid var(--color-outline-variant)',
+                              borderRadius: 'var(--radius-md)',
+                              padding: '1rem',
+                              cursor: 'pointer',
+                              background: isSelected ? 'rgba(212, 175, 55, 0.05)' : 'var(--color-surface)',
+                              position: 'relative',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'space-between',
+                              gap: '0.5rem',
+                              transition: 'all 0.2s ease'
+                            }}
+                          >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <input 
+                                  type="radio" 
+                                  name="selectedCheckoutAddress" 
+                                  checked={isSelected}
+                                  onChange={() => handleSelectAddress(address)}
+                                  style={{ accentColor: 'var(--color-primary)', margin: 0 }}
+                                />
+                                <strong style={{ fontSize: '0.95rem' }}>{address.title}</strong>
+                              </div>
+                              <div style={{ display: 'flex', gap: '4px' }}>
+                                <button 
+                                  type="button"
+                                  onClick={(e) => handleOpenEditAddress(address, e)} 
+                                  style={{ background: 'transparent', border: 0, color: 'var(--color-primary)', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '2px' }}
+                                  title="تعديل"
+                                >
+                                  <span className="material-symbols-outlined" style={{ fontSize: '1rem' }}>edit</span>
+                                </button>
+                                <button 
+                                  type="button"
+                                  onClick={(e) => handleDeleteAddress(address.id, e)} 
+                                  style={{ background: 'transparent', border: 0, color: 'var(--color-error)', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '2px' }}
+                                  title="حذف"
+                                >
+                                  <span className="material-symbols-outlined" style={{ fontSize: '1rem' }}>delete</span>
+                                </button>
+                              </div>
+                            </div>
+                            <div style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', lineHeight: 1.4 }}>
+                              <p style={{ margin: 0, fontWeight: 'bold' }}>{address.recipient}</p>
+                              <p style={{ margin: 0 }}>{address.street}, {address.city}</p>
+                              <p style={{ margin: 0, direction: 'ltr', textAlign: 'right' }}>{address.phone}</p>
+                            </div>
+                          </div>
+                        )
+                      })}
+                      
+                      <button 
+                        type="button" 
+                        onClick={handleOpenAddAddress}
+                        style={{
+                          border: '1px dashed var(--color-primary)',
+                          borderRadius: 'var(--radius-md)',
+                          padding: '1rem',
+                          cursor: 'pointer',
+                          background: 'transparent',
+                          color: 'var(--color-primary)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '0.25rem',
+                          fontWeight: '600',
+                          minHeight: '100px'
+                        }}
+                      >
+                        <span className="material-symbols-outlined">add_location_alt</span>
+                        <span>إضافة عنوان جديد</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {isEditingAddress ? (
                   <div className="payment-address-form">
                     <div className="payment-address-grid">
@@ -646,6 +952,137 @@ export default function PaymentPage() {
           </section>
         </div>
       ) : null}
+
+      {addressModalOpen && (
+        <div className="order-details-modal" role="dialog" aria-modal="true" aria-labelledby="address-modal-title">
+          <div className="order-details-modal__backdrop" onClick={() => setAddressModalOpen(false)} />
+          <section className="order-details-modal__panel" style={{ maxWidth: '500px' }}>
+            <header className="order-details-modal__header">
+              <h2 id="address-modal-title">{editingAddress ? 'تعديل العنوان' : 'إضافة عنوان جديد'}</h2>
+              <button className="order-details-modal__close" type="button" aria-label="إغلاق" onClick={() => setAddressModalOpen(false)}>×</button>
+            </header>
+
+            <form onSubmit={handleSaveAddress} className="order-details-modal__body" dir="rtl" style={{ display: 'grid', gap: 'var(--space-3)' }}>
+              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
+                <label htmlFor="addr-title" style={{ fontWeight: '600' }}>اسم العنوان (مثلاً: المنزل، العمل)</label>
+                <input
+                  type="text"
+                  id="addr-title"
+                  value={addressModalForm.title}
+                  onChange={(e) => setAddressModalForm({ ...addressModalForm, title: e.target.value })}
+                  placeholder="مثال: المنزل"
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    border: '1px solid var(--color-outline-variant)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-surface)'
+                  }}
+                />
+              </div>
+
+              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
+                <label htmlFor="addr-recipient" style={{ fontWeight: '600' }}>اسم المستلم *</label>
+                <input
+                  type="text"
+                  id="addr-recipient"
+                  value={addressModalForm.recipient}
+                  onChange={(e) => setAddressModalForm({ ...addressModalForm, recipient: e.target.value })}
+                  required
+                  placeholder="الاسم الكامل للمستلم"
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    border: '1px solid var(--color-outline-variant)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-surface)'
+                  }}
+                />
+              </div>
+
+              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
+                <label htmlFor="addr-phone" style={{ fontWeight: '600' }}>رقم الهاتف *</label>
+                <input
+                  type="text"
+                  id="addr-phone"
+                  value={addressModalForm.phone}
+                  onChange={(e) => setAddressModalForm({ ...addressModalForm, phone: e.target.value })}
+                  required
+                  dir="ltr"
+                  placeholder="مثال: 01012345678"
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    border: '1px solid var(--color-outline-variant)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-surface)',
+                    textAlign: 'right'
+                  }}
+                />
+              </div>
+
+              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
+                <label htmlFor="addr-street" style={{ fontWeight: '600' }}>العنوان بالتفصيل *</label>
+                <input
+                  type="text"
+                  id="addr-street"
+                  value={addressModalForm.street}
+                  onChange={(e) => setAddressModalForm({ ...addressModalForm, street: e.target.value })}
+                  required
+                  placeholder="اسم الشارع، رقم المبنى، رقم الشقة"
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    border: '1px solid var(--color-outline-variant)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-surface)'
+                  }}
+                />
+              </div>
+
+              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
+                <label htmlFor="addr-city" style={{ fontWeight: '600' }}>المحافظة / المدينة *</label>
+                <input
+                  type="text"
+                  id="addr-city"
+                  value={addressModalForm.city}
+                  onChange={(e) => setAddressModalForm({ ...addressModalForm, city: e.target.value })}
+                  required
+                  placeholder="مثال: القاهرة"
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem',
+                    border: '1px solid var(--color-outline-variant)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-surface)'
+                  }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: 'var(--space-1)' }}>
+                <input
+                  type="checkbox"
+                  id="addr-default"
+                  checked={addressModalForm.isDefault}
+                  onChange={(e) => setAddressModalForm({ ...addressModalForm, isDefault: e.target.checked })}
+                  disabled={editingAddress?.isDefault}
+                  style={{ width: '1.25rem', height: '1.25rem', accentColor: 'var(--color-primary)' }}
+                />
+                <label htmlFor="addr-default" style={{ userSelect: 'none', cursor: 'pointer' }}>تعيين كعنوان شحن افتراضي</label>
+              </div>
+
+              <div style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-3)' }}>
+                <button type="submit" className="button button--primary" style={{ flex: 1, minHeight: '48px' }}>
+                  حفظ العنوان
+                </button>
+                <button type="button" className="button button--outline" onClick={() => setAddressModalOpen(false)} style={{ flex: 1, minHeight: '48px', border: '1px solid var(--color-outline)', background: 'transparent', color: 'var(--color-on-surface)' }}>
+                  إلغاء
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
     </div>
   )
 }
