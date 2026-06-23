@@ -6,6 +6,7 @@ import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
+import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { removeWishlistItem, wishlistProducts } from '../../services/wishlistService.js'
 
 export default function WishlistPage() {
@@ -17,13 +18,19 @@ export default function WishlistPage() {
   const { addItem, cartItems, addingProductId } = useCart()
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
+  const { handleAction } = useAuthInterception()
+
   const handleQuickBuyClick = (product) => {
-    navigate(`/checkout/payment?quick_buy=${product.id}`)
+    handleAction('QUICK_BUY', product, () => {
+      navigate(`/checkout/payment?quick_buy=${product.id}`)
+    })
   }
 
   const handleAddToCartClick = (product) => {
-    addItem(product)
-    setWishlistErrorMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    handleAction('ADD_TO_CART', product, () => {
+      addItem(product)
+      setWishlistErrorMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    })
   }
 
   const handleRemoveFromWishlist = async (product) => {
@@ -92,7 +99,7 @@ export default function WishlistPage() {
             title="تسجيل الدخول مطلوب"
             description={(
               <>
-                سجلي دخولك لعرض قائمة المفضلة الخاصة بك. <Link to="/login">تسجيل الدخول</Link>
+                سجل دخولك لعرض قائمة المفضلة الخاصة بك. <Link to="/login">تسجيل الدخول</Link>
               </>
             )}
           />

@@ -2,7 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { StorefrontNav } from '../../components/layout/StorefrontNav.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
-import { LoginRequiredWindow } from './CollectionPage.jsx'
+import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
@@ -274,11 +274,11 @@ export default function HomePage() {
   const [homeErrorMessage, setHomeErrorMessage] = useState('')
   const [customerPhone, setCustomerPhone] = useState('01013857887')
   const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
-  const [showLoginWindow, setShowLoginWindow] = useState(false)
 
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
   const { addItem, cartItems, addingProductId } = useCart()
+  const { handleAction } = useAuthInterception()
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
   useEffect(() => {
@@ -340,32 +340,31 @@ export default function HomePage() {
     }
   }, [user])
 
-  const handleWishlistClick = async (product) => {
-    if (isLoadingSession) return
+  const handleWishlistClick = (product) => {
+    handleAction('ADD_TO_WISHLIST', product, async () => {
+      if (wishlistProductIdSet.has(product.id)) {
+        return
+      }
 
-    if (!user) {
-      setShowLoginWindow(true)
-      return
-    }
-
-    if (wishlistProductIdSet.has(product.id)) {
-      return
-    }
-
-    try {
-      await addWishlistItem({ productId: product.id, userId: user.id })
-      setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
-    } catch (err) {
-      console.error(err)
-    }
+      try {
+        await addWishlistItem({ productId: product.id, userId: user.id })
+        setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+      } catch (err) {
+        console.error(err)
+      }
+    })
   }
 
   const handleQuickBuyClick = (product) => {
-    navigate(`/checkout/payment?quick_buy=${product.id}`)
+    handleAction('QUICK_BUY', product, () => {
+      navigate(`/checkout/payment?quick_buy=${product.id}`)
+    })
   }
 
   const handleAddToCartClick = (product) => {
-    addItem(product)
+    handleAction('ADD_TO_CART', product, () => {
+      addItem(product)
+    })
   }
 
   // Process arrivals (newest 4 products)
@@ -448,13 +447,6 @@ export default function HomePage() {
       <BrandsMarquee />
       <BeautyConsultation customerPhone={customerPhone} />
       <HomeFooter customerPhone={customerPhone} />
-
-      {showLoginWindow ? (
-        <LoginRequiredWindow
-          onClose={() => setShowLoginWindow(false)}
-          onLoginClick={() => navigate('/login')}
-        />
-      ) : null}
     </div>
   )
 }

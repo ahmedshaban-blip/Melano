@@ -621,10 +621,23 @@
   width: min(100%, 28rem);
   padding: var(--space-5);
   border: 1px solid var(--color-outline-variant);
+  border-top: 4px solid var(--color-primary);
   border-radius: var(--radius-lg);
-  background: var(--color-surface-container-lowest);
-  box-shadow: var(--shadow-dramatic);
+  background: var(--color-surface);
+  box-shadow: 0 20px 25px -5px rgba(26, 26, 26, 0.12), 0 10px 10px -5px rgba(26, 26, 26, 0.06);
   text-align: center;
+  animation: modal-fade-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .login-required-window__close {
@@ -640,6 +653,8 @@
   color: var(--color-on-surface-variant);
   background: transparent;
   font-size: 1.5rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .login-required-window__close:hover {
@@ -650,24 +665,38 @@
 .login-required-window__icon {
   display: grid;
   place-items: center;
-  width: 4rem;
-  height: 4rem;
+  width: 4.5rem;
+  height: 4.5rem;
   border-radius: var(--radius-full);
   color: var(--color-primary);
-  background: var(--color-primary-fixed);
-  font-size: 2rem;
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  font-size: 2.25rem;
+  margin-block-end: var(--space-1);
 }
 
 .login-required-window__panel h2 {
   color: var(--color-primary);
   font-family: var(--font-heading);
   font-size: var(--font-size-headline-sm);
+  font-weight: 700;
+  margin: 0;
 }
 
 .login-required-window__panel p {
   max-width: 22rem;
   color: var(--color-on-surface-variant);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
   line-height: 1.7;
+  margin: 0;
+}
+
+.login-required-window__panel .button--primary {
+  width: 100%;
+  max-width: 16rem;
+  margin-block-start: var(--space-2);
+  letter-spacing: 0.05em;
 }
 
 .collection-pagination {

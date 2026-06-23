@@ -4,6 +4,7 @@ import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
+import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import {
   activeProductRows,
   fetchAllBrands,
@@ -241,11 +242,11 @@ export default function CollectionPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const [wishlistMessage, setWishlistMessage] = useState('')
   const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
-  const [showLoginWindow, setShowLoginWindow] = useState(false)
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
   const { addItem, cartItems, addingProductId } = useCart()
+  const { handleAction } = useAuthInterception()
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
   // Calculate dynamic maxLimit from actual products in database
@@ -405,45 +406,37 @@ export default function CollectionPage() {
     setSearchParams({})
   }
 
-  const handleWishlistClick = async (product) => {
+  const handleWishlistClick = (product) => {
     setWishlistMessage('')
+    handleAction('ADD_TO_WISHLIST', product, async () => {
+      if (wishlistProductIdSet.has(product.id)) {
+        setWishlistMessage('المنتج موجود بالفعل في المفضلة.')
+        return
+      }
 
-    if (isLoadingSession) {
-      setWishlistMessage('جاري التحقق من تسجيل الدخول...')
-      return
-    }
-
-    if (!user) {
-      setShowLoginWindow(true)
-      return
-    }
-
-    if (wishlistProductIdSet.has(product.id)) {
-      setWishlistMessage('المنتج موجود بالفعل في المفضلة.')
-      return
-    }
-
-    try {
-      await addWishlistItem({ productId: product.id, userId: user.id })
-      setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
-      setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
-    } catch (wishlistError) {
-      setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
-    }
+      try {
+        await addWishlistItem({ productId: product.id, userId: user.id })
+        setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+        setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
+      } catch (wishlistError) {
+        setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
+      }
+    })
   }
 
   const handleQuickBuyClick = (product) => {
-    navigate(`/checkout/payment?quick_buy=${product.id}`)
+    handleAction('QUICK_BUY', product, () => {
+      navigate(`/checkout/payment?quick_buy=${product.id}`)
+    })
   }
 
   const handleAddToCartClick = (product) => {
-    addItem(product)
-    setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    handleAction('ADD_TO_CART', product, () => {
+      addItem(product)
+      setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    })
   }
 
-  const handleLoginClick = () => {
-    navigate('/login')
-  }
 
   // Filter products by selected categories, brands and price range
   const filteredProducts = products.filter((p) => {
@@ -566,9 +559,6 @@ export default function CollectionPage() {
           </div>
         </div>
       </section>
-      {showLoginWindow ? (
-        <LoginRequiredWindow onClose={() => setShowLoginWindow(false)} onLoginClick={handleLoginClick} />
-      ) : null}
     </StorefrontLayout>
   )
 }
