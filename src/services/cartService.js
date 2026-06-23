@@ -197,3 +197,17 @@ export async function fetchCustomerServicePhone() {
 
     return data?.value || '01013857887'
 }
+
+export async function fetchFreeShippingThreshold() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'free_shipping_threshold')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return Number(data?.value || 250)
+}

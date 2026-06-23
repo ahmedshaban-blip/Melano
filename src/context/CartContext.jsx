@@ -5,6 +5,7 @@ import {
     clearCart,
     fetchCartItems,
     fetchShippingFee,
+    fetchFreeShippingThreshold,
     removeCartItem,
     setCartItemSelection,
     updateCartItemQuantity,
@@ -19,6 +20,7 @@ export function CartProvider({ children }) {
     const [isLoadingCart, setIsLoadingCart] = useState(false)
     const [cartError, setCartError] = useState('')
     const [shippingFee, setShippingFee] = useState(0)
+    const [freeShippingThreshold, setFreeShippingThreshold] = useState(250)
     const [addingProductId, setAddingProductId] = useState(null)
 
     useEffect(() => {
@@ -60,6 +62,10 @@ export function CartProvider({ children }) {
         fetchShippingFee()
             .then((fee) => setShippingFee(fee))
             .catch(() => setShippingFee(0))
+
+        fetchFreeShippingThreshold()
+            .then((threshold) => setFreeShippingThreshold(threshold))
+            .catch(() => setFreeShippingThreshold(250))
     }, [])
 
     const addItem = async (product, quantity = 1) => {
@@ -190,13 +196,25 @@ export function CartProvider({ children }) {
         [cartItems, selectedIds],
     )
 
+    const selectedSubtotal = useMemo(() => {
+        return selectedItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
+    }, [selectedItems])
+
+    const finalShippingFee = useMemo(() => {
+        if (selectedSubtotal >= freeShippingThreshold) {
+            return 0
+        }
+        return shippingFee
+    }, [selectedSubtotal, freeShippingThreshold, shippingFee])
+
     const value = {
         cartItems,
         selectedIds,
         selectedItems,
         isLoadingCart,
         cartError,
-        shippingFee,
+        shippingFee: finalShippingFee,
+        freeShippingThreshold,
         addingProductId,
         addItem,
         removeItem,

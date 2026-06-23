@@ -106,6 +106,7 @@ function SummaryRow({ label, amount }) {
 }
 
 function CartSummary({ selectedItems, selectedCount, shippingCost }) {
+  const { freeShippingThreshold } = useCart()
   const subtotal = selectedItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
   const orderTotal = subtotal + shippingCost + taxAmount
 
@@ -145,7 +146,11 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
           <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>local_shipping</span>
           توصيل مجاني
         </p>
-        <span>استمتع بشحن مجاني على جميع الطلبات التي تزيد عن 250 جنيه. يتوفر التوصيل السريع خلال 24 ساعة.</span>
+        {subtotal >= freeShippingThreshold ? (
+          <span style={{ color: '#065f46', fontWeight: 'bold' }}>لقد حصلت على شحن مجاني لطلبك! 🎉</span>
+        ) : (
+          <span>استمتع بشحن مجاني على جميع الطلبات التي تزيد عن {freeShippingThreshold} جنيه. بقي لك {freeShippingThreshold - subtotal} جنيه للحصول على شحن مجاني.</span>
+        )}
       </div>
       <div className="shopping-cart-payment-methods">
         <p>نقبل الدفع عبر</p>
