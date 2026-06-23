@@ -415,6 +415,7 @@ export default function InventoryPage() {
                 <th>الخصم</th>
                 <th>العلامة التجارية</th>
                 <th>الفئة</th>
+                <th>المخزون الحالي</th>
                 <th>الحالة</th>
                 <th style={{ textAlign: 'left' }}>إجراءات</th>
               </tr>
@@ -422,7 +423,7 @@ export default function InventoryPage() {
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
+                  <td colSpan="8" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
                     جاري تحميل المنتجات من Supabase...
                   </td>
                 </tr>
@@ -446,6 +447,7 @@ export default function InventoryPage() {
                     <td>{prod.discount}</td>
                     <td>{prod.brand}</td>
                     <td>{prod.category}</td>
+                    <td style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>{prod.quantity} قطعة</td>
                     <td>
                       <span className={`status-badge-pill ${prod.status === 'متوفر'
                         ? 'badge-available'
@@ -477,7 +479,7 @@ export default function InventoryPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
+                  <td colSpan="8" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
                     لم يتم العثور على أي منتجات مطابقة لعملية البحث.
                   </td>
                 </tr>
