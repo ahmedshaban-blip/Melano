@@ -118,12 +118,12 @@ export default function SignUpPage() {
             <div className="signup-name-grid">
               <label className="signup-field" htmlFor="first-name">
                 <span>الاسم الأول</span>
-                <input id="first-name" name="firstName" placeholder="إنزو" type="text" required />
+                <input id="first-name" name="firstName" placeholder="الاسم الأول" type="text" required />
               </label>
 
               <label className="signup-field" htmlFor="last-name">
                 <span>اسم العائلة</span>
-                <input id="last-name" name="lastName" placeholder="ميلانو" type="text" required />
+                <input id="last-name" name="lastName" placeholder="اسم العائلة" type="text" required />
               </label>
             </div>
 
@@ -132,7 +132,7 @@ export default function SignUpPage() {
               <input
                 id="signup-email"
                 name="email"
-                placeholder="example@melano.it"
+                placeholder="name@example.com"
                 type="email"
                 dir="ltr"
                 required
