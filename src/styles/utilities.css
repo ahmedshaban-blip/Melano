@@ -4528,6 +4528,10 @@
   .addresses-grid {
     grid-template-columns: 1fr;
   }
+
+  .payment-address-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 576px) {
