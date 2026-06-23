@@ -1,13 +1,16 @@
+import { Link } from 'react-router-dom'
 import { formatCurrency } from '../../services/productService.js'
 
 function ProductImage({ product }) {
   return (
-    <img
-      className="product-card__image"
-      src={product.imageUrl}
-      alt={product.imageAlt}
-      loading="lazy"
-    />
+    <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
+      <img
+        className="product-card__image"
+        src={product.imageUrl}
+        alt={product.imageAlt}
+        loading="lazy"
+      />
+    </Link>
   )
 }
 
@@ -83,7 +86,11 @@ export function ProductCard({
       </div>
       <div className="product-card__body">
         <span className="eyebrow-label">{product.brand}</span>
-        <h3>{product.title}</h3>
+        <h3>
+          <Link to={`/product/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+            {product.title}
+          </Link>
+        </h3>
         <div className="product-card__price-row">
           <p>{formatCurrency(product.price)}</p>
           {product.originalPrice ? <span>{formatCurrency(product.originalPrice)}</span> : null}

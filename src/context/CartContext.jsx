@@ -62,7 +62,7 @@ export function CartProvider({ children }) {
             .catch(() => setShippingFee(0))
     }, [])
 
-    const addItem = async (product) => {
+    const addItem = async (product, quantity = 1) => {
         if (!user) {
             setCartError('يرجى تسجيل الدخول لإضافة منتجات إلى حقيبة التسوق.')
             return
@@ -71,8 +71,14 @@ export function CartProvider({ children }) {
         setCartError('')
         setAddingProductId(product.id)
         try {
-            const newItem = await addCartItem({ userId: user.id, productId: product.id })
-            setCartItems((prev) => [newItem, ...prev])
+            const newItem = await addCartItem({ userId: user.id, productId: product.id, quantity })
+            setCartItems((prev) => {
+                const exists = prev.some((item) => item.productId === product.id)
+                if (exists) {
+                    return prev.map((item) => item.productId === product.id ? newItem : item)
+                }
+                return [newItem, ...prev]
+            })
             setSelectedIds((prev) => new Set(prev).add(newItem.id))
         } catch (err) {
             setCartError(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
