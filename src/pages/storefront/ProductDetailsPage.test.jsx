@@ -233,7 +233,7 @@ describe('ProductDetailsPage', () => {
     })
 
     // Initial state: not wishlisted
-    const wishlistButton = screen.getByRole('button', { name: /أضف إلى قائمة الأمنيات/ })
+    const wishlistButton = screen.getByRole('button', { name: /أضف إلى قائمة المفضلة/ })
     expect(wishlistButton).toBeInTheDocument()
 
     // Click to add
@@ -245,7 +245,7 @@ describe('ProductDetailsPage', () => {
     })
 
     // Verify it updates to wishlisted state in same render
-    const activeWishlistButton = screen.getByRole('button', { name: /موجود في قائمة الأمنيات/ })
+    const activeWishlistButton = screen.getByRole('button', { name: /موجود في قائمة المفضلة/ })
     expect(activeWishlistButton).toBeInTheDocument()
 
     // Click to remove
@@ -257,6 +257,6 @@ describe('ProductDetailsPage', () => {
     })
 
     // Verify it reverts back
-    expect(screen.getByRole('button', { name: /أضف إلى قائمة الأمنيات/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /أضف إلى قائمة المفضلة/ })).toBeInTheDocument()
   })
 })
