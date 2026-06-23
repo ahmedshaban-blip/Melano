@@ -105,14 +105,26 @@ export function CartProvider({ children }) {
     }
 
     const updateQuantity = async (itemId, quantity) => {
-        if (quantity <= 0) {
+        const item = cartItems.find((entry) => entry.id === itemId)
+        if (!item) return
+
+        const maxStock = item.product?.quantity ?? 99
+        let targetQuantity = quantity
+
+        if (targetQuantity > maxStock) {
+            setCartError('العدد المطلوب اكبر من المتوفر حاليا')
+            targetQuantity = maxStock
+        } else {
+            setCartError('')
+        }
+
+        if (targetQuantity <= 0) {
             await removeItem(itemId)
             return
         }
 
-        setCartError('')
         try {
-            const updated = await updateCartItemQuantity(itemId, quantity)
+            const updated = await updateCartItemQuantity(itemId, targetQuantity)
             setCartItems((prev) =>
                 prev.map((item) => (item.id === itemId ? updated : item)),
             )

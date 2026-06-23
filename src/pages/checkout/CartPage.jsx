@@ -68,6 +68,7 @@ function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }
         quantity={cartLine.quantity}
         onDecrease={() => onQuantityChange(cartLine.id, cartLine.quantity - 1)}
         onIncrease={() => onQuantityChange(cartLine.id, cartLine.quantity + 1)}
+        onChange={(val) => onQuantityChange(cartLine.id, val)}
       />
       <p className="shopping-cart-line__total">{formatCurrency(lineTotal)}</p>
     </article>

@@ -14,6 +14,7 @@ function cartItemFromRow(row) {
                 price: Number(row.products.price),
                 imageUrl: row.products.image_urls?.[0] || '',
                 imageAlt: row.products.title,
+                quantity: Number(row.products.quantity || 0),
             }
             : null,
     }
