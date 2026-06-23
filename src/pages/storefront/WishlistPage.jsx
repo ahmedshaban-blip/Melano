@@ -87,7 +87,7 @@ export default function WishlistPage() {
   return (
     <StorefrontLayout>
       <section className="app-container page-section">
-        <SectionHeader eyebrow="المفضلة" title="قائمة رغباتك" description="اختيارات محفوظة للعودة إليها لاحقاً." />
+        <SectionHeader eyebrow="المفضلة" title="قائمة المفضلة" description="اختيارات محفوظة للعودة إليها لاحقاً." />
         {isLoadingSession || isLoadingWishlist ? (
           <p className="text-on-surface-variant font-body-md">جاري تحميل قائمة المفضلة...</p>
         ) : null}
