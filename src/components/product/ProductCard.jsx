@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { formatCurrency } from '../../services/productService.js'
 
 function ProductImage({ product }) {
@@ -25,12 +25,21 @@ export function ProductCard({
   onAddToCartClick,
   onRemoveFromWishlistClick,
 }) {
+  const navigate = useNavigate()
   const wishlistLabel = isWishlisted ? 'موجود في المفضلة' : 'أضيفي للمفضلة'
   const cartLabel = isInCart ? 'في الحقيبة' : 'أضيفي إلى عربة التسوق'
   const isDisabled = isAddingToCart || isInCart
 
+  const handleCardClick = (e) => {
+    // If the click is on an interactive element (button, link, or their children), do not navigate
+    if (e.target.closest('button') || e.target.closest('a')) {
+      return
+    }
+    navigate(`/product/${product.id}`)
+  }
+
   return (
-    <article className="product-card">
+    <article className="product-card" onClick={handleCardClick}>
       <div className="product-card__media">
         <ProductImage product={product} />
         {onRemoveFromWishlistClick ? (

@@ -325,6 +325,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--color-surface-container-lowest);
+  cursor: pointer;
   transition:
     box-shadow 240ms ease,
     transform 240ms ease;
