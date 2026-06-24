@@ -340,7 +340,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--color-surface-container-highest);
+  background: var(--color-surface-container-lowest);
 }
 
 .product-card__media::after {
@@ -370,12 +370,12 @@
 .product-detail__media img {
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .product-card__image {
   height: 100%;
-  background: var(--color-surface-container);
+  background: transparent;
   transition: transform 700ms ease;
 }
 
