@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
-import { customerRows, customerFromRow, createCustomer, deleteCustomer } from '../../services/customerService.js'
+import { customerRows, customerFromRow, createCustomer, deleteCustomer, createAdminUser } from '../../services/customerService.js'
 
 export default function ClientsPage() {
   // Real data state
@@ -19,6 +19,8 @@ export default function ClientsPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    password: '',
+    role: 'client',
     phone: '',
     address: '',
     status: 'نشط'
@@ -85,19 +87,30 @@ export default function ClientsPage() {
   const handleAddSubmit = async (e) => {
     e.preventDefault()
     if (!formData.name || !formData.email) {
-      alert('يرجى إدخال اسم العميل والبريد الإلكتروني.')
+      alert('يرجى إدخال الاسم والبريد الإلكتروني.')
       return
+    }
+    if (formData.role === 'admin') {
+      if (!formData.password || formData.password.length < 6) {
+        alert('يرجى إدخال كلمة مرور لا تقل عن 6 أحرف لحساب المسؤول.')
+        return
+      }
     }
     setIsSubmitting(true)
     try {
-      const newRow = await createCustomer(formData)
+      let newRow
+      if (formData.role === 'admin') {
+        newRow = await createAdminUser(formData)
+      } else {
+        newRow = await createCustomer(formData)
+      }
       const newClient = customerFromRow(newRow, clients.length)
       setClients([newClient, ...clients])
       setIsAddOpen(false)
-      setFormData({ name: '', email: '', phone: '', address: '', status: 'نشط' })
+      setFormData({ name: '', email: '', password: '', role: 'client', phone: '', address: '', status: 'نشط' })
     } catch (err) {
       console.error('Error creating client:', err)
-      alert('حدث خطأ أثناء إضافة العميل. يرجى المحاولة مرة أخرى.')
+      alert(err.message || 'حدث خطأ أثناء إضافة العميل/المسؤول. يرجى المحاولة مرة أخرى.')
     } finally {
       setIsSubmitting(false)
     }
@@ -285,7 +298,7 @@ export default function ClientsPage() {
       <div className={`product-drawer-overlay ${isAddOpen ? 'show' : ''}`} onClick={() => setIsAddOpen(false)}></div>
       <div className={`product-drawer-container ${isAddOpen ? 'show' : ''}`}>
         <div className="drawer-header">
-          <h3>إضافة عميل جديد</h3>
+          <h3>{formData.role === 'admin' ? 'إضافة مسؤول جديد (Admin)' : 'إضافة عميل جديد'}</h3>
           <button className="close-btn" onClick={() => setIsAddOpen(false)}>
             <span className="material-symbols-outlined">close</span>
           </button>
@@ -293,10 +306,36 @@ export default function ClientsPage() {
         <div className="drawer-body">
           <form className="drawer-form" onSubmit={handleAddSubmit}>
             <div className="form-group">
+              <label>نوع الحساب</label>
+              <div className="radio-group">
+                <label className="radio-label">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="client"
+                    checked={formData.role === 'client'}
+                    onChange={handleInputChange}
+                  />
+                  <span>عميل (Client)</span>
+                </label>
+                <label className="radio-label">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="admin"
+                    checked={formData.role === 'admin'}
+                    onChange={handleInputChange}
+                  />
+                  <span>مسؤول (Admin)</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="form-group">
               <label>الاسم الكامل</label>
               <input
                 className="form-input"
-                placeholder="مثال: أحمد محمد"
+                placeholder={formData.role === 'admin' ? "مثال: المدير العام" : "مثال: أحمد محمد"}
                 type="text"
                 name="name"
                 value={formData.name}
@@ -309,7 +348,7 @@ export default function ClientsPage() {
               <label>البريد الإلكتروني</label>
               <input
                 className="form-input"
-                placeholder="ahmed@domain.com"
+                placeholder="admin@melano.com"
                 type="email"
                 name="email"
                 value={formData.email}
@@ -318,55 +357,75 @@ export default function ClientsPage() {
               />
             </div>
 
-            <div className="form-group">
-              <label>الهاتف</label>
-              <input
-                className="form-input"
-                placeholder="01xxxxxxxxx"
-                type="text"
-                name="phone"
-                value={formData.phone}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>عنوان الشحن</label>
-              <input
-                className="form-input"
-                placeholder="العنوان الكامل"
-                type="text"
-                name="address"
-                value={formData.address}
-                onChange={handleInputChange}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>الحالة الأولية</label>
-              <div className="radio-group">
-                <label className="radio-label">
-                  <input
-                    type="radio"
-                    name="status"
-                    value="نشط"
-                    checked={formData.status === 'نشط'}
-                    onChange={handleInputChange}
-                  />
-                  <span>نشط</span>
-                </label>
-                <label className="radio-label">
-                  <input
-                    type="radio"
-                    name="status"
-                    value="غير نشط"
-                    checked={formData.status === 'غير نشط'}
-                    onChange={handleInputChange}
-                  />
-                  <span>غير نشط</span>
-                </label>
+            {formData.role === 'admin' && (
+              <div className="form-group">
+                <label>كلمة المرور</label>
+                <input
+                  className="form-input"
+                  placeholder="••••••••"
+                  type="password"
+                  name="password"
+                  value={formData.password || ''}
+                  onChange={handleInputChange}
+                  required
+                  minLength={6}
+                />
               </div>
-            </div>
+            )}
+
+            {formData.role === 'client' && (
+              <>
+                <div className="form-group">
+                  <label>الهاتف</label>
+                  <input
+                    className="form-input"
+                    placeholder="01xxxxxxxxx"
+                    type="text"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>عنوان الشحن</label>
+                  <input
+                    className="form-input"
+                    placeholder="العنوان الكامل"
+                    type="text"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label>الحالة الأولية</label>
+                  <div className="radio-group">
+                    <label className="radio-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="نشط"
+                        checked={formData.status === 'نشط'}
+                        onChange={handleInputChange}
+                      />
+                      <span>نشط</span>
+                    </label>
+                    <label className="radio-label">
+                      <input
+                        type="radio"
+                        name="status"
+                        value="غير نشط"
+                        checked={formData.status === 'غير نشط'}
+                        onChange={handleInputChange}
+                      />
+                      <span>غير نشط</span>
+                    </label>
+                  </div>
+                </div>
+              </>
+            )}
           </form>
         </div>
         <div className="drawer-footer">
