@@ -407,7 +407,7 @@ export function StorefrontNav() {
         )}
       </div>
 
-      <div className="home-nav__actions">
+      <div className={`home-nav__actions ${!isLoadingSession && !user ? 'home-nav__actions--guest' : ''}`}>
         <SearchAutocomplete
           instanceKey="desktop"
           isVisible={activeSearchSurface === 'desktop'}
@@ -420,14 +420,14 @@ export function StorefrontNav() {
           onLoadMore={handleLoadMore}
           onSelect={handleSelectProduct}
         />
-        <Link to="/wishlist" aria-label="المفضلة" onClick={() => setIsMobileMenuOpen(false)}>
+        <Link className="nav-action-icon" to="/wishlist" aria-label="المفضلة" onClick={() => setIsMobileMenuOpen(false)}>
           <span className="material-symbols-outlined">favorite</span>
         </Link>
-        <Link className="home-bag-link" to="/cart" aria-label={`سلة التسوق (${cartCount})`} onClick={() => setIsMobileMenuOpen(false)}>
+        <Link className="home-bag-link nav-action-icon" to="/cart" aria-label={`سلة التسوق (${cartCount})`} onClick={() => setIsMobileMenuOpen(false)}>
           <span className="material-symbols-outlined">shopping_bag</span>
           <span className="home-bag-link__count">{cartCount}</span>
         </Link>
-        <Link to="/account" aria-label="حسابي" onClick={() => setIsMobileMenuOpen(false)}>
+        <Link className="nav-action-icon" to="/account" aria-label="حسابي" onClick={() => setIsMobileMenuOpen(false)}>
           <span className="material-symbols-outlined">person</span>
         </Link>
         {!isLoadingSession && user ? (
