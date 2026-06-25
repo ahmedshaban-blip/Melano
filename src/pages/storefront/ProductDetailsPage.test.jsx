@@ -151,27 +151,37 @@ describe('ProductDetailsPage', () => {
     const input = screen.getByLabelText('الكمية المطلوب شراؤها')
     expect(input.value).toBe('1')
 
-    // Increase quantity
+    const removeButton = screen.getByLabelText('تقليل الكمية')
     const addButton = screen.getByLabelText('زيادة الكمية')
+
+    // At quantity = 1, decrease button should be disabled
+    expect(removeButton).toBeDisabled()
+    expect(addButton).not.toBeDisabled()
+
+    // Increase quantity to 2
     fireEvent.click(addButton)
     expect(input.value).toBe('2')
+    expect(removeButton).not.toBeDisabled()
 
-    // Decrease quantity
-    const removeButton = screen.getByLabelText('تقليل الكمية')
+    // Decrease quantity back to 1
     fireEvent.click(removeButton)
     expect(input.value).toBe('1')
-
-    // Decrease again should not go below 1
-    fireEvent.click(removeButton)
-    expect(input.value).toBe('1')
+    expect(removeButton).toBeDisabled()
 
     // Change input value directly below 1
     fireEvent.change(input, { target: { value: '0' } })
     expect(input.value).toBe('1')
 
+    // Change input value directly to max stock (15)
+    fireEvent.change(input, { target: { value: '15' } })
+    expect(input.value).toBe('15')
+    expect(addButton).toBeDisabled()
+    expect(screen.getByText('لقد حددت أقصى كمية متوفرة في مخزوننا حالياً.')).toBeInTheDocument()
+
     // Change input value directly above stock
     fireEvent.change(input, { target: { value: '20' } })
     expect(input.value).toBe('15')
+    expect(addButton).toBeDisabled()
   })
 
   it('handles out of stock product correctly', async () => {

@@ -408,7 +408,7 @@ export default function ProductDetailsPage() {
             <div className="action-block">
               <div className="stepper-row">
                 <div className="quantity-stepper">
-                  <button onClick={() => adjustQuantity(-1)} disabled={product.quantity <= 0} aria-label="تقليل الكمية">
+                  <button onClick={() => adjustQuantity(-1)} disabled={product.quantity <= 0 || quantity <= 1} aria-label="تقليل الكمية">
                     <span className="material-symbols-outlined">remove</span>
                   </button>
                   <input
@@ -420,7 +420,7 @@ export default function ProductDetailsPage() {
                     disabled={product.quantity <= 0}
                     aria-label="الكمية المطلوب شراؤها"
                   />
-                  <button onClick={() => adjustQuantity(1)} disabled={product.quantity <= 0} aria-label="زيادة الكمية">
+                  <button onClick={() => adjustQuantity(1)} disabled={product.quantity <= 0 || quantity >= product.quantity} aria-label="زيادة الكمية">
                     <span className="material-symbols-outlined">add</span>
                   </button>
                 </div>
@@ -442,6 +442,21 @@ export default function ProductDetailsPage() {
                   )}
                 </button>
               </div>
+
+              {product.quantity > 0 && quantity >= product.quantity && (
+                <div style={{
+                  fontSize: 'var(--font-size-label-sm)',
+                  color: 'var(--color-primary)',
+                  marginTop: '0.25rem',
+                  fontWeight: 500,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }} className="max-stock-alert">
+                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>info</span>
+                  لقد حددت أقصى كمية متوفرة في مخزوننا حالياً.
+                </div>
+              )}
 
               <button
                 className="wishlist-btn"
