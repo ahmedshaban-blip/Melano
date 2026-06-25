@@ -184,30 +184,21 @@ function InfiniteScrollPagination({ visibleCount, totalCount, onLoadMore }) {
   }, [visibleCount, totalCount, onLoadMore])
 
   if (totalCount <= 0) return null
-  const percentage = (visibleCount / totalCount) * 100
 
   return (
     <div className="load-more-container">
-      <div className="load-more-progress">
-        <span className="load-more-progress__text">
-          أنتِ تشاهدين {visibleCount} من أصل {totalCount} منتجاً
-        </span>
-        <div className="load-more-progress__track" aria-hidden="true">
-          <div className="load-more-progress__bar" style={{ width: `${percentage}%` }} />
-        </div>
-      </div>
       {visibleCount < totalCount && (
         <div
           ref={sentinelRef}
           style={{
-            padding: 'var(--space-4)',
+            padding: 'var(--space-6) 0',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
             width: '100%'
           }}
         >
-          <div className="product-card__spinner" style={{ width: '1.75rem', height: '1.75rem', borderTopColor: 'var(--color-primary)' }} />
+          <div className="product-card__spinner" style={{ width: '2rem', height: '2rem', borderTopColor: 'var(--color-primary)' }} />
         </div>
       )}
     </div>
@@ -498,7 +489,18 @@ export default function CollectionPage() {
               <p className="collection-status-message text-on-surface-variant font-body-md">{wishlistMessage}</p>
             ) : null}
             {isLoading ? (
-              <p className="text-on-surface-variant font-body-md">جاري تحميل المنتجات...</p>
+              <div className="skeleton-grid">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="skeleton-card">
+                    <div className="skeleton-card__media skeleton-shimmer" />
+                    <div className="skeleton-card__body">
+                      <div className="skeleton-line skeleton-line--brand skeleton-shimmer" />
+                      <div className="skeleton-line skeleton-line--title skeleton-shimmer" />
+                      <div className="skeleton-line skeleton-line--price skeleton-shimmer" />
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : null}
             {errorMessage ? (
               <p className="text-on-surface-variant font-body-md">{errorMessage}</p>

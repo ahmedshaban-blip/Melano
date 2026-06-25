@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { StorefrontNav } from '../../components/layout/StorefrontNav.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
@@ -279,6 +279,11 @@ export default function HomePage() {
   const { isLoadingSession, user } = useAuthSession()
   const { addItem, cartItems, addingProductId } = useCart()
   const { handleAction } = useAuthInterception()
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
   useEffect(() => {

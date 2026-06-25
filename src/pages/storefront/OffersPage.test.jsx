@@ -123,13 +123,14 @@ describe('OffersPage', () => {
   })
 
   it('renders loading state initially', async () => {
-    render(
+    const { container } = render(
       <MemoryRouter>
         <OffersPage />
       </MemoryRouter>
     )
 
-    expect(screen.getByText('جاري تحميل العروض الحصرية...')).toBeInTheDocument()
+    expect(container.querySelector('.skeleton-grid')).toBeInTheDocument()
+    expect(container.querySelectorAll('.skeleton-card').length).toBe(6)
   })
 
   it('renders only products that have discounts', async () => {
@@ -214,9 +215,6 @@ describe('OffersPage', () => {
     await waitFor(() => {
       expect(screen.getByText('منتج عرض 1')).toBeInTheDocument()
     })
-
-    // Progress text should show "أنتِ تشاهدين 6 من أصل 7 عرضاً"
-    expect(screen.getByText('أنتِ تشاهدين 6 من أصل 7 عرضاً')).toBeInTheDocument()
 
     // Trigger the IntersectionObserver callback with intersecting = true
     expect(observerCallback).toBeDefined()
