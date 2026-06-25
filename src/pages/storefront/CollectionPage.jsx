@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -49,10 +49,10 @@ function CollectionToolbar({ visibleProductCount, sortBy, onSortChange }) {
     <div className="collection-toolbar">
       <CollectionBreadcrumbs />
       <div className="collection-toolbar__controls">
-        <span>عرض {visibleProductCount} من {visibleProductCount} منتجاً</span>
-        <select 
-          aria-label="ترتيب المنتجات" 
-          value={sortBy} 
+        {/* <span>عرض {visibleProductCount} من {visibleProductCount} منتجاً</span> */}
+        <select
+          aria-label="ترتيب المنتجات"
+          value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
         >
           <option value="popular">الأكثر شعبية</option>
@@ -156,63 +156,61 @@ function CollectionFilters({
 }
 
 
-function CollectionPagination({ currentPage, totalPages, onPageChange }) {
-  if (totalPages <= 1) return null
+function InfiniteScrollPagination({ visibleCount, totalCount, onLoadMore }) {
+  const sentinelRef = useRef(null)
 
-  // Build page range: always show first, last, current ±1, with ellipsis gaps
-  const range = []
-  const delta = 1
-  const left = currentPage - delta
-  const right = currentPage + delta
+  useEffect(() => {
+    if (visibleCount >= totalCount) return
 
-  let prev = null
-  for (let page = 1; page <= totalPages; page++) {
-    if (page === 1 || page === totalPages || (page >= left && page <= right)) {
-      if (prev !== null && page - prev > 1) {
-        range.push('...')
-      }
-      range.push(page)
-      prev = page
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          onLoadMore()
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    const currentSentinel = sentinelRef.current
+    if (currentSentinel) {
+      observer.observe(currentSentinel)
     }
-  }
+
+    return () => {
+      if (currentSentinel) {
+        observer.unobserve(currentSentinel)
+      }
+    }
+  }, [visibleCount, totalCount, onLoadMore])
+
+  if (totalCount <= 0) return null
+  const percentage = (visibleCount / totalCount) * 100
 
   return (
-    <nav className="collection-pagination" aria-label="صفحات المنتجات">
-      <button
-        type="button"
-        aria-label="الصفحة السابقة"
-        disabled={currentPage === 1}
-        onClick={() => onPageChange(currentPage - 1)}
-      >
-        ‹
-      </button>
-      <div className="collection-pagination__pages">
-        {range.map((item, index) =>
-          item === '...' ? (
-            <span key={`ellipsis-${index}`} aria-hidden="true">…</span>
-          ) : (
-            <button
-              key={item}
-              type="button"
-              className={item === currentPage ? 'collection-pagination__active' : undefined}
-              aria-label={`صفحة ${item}`}
-              aria-current={item === currentPage ? 'page' : undefined}
-              onClick={() => onPageChange(item)}
-            >
-              {item}
-            </button>
-          )
-        )}
+    <div className="load-more-container">
+      <div className="load-more-progress">
+        <span className="load-more-progress__text">
+          أنتِ تشاهدين {visibleCount} من أصل {totalCount} منتجاً
+        </span>
+        <div className="load-more-progress__track" aria-hidden="true">
+          <div className="load-more-progress__bar" style={{ width: `${percentage}%` }} />
+        </div>
       </div>
-      <button
-        type="button"
-        aria-label="الصفحة التالية"
-        disabled={currentPage === totalPages}
-        onClick={() => onPageChange(currentPage + 1)}
-      >
-        ›
-      </button>
-    </nav>
+      {visibleCount < totalCount && (
+        <div
+          ref={sentinelRef}
+          style={{
+            padding: 'var(--space-4)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            width: '100%'
+          }}
+        >
+          <div className="product-card__spinner" style={{ width: '1.75rem', height: '1.75rem', borderTopColor: 'var(--color-primary)' }} />
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -464,9 +462,8 @@ export default function CollectionPage() {
   // Pagination
   const totalPages = Math.max(1, Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE))
   const safePage = Math.min(currentPage, totalPages)
-  const pageStart = (safePage - 1) * PRODUCTS_PER_PAGE
-  const pageEnd = pageStart + PRODUCTS_PER_PAGE
-  const pagedProducts = sortedProducts.slice(pageStart, pageEnd)
+  const visibleProductCount = Math.min(safePage * PRODUCTS_PER_PAGE, sortedProducts.length)
+  const pagedProducts = sortedProducts.slice(0, visibleProductCount)
 
   // Map to the card format required by ProductCard
   const formattedProducts = pagedProducts.map(productCardFromRow)
@@ -474,16 +471,15 @@ export default function CollectionPage() {
   const handlePageChange = (page) => {
     const currentParams = Object.fromEntries(searchParams.entries())
     setSearchParams({ ...currentParams, page })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <StorefrontLayout>
       <section className="collection-page app-container">
-        <CollectionToolbar 
-          visibleProductCount={filteredProducts.length} 
-          sortBy={sortBy} 
-          onSortChange={handleSortChange} 
+        <CollectionToolbar
+          visibleProductCount={filteredProducts.length}
+          sortBy={sortBy}
+          onSortChange={handleSortChange}
         />
         <div className="collection-layout">
           <CollectionFilters
@@ -508,32 +504,32 @@ export default function CollectionPage() {
               <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
             ) : null}
             {!isLoading && !errorMessage && filteredProducts.length === 0 ? (
-          <div style={{
-            display: 'grid',
-            placeItems: 'center',
-            textAlign: 'center',
-            padding: 'var(--space-8) var(--space-4)',
-            border: '1px dashed rgba(208, 197, 175, 0.4)',
-            background: 'var(--color-surface-container-low)',
-            color: 'var(--color-on-surface-variant)',
-            borderRadius: 'var(--radius-md)',
-            gap: 'var(--space-2)',
-            marginBlock: 'var(--space-4)',
-            width: '100%'
-          }}>
-            <span style={{ fontSize: '3rem', color: 'var(--color-primary)' }}>✧</span>
-            <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--font-size-headline-sm)', color: 'var(--color-primary)' }}>
-              {selectedBrands.length > 0 || selectedCategories.length > 0
-                ? 'لا توجد منتجات حالياً'
-                : 'قريباً في ميلانو'}
-            </h3>
-            <p style={{ maxWidth: '24rem', fontSize: 'var(--font-size-body-md)', lineHeight: 1.6 }}>
-              {selectedBrands.length > 0 || selectedCategories.length > 0
-                ? 'لا يوجد منتجات تطابق الفلتر المختار؟ جرب تغيير الفلتر أو مسحه والبحث في كل المنتجات.'
-                : 'لا توجد منتجات متوفرة حالياً في هذه المجموعة. نحن نعمل على توفير تشكيلة حصرية من أفضل المستحضرات قريباً.'}
-            </p>
-          </div>
-        ) : null}
+              <div style={{
+                display: 'grid',
+                placeItems: 'center',
+                textAlign: 'center',
+                padding: 'var(--space-8) var(--space-4)',
+                border: '1px dashed rgba(208, 197, 175, 0.4)',
+                background: 'var(--color-surface-container-low)',
+                color: 'var(--color-on-surface-variant)',
+                borderRadius: 'var(--radius-md)',
+                gap: 'var(--space-2)',
+                marginBlock: 'var(--space-4)',
+                width: '100%'
+              }}>
+                <span style={{ fontSize: '3rem', color: 'var(--color-primary)' }}>✧</span>
+                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--font-size-headline-sm)', color: 'var(--color-primary)' }}>
+                  {selectedBrands.length > 0 || selectedCategories.length > 0
+                    ? 'لا توجد منتجات حالياً'
+                    : 'قريباً في ميلانو'}
+                </h3>
+                <p style={{ maxWidth: '24rem', fontSize: 'var(--font-size-body-md)', lineHeight: 1.6 }}>
+                  {selectedBrands.length > 0 || selectedCategories.length > 0
+                    ? 'لا يوجد منتجات تطابق الفلتر المختار؟ جرب تغيير الفلتر أو مسحه والبحث في كل المنتجات.'
+                    : 'لا توجد منتجات متوفرة حالياً في هذه المجموعة. نحن نعمل على توفير تشكيلة حصرية من أفضل المستحضرات قريباً.'}
+                </p>
+              </div>
+            ) : null}
             {!isLoading && !errorMessage && filteredProducts.length > 0 ? (
               <div className="collection-grid">
                 {formattedProducts.map((product) => (
@@ -551,10 +547,10 @@ export default function CollectionPage() {
                 ))}
               </div>
             ) : null}
-            <CollectionPagination
-              currentPage={safePage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
+            <InfiniteScrollPagination
+              visibleCount={visibleProductCount}
+              totalCount={sortedProducts.length}
+              onLoadMore={() => handlePageChange(safePage + 1)}
             />
           </div>
         </div>

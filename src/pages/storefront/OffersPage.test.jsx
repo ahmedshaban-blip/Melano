@@ -101,6 +101,7 @@ describe('OffersPage', () => {
     handleAction: vi.fn((type, prod, cb) => cb()),
   }
 
+  let observerCallback
   beforeEach(() => {
     vi.clearAllMocks()
     mockSearchParams = new URLSearchParams()
@@ -109,6 +110,16 @@ describe('OffersPage', () => {
     useAuthInterception.mockReturnValue(mockAuthInterception)
     activeProductRows.mockResolvedValue(mockProducts)
     wishlistProductIds.mockResolvedValue([])
+
+    // Mock IntersectionObserver
+    window.IntersectionObserver = class {
+      constructor(callback) {
+        observerCallback = callback
+      }
+      observe = vi.fn()
+      unobserve = vi.fn()
+      disconnect = vi.fn()
+    }
   })
 
   it('renders loading state initially', async () => {
@@ -177,6 +188,43 @@ describe('OffersPage', () => {
 
     expect(mockSetSearchParams).toHaveBeenCalledWith(
       expect.objectContaining({ category: 'العناية بالبشرة' })
+    )
+  })
+
+  it('renders the Infinite Scroll pagination and loads more on scroll intersection', async () => {
+    // Generate 7 discounted products (limit is 6 per page)
+    const sevenDiscounted = Array.from({ length: 7 }, (_, idx) => ({
+      id: `prod-${idx + 1}`,
+      title: `منتج عرض ${idx + 1}`,
+      category: 'العناية بالبشرة',
+      brand: 'ميلانو هيريتدج',
+      price: 100,
+      original_price: 150,
+      status: 'نشط',
+    }))
+    activeProductRows.mockResolvedValue(sevenDiscounted)
+
+    render(
+      <MemoryRouter>
+        <OffersPage />
+      </MemoryRouter>
+    )
+
+    // Wait for load
+    await waitFor(() => {
+      expect(screen.getByText('منتج عرض 1')).toBeInTheDocument()
+    })
+
+    // Progress text should show "أنتِ تشاهدين 6 من أصل 7 عرضاً"
+    expect(screen.getByText('أنتِ تشاهدين 6 من أصل 7 عرضاً')).toBeInTheDocument()
+
+    // Trigger the IntersectionObserver callback with intersecting = true
+    expect(observerCallback).toBeDefined()
+    observerCallback([{ isIntersecting: true }])
+
+    // Should call mockSetSearchParams with page: 2
+    expect(mockSetSearchParams).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 2 })
     )
   })
 })
