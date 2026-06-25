@@ -92,7 +92,6 @@ describe('StorefrontNav', () => {
         })
 
         expect(await screen.findByText('سيروم ذهبي')).toBeInTheDocument()
-        expect(screen.getByText('250 EGP')).toBeInTheDocument()
         await waitFor(() => {
             expect(screen.queryByText('جاري البحث عن المنتجات...')).not.toBeInTheDocument()
         })

@@ -112,7 +112,6 @@ function SearchAutocomplete({
                       <img src={product.image_urls?.[0] || productImageUrlFallback()} alt={product.title} />
                       <span className="home-search__result-copy">
                         <span className="home-search__result-title">{product.title}</span>
-                        <span className="home-search__result-price">{formatCurrency(Number(product.price))}</span>
                       </span>
                     </button>
                   </li>
