@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 
@@ -65,16 +66,194 @@ function BrandArticle({ brand }) {
     )
 }
 
-function BrandsInvitation() {
+function BrandMatcherQuiz() {
+    const [step, setStep] = useState(1)
+    const [answers, setAnswers] = useState({ interest: '', preference: '' })
+
+    const handleInterest = (interestValue) => {
+        setAnswers({ ...answers, interest: interestValue })
+        setStep(2)
+    }
+
+    const handlePreference = (preferenceValue) => {
+        setAnswers(prev => ({ ...prev, preference: preferenceValue }))
+        setStep(3)
+    }
+
+    const resetQuiz = () => {
+        setAnswers({ interest: '', preference: '' })
+        setStep(1)
+    }
+
+    const getRecommendation = () => {
+        const { interest, preference } = answers
+        if (interest === 'makeup') {
+            if (preference === 'bold') {
+                return {
+                    name: 'شيجلام',
+                    title: 'شيجلام — Makeup & Trends',
+                    desc: 'يناسبكِ أسلوب شيجلام الجريء والعملي! استكشفي عالم المكياج العصري وتجربة الصيحات الجديدة بسهولة تامة.',
+                    link: '/collection?brand=شيجلام',
+                    icon: 'auto_awesome',
+                }
+            } else {
+                return {
+                    name: 'لوريال',
+                    title: 'لوريال — Premium & Trusted Care',
+                    desc: 'منتجات لوريال الموثوقة هي رفيقكِ المثالي! احصلي على أفضل مستحضرات العناية والجمال المدعومة بالابتكار والعلم.',
+                    link: '/collection?brand=لوريال',
+                    icon: 'verified',
+                }
+            }
+        } else if (interest === 'fragrance') {
+            if (preference === 'sensual') {
+                return {
+                    name: 'فيكتوريا سيكريت',
+                    title: 'فيكتوريا سيكريت — Fragrance & Glamour',
+                    desc: 'روائح فيكتوريا سيكريت الساحرة تليق بكِ تماماً! تألقي بلمسة أنثوية مميزة وعطور جسم لا تُنسى.',
+                    link: '/collection?brand=فيكتوريا سيكريت',
+                    icon: 'favorite',
+                }
+            } else {
+                return {
+                    name: 'باث اند بودي',
+                    title: 'باث اند بودي — Body Care & Freshness',
+                    desc: 'روتين باث اند بودي للترطيب والنعومة هو الخيار الأمثل لكِ! دللي حواسك بروائح منعشة ومستحضرات ترطيب غنية.',
+                    link: '/collection?brand=باث اند بودي',
+                    icon: 'spa',
+                }
+            }
+        } else {
+            if (preference === 'luxurious') {
+                return {
+                    name: 'باث اند بودي',
+                    title: 'باث اند بودي — Body Care & Freshness',
+                    desc: 'روتين باث اند بودي للترطيب والنعومة هو الخيار الأمثل لكِ! دللي حواسك بروائح منعشة ومستحضرات ترطيب غنية.',
+                    link: '/collection?brand=باث اند بودي',
+                    icon: 'spa',
+                }
+            } else {
+                return {
+                    name: 'لوريال',
+                    title: 'لوريال — Premium & Trusted Care',
+                    desc: 'منتجات لوريال الموثوقة هي رفيقكِ المثالي! احصلي على أفضل مستحضرات العناية والجمال المدعومة بالابتكار والعلم.',
+                    link: '/collection?brand=لوريال',
+                    icon: 'verified',
+                }
+            }
+        }
+    }
+
+    const recommendation = getRecommendation()
+
     return (
-        <section className="brands-invitation">
-            <div>
-                <h2>انضمي إلى عالمنا الخاص</h2>
-                <p>كوني أول من يكتشف المجموعات الحصرية والعروض المخصصة لأعضاء ميلانو.</p>
-                <form>
-                    <input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" />
-                    <button type="submit">اشتركي الآن</button>
-                </form>
+        <section className="brands-quiz-section" dir="rtl">
+            <div className="brands-quiz-card">
+                {step === 1 && (
+                    <div className="quiz-step-content">
+                        <span className="quiz-subtitle">✧ مستشار الجمال الذكي</span>
+                        <h2>اعثري على علامتكِ المثالية</h2>
+                        <p>أجيبي على سؤالين سريعين وسنقوم بترشيح العلامة التجارية الأنسب لروتين جمالكِ اليومي.</p>
+                        
+                        <div className="quiz-options">
+                            <button onClick={() => handleInterest('makeup')} className="quiz-option-btn">
+                                <span className="material-symbols-outlined option-icon">face</span>
+                                <span className="option-title">المكياج ومستحضرات التجميل العصرية</span>
+                                <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                            </button>
+                            <button onClick={() => handleInterest('fragrance')} className="quiz-option-btn">
+                                <span className="material-symbols-outlined option-icon">local_floral</span>
+                                <span className="option-title">العطور والروائح المنعشة</span>
+                                <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                            </button>
+                            <button onClick={() => handleInterest('skincare')} className="quiz-option-btn">
+                                <span className="material-symbols-outlined option-icon">wash</span>
+                                <span className="option-title">الترطيب والعناية بالجسم والبشرة</span>
+                                <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                            </button>
+                        </div>
+                    </div>
+                )}
+
+                {step === 2 && (
+                    <div className="quiz-step-content">
+                        <button onClick={() => setStep(1)} className="quiz-back-btn" aria-label="رجوع للخطوة السابقة">
+                            <span className="material-symbols-outlined">arrow_forward</span>
+                            <span>الرجوع</span>
+                        </button>
+                        <span className="quiz-subtitle">✧ خطوة إضافية واحدة</span>
+                        <h2>ما هو أسلوبكِ المفضل؟</h2>
+                        <p>دعينا نحدد اللمسة النهائية التي تبحثين عنها في منتجاتكِ.</p>
+
+                        <div className="quiz-options">
+                            {answers.interest === 'makeup' && (
+                                <>
+                                    <button onClick={() => handlePreference('bold')} className="quiz-option-btn">
+                                        <span className="material-symbols-outlined option-icon">palette</span>
+                                        <span className="option-title">ألوان جريئة وتجربة صيحات جديدة وسريعة</span>
+                                        <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                                    </button>
+                                    <button onClick={() => handlePreference('balanced')} className="quiz-option-btn">
+                                        <span className="material-symbols-outlined option-icon">check_circle</span>
+                                        <span className="option-title">إطلالة يومية عملية تدعم المظهر الصحي</span>
+                                        <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                                    </button>
+                                </>
+                            )}
+                            {answers.interest === 'fragrance' && (
+                                <>
+                                    <button onClick={() => handlePreference('sensual')} className="quiz-option-btn">
+                                        <span className="material-symbols-outlined option-icon">auto_stories</span>
+                                        <span className="option-title">روائح أنثوية ساحرة وجذابة للمساء</span>
+                                        <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                                    </button>
+                                    <button onClick={() => handlePreference('fresh')} className="quiz-option-btn">
+                                        <span className="material-symbols-outlined option-icon">filter_hdr</span>
+                                        <span className="option-title">روائح منعشة وخفيفة للاستخدام اليومي</span>
+                                        <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                                    </button>
+                                </>
+                            )}
+                            {answers.interest === 'skincare' && (
+                                <>
+                                    <button onClick={() => handlePreference('luxurious')} className="quiz-option-btn">
+                                        <span className="material-symbols-outlined option-icon">spa</span>
+                                        <span className="option-title">ترطيب عميق بروائح دافئة تجعل العناية متعة</span>
+                                        <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                                    </button>
+                                    <button onClick={() => handlePreference('trusted')} className="quiz-option-btn">
+                                        <span className="material-symbols-outlined option-icon">verified_user</span>
+                                        <span className="option-title">عناية يومية متكاملة بمنتجات موثوقة وعلمية</span>
+                                        <span className="material-symbols-outlined option-arrow">chevron_left</span>
+                                    </button>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                {step === 3 && (
+                    <div className="quiz-step-content quiz-result-content">
+                        <div className="result-badge">
+                            <span className="material-symbols-outlined">{recommendation.icon}</span>
+                        </div>
+                        <span className="quiz-subtitle">توصيتنا لكِ</span>
+                        <h2>{recommendation.title}</h2>
+                        <p>{recommendation.desc}</p>
+                        
+                        <div className="quiz-result-actions">
+                            <Link to={recommendation.link} className="button button--primary" style={{ textDecoration: 'none' }}>
+                                تسوقي {recommendation.name} الآن
+                            </Link>
+                            <button onClick={resetQuiz} className="button button--outline">
+                                <span className="material-symbols-outlined" style={{ fontSize: '1.2rem', verticalAlign: 'middle', marginLeft: '0.35rem' }}>
+                                    restart_alt
+                                </span>
+                                البدء من جديد
+                            </button>
+                        </div>
+                    </div>
+                )}
             </div>
         </section>
     )
@@ -99,7 +278,7 @@ export default function BrandsPage() {
                         <BrandArticle brand={brand} key={brand.id} />
                     ))}
                 </section>
-                <BrandsInvitation />
+                <BrandMatcherQuiz />
             </main>
         </StorefrontLayout>
     )

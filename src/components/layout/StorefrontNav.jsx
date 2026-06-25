@@ -4,7 +4,7 @@ import { EmptyState } from '../common/EmptyState.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
-import { formatCurrency, productImageUrlFallback, searchProductsByTitle } from '../../services/productService.js'
+import { productImageUrlFallback, searchProductsByTitle } from '../../services/productService.js'
 
 
 const primaryNavLinks = [
