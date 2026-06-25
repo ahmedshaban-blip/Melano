@@ -41,12 +41,31 @@ function OffersBreadcrumbs() {
   )
 }
 
-function OffersToolbar({ visibleProductCount, sortBy, onSortChange, viewMode, onViewModeChange }) {
+function OffersToolbar({
+  visibleProductCount,
+  sortBy,
+  onSortChange,
+  viewMode,
+  onViewModeChange,
+  activeFiltersCount,
+  onFilterToggle,
+}) {
   return (
     <div className="collection-toolbar">
       <OffersBreadcrumbs />
       <div className="collection-toolbar__controls">
-        {/* <span>عرض {visibleProductCount} من {visibleProductCount} عرضاً</span> */}
+        <button
+          type="button"
+          className="filter-toggle-btn"
+          onClick={onFilterToggle}
+          aria-label="تصفية المنتجات"
+        >
+          <span className="material-symbols-outlined">tune</span>
+          <span>تصفية</span>
+          {activeFiltersCount > 0 && (
+            <span className="filter-toggle-btn__badge">{activeFiltersCount}</span>
+          )}
+        </button>
         <select
           aria-label="ترتيب المنتجات"
           value={sortBy}
@@ -57,7 +76,7 @@ function OffersToolbar({ visibleProductCount, sortBy, onSortChange, viewMode, on
           <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
           <option value="newest">أحدث المنتجات</option>
         </select>
-        <div className="collection-view-toggle" role="group" aria-label="طريقة عرض المنتجات">
+        <div className="collection-view-toggle collection-view-toggle--desktop" role="group" aria-label="طريقة عرض المنتجات">
           <button
             type="button"
             className={`view-toggle-btn ${viewMode === 'grid' ? 'view-toggle-btn--active' : ''}`}
@@ -95,82 +114,97 @@ function OffersFilters({
   maxPrice,
   maxLimit,
   onPriceChange,
+  isOpen,
+  onClose,
 }) {
   const [showAllBrands, setShowAllBrands] = useState(false)
   const visibleBrands = showAllBrands ? allBrands : allBrands.slice(0, BRANDS_VISIBLE_LIMIT)
   const hasMore = allBrands.length > BRANDS_VISIBLE_LIMIT
 
   return (
-    <aside className="collection-sidebar" aria-label="فلاتر المنتجات">
-      {categories.length > 0 ? (
+    <aside className={`collection-sidebar${isOpen ? ' collection-sidebar--open' : ''}`} aria-label="فلاتر المنتجات">
+      <div className="filter-drawer-header">
+        <h3>تصفية المنتجات</h3>
+        <button type="button" className="filter-drawer-close-btn" onClick={onClose} aria-label="إغلاق">
+          ✕
+        </button>
+      </div>
+      <div className="filter-drawer-content">
+        {categories.length > 0 ? (
+          <section className="collection-filter-group">
+            <h2>الفئة</h2>
+            <ul className="collection-filter-list">
+              {categories.map((catName) => (
+                <li key={catName}>
+                  <label className="collection-filter-option">
+                    <input
+                      type="checkbox"
+                      checked={selectedCategories.includes(catName)}
+                      onChange={() => onCategoryToggle(catName)}
+                    />
+                    <span>{CATEGORY_LABELS[catName] || catName}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {allBrands.length > 0 ? (
+          <section className="collection-filter-group">
+            <h2>العلامة التجارية</h2>
+            <ul className="collection-filter-list">
+              {visibleBrands.map((brand) => (
+                <li key={brand}>
+                  <label className="collection-filter-option">
+                    <input
+                      type="checkbox"
+                      checked={selectedBrands.includes(brand)}
+                      onChange={() => onBrandToggle(brand)}
+                    />
+                    <span>{brand}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            {hasMore ? (
+              <button
+                type="button"
+                className="collection-filter-show-more"
+                onClick={() => setShowAllBrands((prev) => !prev)}
+              >
+                {showAllBrands
+                  ? `عرض أقل ▴`
+                  : `عرض أكثر (${allBrands.length - BRANDS_VISIBLE_LIMIT}) ▾`}
+              </button>
+            ) : null}
+          </section>
+        ) : null}
         <section className="collection-filter-group">
-          <h2>الفئة</h2>
-          <ul className="collection-filter-list">
-            {categories.map((catName) => (
-              <li key={catName}>
-                <label className="collection-filter-option">
-                  <input
-                    type="checkbox"
-                    checked={selectedCategories.includes(catName)}
-                    onChange={() => onCategoryToggle(catName)}
-                  />
-                  <span>{CATEGORY_LABELS[catName] || catName}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
+          <h2>نطاق السعر</h2>
+          <input
+            className="collection-price-range"
+            type="range"
+            min="0"
+            max={maxLimit}
+            step="10"
+            value={maxPrice}
+            onChange={(e) => onPriceChange(Number(e.target.value))}
+            aria-label="نطاق السعر"
+          />
+          <div className="collection-price-labels">
+            <span>٠ ج.م</span>
+            <span>{maxPrice} ج.م</span>
+          </div>
         </section>
-      ) : null}
-      {allBrands.length > 0 ? (
-        <section className="collection-filter-group">
-          <h2>العلامة التجارية</h2>
-          <ul className="collection-filter-list">
-            {visibleBrands.map((brand) => (
-              <li key={brand}>
-                <label className="collection-filter-option">
-                  <input
-                    type="checkbox"
-                    checked={selectedBrands.includes(brand)}
-                    onChange={() => onBrandToggle(brand)}
-                  />
-                  <span>{brand}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
-          {hasMore ? (
-            <button
-              type="button"
-              className="collection-filter-show-more"
-              onClick={() => setShowAllBrands((prev) => !prev)}
-            >
-              {showAllBrands
-                ? `عرض أقل ▴`
-                : `عرض أكثر (${allBrands.length - BRANDS_VISIBLE_LIMIT}) ▾`}
-            </button>
-          ) : null}
-        </section>
-      ) : null}
-      <section className="collection-filter-group">
-        <h2>نطاق السعر</h2>
-        <input
-          className="collection-price-range"
-          type="range"
-          min="0"
-          max={maxLimit}
-          step="10"
-          value={maxPrice}
-          onChange={(e) => onPriceChange(Number(e.target.value))}
-          aria-label="نطاق السعر"
-        />
-        <div className="collection-price-labels">
-          <span>٠ ج.م</span>
-          <span>{maxPrice} ج.م</span>
-        </div>
-      </section>
-      <button className="collection-clear-filters" type="button" onClick={onClearFilters}>
-        مسح جميع الفلاتر
-      </button>
+        <button className="collection-clear-filters" type="button" onClick={onClearFilters}>
+          مسح جميع الفلاتر
+        </button>
+      </div>
+      <div className="filter-drawer-footer">
+        <button className="button button--primary" type="button" onClick={onClose}>
+          عرض النتائج
+        </button>
+      </div>
     </aside>
   )
 }
@@ -242,6 +276,8 @@ export default function OffersPage() {
       console.error(e)
     }
   }
+
+  const [showMobileFilters, setShowMobileFilters] = useState(false)
 
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
@@ -476,15 +512,22 @@ export default function OffersPage() {
     setSearchParams({ ...currentParams, page })
   }
 
+  const activeFiltersCount = selectedCategories.length + selectedBrands.length + (priceParam ? 1 : 0)
+
   return (
     <StorefrontLayout>
       <section className="collection-page app-container" dir="rtl">
+        {showMobileFilters && (
+          <div className="filter-drawer-backdrop" onClick={() => setShowMobileFilters(false)} />
+        )}
         <OffersToolbar
           visibleProductCount={filteredProducts.length}
           sortBy={sortBy}
           onSortChange={handleSortChange}
           viewMode={viewMode}
           onViewModeChange={handleViewModeChange}
+          activeFiltersCount={activeFiltersCount}
+          onFilterToggle={() => setShowMobileFilters(true)}
         />
         <div className="collection-layout">
           <OffersFilters
@@ -498,8 +541,36 @@ export default function OffersPage() {
             maxPrice={maxPrice}
             maxLimit={maxLimit}
             onPriceChange={handlePriceChange}
+            isOpen={showMobileFilters}
+            onClose={() => setShowMobileFilters(false)}
           />
           <div className="collection-products">
+            {/* Mobile view toggle - visible only on mobile via CSS */}
+            <div className="products-view-header">
+              <span className="products-count-text">
+                {filteredProducts.length} منتج
+              </span>
+              <div className="collection-view-toggle" role="group" aria-label="طريقة عرض المنتجات">
+                <button
+                  type="button"
+                  className={`view-toggle-btn ${viewMode === 'grid' ? 'view-toggle-btn--active' : ''}`}
+                  onClick={() => handleViewModeChange('grid')}
+                  aria-label="عرض شبكة"
+                  aria-pressed={viewMode === 'grid'}
+                >
+                  <span className="material-symbols-outlined">grid_view</span>
+                </button>
+                <button
+                  type="button"
+                  className={`view-toggle-btn ${viewMode === 'list' ? 'view-toggle-btn--active' : ''}`}
+                  onClick={() => handleViewModeChange('list')}
+                  aria-label="عرض قائمة"
+                  aria-pressed={viewMode === 'list'}
+                >
+                  <span className="material-symbols-outlined">view_list</span>
+                </button>
+              </div>
+            </div>
             {wishlistMessage ? (
               <p className="collection-status-message text-on-surface-variant font-body-md">{wishlistMessage}</p>
             ) : null}
