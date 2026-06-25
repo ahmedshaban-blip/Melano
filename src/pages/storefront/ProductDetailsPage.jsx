@@ -355,11 +355,11 @@ export default function ProductDetailsPage() {
                   المجموعة: {product.collection}
                 </span>
               )}
-              {/*{product.sku && (
+              {product.sku && (
                 <span className="category-badge" style={{ background: 'var(--color-surface-container-high)', border: '1px solid var(--color-outline-variant)', direction: 'ltr' }}>
                   SKU: {product.sku}
                 </span>
-              )}*/}
+              )}
             </div>
 
             {/* Pricing Details */}

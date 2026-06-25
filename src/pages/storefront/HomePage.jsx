@@ -148,7 +148,7 @@ function SaleGrid({
       <div className="home-container">
         <div className="home-section-heading">
           <h2>عروض الموسم</h2>
-          <Link to="/collection">تسوقي كل التخفيضات</Link>
+          <Link to="/offers">تسوقي كل التخفيضات</Link>
         </div>
         {isLoading ? (
           <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل العروض...</p>

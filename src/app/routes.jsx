@@ -16,6 +16,7 @@ import ShippingPage from '../pages/checkout/ShippingPage.jsx'
 import BrandsPage from '../pages/storefront/BrandsPage.jsx'
 import CategoriesPage from '../pages/storefront/CategoriesPage.jsx'
 import CollectionPage from '../pages/storefront/CollectionPage.jsx'
+import OffersPage from '../pages/storefront/OffersPage.jsx'
 import HomePage from '../pages/storefront/HomePage.jsx'
 import ProductDetailsPage from '../pages/storefront/ProductDetailsPage.jsx'
 import WishlistPage from '../pages/storefront/WishlistPage.jsx'
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
   {
     path: '/collection',
     element: <CollectionPage />,
+  },
+  {
+    path: '/offers',
+    element: <OffersPage />,
   },
   {
     path: '/categories',

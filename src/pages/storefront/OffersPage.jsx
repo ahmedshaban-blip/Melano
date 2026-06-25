@@ -1,0 +1,535 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { ProductCard } from '../../components/product/ProductCard.jsx'
+import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useCart } from '../../context/CartContext.jsx'
+import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
+import {
+  activeProductRows,
+  productCardFromRow,
+} from '../../services/productService.js'
+import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
+
+const PRODUCTS_PER_PAGE = 6
+
+const ALL_CATEGORIES = [
+  'العناية بالبشرة',
+  'العناية بالشعر',
+  'مستلزمات الأطفال',
+  'مكياج',
+  'عطور',
+  'إكسسوارات',
+]
+
+const CATEGORY_LABELS = {
+  'العناية بالبشرة': 'العناية بالبشرة',
+  'العناية بالشعر': 'العناية بالشعر',
+  'مستلزمات الأطفال': 'مستلزمات الأطفال',
+  'مكياج': 'المكياج',
+  'عطور': 'العطور',
+  'إكسسوارات': 'الإكسسوارات',
+}
+
+function OffersBreadcrumbs() {
+  return (
+    <nav className="collection-breadcrumbs" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a>
+      <span aria-hidden="true">‹</span>
+      <span>التخفيضات والعروض</span>
+    </nav>
+  )
+}
+
+function OffersToolbar({ visibleProductCount, sortBy, onSortChange }) {
+  return (
+    <div className="collection-toolbar">
+      <OffersBreadcrumbs />
+      <div className="collection-toolbar__controls">
+        <span>عرض {visibleProductCount} من {visibleProductCount} عرضاً</span>
+        <select 
+          aria-label="ترتيب المنتجات" 
+          value={sortBy} 
+          onChange={(e) => onSortChange(e.target.value)}
+        >
+          <option value="popular">الأكثر شعبية</option>
+          <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+          <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+          <option value="newest">أحدث المنتجات</option>
+        </select>
+      </div>
+    </div>
+  )
+}
+
+const BRANDS_VISIBLE_LIMIT = 7
+
+function OffersFilters({
+  categories,
+  selectedCategories,
+  onCategoryToggle,
+  allBrands,
+  selectedBrands,
+  onBrandToggle,
+  onClearFilters,
+  maxPrice,
+  maxLimit,
+  onPriceChange,
+}) {
+  const [showAllBrands, setShowAllBrands] = useState(false)
+  const visibleBrands = showAllBrands ? allBrands : allBrands.slice(0, BRANDS_VISIBLE_LIMIT)
+  const hasMore = allBrands.length > BRANDS_VISIBLE_LIMIT
+
+  return (
+    <aside className="collection-sidebar" aria-label="فلاتر المنتجات">
+      {categories.length > 0 ? (
+        <section className="collection-filter-group">
+          <h2>الفئة</h2>
+          <ul className="collection-filter-list">
+            {categories.map((catName) => (
+              <li key={catName}>
+                <label className="collection-filter-option">
+                  <input
+                    type="checkbox"
+                    checked={selectedCategories.includes(catName)}
+                    onChange={() => onCategoryToggle(catName)}
+                  />
+                  <span>{CATEGORY_LABELS[catName] || catName}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {allBrands.length > 0 ? (
+        <section className="collection-filter-group">
+          <h2>العلامة التجارية</h2>
+          <ul className="collection-filter-list">
+            {visibleBrands.map((brand) => (
+              <li key={brand}>
+                <label className="collection-filter-option">
+                  <input
+                    type="checkbox"
+                    checked={selectedBrands.includes(brand)}
+                    onChange={() => onBrandToggle(brand)}
+                  />
+                  <span>{brand}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          {hasMore ? (
+            <button
+              type="button"
+              className="collection-filter-show-more"
+              onClick={() => setShowAllBrands((prev) => !prev)}
+            >
+              {showAllBrands
+                ? `عرض أقل ▴`
+                : `عرض أكثر (${allBrands.length - BRANDS_VISIBLE_LIMIT}) ▾`}
+            </button>
+          ) : null}
+        </section>
+      ) : null}
+      <section className="collection-filter-group">
+        <h2>نطاق السعر</h2>
+        <input
+          className="collection-price-range"
+          type="range"
+          min="0"
+          max={maxLimit}
+          step="10"
+          value={maxPrice}
+          onChange={(e) => onPriceChange(Number(e.target.value))}
+          aria-label="نطاق السعر"
+        />
+        <div className="collection-price-labels">
+          <span>٠ ج.م</span>
+          <span>{maxPrice} ج.م</span>
+        </div>
+      </section>
+      <button className="collection-clear-filters" type="button" onClick={onClearFilters}>
+        مسح جميع الفلاتر
+      </button>
+    </aside>
+  )
+}
+
+function OffersPagination({ currentPage, totalPages, onPageChange }) {
+  if (totalPages <= 1) return null
+
+  const range = []
+  const delta = 1
+  const left = currentPage - delta
+  const right = currentPage + delta
+
+  let prev = null
+  for (let page = 1; page <= totalPages; page++) {
+    if (page === 1 || page === totalPages || (page >= left && page <= right)) {
+      if (prev !== null && page - prev > 1) {
+        range.push('...')
+      }
+      range.push(page)
+      prev = page
+    }
+  }
+
+  return (
+    <nav className="collection-pagination" aria-label="صفحات المنتجات">
+      <button
+        type="button"
+        aria-label="الصفحة السابقة"
+        disabled={currentPage === 1}
+        onClick={() => onPageChange(currentPage - 1)}
+      >
+        ‹
+      </button>
+      <div className="collection-pagination__pages">
+        {range.map((item, index) =>
+          item === '...' ? (
+            <span key={`ellipsis-${index}`} aria-hidden="true">…</span>
+          ) : (
+            <button
+              key={item}
+              type="button"
+              className={item === currentPage ? 'collection-pagination__active' : undefined}
+              aria-label={`صفحة ${item}`}
+              aria-current={item === currentPage ? 'page' : undefined}
+              onClick={() => onPageChange(item)}
+            >
+              {item}
+            </button>
+          )
+        )}
+      </div>
+      <button
+        type="button"
+        aria-label="الصفحة التالية"
+        disabled={currentPage === totalPages}
+        onClick={() => onPageChange(currentPage + 1)}
+      >
+        ›
+      </button>
+    </nav>
+  )
+}
+
+export default function OffersPage() {
+  const [products, setProducts] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [wishlistMessage, setWishlistMessage] = useState('')
+  const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
+  const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { isLoadingSession, user } = useAuthSession()
+  const { addItem, cartItems, addingProductId } = useCart()
+  const { handleAction } = useAuthInterception()
+  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
+
+  // Get active products and filter to only discounted ones
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadDiscountedProducts() {
+      try {
+        const activeProducts = await activeProductRows()
+        if (isMounted) {
+          const discounted = activeProducts.filter(
+            (p) => p.original_price && Number(p.original_price) > Number(p.price)
+          )
+          setProducts(discounted)
+        }
+      } catch (productsLoadError) {
+        if (isMounted) {
+          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات المخفضة.')
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadDiscountedProducts()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  // Load wishlist items
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadWishlistItems() {
+      if (!user) {
+        setWishlistProductIdSet(new Set())
+        return
+      }
+
+      try {
+        const productIds = await wishlistProductIds(user.id)
+        if (isMounted) {
+          setWishlistProductIdSet(new Set(productIds))
+        }
+      } catch (wishlistLoadError) {
+        if (isMounted) {
+          setWishlistMessage(wishlistLoadError.message || 'تعذر تحميل قائمة المفضلة.')
+        }
+      }
+    }
+
+    loadWishlistItems()
+
+    return () => {
+      isMounted = false
+    }
+  }, [user])
+
+  // Dynamic filter limits and choices based only on discounted items
+  const discountedBrands = useMemo(() => {
+    return [...new Set(products.map((p) => p.brand).filter(Boolean))].sort()
+  }, [products])
+
+  const discountedCategories = useMemo(() => {
+    const categoriesInOffers = new Set(products.map((p) => p.category))
+    return ALL_CATEGORIES.filter((cat) => categoriesInOffers.has(cat))
+  }, [products])
+
+  const maxLimit = products.length > 0
+    ? Math.ceil(Math.max(...products.map((p) => Number(p.price))) / 100) * 100
+    : 1000
+
+  const selectedCategories = useMemo(() => {
+    const categoryParam = searchParams.get('category')
+    return categoryParam
+      ? categoryParam.split(',').map((categoryName) => decodeURIComponent(categoryName))
+      : []
+  }, [searchParams])
+
+  const selectedBrands = useMemo(() => {
+    const brandParam = searchParams.get('brand')
+    return brandParam
+      ? brandParam.split(',').map((b) => decodeURIComponent(b))
+      : []
+  }, [searchParams])
+
+  const priceParam = searchParams.get('maxPrice')
+  const maxPrice = priceParam ? Number(priceParam) : maxLimit
+
+  const currentPage = Math.max(1, Number(searchParams.get('page') || 1))
+  const sortBy = searchParams.get('sortBy') || 'popular'
+
+  // Filter actions updating URL Search Params
+  const handleCategoryToggle = (categoryName) => {
+    const nextCategories = selectedCategories.includes(categoryName)
+      ? selectedCategories.filter((c) => c !== categoryName)
+      : [...selectedCategories, categoryName]
+
+    const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page
+    if (nextCategories.length > 0) {
+      setSearchParams({ ...next, category: nextCategories.join(',') })
+    } else {
+      delete next.category
+      setSearchParams(next)
+    }
+  }
+
+  const handleBrandToggle = (brand) => {
+    const nextBrands = selectedBrands.includes(brand)
+      ? selectedBrands.filter((b) => b !== brand)
+      : [...selectedBrands, brand]
+
+    const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page
+    if (nextBrands.length > 0) {
+      setSearchParams({ ...next, brand: nextBrands.join(',') })
+    } else {
+      delete next.brand
+      setSearchParams(next)
+    }
+  }
+
+  const handlePriceChange = (val) => {
+    const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page
+    if (val < maxLimit) {
+      setSearchParams({ ...next, maxPrice: val })
+    } else {
+      delete next.maxPrice
+      setSearchParams(next)
+    }
+  }
+
+  const handleSortChange = (val) => {
+    const currentParams = Object.fromEntries(searchParams.entries())
+    const next = { ...currentParams }
+    delete next.page
+    if (val !== 'popular') {
+      setSearchParams({ ...next, sortBy: val })
+    } else {
+      delete next.sortBy
+      setSearchParams(next)
+    }
+  }
+
+  const handleClearFilters = () => {
+    setSearchParams({})
+  }
+
+  const handleWishlistClick = (product) => {
+    setWishlistMessage('')
+    handleAction('ADD_TO_WISHLIST', product, async () => {
+      if (wishlistProductIdSet.has(product.id)) {
+        setWishlistMessage('المنتج موجود بالفعل في المفضلة.')
+        return
+      }
+
+      try {
+        await addWishlistItem({ productId: product.id, userId: user.id })
+        setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+        setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
+      } catch (wishlistError) {
+        setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
+      }
+    })
+  }
+
+  const handleQuickBuyClick = (product) => {
+    handleAction('QUICK_BUY', product, () => {
+      navigate(`/checkout/payment?quick_buy=${product.id}`)
+    })
+  }
+
+  const handleAddToCartClick = (product) => {
+    handleAction('ADD_TO_CART', product, () => {
+      addItem(product)
+      setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    })
+  }
+
+  // Filter products by selected filters
+  const filteredProducts = products.filter((p) => {
+    const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(p.category)
+    const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(p.brand)
+    const matchesPrice = Number(p.price) <= maxPrice
+    return matchesCategory && matchesBrand && matchesPrice
+  })
+
+  // Sort products
+  const sortedProducts = useMemo(() => {
+    const productsCopy = [...filteredProducts]
+    if (sortBy === 'price-asc') {
+      return productsCopy.sort((a, b) => Number(a.price) - Number(b.price))
+    }
+    if (sortBy === 'price-desc') {
+      return productsCopy.sort((a, b) => Number(b.price) - Number(a.price))
+    }
+    if (sortBy === 'newest') {
+      return productsCopy.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    }
+    return productsCopy
+  }, [filteredProducts, sortBy])
+
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE))
+  const safePage = Math.min(currentPage, totalPages)
+  const pageStart = (safePage - 1) * PRODUCTS_PER_PAGE
+  const pageEnd = pageStart + PRODUCTS_PER_PAGE
+  const pagedProducts = sortedProducts.slice(pageStart, pageEnd)
+
+  const formattedProducts = pagedProducts.map(productCardFromRow)
+
+  const handlePageChange = (page) => {
+    const currentParams = Object.fromEntries(searchParams.entries())
+    setSearchParams({ ...currentParams, page })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <StorefrontLayout>
+      <section className="collection-page app-container" dir="rtl">
+        <OffersToolbar 
+          visibleProductCount={filteredProducts.length} 
+          sortBy={sortBy} 
+          onSortChange={handleSortChange} 
+        />
+        <div className="collection-layout">
+          <OffersFilters
+            categories={discountedCategories}
+            selectedCategories={selectedCategories}
+            onCategoryToggle={handleCategoryToggle}
+            allBrands={discountedBrands}
+            selectedBrands={selectedBrands}
+            onBrandToggle={handleBrandToggle}
+            onClearFilters={handleClearFilters}
+            maxPrice={maxPrice}
+            maxLimit={maxLimit}
+            onPriceChange={handlePriceChange}
+          />
+          <div className="collection-products">
+            {wishlistMessage ? (
+              <p className="collection-status-message text-on-surface-variant font-body-md">{wishlistMessage}</p>
+            ) : null}
+            {isLoading ? (
+              <p className="text-on-surface-variant font-body-md">جاري تحميل العروض الحصرية...</p>
+            ) : null}
+            {errorMessage ? (
+              <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
+            ) : null}
+            {!isLoading && !errorMessage && filteredProducts.length === 0 ? (
+              <div style={{
+                display: 'grid',
+                placeItems: 'center',
+                textAlign: 'center',
+                padding: 'var(--space-8) var(--space-4)',
+                border: '1px dashed rgba(208, 197, 175, 0.4)',
+                background: 'var(--color-surface-container-low)',
+                color: 'var(--color-on-surface-variant)',
+                borderRadius: 'var(--radius-md)',
+                gap: 'var(--space-2)',
+                marginBlock: 'var(--space-4)',
+                width: '100%'
+              }}>
+                <span style={{ fontSize: '3rem', color: 'var(--color-primary)' }}>✧</span>
+                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--font-size-headline-sm)', color: 'var(--color-primary)' }}>
+                  لا توجد تخفيضات مطابقة حالياً
+                </h3>
+                <p style={{ maxWidth: '24rem', fontSize: 'var(--font-size-body-md)', lineHeight: 1.6 }}>
+                  لا توجد عروض تناسب الفلاتر المحددة حالياً. جرب مسح الفلاتر أو تغييرها للاطلاع على بقية العروض الحصرية.
+                </p>
+              </div>
+            ) : null}
+            {!isLoading && !errorMessage && filteredProducts.length > 0 ? (
+              <div className="collection-grid">
+                {formattedProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    isWishlisted={wishlistProductIdSet.has(product.id)}
+                    isWishlistDisabled={isLoadingSession}
+                    isInCart={cartProductIdSet.has(product.id)}
+                    isAddingToCart={addingProductId === product.id}
+                    onQuickBuyClick={handleQuickBuyClick}
+                    onWishlistClick={handleWishlistClick}
+                    onAddToCartClick={handleAddToCartClick}
+                  />
+                ))}
+              </div>
+            ) : null}
+            <OffersPagination
+              currentPage={safePage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        </div>
+      </section>
+    </StorefrontLayout>
+  )
+}
