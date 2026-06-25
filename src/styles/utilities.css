@@ -3376,7 +3376,7 @@
 
 .home-sale-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
@@ -4026,9 +4026,12 @@
   }
 
   .home-category-grid,
-  .home-sale-grid,
   .home-footer__grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-sale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .home-arrivals-grid {

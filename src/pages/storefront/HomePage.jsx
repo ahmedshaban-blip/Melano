@@ -375,10 +375,10 @@ export default function HomePage() {
   // Process arrivals (newest 4 products)
   const dynamicArrivals = products.slice(0, 4).map(productCardFromRow)
 
-  // Process sale items (products with original_price > price, max 3)
+  // Process sale items (products with original_price > price, max 4)
   const dynamicSaleItems = products
     .filter((p) => p.original_price && Number(p.original_price) > Number(p.price))
-    .slice(0, 3)
+    .slice(0, 4)
     .map(productCardFromRow)
 
   // Extract unique categories from products
