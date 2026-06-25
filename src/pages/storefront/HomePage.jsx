@@ -414,7 +414,9 @@ export default function HomePage() {
           <p>
             اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
           </p>
-          <Link to="/collection">تسوقي المجموعة</Link>
+          <div className="home-hero__cta">
+            <Link to="/collection">تسوقي المجموعة</Link>
+          </div>
         </div>
       </header>
       {homeErrorMessage ? (

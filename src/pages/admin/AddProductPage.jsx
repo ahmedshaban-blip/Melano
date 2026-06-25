@@ -229,10 +229,7 @@ export default function AddProductPage() {
       return
     }
 
-    if (!formData.sku.trim()) {
-      setErrorMessage('يرجى كتابة SKU للمنتج.')
-      return
-    }
+
 
     if (!isValidHttpUrl(externalImageUrl.trim())) {
       setErrorMessage('رابط الصورة يجب أن يبدأ بـ http أو https.')
@@ -446,7 +443,6 @@ export default function AddProductPage() {
                   name="sku"
                   value={formData.sku}
                   onChange={inputChanged}
-                  required
                 />
               </div>
             </div>

@@ -45,7 +45,7 @@ function productInsertPayload(productForm, createdByUserId) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
-        sku: productForm.sku.trim(),
+        sku: productForm.sku.trim() || null,
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags,
@@ -64,7 +64,7 @@ function productPayload(productForm) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
-        sku: productForm.sku.trim(),
+        sku: productForm.sku.trim() || null,
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags,
@@ -97,15 +97,61 @@ export function formatCurrency(amount) {
 }
 
 export function productCardFromRow(productRow) {
+    const price = Number(productRow.price)
+    const originalPrice = productRow.original_price ? Number(productRow.original_price) : null
+    const hasDiscount = originalPrice && originalPrice > price
+
     return {
         id: productRow.id,
         brand: productRow.brand,
         title: productRow.title,
-        price: Number(productRow.price),
-        originalPrice: productRow.original_price ? Number(productRow.original_price) : null,
+        price,
+        originalPrice: hasDiscount ? originalPrice : null,
         imageUrl: imageUrlFromProduct(productRow),
         imageAlt: productRow.title,
         badge: productRow.tags?.[0] || null,
+    }
+}
+
+export function normalizeArabic(text) {
+    if (!text) return ''
+    return text
+        .replace(/[\u064B-\u0652]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+}
+
+export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 10 } = {}) {
+    const trimmed = searchTerm.trim()
+
+    if (!trimmed) {
+        return {
+            products: [],
+            hasMore: false,
+        }
+    }
+
+    const normalizedSearchTerm = normalizeArabic(trimmed)
+    const from = page * pageSize
+    const to = from + pageSize - 1
+
+    const { data: matchedProducts, error: searchError, count } = await supabase
+        .from('products')
+        .select('id, title, price, original_price, image_urls, status', { count: 'exact' })
+        .eq('status', 'نشط')
+        .ilike('searchable_title', `%${normalizedSearchTerm}%`)
+        .order('title', { ascending: true })
+        .range(from, to)
+
+    if (searchError) {
+        throw searchError
+    }
+
+    return {
+        products: matchedProducts ?? [],
+        hasMore: (count ?? 0) > to + 1,
     }
 }
 

@@ -89,7 +89,7 @@ export function ProductCard({
             {isAddingToCart ? (
               <span className="product-card__spinner" aria-hidden="true" />
             ) : null}
-            <span>{isInCart ? 'في الحقيبة' : isAddingToCart ? 'جاري الإضافة...' : 'أضيفي إلى عربة التسوق'}</span>
+            <span>{isInCart ? 'في عربة التسوق' : isAddingToCart ? 'جاري الإضافة...' : 'أضف إلى عربة التسوق'}</span>
           </button>
         </div>
       </div>
