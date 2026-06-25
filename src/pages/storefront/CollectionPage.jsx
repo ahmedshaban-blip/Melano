@@ -44,7 +44,7 @@ function CollectionBreadcrumbs() {
   )
 }
 
-function CollectionToolbar({ visibleProductCount, sortBy, onSortChange }) {
+function CollectionToolbar({ visibleProductCount, sortBy, onSortChange, viewMode, onViewModeChange }) {
   return (
     <div className="collection-toolbar">
       <CollectionBreadcrumbs />
@@ -60,6 +60,26 @@ function CollectionToolbar({ visibleProductCount, sortBy, onSortChange }) {
           <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
           <option value="newest">أحدث المنتجات</option>
         </select>
+        <div className="collection-view-toggle" role="group" aria-label="طريقة عرض المنتجات">
+          <button
+            type="button"
+            className={`view-toggle-btn ${viewMode === 'grid' ? 'view-toggle-btn--active' : ''}`}
+            onClick={() => onViewModeChange('grid')}
+            aria-label="عرض شبكة"
+            aria-pressed={viewMode === 'grid'}
+          >
+            <span className="material-symbols-outlined">grid_view</span>
+          </button>
+          <button
+            type="button"
+            className={`view-toggle-btn ${viewMode === 'list' ? 'view-toggle-btn--active' : ''}`}
+            onClick={() => onViewModeChange('list')}
+            aria-label="عرض قائمة"
+            aria-pressed={viewMode === 'list'}
+          >
+            <span className="material-symbols-outlined">view_list</span>
+          </button>
+        </div>
       </div>
     </div>
   )
@@ -226,6 +246,23 @@ export function LoginRequiredWindow({ onClose, onLoginClick }) {
 
 export default function CollectionPage() {
   const [products, setProducts] = useState([])
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('melano_view_mode') || 'grid'
+    } catch {
+      return 'grid'
+    }
+  })
+
+  const handleViewModeChange = (mode) => {
+    setViewMode(mode)
+    try {
+      localStorage.setItem('melano_view_mode', mode)
+    } catch (e) {
+      console.error(e)
+    }
+  }
+
   const [allBrands, setAllBrands] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
@@ -471,6 +508,8 @@ export default function CollectionPage() {
           visibleProductCount={filteredProducts.length}
           sortBy={sortBy}
           onSortChange={handleSortChange}
+          viewMode={viewMode}
+          onViewModeChange={handleViewModeChange}
         />
         <div className="collection-layout">
           <CollectionFilters
@@ -489,15 +528,21 @@ export default function CollectionPage() {
               <p className="collection-status-message text-on-surface-variant font-body-md">{wishlistMessage}</p>
             ) : null}
             {isLoading ? (
-              <div className="skeleton-grid">
+              <div className={viewMode === 'list' ? 'skeleton-list' : 'skeleton-grid'}>
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="skeleton-card">
+                  <div key={i} className={`skeleton-card${viewMode === 'list' ? ' skeleton-card--list' : ''}`}>
                     <div className="skeleton-card__media skeleton-shimmer" />
                     <div className="skeleton-card__body">
                       <div className="skeleton-line skeleton-line--brand skeleton-shimmer" />
                       <div className="skeleton-line skeleton-line--title skeleton-shimmer" />
                       <div className="skeleton-line skeleton-line--price skeleton-shimmer" />
                     </div>
+                    {viewMode === 'list' && (
+                      <div className="skeleton-card__actions">
+                        <div className="skeleton-line skeleton-line--btn skeleton-shimmer" />
+                        <div className="skeleton-line skeleton-line--btn skeleton-shimmer" />
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -533,11 +578,12 @@ export default function CollectionPage() {
               </div>
             ) : null}
             {!isLoading && !errorMessage && filteredProducts.length > 0 ? (
-              <div className="collection-grid">
+              <div className={viewMode === 'list' ? 'collection-list' : 'collection-grid'}>
                 {formattedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
+                    layout={viewMode}
                     isWishlisted={wishlistProductIdSet.has(product.id)}
                     isWishlistDisabled={isLoadingSession}
                     isInCart={cartProductIdSet.has(product.id)}

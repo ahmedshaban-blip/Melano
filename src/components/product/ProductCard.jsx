@@ -24,6 +24,7 @@ export function ProductCard({
   onWishlistClick,
   onAddToCartClick,
   onRemoveFromWishlistClick,
+  layout = 'grid',
 }) {
   const navigate = useNavigate()
   const wishlistLabel = isWishlisted ? 'موجود في المفضلة' : 'أضيفي للمفضلة'
@@ -39,7 +40,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="product-card" onClick={handleCardClick}>
+    <article className={`product-card${layout === 'list' ? ' product-card--list' : ''}`} onClick={handleCardClick}>
       <div className="product-card__media">
         <ProductImage product={product} />
         {onRemoveFromWishlistClick ? (
@@ -70,28 +71,30 @@ export function ProductCard({
           </button>
         )}
         {product.badge ? <span className="product-card__badge">{product.badge}</span> : null}
-        <div className="product-card__actions">
-          <button className="product-card__quick-buy" type="button" onClick={() => onQuickBuyClick?.(product)}>
-            شراء سريع
-          </button>
-          <button
-            className={`product-card__add-to-cart${isInCart ? ' product-card__add-to-cart--in' : ''}${isAddingToCart ? ' product-card__add-to-cart--loading' : ''}`}
-            type="button"
-            aria-label={cartLabel}
-            aria-disabled={isDisabled}
-            disabled={isDisabled}
-            onClick={() => {
-              if (!isDisabled) {
-                onAddToCartClick?.(product)
-              }
-            }}
-          >
-            {isAddingToCart ? (
-              <span className="product-card__spinner" aria-hidden="true" />
-            ) : null}
-            <span>{isInCart ? 'في عربة التسوق' : isAddingToCart ? 'جاري الإضافة...' : 'أضف إلى عربة التسوق'}</span>
-          </button>
-        </div>
+        {layout === 'grid' && (
+          <div className="product-card__actions">
+            <button className="product-card__quick-buy" type="button" onClick={() => onQuickBuyClick?.(product)}>
+              شراء سريع
+            </button>
+            <button
+              className={`product-card__add-to-cart${isInCart ? ' product-card__add-to-cart--in' : ''}${isAddingToCart ? ' product-card__add-to-cart--loading' : ''}`}
+              type="button"
+              aria-label={cartLabel}
+              aria-disabled={isDisabled}
+              disabled={isDisabled}
+              onClick={() => {
+                if (!isDisabled) {
+                  onAddToCartClick?.(product)
+                }
+              }}
+            >
+              {isAddingToCart ? (
+                <span className="product-card__spinner" aria-hidden="true" />
+              ) : null}
+              <span>{isInCart ? 'في عربة التسوق' : isAddingToCart ? 'جاري الإضافة...' : 'أضف إلى عربة التسوق'}</span>
+            </button>
+          </div>
+        )}
       </div>
       <div className="product-card__body">
         <span className="eyebrow-label">{product.brand}</span>
@@ -105,6 +108,34 @@ export function ProductCard({
           {product.originalPrice ? <span>{formatCurrency(product.originalPrice)}</span> : null}
         </div>
       </div>
+      {layout === 'list' && (
+        <div className="product-card__list-actions">
+          <button
+            className={`button product-card__list-add-to-cart${isInCart ? ' product-card__list-add-to-cart--in' : ''}`}
+            type="button"
+            aria-label={cartLabel}
+            aria-disabled={isDisabled}
+            disabled={isDisabled}
+            onClick={() => {
+              if (!isDisabled) {
+                onAddToCartClick?.(product)
+              }
+            }}
+          >
+            {isAddingToCart ? (
+              <span className="product-card__spinner" aria-hidden="true" style={{ width: '1rem', height: '1rem', borderTopColor: 'var(--color-on-primary)' }} />
+            ) : null}
+            <span>{isInCart ? 'في عربة التسوق' : isAddingToCart ? 'جاري الإضافة...' : 'أضف إلى السلة'}</span>
+          </button>
+          <button
+            className="button product-card__list-quick-buy"
+            type="button"
+            onClick={() => onQuickBuyClick?.(product)}
+          >
+            شراء سريع
+          </button>
+        </div>
+      )}
     </article>
   )
 }
