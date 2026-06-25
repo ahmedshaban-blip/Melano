@@ -112,7 +112,7 @@ describe('ProductDetailsPage', () => {
     expect(screen.getByText('SKU: SKU-GOLD-123')).toBeInTheDocument()
     expect(screen.getByText('#جديد')).toBeInTheDocument()
     expect(screen.getByText('#فاخر')).toBeInTheDocument()
-    expect(screen.getByText('المخزون المتاح: 15 قطعة')).toBeInTheDocument()
+    expect(screen.getByText('متوفر في المخزون')).toBeInTheDocument()
     expect(screen.getByText('500 EGP')).toBeInTheDocument()
     expect(screen.getByText('600 EGP')).toBeInTheDocument()
     expect(screen.getByText('سيروم غني بذهب عيار 24 لترطيب ونضارة البشرة.')).toBeInTheDocument()
@@ -197,6 +197,22 @@ describe('ProductDetailsPage', () => {
     expect(screen.getByLabelText('الكمية المطلوب شراؤها')).toBeDisabled()
     expect(screen.getByLabelText('زيادة الكمية')).toBeDisabled()
     expect(screen.getByLabelText('تقليل الكمية')).toBeDisabled()
+  })
+
+  it('handles low stock (less than 5) correctly', async () => {
+    productRow.mockResolvedValue({ ...mockProduct, quantity: 3 })
+
+    render(
+      <MemoryRouter>
+        <ProductDetailsPage />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'سيروم الذهب الفاخر', level: 1 })).toBeInTheDocument()
+    })
+
+    expect(screen.getByText('مخزون محدود للغاية: متبقي 3 قطع فقط!')).toBeInTheDocument()
   })
 
   it('supports adding product to cart with dynamic feedback', async () => {

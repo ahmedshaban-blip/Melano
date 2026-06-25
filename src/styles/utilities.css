@@ -1945,26 +1945,54 @@
 }
 
 .shopping-cart-line .quantity-stepper {
+  display: flex;
+  align-items: center;
   border: 1px solid var(--color-outline-variant);
   border-radius: var(--radius-sm);
   padding: 0.25rem 0.5rem;
-  background: var(--color-surface-container-lowest);
+  background: var(--color-surface-container-low);
+  height: 2.5rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.shopping-cart-line .quantity-stepper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
 }
 
 .shopping-cart-line .quantity-stepper button {
   border: 0;
-  color: var(--color-on-surface-variant);
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary); /* Metallic Gold */
   background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-.shopping-cart-line .quantity-stepper button:hover {
-  color: var(--color-primary);
+.shopping-cart-line .quantity-stepper button:hover:not(:disabled) {
+  background-color: rgba(115, 92, 0, 0.08);
 }
 
+.shopping-cart-line .quantity-stepper button:disabled {
+  color: var(--color-outline-variant);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.shopping-cart-line .quantity-stepper input,
 .shopping-cart-line .quantity-stepper span {
-  min-width: 2rem;
+  width: 2.5rem;
   text-align: center;
   font-weight: 700;
+  font-size: var(--font-size-body-md);
+  color: var(--color-on-surface);
+  border: 0;
+  background: transparent;
+  outline: none;
 }
 
 .shopping-cart-actions {
@@ -2154,14 +2182,31 @@
 
 .quantity-stepper {
   justify-content: flex-start;
+  display: flex;
+  align-items: center;
 }
 
 .quantity-stepper button {
   width: 32px;
   height: 32px;
   border: 1px solid var(--color-outline-variant);
-  border-radius: var(--radius-full);
-  background: var(--color-surface-container-lowest);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  background: var(--color-surface-container-low);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.quantity-stepper button:hover:not(:disabled) {
+  background-color: rgba(115, 92, 0, 0.08);
+}
+
+.quantity-stepper button:disabled {
+  color: var(--color-outline-variant);
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .breadcrumbs {

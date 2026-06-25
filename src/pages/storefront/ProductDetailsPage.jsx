@@ -394,13 +394,13 @@ export default function ProductDetailsPage() {
             )}
 
             {/* Stock Level display */}
-            <div style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #b3261e)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
+            <div style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #ba1a1a)' : product.quantity < 5 ? 'var(--color-primary)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
               {product.quantity <= 0 ? (
                 'نفد من المخزون'
-              ) : product.quantity <= 10 ? (
-                `مخزون منخفض: متبقي ${product.quantity} فقط!`
+              ) : product.quantity < 5 ? (
+                `مخزون محدود للغاية: متبقي ${product.quantity} قطع فقط!`
               ) : (
-                `المخزون المتاح: ${product.quantity} قطعة`
+                'متوفر في المخزون'
               )}
             </div>
 
