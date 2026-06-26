@@ -162,7 +162,7 @@ function BrandMatcherQuiz() {
                                 <span className="material-symbols-outlined option-arrow">chevron_left</span>
                             </button>
                             <button onClick={() => handleInterest('fragrance')} className="quiz-option-btn">
-                                <span className="material-symbols-outlined option-icon">local_floral</span>
+                                <span className="material-symbols-outlined option-icon">local_florist</span>
                                 <span className="option-title">العطور والروائح المنعشة</span>
                                 <span className="material-symbols-outlined option-arrow">chevron_left</span>
                             </button>
@@ -283,3 +283,4 @@ export default function BrandsPage() {
         </StorefrontLayout>
     )
 }
+
