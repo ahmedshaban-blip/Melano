@@ -211,3 +211,45 @@ export async function fetchFreeShippingThreshold() {
 
     return Number(data?.value || 250)
 }
+
+export async function fetchWalletNumber() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'payment_wallet_number')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return data?.value || '01013857887'
+}
+
+export async function fetchInstaPayAddress() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'payment_instapay_address')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return data?.value || ''
+}
+
+export async function fetchInstaPayPhone() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'payment_instapay_phone')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return data?.value || ''
+}

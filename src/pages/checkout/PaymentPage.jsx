@@ -5,7 +5,7 @@ import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
-import { fetchCodFee, fetchCustomerServicePhone } from '../../services/cartService.js'
+import { fetchCodFee, fetchCustomerServicePhone, fetchWalletNumber, fetchInstaPayAddress, fetchInstaPayPhone } from '../../services/cartService.js'
 
 function getWhatsAppPhone(rawPhone) {
   const cleaned = (rawPhone || '').replace(/\s+/g, '')
@@ -109,6 +109,29 @@ export default function PaymentPage() {
 
   const [codFee, setCodFee] = useState(0)
   const [customerPhone, setCustomerPhone] = useState('01013857887')
+  const [walletNumber, setWalletNumber] = useState('01013857887')
+  const [instapayAddress, setInstapayAddress] = useState('')
+  const [instapayPhone, setInstapayPhone] = useState('')
+
+  const wallets = useMemo(() => {
+    return (walletNumber || '').split(/[,،/;\n]+/).map(w => w.trim()).filter(Boolean)
+  }, [walletNumber])
+
+  const getTransferInstructions = () => {
+    const hasWallets = wallets.length > 0
+    const hasInstaPay = !!(instapayAddress || instapayPhone)
+
+    if (hasWallets && hasInstaPay) {
+      return 'أرسل عبر المحفظة كاش أو إنستا باي'
+    }
+    if (hasWallets) {
+      return 'أرسل عبر المحفظة كاش'
+    }
+    if (hasInstaPay) {
+      return 'أرسل عبر إنستا باي'
+    }
+    return 'برجاء إتمام التحويل باستخدام البيانات أعلاه'
+  }
 
   useEffect(() => {
     fetchCodFee()
@@ -118,6 +141,18 @@ export default function PaymentPage() {
     fetchCustomerServicePhone()
       .then((phone) => setCustomerPhone(phone))
       .catch((err) => console.error('Failed to load phone number:', err))
+
+    fetchWalletNumber()
+      .then((num) => setWalletNumber(num))
+      .catch((err) => console.error('Failed to load wallet number:', err))
+
+    fetchInstaPayAddress()
+      .then((addr) => setInstapayAddress(addr))
+      .catch((err) => console.error('Failed to load InstaPay address:', err))
+
+    fetchInstaPayPhone()
+      .then((phone) => setInstapayPhone(phone))
+      .catch((err) => console.error('Failed to load InstaPay phone number:', err))
   }, [])
 
   const [isLoadingProduct, setIsLoadingProduct] = useState(!!quickBuyId)
@@ -577,23 +612,47 @@ export default function PaymentPage() {
                   </div>
                 ) : (
                   <div className="payment-wallet-details">
-                    <div className="payment-wallet-grid">
-                      <div className="payment-wallet-box">
-                        <span>رقم المحفظة / إنستا باي</span>
-                        <div>
-                          <button aria-label="نسخ رقم المحفظة" type="button" onClick={() => navigator.clipboard.writeText(customerPhone)}>
-                            <Icon>content_copy</Icon>
-                          </button>
-                          <strong dir="ltr">{formatPhoneDisplay(customerPhone)}</strong>
+                    <div className="payment-wallet-grid" style={{ display: 'grid', gap: 'var(--space-3)', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+                      {wallets.map((wallet, idx) => (
+                        <div className="payment-wallet-box" key={wallet}>
+                          <span>رقم محفظة كاش {wallets.length > 1 ? `#${idx + 1}` : ''}</span>
+                          <div>
+                            <button aria-label="نسخ رقم المحفظة" type="button" onClick={() => navigator.clipboard.writeText(wallet)}>
+                              <Icon>content_copy</Icon>
+                            </button>
+                            <strong dir="ltr">{formatPhoneDisplay(wallet)}</strong>
+                          </div>
                         </div>
-                      </div>
-                      <div className="payment-wallet-box payment-wallet-box--soft">
-                        <span>طريقة التحويل</span>
-                        <strong>أرسل عبر إنستا باي على الرقم</strong>
-                        <small style={{ display: 'block', marginTop: 'var(--space-1)', fontWeight: 400, fontSize: '0.82rem', lineHeight: 1.5 }}>
-                          عند إتمام الطلب سيظهر لك رقم الطلب — برجاء الاحتفاظ به وأخذ لقطة شاشة
-                        </small>
-                      </div>
+                      ))}
+                      {instapayAddress && (
+                        <div className="payment-wallet-box">
+                          <span>عنوان إنستا باي (IPA)</span>
+                          <div>
+                            <button aria-label="نسخ عنوان إنستا باي" type="button" onClick={() => navigator.clipboard.writeText(instapayAddress)}>
+                              <Icon>content_copy</Icon>
+                            </button>
+                            <strong dir="ltr">{instapayAddress}</strong>
+                          </div>
+                        </div>
+                      )}
+                      {instapayPhone && (
+                        <div className="payment-wallet-box">
+                          <span>رقم هاتف إنستا باي</span>
+                          <div>
+                            <button aria-label="نسخ رقم إنستا باي" type="button" onClick={() => navigator.clipboard.writeText(instapayPhone)}>
+                              <Icon>content_copy</Icon>
+                            </button>
+                            <strong dir="ltr">{formatPhoneDisplay(instapayPhone)}</strong>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    <div className="payment-wallet-box payment-wallet-box--soft" style={{ marginTop: 'var(--space-3)' }}>
+                      <span>طريقة التحويل</span>
+                      <strong>{getTransferInstructions()}</strong>
+                      <small style={{ display: 'block', marginTop: 'var(--space-1)', fontWeight: 400, fontSize: '0.82rem', lineHeight: 1.5 }}>
+                        يرجى أخذ لقطة شاشة من إيصال التحويل، حيث ستحتاج إلى إرسالها لخدمة العملاء مع رقم الطلب لتأكيد الدفع.
+                      </small>
                     </div>
 
                     <div className="payment-instructions">

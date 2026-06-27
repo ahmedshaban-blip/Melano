@@ -73,6 +73,11 @@ export default function AdminDashboardPage() {
   const [isSavingPhone, setIsSavingPhone] = useState(false)
   const [freeShippingThresholdInput, setFreeShippingThresholdInput] = useState('250')
   const [isSavingThreshold, setIsSavingThreshold] = useState(false)
+  const [walletNumberInput, setWalletNumberInput] = useState('01013857887')
+  const [isSavingWallet, setIsSavingWallet] = useState(false)
+  const [instapayAddressInput, setInstapayAddressInput] = useState('')
+  const [instapayPhoneInput, setInstapayPhoneInput] = useState('')
+  const [isSavingInstapay, setIsSavingInstapay] = useState(false)
   const [isExporting, setIsExporting] = useState(false)
   const [selectedRestockProduct, setSelectedRestockProduct] = useState(null)
   const [restockAmount, setRestockAmount] = useState(10)
@@ -135,6 +140,36 @@ export default function AdminDashboardPage() {
 
         if (isMounted && thresholdData) {
           setFreeShippingThresholdInput(thresholdData.value)
+        }
+
+        const { data: walletData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'payment_wallet_number')
+          .maybeSingle()
+
+        if (isMounted && walletData) {
+          setWalletNumberInput(walletData.value)
+        }
+
+        const { data: instapayAddrData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'payment_instapay_address')
+          .maybeSingle()
+
+        if (isMounted && instapayAddrData) {
+          setInstapayAddressInput(instapayAddrData.value)
+        }
+
+        const { data: instapayPhoneData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'payment_instapay_phone')
+          .maybeSingle()
+
+        if (isMounted && instapayPhoneData) {
+          setInstapayPhoneInput(instapayPhoneData.value)
         }
       } catch (dashboardLoadError) {
         if (isMounted) {
@@ -235,6 +270,49 @@ export default function AdminDashboardPage() {
       setDashboardError('تعذر حفظ الحد الأدنى للشحن المجاني: ' + err.message)
     } finally {
       setIsSavingThreshold(false)
+    }
+  }
+
+  const handleSaveWalletNumber = async () => {
+    setIsSavingWallet(true)
+    setDashboardError('')
+    try {
+      const { error } = await supabase
+        .from('settings')
+        .upsert({ key: 'payment_wallet_number', value: walletNumberInput })
+
+      if (error) throw error
+      alert('تم حفظ أرقام المحافظ بنجاح.')
+    } catch (err) {
+      console.error(err)
+      setDashboardError('تعذر حفظ أرقام المحافظ: ' + err.message)
+    } finally {
+      setIsSavingWallet(false)
+    }
+  }
+
+  const handleSaveInstapay = async () => {
+    setIsSavingInstapay(true)
+    setDashboardError('')
+    try {
+      const { error: errAddr } = await supabase
+        .from('settings')
+        .upsert({ key: 'payment_instapay_address', value: instapayAddressInput })
+
+      if (errAddr) throw errAddr
+
+      const { error: errPhone } = await supabase
+        .from('settings')
+        .upsert({ key: 'payment_instapay_phone', value: instapayPhoneInput })
+
+      if (errPhone) throw errPhone
+
+      alert('تم حفظ بيانات إنستا باي بنجاح.')
+    } catch (err) {
+      console.error(err)
+      setDashboardError('تعذر حفظ بيانات إنستا باي: ' + err.message)
+    } finally {
+      setIsSavingInstapay(false)
     }
   }
 
@@ -721,6 +799,97 @@ export default function AdminDashboardPage() {
               style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
             >
               {isSavingThreshold ? 'جاري الحفظ...' : 'حفظ التعديل'}
+            </button>
+          </div>
+        </section>
+
+        {/* Wallet Number Management Panel */}
+        <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ flex: 1, minWidth: '200px' }}>
+            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>أرقام المحافظ الإلكترونية كاش</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>أدخل رقم محفظة واحد أو أكثر مفصولة بفاصلة (مثال: 01013857887, 01222222222).</p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <input
+              type="text"
+              value={walletNumberInput}
+              onChange={(e) => setWalletNumberInput(e.target.value)}
+              placeholder="01013857887, 01222222222"
+              style={{
+                padding: '8px 12px',
+                border: '1px solid var(--color-outline-variant)',
+                borderRadius: 'var(--radius-md)',
+                width: '280px',
+                textAlign: 'right',
+                fontWeight: 'bold',
+                background: 'var(--color-surface-container-lowest)',
+                color: 'var(--color-on-surface)',
+                direction: 'ltr'
+              }}
+            />
+            <button
+              onClick={handleSaveWalletNumber}
+              disabled={isSavingWallet}
+              className="export-btn"
+              style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
+            >
+              {isSavingWallet ? 'جاري الحفظ...' : 'حفظ التعديل'}
+            </button>
+          </div>
+        </section>
+
+        {/* InstaPay Management Panel */}
+        <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <div style={{ flex: 1, minWidth: '220px' }}>
+            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>بيانات إنستا باي (InstaPay)</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>أدخل عنوان إنستا باي (IPA) أو رقم الهاتف المرتبط أو كليهما (اختياري).</p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <span style={{ fontSize: '10px', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>عنوان إنستا باي (IPA)</span>
+              <input
+                type="text"
+                value={instapayAddressInput}
+                onChange={(e) => setInstapayAddressInput(e.target.value)}
+                placeholder="name@instapay"
+                style={{
+                  padding: '8px 12px',
+                  border: '1px solid var(--color-outline-variant)',
+                  borderRadius: 'var(--radius-md)',
+                  width: '150px',
+                  textAlign: 'left',
+                  background: 'var(--color-surface-container-lowest)',
+                  color: 'var(--color-on-surface)',
+                  direction: 'ltr'
+                }}
+              />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <span style={{ fontSize: '10px', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>رقم هاتف إنستا باي</span>
+              <input
+                type="text"
+                value={instapayPhoneInput}
+                onChange={(e) => setInstapayPhoneInput(e.target.value)}
+                placeholder="01013857887"
+                style={{
+                  padding: '8px 12px',
+                  border: '1px solid var(--color-outline-variant)',
+                  borderRadius: 'var(--radius-md)',
+                  width: '120px',
+                  textAlign: 'center',
+                  background: 'var(--color-surface-container-lowest)',
+                  color: 'var(--color-on-surface)',
+                  direction: 'ltr'
+                }}
+              />
+            </div>
+            <button
+              onClick={handleSaveInstapay}
+              disabled={isSavingInstapay}
+              className="export-btn"
+              style={{ minHeight: 'unset', padding: '8px 16px', margin: '14px 0 0 0' }}
+            >
+              {isSavingInstapay ? 'جاري الحفظ...' : 'حفظ التعديل'}
             </button>
           </div>
         </section>
