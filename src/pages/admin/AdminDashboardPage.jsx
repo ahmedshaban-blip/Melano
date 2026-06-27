@@ -57,6 +57,11 @@ export default function AdminDashboardPage() {
 
   const [metrics, setMetrics] = useState(defaultMetrics)
   const [activityEvents, setActivityEvents] = useState([])
+  const [allActivities, setAllActivities] = useState([])
+  const [chartData, setChartData] = useState([])
+  const [isActivityDrawerOpen, setIsActivityDrawerOpen] = useState(false)
+  const [hoveredPoint, setHoveredPoint] = useState(null)
+  const [activityFilter, setActivityFilter] = useState('all')
   const [spotlightProducts, setSpotlightProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [dashboardError, setDashboardError] = useState('')
@@ -87,6 +92,8 @@ export default function AdminDashboardPage() {
         if (isMounted) {
           setMetrics(overview.metrics)
           setActivityEvents(overview.activities)
+          setAllActivities(overview.allActivities || [])
+          setChartData(overview.chartData || [])
           setSpotlightProducts(overview.spotlightProducts)
         }
 
@@ -276,6 +283,67 @@ export default function AdminDashboardPage() {
       return `منذ ${formatArabicDate(appliedCustomStart)}`
     }
     return 'تحديد الفترة'
+  }
+
+  // Coordinate calculations for the custom SVG revenue chart
+  const chartWidth = 1000
+  const chartHeight = 130
+  const paddingY = 25
+
+  const maxVal = chartData.length > 0 ? Math.max(...chartData.map(d => d.amount), 0) : 0
+
+  const getX = (index) => {
+    if (chartData.length <= 1) return chartWidth / 2
+    return (index / (chartData.length - 1)) * chartWidth
+  }
+
+  const getY = (val) => {
+    if (maxVal === 0) return chartHeight + paddingY
+    return chartHeight + paddingY - (val / maxVal) * chartHeight
+  }
+
+  const chartPoints = chartData.map((d, i) => ({
+    x: getX(i),
+    y: getY(d.amount),
+    label: d.label,
+    shortLabel: d.shortLabel || d.label,
+    amount: d.amount,
+  }))
+
+  const linePathStr = chartPoints.length > 0
+    ? chartPoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')
+    : ''
+
+  const areaPathStr = chartPoints.length > 0
+    ? `${linePathStr} L ${chartPoints[chartPoints.length - 1].x} ${chartHeight + paddingY + 15} L ${chartPoints[0].x} ${chartHeight + paddingY + 15} Z`
+    : ''
+
+  // Filter activities for the sliding drawer
+  const filteredActivities = allActivities.filter(event => {
+    if (activityFilter === 'all') return true
+    if (activityFilter === 'orders') return event.id.startsWith('order-')
+    if (activityFilter === 'stock') return event.id.startsWith('stock-')
+    if (activityFilter === 'products') return event.id.startsWith('product-')
+    return true
+  })
+
+  // Build key X-axis labels
+  const labelsToRender = []
+  if (chartData.length > 0) {
+    if (chartData.length <= 12) {
+      chartData.forEach(d => labelsToRender.push(d.shortLabel || d.label))
+    } else {
+      const step = Math.floor(chartData.length / 5)
+      for (let i = 0; i < chartData.length; i += step) {
+        if (labelsToRender.length < 5) {
+          labelsToRender.push(chartData[i].shortLabel || chartData[i].label)
+        }
+      }
+      const lastLabel = chartData[chartData.length - 1].shortLabel || chartData[chartData.length - 1].label
+      if (labelsToRender.length < 6 && !labelsToRender.includes(lastLabel)) {
+        labelsToRender.push(lastLabel)
+      }
+    }
   }
 
   return (
@@ -746,45 +814,119 @@ export default function AdminDashboardPage() {
               )}
             </select>
           </div>
-          <div className="chart-canvas">
-            {/* SVG line graph */}
-            <svg preserveAspectRatio="none" viewBox="0 0 1000 200">
-              <path
-                d="M0,180 Q100,160 200,170 T400,100 T600,120 T800,40 T1000,60 L1000,200 L0,200 Z"
-                fill="rgba(212, 175, 55, 0.05)"
-              />
-              <path
-                d="M0,180 Q100,160 200,170 T400,100 T600,120 T800,40 T1000,60"
-                fill="none"
-                stroke="#d4af37"
-                strokeWidth="3"
-              />
-              <circle
-                className="pulse-point"
-                cx="800"
-                cy="40"
-                fill="#d4af37"
-                r="6"
-              />
+          <div className="chart-canvas" style={{ position: 'relative' }}>
+            <svg preserveAspectRatio="none" viewBox="0 0 1000 200" style={{ display: 'block', width: '100%', height: '100%' }}>
+              {/* Grid Lines */}
+              <line x1="0" y1="30" x2="1000" y2="30" stroke="rgba(208, 197, 175, 0.08)" strokeWidth="1" />
+              <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(208, 197, 175, 0.08)" strokeWidth="1" />
+              <line x1="0" y1="170" x2="1000" y2="170" stroke="rgba(208, 197, 175, 0.08)" strokeWidth="1" />
+
+              {chartPoints.length > 0 && maxVal > 0 ? (
+                <>
+                  <path
+                    d={areaPathStr}
+                    fill="url(#chartGrad)"
+                  />
+                  <path
+                    d={linePathStr}
+                    fill="none"
+                    stroke="#d4af37"
+                    strokeWidth="3"
+                  />
+                  {chartPoints.map((p, idx) => (
+                    <g key={idx}>
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r={hoveredPoint && hoveredPoint.index === idx ? 6 : 4}
+                        fill={hoveredPoint && hoveredPoint.index === idx ? "var(--color-surface-container-lowest)" : "var(--color-primary)"}
+                        stroke="#d4af37"
+                        strokeWidth="2"
+                        style={{ cursor: 'pointer', transition: 'all 0.15s ease' }}
+                      />
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r="20"
+                        fill="transparent"
+                        style={{ cursor: 'pointer' }}
+                        onMouseEnter={() => {
+                          setHoveredPoint({
+                            index: idx,
+                            x: p.x,
+                            y: p.y,
+                            label: p.label,
+                            amount: p.amount,
+                          })
+                        }}
+                        onMouseLeave={() => setHoveredPoint(null)}
+                      />
+                    </g>
+                  ))}
+                </>
+              ) : (
+                <line x1="0" y1="170" x2="1000" y2="170" stroke="#d4af37" strokeWidth="2" strokeDasharray="5,5" />
+              )}
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#d4af37" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="#d4af37" stopOpacity="0.0" />
+                </linearGradient>
+              </defs>
             </svg>
-            <div className="axis-labels">
-              <span>الاثنين</span>
-              <span>الثلاثاء</span>
-              <span>الأربعاء</span>
-              <span>الخميس</span>
-              <span>الجمعة</span>
-              <span>السبت</span>
-              <span>الأحد</span>
+
+            {maxVal === 0 && (
+              <div style={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                color: 'var(--color-on-surface-variant)',
+                fontSize: '14px',
+                fontWeight: '500',
+                pointerEvents: 'none',
+                direction: 'rtl'
+              }}>
+                لا توجد مبيعات مسجلة في هذه الفترة
+              </div>
+            )}
+
+            {hoveredPoint && (
+              <div
+                className="chart-tooltip"
+                style={{
+                  position: 'absolute',
+                  left: `${(hoveredPoint.x / 1000) * 100}%`,
+                  top: `${(hoveredPoint.y / 200) * 100}%`,
+                  transform: 'translate(-50%, -125%)',
+                  backgroundColor: 'var(--color-surface-container-high)',
+                  border: '1px solid var(--color-primary)',
+                  padding: '8px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  boxShadow: 'var(--admin-shadow-luxury)',
+                  zIndex: 10,
+                  pointerEvents: 'none',
+                  whiteSpace: 'nowrap',
+                  direction: 'rtl'
+                }}
+              >
+                <div style={{ fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>{hoveredPoint.label}</div>
+                <div style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--color-primary)', marginTop: '2px' }}>
+                  {formatCurrency(hoveredPoint.amount)}
+                </div>
+              </div>
+            )}
+
+            <div className="axis-labels" style={{ pointerEvents: 'none' }}>
+              {labelsToRender.map((label, idx) => (
+                <span key={idx}>{label}</span>
+              ))}
             </div>
           </div>
-          <div className="chart-legend">
+          <div className="chart-legend" style={{ direction: 'rtl' }}>
             <div className="legend-item">
-              <span className="dot" style={{ backgroundColor: 'var(--color-primary)' }}></span>
-              <span>المبيعات عبر الإنترنت</span>
-            </div>
-            <div className="legend-item">
-              <span className="dot" style={{ backgroundColor: 'var(--color-secondary)' }}></span>
-              <span>شراكات التجزئة</span>
+              <span className="dot" style={{ backgroundColor: '#d4af37' }}></span>
+              <span>إجمالي المبيعات (ج.م.)</span>
             </div>
           </div>
         </div>
@@ -810,7 +952,7 @@ export default function AdminDashboardPage() {
               </div>
             ))}
           </div>
-          <button className="view-all-btn" onClick={() => alert('تحميل المزيد من الإشعارات...')}>
+          <button className="view-all-btn" onClick={() => setIsActivityDrawerOpen(true)}>
             عرض جميع الإشعارات
           </button>
         </div>
@@ -863,7 +1005,7 @@ export default function AdminDashboardPage() {
 
       {/* Footer Info */}
       <footer className="admin-footer-copyright">
-        <p>© 2024 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
         {/* <div className="footer-links">
           <a href="#" onClick={(e) => { e.preventDefault(); alert('سياسة الخصوصية'); }}>سياسة الخصوصية</a>
           <a href="#" onClick={(e) => { e.preventDefault(); alert('بوابة الدعم'); }}>بوابة الدعم</a>
@@ -988,6 +1130,72 @@ export default function AdminDashboardPage() {
           <button className="submit-btn" onClick={handleSaveStock} disabled={isUpdatingStock || !selectedRestockProduct}>
             {isUpdatingStock ? 'جاري التحديث...' : 'تأكيد تحديث المخزون'}
           </button>
+        </div>
+      </div>
+
+      {/* All Activities/Notifications Drawer */}
+      <div
+        className={`product-drawer-overlay ${isActivityDrawerOpen ? 'show' : ''}`}
+        onClick={() => setIsActivityDrawerOpen(false)}
+      ></div>
+      <div
+        className={`product-drawer-container ${isActivityDrawerOpen ? 'show' : ''}`}
+        style={{ maxWidth: '520px' }}
+      >
+        <div className="drawer-header">
+          <h3>سجل الأنشطة والإشعارات</h3>
+          <button className="close-btn" onClick={() => setIsActivityDrawerOpen(false)}>
+            <span className="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div className="drawer-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {/* Filters */}
+          <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '12px', direction: 'rtl' }}>
+            {[
+              { id: 'all', label: 'الكل' },
+              { id: 'orders', label: 'الطلبات' },
+              { id: 'stock', label: 'المخزون' },
+              { id: 'products', label: 'المنتجات' }
+            ].map(f => (
+              <button
+                key={f.id}
+                onClick={() => setActivityFilter(f.id)}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  border: activityFilter === f.id ? '1px solid var(--color-primary)' : '1px solid var(--color-outline-variant)',
+                  backgroundColor: activityFilter === f.id ? 'var(--color-primary)' : 'transparent',
+                  color: activityFilter === f.id ? 'var(--color-on-primary)' : 'var(--color-on-surface)',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  transition: 'all 0.2s'
+                }}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Activities List */}
+          <div className="timeline-feed" style={{ direction: 'rtl', overflowY: 'auto', flex: 1, paddingLeft: '8px' }}>
+            {filteredActivities.length === 0 ? (
+              <p className="text-on-surface-variant font-body-md" style={{ textAlign: 'center', marginTop: '32px' }}>لا توجد أنشطة مطابقة للتصفية.</p>
+            ) : null}
+            {filteredActivities.map((event) => (
+              <div className="timeline-item" key={event.id} style={{ marginBottom: '20px' }}>
+                <div className="timeline-badge" style={{ marginTop: '6px' }}>
+                  <span className={`badge-dot dot-${event.type}`}></span>
+                  <span className="line"></span>
+                </div>
+                <div className="timeline-content">
+                  <p className="item-title" style={{ fontSize: '14px', fontWeight: '600', color: 'var(--color-on-surface)' }}>{event.title}</p>
+                  <p className="item-desc" style={{ fontSize: '13px', color: 'var(--color-on-surface-variant)', marginTop: '2px' }}>{event.desc}</p>
+                  <p className="item-time" style={{ fontSize: '11px', color: 'rgba(77, 70, 53, 0.6)', marginTop: '4px', fontWeight: 'bold' }}>{event.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </AdminLayout>
