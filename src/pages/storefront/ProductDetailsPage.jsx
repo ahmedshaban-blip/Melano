@@ -346,7 +346,7 @@ export default function ProductDetailsPage() {
             <h1>{product.title}</h1>
 
             {/* Metadata (Category, Collection, SKU) */}
-            <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="product-meta" style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
               {product.category && (
                 <span className="category-badge">الفئة: {product.category}</span>
               )}
@@ -378,7 +378,7 @@ export default function ProductDetailsPage() {
 
             {/* Tags */}
             {product.tags && product.tags.length > 0 && (
-              <div style={{ display: 'flex', gap: 'var(--space-1)', flexWrap: 'wrap', marginTop: 'var(--space-1)' }}>
+              <div className="product-tags" style={{ display: 'flex', gap: 'var(--space-1)', flexWrap: 'wrap', marginTop: 'var(--space-1)' }}>
                 {product.tags.map((tag, idx) => (
                   <span key={idx} style={{
                     fontSize: 'var(--font-size-label-sm)',
@@ -394,7 +394,7 @@ export default function ProductDetailsPage() {
             )}
 
             {/* Stock Level display */}
-            <div style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #ba1a1a)' : product.quantity < 5 ? 'var(--color-primary)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
+            <div className="product-stock" style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #ba1a1a)' : product.quantity < 5 ? 'var(--color-primary)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
               {product.quantity <= 0 ? (
                 'نفد من المخزون'
               ) : product.quantity < 5 ? (

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import ProductDetailsPage from './ProductDetailsPage.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
@@ -8,6 +9,10 @@ import { productRow, activeProductRows } from '../../services/productService.js'
 import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
+
+vi.mock('../../components/product/ProductCard.jsx', () => ({
+  ProductCard: ({ product }) => React.createElement('article', { 'data-testid': 'related-product-card' }, product.title),
+}))
 
 // Mock react-router-dom with actual component rendering preserved
 const mockNavigate = vi.fn()
@@ -284,5 +289,53 @@ describe('ProductDetailsPage', () => {
 
     // Verify it reverts back
     expect(screen.getByRole('button', { name: /أضف إلى قائمة المفضلة/ })).toBeInTheDocument()
+  })
+
+  it('keeps responsive hook elements present for breadcrumbs, actions, and related products', async () => {
+    const longTitleProduct = {
+      ...mockProduct,
+      title: 'سيروم الذهب الفاخر بتركيبة مرطبة ومغذية تمنح البشرة إشراقة ناعمة ولمسة مخملية تدوم طويلاً',
+    }
+
+    productRow.mockResolvedValue(longTitleProduct)
+    activeProductRows.mockResolvedValue([
+      {
+        id: 'related-1',
+        title: 'منتج مشابه 1',
+        brand: 'ميلانو',
+        price: 320,
+        image_urls: ['related-1.png'],
+      },
+      {
+        id: 'related-2',
+        title: 'منتج مشابه 2',
+        brand: 'ميلانو',
+        price: 350,
+        image_urls: ['related-2.png'],
+      },
+    ])
+
+    const { container } = render(
+      <MemoryRouter>
+        <ProductDetailsPage />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: longTitleProduct.title, level: 1 })).toBeInTheDocument()
+    })
+
+    const breadcrumbs = container.querySelector('.product-breadcrumbs')
+    expect(breadcrumbs).toBeInTheDocument()
+    expect(breadcrumbs?.querySelector('.current')).toHaveTextContent(longTitleProduct.title)
+
+    const actionRow = container.querySelector('.stepper-row')
+    expect(actionRow).toBeInTheDocument()
+    expect(actionRow?.querySelector('.quantity-stepper')).toBeInTheDocument()
+    expect(actionRow?.querySelector('.add-to-cart-btn')).toBeInTheDocument()
+
+    const relatedGrid = container.querySelector('.related-grid')
+    expect(relatedGrid).toBeInTheDocument()
+    expect(screen.getAllByTestId('related-product-card')).toHaveLength(2)
   })
 })
