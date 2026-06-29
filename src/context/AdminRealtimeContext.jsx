@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabaseClient.js'
-import { formatCurrency } from '../services/productService.js'
 import notificationSound from '../assets/mixkit-long-pop-2358.wav'
 
 const AdminRealtimeContext = createContext(null)
@@ -21,56 +20,55 @@ function formatPreciseArabicDate(dateInput) {
   }
 }
 
-function createRealtimeActivity({ id, title, desc, type = 'primary', timestamp = new Date() }) {
-  const normalizedTimestamp = timestamp instanceof Date ? timestamp : new Date(timestamp)
+function getRelativeTimeString(dateInput) {
+  if (!dateInput) return 'الآن'
+  try {
+    const date = new Date(dateInput)
+    const now = new Date()
+    const diffMs = now.getTime() - date.getTime()
+    const diffMins = Math.floor(diffMs / 60000)
 
+    if (diffMins < 1) return 'الآن'
+    if (diffMins === 1) return 'منذ دقيقة'
+    if (diffMins === 2) return 'منذ دقيقتين'
+    if (diffMins < 11) return `منذ ${diffMins} دقائق`
+    if (diffMins < 60) return `منذ ${diffMins} دقيقة`
+    
+    const diffHours = Math.floor(diffMins / 60)
+    if (diffHours === 1) return 'منذ ساعة'
+    if (diffHours === 2) return 'منذ ساعتين'
+    if (diffHours < 11) return `منذ ${diffHours} ساعات`
+    if (diffHours < 24) return `منذ ${diffHours} ساعة`
+    
+    const diffDays = Math.floor(diffHours / 24)
+    if (diffDays === 1) return 'منذ يوم'
+    if (diffDays === 2) return 'منذ يومين'
+    return `منذ ${diffDays} أيام`
+  } catch {
+    return 'الآن'
+  }
+}
+
+function mapDbNotificationToActivity(n) {
   return {
-    id,
-    title,
-    desc,
-    type,
-    time: 'الآن',
-    timestamp: normalizedTimestamp,
-    absoluteTime: formatPreciseArabicDate(normalizedTimestamp),
-    isNew: true,
+    id: n.activity_id,
+    dbId: n.id,
+    title: n.title,
+    desc: n.desc_content,
+    type: n.type,
+    time: getRelativeTimeString(n.created_at),
+    timestamp: new Date(n.created_at),
+    absoluteTime: formatPreciseArabicDate(n.created_at),
+    isNew: false,
+    isRead: n.is_read
   }
 }
 
 export function AdminRealtimeProvider({ children }) {
-  const [realtimeNotifications, setRealtimeNotifications] = useState(() => {
-    try {
-      const saved = localStorage.getItem('melano_realtime_notifications')
-      return saved ? JSON.parse(saved) : []
-    } catch {
-      return []
-    }
-  })
-
-  const [readNotifications, setReadNotifications] = useState(() => {
-    try {
-      const saved = localStorage.getItem('melano_read_notification_ids')
-      return saved ? JSON.parse(saved) : []
-    } catch {
-      return []
-    }
-  })
-
+  const [realtimeNotifications, setRealtimeNotifications] = useState([])
   const [isRealtimeConnected, setIsRealtimeConnected] = useState(false)
   const [audioNotice, setAudioNotice] = useState('مفعّل للتنبيهات الجديدة')
   const notificationAudioRef = useRef(null)
-
-  const knownActivityIdsRef = useRef(new Set(
-    (() => {
-      try {
-        const saved = localStorage.getItem('melano_realtime_notifications')
-        const items = saved ? JSON.parse(saved) : []
-        return items.map(n => n.id)
-      } catch {
-        return []
-      }
-    })()
-  ))
-
   const listenersRef = useRef([])
 
   const subscribeToActivity = (listener) => {
@@ -80,43 +78,47 @@ export function AdminRealtimeProvider({ children }) {
     }
   }
 
-  const markAsRead = (id) => {
-    setReadNotifications(prev => {
-      if (prev.includes(id)) return prev
-      return [...prev, id]
-    })
+  const markAsRead = async (id) => {
+    // Optimistic local state update
+    setRealtimeNotifications(current => 
+      current.map(n => n.id === id ? { ...n, isRead: true } : n)
+    )
+
+    try {
+      const { error } = await supabase
+        .from('notifications')
+        .update({ is_read: true })
+        .eq('activity_id', id)
+      
+      if (error) throw error
+    } catch (err) {
+      console.error('Failed to mark notification as read in database:', err)
+    }
   }
 
-  const markAllAsRead = (ids = []) => {
-    setReadNotifications(prev => {
-      const next = [...prev]
-      ids.forEach(id => {
-        if (!next.includes(id)) {
-          next.push(id)
-        }
-      })
-      return next
-    })
+  const markAllAsRead = async (ids = []) => {
+    if (ids.length === 0) return
+
+    // Optimistic local state update
+    setRealtimeNotifications(current => 
+      current.map(n => ids.includes(n.id) ? { ...n, isRead: true } : n)
+    )
+
+    try {
+      const { error } = await supabase
+        .from('notifications')
+        .update({ is_read: true })
+        .in('activity_id', ids)
+      
+      if (error) throw error
+    } catch (err) {
+      console.error('Failed to mark all notifications as read in database:', err)
+    }
   }
 
-  const unreadCount = realtimeNotifications.filter(n => !readNotifications.includes(n.id)).length
+  const unreadCount = realtimeNotifications.filter(n => !n.isRead).length
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('melano_realtime_notifications', JSON.stringify(realtimeNotifications))
-    } catch (err) {
-      console.error('Failed to save realtime notifications:', err)
-    }
-  }, [realtimeNotifications])
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('melano_read_notification_ids', JSON.stringify(readNotifications))
-    } catch (err) {
-      console.error('Failed to save read notification ids:', err)
-    }
-  }, [readNotifications])
-
+  // Setup sound player
   useEffect(() => {
     notificationAudioRef.current = new Audio(notificationSound)
     notificationAudioRef.current.preload = 'auto'
@@ -129,10 +131,10 @@ export function AdminRealtimeProvider({ children }) {
     }
   }, [])
 
+  // Main notifications loading and subscription
   useEffect(() => {
     async function playNotificationSound() {
       if (!notificationAudioRef.current) return
-
       try {
         notificationAudioRef.current.currentTime = 0
         await notificationAudioRef.current.play()
@@ -143,95 +145,60 @@ export function AdminRealtimeProvider({ children }) {
       }
     }
 
-    async function enrichOrderActivity(orderRow) {
-      let customerName = 'عميل جديد'
+    async function loadInitialNotifications() {
+      try {
+        const { data, error } = await supabase
+          .from('notifications')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(80)
 
-      if (orderRow.customer_id) {
-        const { data } = await supabase
-          .from('customers')
-          .select('full_name')
-          .eq('id', orderRow.customer_id)
-          .maybeSingle()
-
-        if (data?.full_name) {
-          customerName = data.full_name
+        if (error) throw error
+        if (data) {
+          setRealtimeNotifications(data.map(mapDbNotificationToActivity))
         }
+      } catch (err) {
+        console.error('Failed to load initial notifications:', err)
       }
-
-      return createRealtimeActivity({
-        id: `order-${orderRow.id}`,
-        title: `طلب جديد رقم #${orderRow.order_number || String(orderRow.id).slice(0, 8)}`,
-        desc: `${customerName} أرسل طلباً جديداً بقيمة ${formatCurrency(Number(orderRow.total_amount) || 0)}`,
-        type: 'primary',
-        timestamp: orderRow.placed_at || orderRow.created_at || new Date(),
-      })
     }
 
-    function createCustomerActivity(customerRow) {
-      return createRealtimeActivity({
-        id: `customer-${customerRow.id}`,
-        title: 'عميل جديد',
-        desc: `${customerRow.full_name || 'عميل جديد'} أنشأ حساباً جديداً في المتجر`,
-        type: 'secondary',
-        timestamp: customerRow.created_at || new Date(),
-      })
-    }
+    loadInitialNotifications()
 
-    function createProductActivity(productRow) {
-      return createRealtimeActivity({
-        id: `product-${productRow.id}`,
-        title: 'منتج جديد',
-        desc: `تمت إضافة ${productRow.title || 'منتج جديد'} إلى الكتالوج`,
-        type: 'secondary',
-        timestamp: productRow.created_at || productRow.updated_at || new Date(),
-      })
-    }
-
-    function createStockActivity(productRow) {
-      return createRealtimeActivity({
-        id: `stock-${productRow.id}-${new Date(productRow.updated_at || productRow.created_at || new Date()).getTime()}`,
-        title: 'تنبيه مخزون فوري',
-        desc: `${productRow.title || 'منتج'} وصل إلى مستوى منخفض في المخزون، المتبقي ${productRow.quantity ?? 0} قطعة`,
-        type: 'tertiary',
-        timestamp: productRow.updated_at || productRow.created_at || new Date(),
-      })
-    }
-
-    async function pushRealtimeActivity(nextActivity) {
-      if (!nextActivity || knownActivityIdsRef.current.has(nextActivity.id)) return
-
-      knownActivityIdsRef.current.add(nextActivity.id)
-      setRealtimeNotifications(current => [nextActivity, ...current].slice(0, 12))
-
-      // Trigger all custom active page listeners
-      listenersRef.current.forEach(listener => {
-        try {
-          listener(nextActivity)
-        } catch (err) {
-          console.error('Error in activity listener:', err)
-        }
-      })
-
-      await playNotificationSound()
-    }
-
+    // Realtime channel
     const channel = supabase
-      .channel('admin-dashboard-realtime')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, async (payload) => {
-        await pushRealtimeActivity(await enrichOrderActivity(payload.new))
-      })
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'customers' }, async (payload) => {
-        await pushRealtimeActivity(createCustomerActivity(payload.new))
-      })
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'products' }, async (payload) => {
-        await pushRealtimeActivity(createProductActivity(payload.new))
-      })
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'products' }, async (payload) => {
-        const previousQuantity = Number(payload.old?.quantity ?? 0)
-        const nextQuantity = Number(payload.new?.quantity ?? 0)
+      .channel('admin-dashboard-notifications')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications' }, async (payload) => {
+        if (payload.eventType === 'INSERT') {
+          const nextActivity = mapDbNotificationToActivity(payload.new)
+          
+          setRealtimeNotifications(current => {
+            // Avoid duplicate inserts
+            if (current.some(n => n.id === nextActivity.id)) return current
+            const nextList = [nextActivity, ...current].slice(0, 80)
+            return nextList
+          })
 
-        if (nextQuantity <= 10 && previousQuantity !== nextQuantity) {
-          await pushRealtimeActivity(createStockActivity(payload.new))
+          // Notify legacy listeners if any
+          listenersRef.current.forEach(listener => {
+            try {
+              listener(nextActivity)
+            } catch (err) {
+              console.error('Error in legacy listener:', err)
+            }
+          })
+
+          await playNotificationSound()
+        } 
+        else if (payload.eventType === 'UPDATE') {
+          const updated = mapDbNotificationToActivity(payload.new)
+          setRealtimeNotifications(current => 
+            current.map(n => n.id === updated.id ? { ...n, isRead: updated.isRead } : n)
+          )
+        } 
+        else if (payload.eventType === 'DELETE') {
+          setRealtimeNotifications(current => 
+            current.filter(n => n.id !== payload.old.activity_id)
+          )
         }
       })
       .subscribe((status) => {
@@ -254,7 +221,6 @@ export function AdminRealtimeProvider({ children }) {
         notificationAudioRef,
         subscribeToActivity,
         unreadCount,
-        readNotifications,
         markAsRead,
         markAllAsRead,
       }}

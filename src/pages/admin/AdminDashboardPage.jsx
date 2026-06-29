@@ -89,10 +89,12 @@ export default function AdminDashboardPage() {
     notificationAudioRef,
     subscribeToActivity,
     unreadCount,
-    readNotifications,
     markAsRead,
     markAllAsRead,
   } = useAdminRealtime()
+
+  const allActivities = realtimeNotifications
+  const activityEvents = realtimeNotifications
 
   const knownActivityIdsRef = useRef(new Set())
   const [timePeriod, setTimePeriod] = useState('all')
@@ -103,8 +105,6 @@ export default function AdminDashboardPage() {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false)
 
   const [metrics, setMetrics] = useState(defaultMetrics)
-  const [activityEvents, setActivityEvents] = useState([])
-  const [allActivities, setAllActivities] = useState([])
   const [chartData, setChartData] = useState([])
   const [isActivityDrawerOpen, setIsActivityDrawerOpen] = useState(false)
   const [hoveredPoint, setHoveredPoint] = useState(null)
@@ -143,12 +143,8 @@ export default function AdminDashboardPage() {
 
         if (isMounted) {
           setMetrics(overview.metrics)
-          setActivityEvents(overview.activities)
-          setAllActivities(overview.allActivities || [])
           setChartData(overview.chartData || [])
           setSpotlightProducts(overview.spotlightProducts)
-          const loadedIds = new Set((overview.allActivities || []).map(activity => activity.id))
-          knownActivityIdsRef.current = loadedIds
         }
 
         const { data: shippingData } = await supabase
@@ -238,20 +234,7 @@ export default function AdminDashboardPage() {
     }
   }, [timePeriod, appliedCustomStart, appliedCustomEnd, refreshKey])
 
-  useEffect(() => {
-    const unsubscribe = subscribeToActivity((nextActivity) => {
-      if (knownActivityIdsRef.current.has(nextActivity.id)) return
-      knownActivityIdsRef.current.add(nextActivity.id)
 
-      setActivityEvents(current => [nextActivity, ...current].slice(0, 6))
-      setAllActivities(current => [nextActivity, ...current].slice(0, 80))
-      setRefreshKey(prev => prev + 1)
-    })
-
-    return () => {
-      unsubscribe()
-    }
-  }, [subscribeToActivity])
 
   const handleExport = async () => {
     setIsExporting(true)
@@ -1507,12 +1490,12 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Action Row */}
-          {filteredActivities.some(event => !readNotifications.includes(event.id)) && (
+          {filteredActivities.some(event => !event.isRead) && (
             <div style={{ display: 'flex', justifyContent: 'flex-start', paddingBottom: '4px', direction: 'rtl' }}>
               <button
                 onClick={() => {
                   const unreadIds = filteredActivities
-                    .filter(event => !readNotifications.includes(event.id))
+                    .filter(event => !event.isRead)
                     .map(event => event.id)
                   markAllAsRead(unreadIds)
                 }}
@@ -1545,7 +1528,7 @@ export default function AdminDashboardPage() {
               <p className="text-on-surface-variant font-body-md" style={{ textAlign: 'center', marginTop: '32px' }}>لا توجد أنشطة مطابقة للتصفية.</p>
             ) : null}
             {filteredActivities.map((event) => {
-              const isUnread = !readNotifications.includes(event.id)
+              const isUnread = !event.isRead
               return (
                 <div 
                   className={`timeline-item ${event.isNew ? 'is-new' : ''}`} 
