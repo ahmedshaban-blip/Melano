@@ -91,6 +91,8 @@ export default function AdminDashboardPage() {
     unreadCount,
     markAsRead,
     markAllAsRead,
+    isAudioBlocked,
+    unlockAudio,
   } = useAdminRealtime()
 
   const allActivities = realtimeNotifications
@@ -730,6 +732,80 @@ export default function AdminDashboardPage() {
         </div>
       </header>
 
+      {isAudioBlocked && (
+        <div 
+          onClick={unlockAudio}
+          style={{
+            background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05))',
+            border: '2px dashed var(--color-primary)',
+            borderRadius: 'var(--radius-xl)',
+            padding: '16px 24px',
+            marginBottom: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            cursor: 'pointer',
+            direction: 'rtl',
+            boxShadow: '0 8px 32px rgba(115, 92, 0, 0.06)',
+            transition: 'all 0.3s ease',
+            gap: '16px',
+            flexWrap: 'wrap'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-2px)'
+            e.currentTarget.style.boxShadow = '0 12px 40px rgba(115, 92, 0, 0.1)'
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)'
+            e.currentTarget.style.boxShadow = '0 8px 32px rgba(115, 92, 0, 0.06)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: '280px' }}>
+            <div style={{ 
+              width: '46px', 
+              height: '46px', 
+              borderRadius: '50%', 
+              backgroundColor: 'rgba(212, 175, 55, 0.15)', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center',
+              color: 'var(--color-primary)',
+              flexShrink: 0
+            }}>
+              <span className="material-symbols-outlined" style={{ fontSize: '24px', animation: 'pulseAnim 2s infinite ease-in-out' }}>
+                volume_off
+              </span>
+            </div>
+            <div>
+              <h4 style={{ margin: 0, fontSize: '15px', color: 'var(--color-on-surface)', fontWeight: 'bold', fontFamily: 'var(--font-heading)' }}>
+                صوت التنبيهات معطل تلقائياً بواسطة المتصفح 🔊
+              </h4>
+              <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--color-on-surface-variant)', lineHeight: '1.5' }}>
+                تمنع المتصفحات تشغيل الصوت تلقائياً لحين تفاعل المستخدم. انقر في أي مكان داخل هذا المربع لتنشيط واختبار الصوت فوراً للاستماع للتنبيهات الفورية والطلبات الجديدة.
+              </p>
+            </div>
+          </div>
+          <button style={{
+            backgroundColor: 'var(--color-primary)',
+            color: 'var(--color-on-primary)',
+            border: 'none',
+            borderRadius: '999px',
+            padding: '10px 24px',
+            fontSize: '13px',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 4px 12px rgba(115, 92, 0, 0.15)',
+            flexShrink: 0
+          }}>
+            <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>volume_up</span>
+            تفعيل وتجربة الصوت
+          </button>
+        </div>
+      )}
+
       {dashboardError ? (
         <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
           {dashboardError}
@@ -1204,9 +1280,25 @@ export default function AdminDashboardPage() {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>
-                  {notificationAudioRef.current ? 'volume_up' : 'volume_off'}
+              <span 
+                onClick={unlockAudio}
+                style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '4px', 
+                  cursor: 'pointer',
+                  padding: '4px 8px',
+                  borderRadius: '6px',
+                  backgroundColor: isAudioBlocked ? 'rgba(212, 175, 55, 0.12)' : 'transparent',
+                  color: isAudioBlocked ? 'var(--color-primary)' : 'inherit',
+                  fontWeight: isAudioBlocked ? '600' : 'normal',
+                  transition: 'all 0.2s ease',
+                  border: isAudioBlocked ? '1px dashed rgba(212, 175, 55, 0.3)' : '1px solid transparent'
+                }}
+                title={isAudioBlocked ? "اضغط هنا لتفعيل واختبار صوت التنبيهات" : "صوت التنبيه مفعّل ونشط"}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: '14px', animation: isAudioBlocked ? 'pulseAnim 2s infinite' : 'none' }}>
+                  {isAudioBlocked ? 'volume_off' : 'volume_up'}
                 </span>
                 <span>{audioNotice}</span>
               </span>

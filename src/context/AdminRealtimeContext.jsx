@@ -67,7 +67,8 @@ function mapDbNotificationToActivity(n) {
 export function AdminRealtimeProvider({ children }) {
   const [realtimeNotifications, setRealtimeNotifications] = useState([])
   const [isRealtimeConnected, setIsRealtimeConnected] = useState(false)
-  const [audioNotice, setAudioNotice] = useState('مفعّل للتنبيهات الجديدة')
+  const [audioNotice, setAudioNotice] = useState('انقر لتفعيل صوت التنبيهات 🔊')
+  const [isAudioBlocked, setIsAudioBlocked] = useState(true)
   const notificationAudioRef = useRef(null)
   const listenersRef = useRef([])
 
@@ -118,30 +119,75 @@ export function AdminRealtimeProvider({ children }) {
 
   const unreadCount = realtimeNotifications.filter(n => !n.isRead).length
 
-  // Setup sound player
+  const unlockAudio = async () => {
+    try {
+      if (!notificationAudioRef.current) {
+        notificationAudioRef.current = new Audio(notificationSound)
+        notificationAudioRef.current.preload = 'auto'
+      }
+      notificationAudioRef.current.currentTime = 0
+      await notificationAudioRef.current.play()
+      setIsAudioBlocked(false)
+      setAudioNotice('صوت التنبيهات مفعّل ونشط 🔊')
+    } catch (err) {
+      console.warn('Manual audio unlock failed:', err)
+    }
+  }
+
+  // Setup sound player and autoplay unlock listener
   useEffect(() => {
     notificationAudioRef.current = new Audio(notificationSound)
     notificationAudioRef.current.preload = 'auto'
+
+    const handleFirstInteraction = async () => {
+      try {
+        if (notificationAudioRef.current) {
+          notificationAudioRef.current.currentTime = 0
+          // Play and immediately pause to unlock the audio context
+          await notificationAudioRef.current.play()
+          notificationAudioRef.current.pause()
+          notificationAudioRef.current.currentTime = 0
+          setIsAudioBlocked(false)
+          setAudioNotice('صوت التنبيهات مفعّل ونشط 🔊')
+        }
+        
+        // Remove interaction listeners once unlocked
+        window.removeEventListener('click', handleFirstInteraction)
+        window.removeEventListener('keydown', handleFirstInteraction)
+      } catch (err) {
+        console.log('Autoplay unlock deferred:', err)
+      }
+    }
+
+    window.addEventListener('click', handleFirstInteraction)
+    window.addEventListener('keydown', handleFirstInteraction)
 
     return () => {
       if (notificationAudioRef.current) {
         notificationAudioRef.current.pause()
         notificationAudioRef.current = null
       }
+      window.removeEventListener('click', handleFirstInteraction)
+      window.removeEventListener('keydown', handleFirstInteraction)
     }
   }, [])
 
   // Main notifications loading and subscription
   useEffect(() => {
     async function playNotificationSound() {
-      if (!notificationAudioRef.current) return
       try {
+        if (!notificationAudioRef.current) {
+          notificationAudioRef.current = new Audio(notificationSound)
+          notificationAudioRef.current.preload = 'auto'
+        }
         notificationAudioRef.current.currentTime = 0
         await notificationAudioRef.current.play()
-        setAudioNotice('تم تشغيل صوت التنبيه بنجاح')
+        setIsAudioBlocked(false)
+        setAudioNotice('صوت التنبيهات مفعّل ونشط 🔊')
       } catch (err) {
         console.warn('Audio playback blocked by browser:', err)
-        setAudioNotice('المتصفح حظر تشغيل الصوت تلقائياً حتى أول تفاعل منك')
+        setIsAudioBlocked(true)
+        setAudioNotice('تم حظر الصوت، اضغط هنا لتفعيله 🔊')
       }
     }
 
@@ -223,6 +269,8 @@ export function AdminRealtimeProvider({ children }) {
         unreadCount,
         markAsRead,
         markAllAsRead,
+        isAudioBlocked,
+        unlockAudio,
       }}
     >
       {children}
