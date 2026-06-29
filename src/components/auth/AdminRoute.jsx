@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { isAdminUser } from '../../services/authService.js'
+import { AdminRealtimeProvider } from '../../context/AdminRealtimeContext.jsx'
 
 export function AdminRoute() {
     const location = useLocation()
@@ -18,5 +19,9 @@ export function AdminRoute() {
         return <Navigate to="/account" replace />
     }
 
-    return <Outlet />
+    return (
+        <AdminRealtimeProvider>
+            <Outlet />
+        </AdminRealtimeProvider>
+    )
 }

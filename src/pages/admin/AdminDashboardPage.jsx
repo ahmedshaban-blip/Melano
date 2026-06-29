@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { dashboardOverview, trendLabel, exportDashboardToExcel } from '../../services/dashboardService.js'
 import { formatCurrency } from '../../services/productService.js'
 import { supabase } from '../../lib/supabaseClient.js'
+import { useAdminRealtime } from '../../context/AdminRealtimeContext.jsx'
 
 const defaultMetrics = {
   totalSales: 0,
@@ -36,6 +37,37 @@ function formatArabicDate(dateStr) {
   }
 }
 
+function formatPreciseArabicDate(dateInput) {
+  if (!dateInput) return 'الآن'
+
+  try {
+    return new Intl.DateTimeFormat('ar-EG', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    }).format(new Date(dateInput))
+  } catch {
+    return String(dateInput)
+  }
+}
+
+function createRealtimeActivity({ id, title, desc, type = 'primary', timestamp = new Date() }) {
+  const normalizedTimestamp = timestamp instanceof Date ? timestamp : new Date(timestamp)
+
+  return {
+    id,
+    title,
+    desc,
+    type,
+    time: 'الآن',
+    timestamp: normalizedTimestamp,
+    absoluteTime: formatPreciseArabicDate(normalizedTimestamp),
+    isNew: true,
+  }
+}
+
 function TrendIndicator({ trend }) {
   const icon = trend.direction === 'down' ? 'arrow_downward' : trend.direction === 'up' ? 'arrow_upward' : 'remove'
   const color = trend.direction === 'down' ? 'var(--color-error)' : undefined
@@ -48,6 +80,21 @@ function TrendIndicator({ trend }) {
 }
 
 export default function AdminDashboardPage() {
+  const navigate = useNavigate()
+  const {
+    realtimeNotifications,
+    isRealtimeConnected,
+    audioNotice,
+    setAudioNotice,
+    notificationAudioRef,
+    subscribeToActivity,
+    unreadCount,
+    readNotifications,
+    markAsRead,
+    markAllAsRead,
+  } = useAdminRealtime()
+
+  const knownActivityIdsRef = useRef(new Set())
   const [timePeriod, setTimePeriod] = useState('all')
   const [customStart, setCustomStart] = useState('')
   const [customEnd, setCustomEnd] = useState('')
@@ -100,6 +147,8 @@ export default function AdminDashboardPage() {
           setAllActivities(overview.allActivities || [])
           setChartData(overview.chartData || [])
           setSpotlightProducts(overview.spotlightProducts)
+          const loadedIds = new Set((overview.allActivities || []).map(activity => activity.id))
+          knownActivityIdsRef.current = loadedIds
         }
 
         const { data: shippingData } = await supabase
@@ -188,6 +237,21 @@ export default function AdminDashboardPage() {
       isMounted = false
     }
   }, [timePeriod, appliedCustomStart, appliedCustomEnd, refreshKey])
+
+  useEffect(() => {
+    const unsubscribe = subscribeToActivity((nextActivity) => {
+      if (knownActivityIdsRef.current.has(nextActivity.id)) return
+      knownActivityIdsRef.current.add(nextActivity.id)
+
+      setActivityEvents(current => [nextActivity, ...current].slice(0, 6))
+      setAllActivities(current => [nextActivity, ...current].slice(0, 80))
+      setRefreshKey(prev => prev + 1)
+    })
+
+    return () => {
+      unsubscribe()
+    }
+  }, [subscribeToActivity])
 
   const handleExport = async () => {
     setIsExporting(true)
@@ -399,11 +463,20 @@ export default function AdminDashboardPage() {
   // Filter activities for the sliding drawer
   const filteredActivities = allActivities.filter(event => {
     if (activityFilter === 'all') return true
+    if (activityFilter === 'unread') return !readNotifications.includes(event.id)
     if (activityFilter === 'orders') return event.id.startsWith('order-')
     if (activityFilter === 'stock') return event.id.startsWith('stock-')
     if (activityFilter === 'products') return event.id.startsWith('product-')
+    if (activityFilter === 'customers') return event.id.startsWith('customer-')
     return true
   })
+
+  const unreadNotificationsCount = unreadCount
+  const latestRealtimeNotification = realtimeNotifications[0] || null
+
+  const handleOpenActivityDrawer = () => {
+    setIsActivityDrawerOpen(true)
+  }
 
   // Build key X-axis labels
   const labelsToRender = []
@@ -433,6 +506,21 @@ export default function AdminDashboardPage() {
           <p className="font-body-md text-on-surface-variant">مقاييس الأداء لشركة ميلانو لمستحضرات التجميل الفاخرة.</p>
         </div>
         <div className="header-actions" style={{ position: 'relative' }}>
+          <button
+            type="button"
+            className="dashboard-notification-trigger"
+            onClick={handleOpenActivityDrawer}
+            aria-label="فتح سجل الأنشطة والإشعارات"
+          >
+            <span className="dashboard-notification-trigger__icon material-symbols-outlined">notifications</span>
+            <span className="dashboard-notification-trigger__copy">
+              <strong>الإشعارات المباشرة</strong>
+              <small>{isRealtimeConnected ? 'الاتصال المباشر يعمل الآن' : 'جاري تهيئة الاتصال المباشر'}</small>
+            </span>
+            <span className={`dashboard-notification-trigger__count ${unreadNotificationsCount > 0 ? 'has-unread' : ''}`}>
+              {unreadNotificationsCount}
+            </span>
+          </button>
           <button
             className="date-badge"
             onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
@@ -905,7 +993,7 @@ export default function AdminDashboardPage() {
           </div>
           <p className="card-title">إجمالي المبيعات</p>
           <h3 className="card-value">{isLoading ? '...' : formatCurrency(metrics.totalSales)}</h3>
-          <p className="card-footer-text">قيمة الطلبات المسجلة في Supabase</p>
+          <p className="card-footer-text">قيمة الطلبات المسجلة في قاعدة البيانات</p>
         </article>
 
         <article className="luxury-dashboard-card">
@@ -929,7 +1017,7 @@ export default function AdminDashboardPage() {
           </div>
           <p className="card-title">إجمالي العملاء</p>
           <h3 className="card-value">{isLoading ? '...' : metrics.totalCustomers.toLocaleString()}</h3>
-          <p className="card-footer-text">عملاء مسجلون في Supabase</p>
+          <p className="card-footer-text">عملاء مسجلون في الموقع</p>
         </article>
 
         <article className="luxury-dashboard-card">
@@ -1102,27 +1190,77 @@ export default function AdminDashboardPage() {
 
         {/* Live Activity Feed */}
         <div className="live-activity-card-wrapper">
-          <h4>النشاط المباشر</h4>
+          <div className="live-activity-card-header" style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '16px', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className={`dashboard-live-pill ${isRealtimeConnected ? 'is-live' : 'is-pending'}`} style={{ padding: '6px 12px 7px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', lineHeight: '1' }}>
+                  <span className="dashboard-live-pill__dot" style={{ margin: 0 }}></span>
+                  <span style={{ display: 'inline-block', transform: 'translateY(-1px)' }}>
+                    {isRealtimeConnected ? 'مراقبة مباشرة' : 'جاري الاتصال'}
+                  </span>
+                </span>
+                <h4 style={{ margin: 0, fontSize: '18px', fontFamily: 'var(--font-heading)', fontWeight: '600' }}>النشاط المباشر</h4>
+              </div>
+              <span className={`live-badge ${unreadNotificationsCount > 0 ? 'has-unread' : ''}`} style={{
+                fontSize: '11px',
+                padding: '6px 12px 7px',
+                borderRadius: '999px',
+                fontWeight: '700',
+                background: unreadNotificationsCount > 0 ? 'var(--color-primary)' : 'rgba(115, 92, 0, 0.08)',
+                color: unreadNotificationsCount > 0 ? 'var(--color-on-primary)' : 'var(--color-primary)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                lineHeight: '1',
+                transition: 'all 0.2s ease'
+              }}>
+                <span style={{ display: 'inline-block', transform: 'translateY(-1px)' }}>
+                  {unreadNotificationsCount} غير مقروء
+                </span>
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>
+                  {notificationAudioRef.current ? 'volume_up' : 'volume_off'}
+                </span>
+                <span>{audioNotice}</span>
+              </span>
+              {realtimeNotifications.length > 0 && (
+                <span style={{ fontSize: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
+                  آخر تحديث: {realtimeNotifications[0].absoluteTime || 'الآن'}
+                </span>
+              )}
+            </div>
+          </div>
+
           <div className="timeline-feed">
             {activityEvents.length === 0 ? (
-              <p className="text-on-surface-variant font-body-md">لا يوجد نشاط لعرضه حالياً.</p>
+              <p className="text-on-surface-variant font-body-md" style={{ textAlign: 'center', padding: '24px 0' }}>لا يوجد نشاط لعرضه حالياً.</p>
             ) : null}
-            {activityEvents.map((event) => (
-              <div className="timeline-item" key={event.id}>
+            {activityEvents.slice(0, 3).map((event) => (
+              <div className={`timeline-item ${event.isNew ? 'is-new' : ''}`} key={event.id}>
                 <div className="timeline-badge">
                   <span className={`badge-dot dot-${event.type}`}></span>
                   <span className="line"></span>
                 </div>
                 <div className="timeline-content">
-                  <p className="item-title">{event.title}</p>
+                  <div className="timeline-content__headline-row">
+                    <p className="item-title">{event.title}</p>
+                    {event.isNew ? <span className="timeline-live-chip">جديد</span> : null}
+                  </div>
                   <p className="item-desc">{event.desc}</p>
-                  <p className="item-time">{event.time}</p>
+                  <div className="timeline-content__meta-row">
+                    <p className="item-time">{event.time}</p>
+                    {event.absoluteTime ? <p className="item-time item-time-absolute">{event.absoluteTime}</p> : null}
+                  </div>
                 </div>
               </div>
             ))}
           </div>
-          <button className="view-all-btn" onClick={() => setIsActivityDrawerOpen(true)}>
-            عرض جميع الإشعارات
+          <button className="view-all-btn" onClick={handleOpenActivityDrawer} style={{ marginTop: '16px' }}>
+            عرض السجل الكامل
           </button>
         </div>
       </section>
@@ -1155,7 +1293,7 @@ export default function AdminDashboardPage() {
                 <h5>{prod.title}</h5>
                 <p className="product-price">{prod.price}</p>
                 <div className="product-actions">
-                  <button onClick={() => alert(`تعديل المنتج ${prod.sku}`)}>
+                  <button onClick={() => navigate(`/admin/inventory/${prod.id}/edit`)}>
                     تعديل المنتج
                   </button>
                   <button onClick={() => {
@@ -1319,10 +1457,12 @@ export default function AdminDashboardPage() {
         </div>
         <div className="drawer-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Filters */}
-          <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '12px', direction: 'rtl' }}>
+          <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '12px', direction: 'rtl', flexWrap: 'wrap' }}>
             {[
               { id: 'all', label: 'الكل' },
+              { id: 'unread', label: 'غير المقروءة', badge: unreadCount },
               { id: 'orders', label: 'الطلبات' },
+              { id: 'customers', label: 'العملاء' },
               { id: 'stock', label: 'المخزون' },
               { id: 'products', label: 'المنتجات' }
             ].map(f => (
@@ -1338,32 +1478,161 @@ export default function AdminDashboardPage() {
                   cursor: 'pointer',
                   fontSize: '12px',
                   fontWeight: '600',
-                  transition: 'all 0.2s'
+                  transition: 'all 0.2s',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
                 }}
               >
-                {f.label}
+                <span>{f.label}</span>
+                {f.badge !== undefined && f.badge > 0 && (
+                  <span style={{
+                    width: '18px',
+                    height: '18px',
+                    borderRadius: '50%',
+                    backgroundColor: activityFilter === f.id ? 'var(--color-on-primary)' : 'var(--color-primary)',
+                    color: activityFilter === f.id ? 'var(--color-primary)' : 'var(--color-on-primary)',
+                    fontSize: '10px',
+                    fontWeight: 'bold',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    lineHeight: '1'
+                  }}>
+                    <span style={{ display: 'inline-block', transform: 'translateY(-0.5px)' }}>{f.badge}</span>
+                  </span>
+                )}
               </button>
             ))}
           </div>
+
+          {/* Action Row */}
+          {filteredActivities.some(event => !readNotifications.includes(event.id)) && (
+            <div style={{ display: 'flex', justifyContent: 'flex-start', paddingBottom: '4px', direction: 'rtl' }}>
+              <button
+                onClick={() => {
+                  const unreadIds = filteredActivities
+                    .filter(event => !readNotifications.includes(event.id))
+                    .map(event => event.id)
+                  markAllAsRead(unreadIds)
+                }}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--color-primary)',
+                  fontSize: '12px',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  padding: '4px 8px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  borderRadius: 'var(--radius-sm)',
+                  transition: 'background-color 0.2s'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(115, 92, 0, 0.05)'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>done_all</span>
+                تعليم الكل كمقروء
+              </button>
+            </div>
+          )}
 
           {/* Activities List */}
           <div className="timeline-feed" style={{ direction: 'rtl', overflowY: 'auto', flex: 1, paddingLeft: '8px' }}>
             {filteredActivities.length === 0 ? (
               <p className="text-on-surface-variant font-body-md" style={{ textAlign: 'center', marginTop: '32px' }}>لا توجد أنشطة مطابقة للتصفية.</p>
             ) : null}
-            {filteredActivities.map((event) => (
-              <div className="timeline-item" key={event.id} style={{ marginBottom: '20px' }}>
-                <div className="timeline-badge" style={{ marginTop: '6px' }}>
-                  <span className={`badge-dot dot-${event.type}`}></span>
-                  <span className="line"></span>
+            {filteredActivities.map((event) => {
+              const isUnread = !readNotifications.includes(event.id)
+              return (
+                <div 
+                  className={`timeline-item ${event.isNew ? 'is-new' : ''}`} 
+                  key={event.id} 
+                  style={{ 
+                    marginBottom: '20px',
+                    position: 'relative',
+                    transition: 'all 0.3s ease',
+                    ...(isUnread && {
+                      background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.95))',
+                      boxShadow: '0 8px 24px rgba(115, 92, 0, 0.05)',
+                      border: '1px solid rgba(212, 175, 55, 0.2)',
+                      borderRadius: '16px',
+                      padding: '12px 16px'
+                    })
+                  }}
+                >
+                  <div className="timeline-badge" style={{ marginTop: '6px' }}>
+                    <span className={`badge-dot dot-${event.type}`} style={{
+                      ...(isUnread && {
+                        backgroundColor: 'var(--color-primary)',
+                        boxShadow: '0 0 0 4px rgba(115, 92, 0, 0.2)'
+                      })
+                    }}></span>
+                    <span className="line"></span>
+                  </div>
+                  <div className="timeline-content" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%', gap: '16px' }}>
+                    <div style={{ flex: 1 }}>
+                      <div className="timeline-content__headline-row">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <p className="item-title" style={{ fontSize: '14px', fontWeight: '600', color: 'var(--color-on-surface)' }}>{event.title}</p>
+                          {event.isNew ? <span className="timeline-live-chip">مباشر</span> : null}
+                          {isUnread && (
+                            <span style={{
+                              width: '6px',
+                              height: '6px',
+                              borderRadius: '50%',
+                              backgroundColor: 'var(--color-primary)',
+                              display: 'inline-block'
+                            }} title="غير مقروء"></span>
+                          )}
+                        </div>
+                      </div>
+                      <p className="item-desc" style={{ fontSize: '13px', color: 'var(--color-on-surface-variant)', marginTop: '2px' }}>{event.desc}</p>
+                      <div className="timeline-content__meta-row">
+                        <p className="item-time" style={{ fontSize: '11px', color: 'rgba(77, 70, 53, 0.6)', marginTop: '4px', fontWeight: 'bold' }}>{event.time}</p>
+                        <p className="item-time item-time-absolute" style={{ fontSize: '11px', color: 'rgba(77, 70, 53, 0.6)', marginTop: '4px', fontWeight: 'bold' }}>
+                          {event.absoluteTime || formatPreciseArabicDate(event.timestamp)}
+                        </p>
+                      </div>
+                    </div>
+                    {isUnread && (
+                      <button
+                        onClick={() => markAsRead(event.id)}
+                        className="mark-read-btn"
+                        title="تعليم كمقروء"
+                        style={{
+                          width: '28px',
+                          height: '28px',
+                          borderRadius: '50%',
+                          backgroundColor: 'rgba(115, 92, 0, 0.08)',
+                          border: 'none',
+                          color: 'var(--color-primary)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                          transition: 'all 0.2s',
+                          flexShrink: 0,
+                          alignSelf: 'center'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.backgroundColor = 'var(--color-primary)'
+                          e.currentTarget.style.color = 'var(--color-on-primary)'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.backgroundColor = 'rgba(115, 92, 0, 0.08)'
+                          e.currentTarget.style.color = 'var(--color-primary)'
+                        }}
+                      >
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px', fontWeight: 'bold' }}>done</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div className="timeline-content">
-                  <p className="item-title" style={{ fontSize: '14px', fontWeight: '600', color: 'var(--color-on-surface)' }}>{event.title}</p>
-                  <p className="item-desc" style={{ fontSize: '13px', color: 'var(--color-on-surface-variant)', marginTop: '2px' }}>{event.desc}</p>
-                  <p className="item-time" style={{ fontSize: '11px', color: 'rgba(77, 70, 53, 0.6)', marginTop: '4px', fontWeight: 'bold' }}>{event.time}</p>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
