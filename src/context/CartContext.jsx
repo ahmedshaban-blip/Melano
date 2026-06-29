@@ -214,6 +214,7 @@ export function CartProvider({ children }) {
         isLoadingCart,
         cartError,
         shippingFee: finalShippingFee,
+        baseShippingFee: shippingFee,
         freeShippingThreshold,
         addingProductId,
         addItem,

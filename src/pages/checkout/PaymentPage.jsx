@@ -53,7 +53,7 @@ function PaymentOption({ active, description, icon, label, onClick }) {
   )
 }
 
-function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, paymentMethod }) {
+function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, paymentMethod, freeShippingThreshold }) {
   return (
     <aside className="payment-summary" aria-label="ملخص الطلب">
       <h2>ملخص الطلب</h2>
@@ -78,7 +78,9 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
         </div>
         <div>
           <dt>الشحن</dt>
-          <dd>{formatCurrency(shippingFee)}</dd>
+          <dd style={shippingFee === 0 ? { color: '#065f46', fontWeight: 'bold' } : {}}>
+            {shippingFee === 0 ? 'مجاني' : formatCurrency(shippingFee)}
+          </dd>
         </div>
         {paymentMethod === 'cash' && codFee > 0 && (
           <div>
@@ -91,6 +93,43 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
           <dd>{formatCurrency(total)}</dd>
         </div>
       </dl>
+      {shippingFee === 0 && (
+        <div className="payment-shipping-alert" style={{
+          marginTop: '1.25rem',
+          padding: '0.85rem 1rem',
+          border: '1px solid rgba(115, 92, 0, 0.2)',
+          borderRadius: '8px',
+          background: 'rgba(212, 175, 55, 0.08)',
+          display: 'flex',
+          gap: '0.75rem',
+          alignItems: 'flex-start'
+        }}>
+          <span className="material-symbols-outlined" style={{
+            color: '#735c00',
+            fontSize: '20px',
+            marginTop: '2px'
+          }}>
+            workspace_premium
+          </span>
+          <div style={{ display: 'grid', gap: '0.25rem' }}>
+            <strong style={{
+              color: '#735c00',
+              fontSize: '0.85rem',
+              fontWeight: '700'
+            }}>
+              تهانينا! لقد حصلت على شحن مجاني
+            </strong>
+            <p style={{
+              margin: 0,
+              fontSize: '0.75rem',
+              color: 'var(--color-on-surface-variant)',
+              lineHeight: '1.5'
+            }}>
+              طلبك مؤهل للحصول على توصيل مجاني بالكامل لأن إجمالي قيمة المنتجات تجاوز الحد الأدنى البالغ {formatCurrency(freeShippingThreshold)}.
+            </p>
+          </div>
+        </div>
+      )}
     </aside>
   )
 }
@@ -102,7 +141,7 @@ export default function PaymentPage() {
   const quickBuyId = searchParams.get('quick_buy')
 
   const { isLoadingSession, user } = useAuthSession()
-  const { selectedItems, shippingFee: cartShippingFee } = useCart()
+  const { selectedItems, freeShippingThreshold, baseShippingFee } = useCart()
   const [paymentMethod, setPaymentMethod] = useState('cash')
   const [isConfirming, setIsConfirming] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
@@ -461,12 +500,18 @@ export default function PaymentPage() {
     return selectedItems
   }, [quickBuyId, quickBuyProduct, selectedItems])
 
-  const shippingFee = cartShippingFee
-
   const subtotal = useMemo(
     () => activeItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
     [activeItems],
   )
+
+  const shippingFee = useMemo(() => {
+    if (subtotal >= freeShippingThreshold) {
+      return 0
+    }
+    return baseShippingFee
+  }, [subtotal, freeShippingThreshold, baseShippingFee])
+
   const total = subtotal + shippingFee + (paymentMethod === 'cash' ? codFee : 0)
 
   const handleSubmit = async (event) => {
@@ -859,6 +904,7 @@ export default function PaymentPage() {
                 total={total}
                 codFee={codFee}
                 paymentMethod={paymentMethod}
+                freeShippingThreshold={freeShippingThreshold}
               />
               <button className="payment-confirm" disabled={isConfirming} type="submit">
                 {isConfirming ? 'جاري المعالجة...' : 'تأكيد الطلب'}
