@@ -5,6 +5,7 @@ import {
   deleteProduct,
   inventoryProductFromRow,
   productRows,
+  formatCurrency,
 } from '../../services/productService.js'
 import * as XLSX from 'xlsx'
 
@@ -32,7 +33,7 @@ export default function InventoryPage() {
   const totalProductsCount = products.length
   const activeBrandsCount = new Set(products.map(p => p.brand).filter(Boolean)).size
   const lowStockCount = products.filter(p => p.status === 'مخزون منخفض').length
-  const newThisMonthCount = products.filter(p => p.isNew).length
+  const totalInventoryValue = products.reduce((sum, p) => sum + (p.priceRaw * p.quantity), 0)
 
   // Dynamically extract unique categories and brands from loaded products
   const categoriesList = ['all', ...new Set(products.map(p => p.category).filter(Boolean))].sort()
@@ -122,21 +123,108 @@ export default function InventoryPage() {
   const handleExport = () => {
     setIsExporting(true)
     try {
-      const exportData = sortedProducts.map((prod) => ({
-        'اسم المنتج': prod.title,
-        'الرمز (SKU)': prod.sku,
-        'العلامة التجارية': prod.brand || '-',
-        'الفئة': prod.category || '-',
-        'السعر': prod.price,
-        'الخصم': prod.discount,
-        'الكمية المتوفرة': prod.quantity,
-        'الحالة': prod.status
-      }))
+      const formattedDate = new Intl.DateTimeFormat('ar-EG', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(new Date())
+
+      const aoa = [
+        ['ميلانو لمستحضرات التجميل الفاخرة - تقرير جرد المخزون التفصيلي'],
+        [`تاريخ التصدير: ${formattedDate}`],
+        [] // empty spacer row
+      ]
+
+      // Columns Headers
+      const headers = [
+        'اسم المنتج',
+        'الرمز (SKU)',
+        'العلامة التجارية',
+        'الفئة',
+        'السعر الفردي',
+        'الخصم',
+        'الكمية المتوفرة',
+        'قيمة المخزون الكلية للمنتج',
+        'الحالة'
+      ]
+      aoa.push(headers)
+
+      // Calculate totals
+      let totalQty = 0
+      let totalVal = 0
+
+      sortedProducts.forEach((prod) => {
+        const qty = prod.quantity ?? 0
+        const price = prod.priceRaw ?? 0
+        const itemTotalValue = qty * price
+        totalQty += qty
+        totalVal += itemTotalValue
+
+        aoa.push([
+          prod.title,
+          prod.sku || '-',
+          prod.brand || '-',
+          prod.category || '-',
+          formatCurrency(price),
+          prod.discount || '-',
+          `${qty} قطعة`,
+          formatCurrency(itemTotalValue),
+          prod.status
+        ])
+      })
+
+      // Add empty spacer row before summary
+      aoa.push([])
+
+      // Add Summary Rows
+      aoa.push([
+        'إجمالي قطع المخزون',
+        '',
+        '',
+        '',
+        '',
+        '',
+        `${totalQty} قطعة`,
+        '',
+        ''
+      ])
+      aoa.push([
+        'إجمالي قيمة المخزون الكلية',
+        '',
+        '',
+        '',
+        '',
+        '',
+        formatCurrency(totalVal),
+        '',
+        ''
+      ])
 
       const wb = XLSX.utils.book_new()
-      const ws = XLSX.utils.json_to_sheet(exportData)
+      const ws = XLSX.utils.aoa_to_sheet(aoa)
 
       ws['!dir'] = 'rtl'
+
+      // Auto-fit column widths
+      const colWidths = []
+      aoa.forEach((row, rIdx) => {
+        row.forEach((val, cIdx) => {
+          const valStr = String(val || '')
+          let len = valStr.length
+          // Ignore title/metadata row lengths for column sizing
+          if (rIdx < 3) {
+            len = 10
+          }
+          const wch = Math.max(len + 4, 12)
+          if (!colWidths[cIdx] || colWidths[cIdx] < wch) {
+            colWidths[cIdx] = wch
+          }
+        })
+      })
+      ws['!cols'] = colWidths.map(w => ({ wch: w }))
+
       XLSX.utils.book_append_sheet(wb, ws, 'تقرير المخزون')
 
       if (!wb.Workbook) wb.Workbook = {}
@@ -213,8 +301,8 @@ export default function InventoryPage() {
           <p className="card-value" style={{ fontSize: '30px', color: 'var(--color-error)' }}>{lowStockCount}</p>
         </div>
         <div className="luxury-dashboard-card" style={{ padding: '20px' }}>
-          <p className="card-title" style={{ fontSize: '12px', marginBottom: '8px' }}>جديد هذا الشهر</p>
-          <p className="card-value" style={{ fontSize: '30px', color: 'var(--admin-color-tertiary)' }}>{newThisMonthCount}</p>
+          <p className="card-title" style={{ fontSize: '12px', marginBottom: '8px' }}>قيمة المخزون الكلية</p>
+          <p className="card-value" style={{ fontSize: '22px', color: 'var(--admin-color-tertiary)', fontWeight: 'bold' }}>{formatCurrency(totalInventoryValue)}</p>
         </div>
       </section>
 

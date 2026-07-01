@@ -465,6 +465,55 @@ export async function dashboardOverview(period = 'all', customStart = null, cust
     }
 }
 
+function createStyledSheet(title, data, headers, fields) {
+    const formattedDate = new Intl.DateTimeFormat('ar-EG', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+    }).format(new Date());
+
+    const aoa = [
+        [title],
+        [`تاريخ التصدير: ${formattedDate}`],
+        [] // empty row
+    ];
+
+    aoa.push(headers);
+
+    data.forEach(item => {
+        const row = fields.map(field => {
+            const val = item[field];
+            return val !== undefined && val !== null ? val : '-';
+        });
+        aoa.push(row);
+    });
+
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!dir'] = 'rtl';
+
+    // Auto-fit column widths
+    const colWidths = [];
+    aoa.forEach((row, rIdx) => {
+        row.forEach((val, cIdx) => {
+            const valStr = String(val || '');
+            let len = valStr.length;
+            // Ignore title rows when calculating column widths
+            if (rIdx < 3) {
+                len = 10;
+            }
+            const wch = Math.max(len + 4, 12);
+            if (!colWidths[cIdx] || colWidths[cIdx] < wch) {
+                colWidths[cIdx] = wch;
+            }
+        });
+    });
+
+    ws['!cols'] = colWidths.map(w => ({ wch: w }));
+    return ws;
+}
+
 export async function exportDashboardToExcel(period = 'all', customStart = null, customEnd = null) {
     const tables = await dashboardTables()
     
@@ -506,19 +555,19 @@ export async function exportDashboardToExcel(period = 'all', customStart = null,
     const metrics = metricSummary({ ...tables, orders: filteredOrders, customers: filteredCustomers }, period, customStart, customEnd)
     
     const overviewData = [
-        { 'المقياس': 'إجمالي المبيعات', 'القيمة': `${metrics.totalSales} ج.م.`, 'الوصف': 'مجموع قيم الطلبات الناجحة بالفترة المحددة' },
+        { 'المقياس': 'إجمالي المبيعات', 'القيمة': `${formatCurrency(metrics.totalSales)}`, 'الوصف': 'مجموع قيم الطلبات الناجحة بالفترة المحددة' },
         { 'المقياس': 'إجمالي الطلبات', 'القيمة': `${metrics.totalOrders} طلب`, 'الوصف': 'عدد الطلبات المسجلة بالفترة المحددة' },
         { 'المقياس': 'إجمالي العملاء الجدد', 'القيمة': `${metrics.totalCustomers} عميل`, 'الوصف': 'العملاء المسجلين بالفترة المحددة' },
         { 'المقياس': 'المنتج الأكثر مبيعاً', 'القيمة': metrics.bestSellerName, 'الوصف': metrics.bestSellerFooter },
         { 'المقياس': 'المنتجات النشطة حالياً', 'القيمة': `${metrics.activeProducts} منتج`, 'الوصف': 'حالة المتجر الحالية' },
-        { 'المقياس': 'قيمة المخزون الحالي', 'القيمة': `${metrics.inventoryValue} ج.م.`, 'الوصف': 'إجمالي سعر الكميات المتوفرة بالمخازن' }
+        { 'المقياس': 'قيمة المخزون الحالي', 'القيمة': `${formatCurrency(metrics.inventoryValue)}`, 'الوصف': 'إجمالي سعر الكميات المتوفرة بالمخازن' }
     ]
 
     // Prepare Orders Sheet
     const ordersData = filteredOrders.map(order => ({
         'رقم الطلب': order.order_number || order.id.slice(0, 8),
         'العميل': order.customers?.full_name || 'غير معروف',
-        'قيمة الطلب': `${order.total_amount} ج.م.`,
+        'قيمة الطلب': `${formatCurrency(Number(order.total_amount))}`,
         'حالة الطلب': order.status === 'new' ? 'جديد' : order.status === 'processing' ? 'قيد التحضير' : order.status === 'completed' ? 'مكتمل' : order.status === 'cancelled' ? 'ملغي' : order.status,
         'تاريخ الطلب': new Date(order.placed_at).toLocaleDateString('ar-EG')
     }))
@@ -531,23 +580,56 @@ export async function exportDashboardToExcel(period = 'all', customStart = null,
         'تاريخ التسجيل': new Date(cust.created_at).toLocaleDateString('ar-EG')
     }))
 
+    // Prepare Stock Alerts Sheet (qty <= 10)
+    const stockAlertsData = tables.products
+        .filter(prod => (prod.quantity ?? 0) <= 10)
+        .map(prod => ({
+            'اسم المنتج': prod.title,
+            'العلامة التجارية': prod.brand || '-',
+            'الفئة': prod.category || '-',
+            'الكمية المتبقية': `${prod.quantity} قطعة`,
+            'قيمة المخزون المتبقي': `${formatCurrency(Number(prod.price) * prod.quantity)}`,
+            'الحالة': prod.quantity === 0 ? 'نفد من المخزون' : 'مخزون منخفض'
+        }))
+
     // Create Workbook
     const wb = XLSX.utils.book_new()
     
     // Overview Sheet
-    const wsOverview = XLSX.utils.json_to_sheet(overviewData)
-    wsOverview['!dir'] = 'rtl'
+    const wsOverview = createStyledSheet(
+        'ميلانو لمستحضرات التجميل الفاخرة - نظرة عامة على الأداء',
+        overviewData,
+        ['المقياس', 'القيمة', 'الوصف'],
+        ['المقياس', 'القيمة', 'الوصف']
+    )
     XLSX.utils.book_append_sheet(wb, wsOverview, 'نظرة عامة')
 
     // Orders Sheet
-    const wsOrders = XLSX.utils.json_to_sheet(ordersData)
-    wsOrders['!dir'] = 'rtl'
+    const wsOrders = createStyledSheet(
+        'ميلانو لمستحضرات التجميل الفاخرة - سجل طلبات العملاء',
+        ordersData,
+        ['رقم الطلب', 'العميل', 'قيمة الطلب', 'حالة الطلب', 'تاريخ الطلب'],
+        ['رقم الطلب', 'العميل', 'قيمة الطلب', 'حالة الطلب', 'تاريخ الطلب']
+    )
     XLSX.utils.book_append_sheet(wb, wsOrders, 'سجل الطلبات')
 
     // Customers Sheet
-    const wsCustomers = XLSX.utils.json_to_sheet(customersData)
-    wsCustomers['!dir'] = 'rtl'
+    const wsCustomers = createStyledSheet(
+        'ميلانو لمستحضرات التجميل الفاخرة - دليل العملاء المسجلين',
+        customersData,
+        ['الاسم بالكامل', 'البريد الإلكتروني', 'رقم الهاتف', 'تاريخ التسجيل'],
+        ['الاسم بالكامل', 'البريد الإلكتروني', 'رقم الهاتف', 'تاريخ التسجيل']
+    )
     XLSX.utils.book_append_sheet(wb, wsCustomers, 'قائمة العملاء')
+
+    // Stock Alerts Sheet
+    const wsStockAlerts = createStyledSheet(
+        'ميلانو لمستحضرات التجميل الفاخرة - تنبيهات المخزون المنخفض والنفاد',
+        stockAlertsData,
+        ['اسم المنتج', 'العلامة التجارية', 'الفئة', 'الكمية المتبقية', 'قيمة المخزون المتبقي', 'الحالة'],
+        ['اسم المنتج', 'العلامة التجارية', 'الفئة', 'الكمية المتبقية', 'قيمة المخزون المتبقي', 'الحالة']
+    )
+    XLSX.utils.book_append_sheet(wb, wsStockAlerts, 'تنبيهات المخزون')
 
     // Set Right-To-Left view options
     if (!wb.Workbook) wb.Workbook = {}
