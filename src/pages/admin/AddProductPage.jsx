@@ -67,7 +67,6 @@ export default function AddProductPage() {
     price: '',
     originalPrice: '',
     quantity: '100',
-    sku: '',
     collection: 'مجموعة الصيف',
     status: 'نشط'
   })
@@ -434,17 +433,7 @@ export default function AddProductPage() {
                 />
               </div>
 
-              <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="font-label-md text-on-surface-variant">SKU (رمز المنتج)</label>
-                <input
-                  className="form-input"
-                  placeholder="MIL-LP-001"
-                  type="text"
-                  name="sku"
-                  value={formData.sku}
-                  onChange={inputChanged}
-                />
-              </div>
+
             </div>
           </section>
         </div>

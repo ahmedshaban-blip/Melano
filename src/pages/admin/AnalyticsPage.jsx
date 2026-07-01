@@ -727,7 +727,6 @@ export default function AnalyticsPage() {
                 <tr>
                   <th>صورة المنتج</th>
                   <th>الاسم</th>
-                  <th>SKU</th>
                   <th>الفئة</th>
                   <th>الوحدات المباعة</th>
                   <th>إجمالي المبيعات</th>
@@ -736,11 +735,11 @@ export default function AnalyticsPage() {
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>جاري جمع المنتجات...</td>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>جاري جمع المنتجات...</td>
                   </tr>
                 ) : data.topProducts.length === 0 ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>لا توجد مبيعات منتجات بعد.</td>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>لا توجد مبيعات منتجات بعد.</td>
                   </tr>
                 ) : (
                   data.topProducts.map((prod, idx) => (
@@ -755,7 +754,6 @@ export default function AnalyticsPage() {
                         </div>
                       </td>
                       <td style={{ fontWeight: '600' }}>{prod.title}</td>
-                      <td><code style={{ fontSize: '11px', color: 'var(--color-outline)' }}>{prod.sku}</code></td>
                       <td>
                         <span style={{ padding: '4px 8px', borderRadius: 'var(--radius-sm)', fontSize: '11px', backgroundColor: 'var(--color-secondary-container)', color: 'var(--color-on-secondary-container)' }}>
                           {prod.category}
@@ -786,7 +784,6 @@ export default function AnalyticsPage() {
                 <tr>
                   <th>صورة المنتج</th>
                   <th>المنتج</th>
-                  <th>SKU</th>
                   <th>الفئة</th>
                   <th>سعر القطعة</th>
                   <th>مرات الإضافة للمفضلة</th>
@@ -795,11 +792,11 @@ export default function AnalyticsPage() {
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>جاري تحليل المفضلة...</td>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>جاري تحليل المفضلة...</td>
                   </tr>
                 ) : data.wishlistInsights.length === 0 ? (
                   <tr>
-                    <td colSpan="6" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>لا توجد منتجات مضافة في المفضلة.</td>
+                    <td colSpan="5" style={{ textAlign: 'center', padding: '24px', color: 'var(--color-on-surface-variant)' }}>لا توجد منتجات مضافة في المفضلة.</td>
                   </tr>
                 ) : (
                   data.wishlistInsights.map((item, idx) => (
@@ -814,7 +811,6 @@ export default function AnalyticsPage() {
                         </div>
                       </td>
                       <td style={{ fontWeight: '600' }}>{item.title}</td>
-                      <td><code style={{ fontSize: '11px', color: 'var(--color-outline)' }}>{item.sku}</code></td>
                       <td>
                         <span style={{ padding: '4px 8px', borderRadius: 'var(--radius-sm)', fontSize: '11px', backgroundColor: 'var(--color-surface-variant)', color: 'var(--color-on-surface-variant)' }}>
                           {item.category}

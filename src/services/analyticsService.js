@@ -206,7 +206,6 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
     // 5. Top Products (by quantity and revenue)
     const productSalesMap = new Map()
     filteredOrderItems.forEach(item => {
-        const sku = item.product_sku || 'N/A'
         const key = item.product_id || item.product_name
         const revenue = Number(item.unit_price) * item.quantity
 
@@ -218,7 +217,6 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
             productSalesMap.set(key, {
                 id: item.product_id,
                 title: item.product_name,
-                sku: sku,
                 imageUrl: item.image_url,
                 quantity: item.quantity,
                 revenue: revenue,
@@ -281,7 +279,6 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
             return {
                 id: productId,
                 title: prod?.title || 'منتج غير معروف',
-                sku: prod?.sku || 'N/A',
                 category: prod?.category || 'غير مصنف',
                 price: Number(prod?.price || 0),
                 wishlistCount: count,

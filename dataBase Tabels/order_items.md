@@ -8,7 +8,6 @@
 | `order_id` | `uuid` |  |
 | `product_id` | `uuid` |  Nullable |
 | `product_name` | `text` |  |
-| `product_sku` | `text` |  Nullable |
 | `quantity` | `int4` |  |
 | `unit_price` | `numeric` |  |
 | `image_url` | `text` |  Nullable |

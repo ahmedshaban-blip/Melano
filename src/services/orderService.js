@@ -47,7 +47,7 @@ function orderItemFromRow(orderItem) {
 
     return {
         name: orderItem.product_name || 'منتج غير معروف',
-        meta: `SKU: ${orderItem.product_sku || 'غير محدد'} | الكمية: ${qty}`,
+        meta: `الكمية: ${qty}`,
         price: formatCurrency(priceNum * qty),
         imageUrl: orderItem.image_url || productImageUrlFallback(),
         unitPriceRaw: priceNum,
@@ -154,7 +154,6 @@ export async function createStorefrontOrder({ customerId, shippingAddress, total
         order_id: orderData.id,
         product_id: item.productId || null,
         product_name: item.name,
-        product_sku: item.sku || null,
         quantity: item.quantity,
         unit_price: item.unitPrice,
         image_url: item.imageUrl || null,

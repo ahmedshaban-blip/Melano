@@ -534,7 +534,6 @@ export default function PaymentPage() {
       const itemsPayload = activeItems.map((item) => ({
         productId: item.product.id,
         name: item.product.title,
-        sku: item.product.sku || '',
         quantity: item.quantity,
         unitPrice: item.product.price,
         imageUrl: item.product.imageUrl || '',

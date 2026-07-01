@@ -45,7 +45,6 @@ function productInsertPayload(productForm, createdByUserId) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
-        sku: productForm.sku.trim() || null,
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags,
@@ -64,7 +63,6 @@ function productPayload(productForm) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
-        sku: productForm.sku.trim() || null,
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags,
@@ -158,7 +156,6 @@ export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 1
 export function inventoryProductFromRow(productRow) {
     return {
         id: productRow.id,
-        sku: productRow.sku,
         title: productRow.title,
         price: formatCurrency(Number(productRow.price)),
         priceRaw: Number(productRow.price),
@@ -182,7 +179,6 @@ export function productFormFromRow(productRow) {
         price: productRow.price ? String(productRow.price) : '',
         originalPrice: productRow.original_price ? String(productRow.original_price) : '',
         quantity: String(productRow.quantity ?? 0),
-        sku: productRow.sku || '',
         collection: productRow.collection || 'مجموعة الصيف',
         status: productRow.status || 'نشط',
     }
@@ -193,7 +189,6 @@ export function dashboardProductFromRow(productRow) {
 
     return {
         id: productRow.id,
-        sku: productRow.sku,
         title: productRow.title,
         price: formatCurrency(Number(productRow.price)),
         status,

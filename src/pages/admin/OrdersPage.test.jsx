@@ -32,7 +32,7 @@ vi.mock('../../services/orderService.js', () => ({
         address: row.shipping_address || '',
         items: (row.order_items || []).map(item => ({
             name: item.product_name,
-            meta: `SKU: ${item.product_sku} | الكمية: ${item.quantity}`,
+            meta: `الكمية: ${item.quantity}`,
             price: `${item.unit_price * item.quantity} EGP`,
             imageUrl: item.image_url,
             unitPriceRaw: item.unit_price,
@@ -64,7 +64,6 @@ describe('OrdersPage', () => {
                     id: 'item-uuid-1',
                     product_id: 'prod-uuid-1',
                     product_name: 'سيروم كولاجين',
-                    product_sku: 'COL-SERUM',
                     quantity: 2,
                     unit_price: 500,
                     image_url: 'serum.png',

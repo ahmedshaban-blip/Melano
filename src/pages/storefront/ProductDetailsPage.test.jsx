@@ -69,7 +69,6 @@ describe('ProductDetailsPage', () => {
     price: 500,
     original_price: 600,
     quantity: 15,
-    sku: 'SKU-GOLD-123',
     collection: 'مجموعة الذهب',
     status: 'نشط',
     tags: ['جديد', 'فاخر'],
@@ -114,7 +113,6 @@ describe('ProductDetailsPage', () => {
     // Verify brand, categories, description, SKU, collection, tags, stock level
     expect(screen.getByText('الفئة: العناية بالبشرة')).toBeInTheDocument()
     expect(screen.getByText('المجموعة: مجموعة الذهب')).toBeInTheDocument()
-    expect(screen.getByText('SKU: SKU-GOLD-123')).toBeInTheDocument()
     expect(screen.getByText('#جديد')).toBeInTheDocument()
     expect(screen.getByText('#فاخر')).toBeInTheDocument()
     expect(screen.getByText('متوفر في المخزون')).toBeInTheDocument()

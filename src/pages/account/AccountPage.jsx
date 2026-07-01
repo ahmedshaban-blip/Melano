@@ -827,7 +827,6 @@ function OrderDetailsModal({ order, onClose }) {
                   <img src={item.image_url || 'https://placehold.co/100x120?text=Melano'} alt={item.product_name} />
                   <div className="order-details-item__info">
                     <h4>{item.product_name}</h4>
-                    {item.product_sku && <small>SKU: {item.product_sku}</small>}
                     <p>{item.quantity} × {formatCurrency(Number(item.unit_price))}</p>
                   </div>
                   <div className="order-details-item__total">

@@ -45,7 +45,6 @@ export default function InventoryPage() {
     // Search Term Filter
     const matchesSearch = (
       prod.title.toLowerCase().includes(term) ||
-      prod.sku.toLowerCase().includes(term) ||
       (prod.brand && prod.brand.toLowerCase().includes(term)) ||
       (prod.category && prod.category.toLowerCase().includes(term))
     )
@@ -140,7 +139,6 @@ export default function InventoryPage() {
       // Columns Headers
       const headers = [
         'اسم المنتج',
-        'الرمز (SKU)',
         'العلامة التجارية',
         'الفئة',
         'السعر الفردي',
@@ -164,7 +162,6 @@ export default function InventoryPage() {
 
         aoa.push([
           prod.title,
-          prod.sku || '-',
           prod.brand || '-',
           prod.category || '-',
           formatCurrency(price),
@@ -314,7 +311,7 @@ export default function InventoryPage() {
             <span className="material-symbols-outlined search-icon">search</span>
             <input
               className="search-input"
-              placeholder="ابحث بالاسم، العلامة التجارية أو SKU..."
+              placeholder="ابحث بالاسم أو العلامة التجارية..."
               type="text"
               value={searchTerm}
               onChange={searchChanged}
@@ -527,7 +524,6 @@ export default function InventoryPage() {
                         />
                         <div>
                           <p className="product-name-txt">{prod.title}</p>
-                          <p className="product-sku-txt">SKU: {prod.sku}</p>
                         </div>
                       </div>
                     </td>

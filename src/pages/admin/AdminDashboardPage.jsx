@@ -1333,7 +1333,7 @@ export default function AdminDashboardPage() {
             <p className="text-on-surface-variant font-body-md">لا توجد منتجات نشطة لعرضها حالياً.</p>
           ) : null}
           {spotlightProducts.map((prod) => (
-            <article className="luxury-product-spotlight-card" key={prod.sku}>
+            <article className="luxury-product-spotlight-card" key={prod.id}>
               <div className="image-container">
                 <img
                   src={prod.imageUrl}
@@ -1343,7 +1343,6 @@ export default function AdminDashboardPage() {
               <div className="card-body">
                 <div className="product-meta">
                   <span className={`stock-status-badge ${prod.statusClass}`}>{prod.status}</span>
-                  <span className="product-sku">SKU: {prod.sku}</span>
                 </div>
                 <h5>{prod.title}</h5>
                 <p className="product-price">{prod.price}</p>
@@ -1401,7 +1400,6 @@ export default function AdminDashboardPage() {
                 />
                 <div>
                   <h4 className="font-headline-xs" style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, color: 'var(--color-primary)' }}>{selectedRestockProduct.title}</h4>
-                  <p className="text-on-surface-variant font-body-sm" style={{ margin: '4px 0 0' }}>SKU: {selectedRestockProduct.sku}</p>
                   <span className={`stock-status-badge ${selectedRestockProduct.statusClass}`} style={{ marginTop: '8px', display: 'inline-block' }}>{selectedRestockProduct.status}</span>
                 </div>
               </div>

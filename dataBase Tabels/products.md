@@ -12,7 +12,6 @@
 | `price` | `numeric` |  |
 | `original_price` | `numeric` |  Nullable |
 | `quantity` | `int4` |  |
-| `sku` | `text` |  Nullable Unique |
 | `collection` | `text` |  Nullable |
 | `status` | `text` |  |
 | `tags` | `_text` |  |
