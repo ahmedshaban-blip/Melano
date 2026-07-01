@@ -1,18 +1,252 @@
-# React + Vite
+# Melano – Luxury Cosmetics E-Commerce Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, luxurious e-commerce platform for high-end cosmetics built with **React 19**, **Vite 8**, and **Supabase**. Melano combines a refined customer storefront with a streamlined admin dashboard, delivering an elegant shopping and store management experience.
 
-Currently, two official plugins are available:
+**Live Demo:** [https://melano-nu.vercel.app](https://melano-nu.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🎯 Overview
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Melano is designed to serve two primary user groups:
 
-Note: This will impact Vite dev & build performances.
+- **Customers**: Browse, discover, and purchase luxury cosmetics through a polished, mobile-friendly storefront
+- **Store Administrators**: Manage products, inventory, pricing, and discounts through an intuitive admin dashboard
 
-## Expanding the ESLint configuration
+The platform emphasizes **luxury through restraint**, using premium design principles like careful typography, warm neutrals, and thoughtful spacing to communicate quality and sophistication.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## ✨ Key Features
+
+### Customer Storefront
+- **Product Discovery**: Browse collections and view detailed product pages
+- **Shopping Cart**: Add items to cart with real-time updates
+- **Wishlist**: Save favorite items for later
+- **Secure Checkout**: Multiple payment options (card, cash transfer, wallet)
+- **User Accounts**: Sign up and login with Google authentication
+- **Responsive Design**: Optimized for mobile, tablet, and desktop
+
+### Admin Dashboard
+- **Product Management**: Create, read, update, and delete products
+- **Inventory Tracking**: Manage stock levels across categories
+- **Pricing & Discounts**: Set prices and configure promotional offers
+- **Category Management**: Organize products by brand and category
+- **Analytics & Reports**: Monitor sales and inventory performance
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Frontend Framework** | React 19 with React Router 7 |
+| **Build Tool** | Vite 8 |
+| **Backend & Database** | Supabase (PostgreSQL) |
+| **Spreadsheet Support** | XLSX for inventory imports/exports |
+| **Code Quality** | ESLint with React & Hooks plugins |
+| **Testing** | Vitest + React Testing Library |
+| **Deployment** | Vercel |
+
+### Core Dependencies
+```json
+{
+  "react": "^19.2.6",
+  "react-dom": "^19.2.6",
+  "react-router-dom": "^7.18.0",
+  "@supabase/supabase-js": "^2.108.2",
+  "xlsx": "^0.18.5"
+}
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- **Node.js** 16+ (with npm)
+- **Supabase Account** (for database & authentication)
+- **Environment Variables** configured (see `.env.example`)
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/ahmedshaban-blip/Melano.git
+   cd Melano
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your Supabase credentials
+   ```
+
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   The app will be available at `http://localhost:5173`
+
+---
+
+## 📦 Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server with hot module reload |
+| `npm run build` | Build optimized production bundle |
+| `npm run lint` | Check code quality with ESLint |
+| `npm run preview` | Preview production build locally |
+| `npm run test` | Run tests with Vitest |
+
+---
+
+## 📁 Project Structure
+
+```
+Melano/
+├── src/                    # React application source
+│   ├── main.jsx           # Entry point
+│   ├── App.jsx            # Main component
+│   ├── App.css            # Root styles (nested CSS)
+│   └── ...                # Feature components
+├── public/                # Static assets
+├── Design/                # Brand & UX documentation
+│   ├── milano_luxury_cosmetics/
+│   │   └── DESIGN.md      # Design system & brand guidelines
+│   └── */                 # Page references and design mockups
+├── dataBase Tabels/       # Database schema documentation
+├── phases/                # Project phase documentation
+├── package.json           # Dependencies & scripts
+├── vite.config.js         # Vite configuration
+├── eslint.config.js       # ESLint configuration
+├── vercel.json            # Vercel deployment config
+└── .env.example           # Environment variables template
+```
+
+---
+
+## 🎨 Brand Identity
+
+**Brand Name:** Modern Italian Opulence
+
+### Design Principles
+1. **Luxury through Restraint** – Premium feel through spacing, typography, and material contrast
+2. **Clarity Before Flourish** – Every enhancement must preserve usability and readability
+3. **Shared Brand, Tuned Surfaces** – Storefront feels expressive; admin stays utilitarian
+4. **Motion with Purpose** – Meaningful movement that supports emphasis without distraction
+5. **Trust Through Consistency** – Unified visual language across all surfaces
+
+### Visual System
+- **Headings:** Playfair Display (elegant serif)
+- **Body Text:** Inter (clean sans-serif)
+- **Primary Accent:** Metallic Gold (`#735c00`, `#d4af37`)
+- **Surfaces:** Soft beige with neutral tones
+- **Spacing Base:** 8px grid
+- **Desktop Container:** 1280px max-width
+
+### Accessibility
+- High contrast text for readability
+- Respect for reduced-motion preferences
+- Semantic HTML and ARIA labels
+- Mobile-first responsive design
+
+---
+
+## 🗄️ Database
+
+Melano uses **Supabase** (PostgreSQL-based backend) for:
+- User accounts and authentication
+- Product catalog with descriptions, pricing, and images
+- Inventory and stock management
+- Cart and wishlist persistence
+- Order history and transactions
+
+Detailed schema documentation is available in the `dataBase Tabels/` directory.
+
+---
+
+## 🔐 Authentication
+
+- **Google Sign-In** for customer registration and login
+- **Session Management** via Supabase Auth
+- **Protected Routes** for account and admin areas
+- **Role-based Access Control** (customer vs. admin)
+
+---
+
+## 🧪 Testing
+
+The project is set up with **Vitest** and **React Testing Library**. Add tests before committing significant changes:
+
+```bash
+npm run test
+```
+
+---
+
+## 📋 Code Quality
+
+**ESLint** enforces code standards for JavaScript/JSX files:
+
+```bash
+npm run lint
+```
+
+Key rules:
+- React Compiler compatibility
+- React Hooks best practices
+- React Refresh optimization
+
+---
+
+## 🚀 Deployment
+
+The app is deployed on **Vercel** with the configuration in `vercel.json`. Deployments are triggered automatically on pushes to the `main` branch.
+
+To deploy manually:
+```bash
+npm run build
+vercel
+```
+
+---
+
+## 📚 Documentation
+
+- **Brand & Design System**: See `Design/milano_luxury_cosmetics/DESIGN.md`
+- **Architecture Guidelines**: See `.roo/rules-architect/AGENTS.md`
+- **Product Requirements**: See `PRODUCT.md`
+- **Implementation Phases**: See `phases/README.md`
+- **Page Flows**: See design mockups in `Design/*/`
+
+---
+
+## 🤝 Contributing
+
+1. Create a feature branch from `main`
+2. Make your changes following the design system and code standards
+3. Run `npm run lint` to check code quality
+4. Open a pull request with a clear description
+
+---
+
+## 📄 License
+
+This project is currently unlicensed. Specify a license in `LICENSE` if publishing publicly.
+
+---
+
+## 📞 Contact & Support
+
+For questions or issues, please open a GitHub issue or contact the project maintainer.
+
+---
+
+**Status:** Active development | **Created:** 2026 | **Version:** 0.0.0
