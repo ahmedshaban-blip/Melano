@@ -77,6 +77,7 @@
 
   .sidebar-brand {
     padding: 2rem 1.5rem 1.5rem;
+    flex-shrink: 0;
 
     h1 {
       font-family: var(--font-admin-heading);
@@ -99,6 +100,27 @@
     flex-direction: column;
     gap: 4px;
     padding-inline: 0.5rem;
+    flex-grow: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--admin-color-primary-fixed-dim) transparent;
+
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--admin-color-primary-fixed-dim);
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: var(--admin-color-primary-fixed);
+    }
 
     .sidebar-link {
       display: flex;
@@ -140,6 +162,7 @@
     margin-top: auto;
     padding: 2rem 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
 
     .user-profile {
       display: flex;
@@ -176,6 +199,15 @@
           margin-top: 2px;
         }
       }
+    }
+  }
+
+  @media (max-height: 720px) {
+    .sidebar-brand {
+      padding: 1.25rem 1.5rem 0.75rem;
+    }
+    .sidebar-footer {
+      padding: 1.25rem 1.5rem;
     }
   }
 }
