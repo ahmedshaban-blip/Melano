@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
+import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useCart } from '../../context/CartContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
@@ -264,10 +265,7 @@ export default function ProductDetailsPage() {
   if (loading) {
     return (
       <StorefrontLayout>
-        <div className="product-details-loading">
-          <div className="spinner"></div>
-          <p>جاري تحميل تفاصيل المنتج...</p>
-        </div>
+        <MelanoLoader message="جاري تحميل تفاصيل المنتج..." minHeight="60vh" />
       </StorefrontLayout>
     )
   }

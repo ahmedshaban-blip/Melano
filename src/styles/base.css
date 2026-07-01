@@ -78,6 +78,58 @@ h3 {
   min-height: 100svh;
 }
 
+.melano-loader-shell {
+  display: grid;
+  place-items: center;
+  gap: var(--space-4, 1rem);
+  width: 100%;
+  padding: var(--space-6, 1.5rem);
+  text-align: center;
+}
+
+.melano-loader-shell--fullscreen {
+  min-height: 100svh;
+}
+
+.melano-loader {
+  width: fit-content;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0000;
+  -webkit-text-stroke: 1px var(--color-on-surface);
+  --melano-loader-fill: conic-gradient(var(--color-on-surface) 0 0) no-repeat text;
+  background: var(--melano-loader-fill) 0, var(--melano-loader-fill) 100%, var(--melano-loader-fill) 0 0, var(--melano-loader-fill) 0 100%;
+  animation: melano-loader-sweep 2s linear infinite;
+}
+
+.melano-loader::before {
+  content: 'Melano';
+}
+
+.melano-loader__message {
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+}
+
+@keyframes melano-loader-sweep {
+
+  0%,
+  100% {
+    background-size: 0 100%, 0 100%, 100% 0, 100% 0;
+  }
+
+  50% {
+    background-size: 55% 100%, 55% 100%, 100% 0, 100% 0;
+  }
+
+  50.01% {
+    background-size: 0 100%, 0 100%, 100% 55%, 100% 55%;
+  }
+}
+
 /* Hide number input spinners (arrows) */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {

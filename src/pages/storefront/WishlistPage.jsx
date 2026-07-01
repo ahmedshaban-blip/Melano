@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
+import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { SectionHeader } from '../../components/common/SectionHeader.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -89,7 +90,7 @@ export default function WishlistPage() {
       <section className="app-container page-section">
         <SectionHeader eyebrow="المفضلة" title="قائمة المفضلة" description="اختيارات محفوظة للعودة إليها لاحقاً." />
         {isLoadingSession || isLoadingWishlist ? (
-          <p className="text-on-surface-variant font-body-md">جاري تحميل قائمة المفضلة...</p>
+          <MelanoLoader message="جاري تحميل قائمة المفضلة..." minHeight="32vh" />
         ) : null}
         {wishlistErrorMessage ? (
           <p className="text-on-surface-variant font-body-md">{wishlistErrorMessage}</p>

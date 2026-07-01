@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
+import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { supabase } from '../../lib/supabaseClient.js'
 import {
@@ -272,8 +273,8 @@ export default function AccountPage() {
   if (isLoadingSession || isLoadingProfile) {
     return (
       <StorefrontLayout>
-        <section className="account-page app-container" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
-          <p className="text-on-surface-variant font-body-md">جاري تحميل بيانات الحساب...</p>
+        <section className="account-page app-container">
+          <MelanoLoader message="جاري تحميل بيانات الحساب..." minHeight="60vh" />
         </section>
       </StorefrontLayout>
     )

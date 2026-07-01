@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
+import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { customerRows, customerFromRow, createCustomer, deleteCustomer, createAdminUser } from '../../services/customerService.js'
 
 function renderClientAddress(addressJson) {
@@ -15,7 +16,7 @@ function renderClientAddress(addressJson) {
   try {
     const parsed = JSON.parse(trimmed)
     const addresses = Array.isArray(parsed) ? parsed : [parsed]
-    
+
     if (addresses.length === 0) {
       return <p style={{ margin: '4px 0', color: 'var(--color-on-surface-variant)' }}>لا يوجد عنوان مسجل</p>
     }
@@ -266,10 +267,7 @@ export default function ClientsPage() {
 
         {/* Loading State */}
         {loading && (
-          <div style={{ textAlign: 'center', padding: '48px', color: 'var(--color-on-surface-variant)' }}>
-            <span className="material-symbols-outlined" style={{ fontSize: '40px', display: 'block', marginBottom: '12px', opacity: 0.5 }}>hourglass_top</span>
-            جارٍ تحميل بيانات العملاء...
-          </div>
+          <MelanoLoader message="جارٍ تحميل بيانات العملاء..." minHeight="32vh" />
         )}
 
         {/* Error State */}
