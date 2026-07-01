@@ -3447,6 +3447,7 @@
   height: 80px;
   margin-inline: auto;
   padding-inline: var(--container-margin-desktop);
+  box-sizing: border-box;
   border-bottom: 1px solid rgba(208, 197, 175, 0.3);
   background: rgba(255, 248, 240, 0.8);
   box-shadow: 0 0.25rem 1rem rgba(26, 26, 26, 0.04);
@@ -3475,6 +3476,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+.home-nav__actions {
+  padding-inline-end: 1.75rem;
 }
 
 .home-nav__links a {
@@ -3654,11 +3659,28 @@
 }
 
 .home-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border: 1px solid rgba(115, 92, 0, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 248, 240, 0.96), rgba(245, 237, 223, 0.92));
+  box-shadow: 0 0.625rem 1.5rem rgba(115, 92, 0, 0.08);
   font-size: var(--font-size-label-sm);
   font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
   white-space: nowrap;
   width: auto !important;
   height: auto !important;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
 }
 
 .home-hero {
@@ -6172,8 +6194,25 @@
 }
 
 .home-login-link:hover {
-  background-color: var(--color-primary);
+  background: var(--color-primary);
+  border-color: rgba(115, 92, 0, 0.52);
+  box-shadow: 0 0.875rem 1.75rem rgba(115, 92, 0, 0.16);
   color: var(--color-on-primary);
+  transform: translateY(-1px);
+}
+
+.home-login-link--logout {
+  border-color: rgba(77, 70, 53, 0.22);
+  background: linear-gradient(135deg, rgba(255, 248, 240, 0.92), rgba(239, 231, 218, 0.92));
+  color: var(--color-on-surface);
+  box-shadow: 0 0.5rem 1.25rem rgba(31, 27, 19, 0.06);
+}
+
+.home-login-link--logout:hover {
+  background: rgba(77, 70, 53, 0.92);
+  border-color: rgba(77, 70, 53, 0.46);
+  box-shadow: 0 0.875rem 1.75rem rgba(31, 27, 19, 0.14);
+  color: var(--color-surface-container-lowest);
 }
 
 @media (max-width: 640px) {

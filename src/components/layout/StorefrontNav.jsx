@@ -432,17 +432,14 @@ export function StorefrontNav() {
         </Link>
         {!isLoadingSession && user ? (
           <button
-            className="home-login-link"
+            className="home-login-link home-login-link--logout"
             type="button"
             onClick={handleLogout}
             style={{
-              border: 0,
-              background: 'transparent',
               cursor: 'pointer',
               fontFamily: 'inherit',
               fontSize: 'inherit',
               color: 'inherit',
-              padding: 0,
             }}
           >
             تسجيل الخروج
