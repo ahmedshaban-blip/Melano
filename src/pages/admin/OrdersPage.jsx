@@ -6,6 +6,8 @@ import {
     orderStatusLabels,
     updateOrderStatus,
 } from '../../services/orderService.js'
+import { formatCurrency } from '../../services/productService.js'
+import * as XLSX from 'xlsx'
 
 function statusBadgeClass(status) {
     if (status === 'delivered') {
@@ -26,6 +28,7 @@ export default function OrdersPage() {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
     const [errorMessage, setErrorMessage] = useState('')
+    const [isExporting, setIsExporting] = useState(false)
 
     const totalOrders = orders.length
     const pendingOrders = orders.filter((order) => order.status === 'new' || order.status === 'processing').length
@@ -91,6 +94,144 @@ export default function OrdersPage() {
         }
     }
 
+    const handleExport = () => {
+        setIsExporting(true)
+        try {
+            const formattedDate = new Intl.DateTimeFormat('ar-EG', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+            }).format(new Date())
+
+            const aoa = [
+                ['ميلانو لمستحضرات التجميل الفاخرة - تقرير سجل الطلبات التفصيلي'],
+                [`تاريخ التصدير: ${formattedDate}`],
+                [] // empty spacer row
+            ]
+
+            // Columns Headers
+            const headers = [
+                'رقم الطلب',
+                'تاريخ الطلب',
+                'اسم العميل',
+                'رقم الهاتف',
+                'عنوان الشحن بالكامل',
+                'المنتجات المطلوبة',
+                'المجموع الفرعي',
+                'رسوم الشحن',
+                'إجمالي الطلب الكلي',
+                'حالة الطلب'
+            ]
+            aoa.push(headers)
+
+            // Calculate totals
+            let totalSalesAmount = 0
+
+            filteredOrders.forEach((order) => {
+                const totalRaw = order.totalRaw || 0
+                totalSalesAmount += totalRaw
+
+                // Clean phone and address if structured with pipe |
+                let displayPhone = order.phone || '-'
+                let displayAddress = order.address || '-'
+                if (order.address && order.address.includes('|')) {
+                    const parts = order.address.split('|').map(p => p.trim())
+                    if (parts.length >= 3) {
+                        displayPhone = parts[1]
+                        displayAddress = parts[2]
+                    }
+                }
+
+                // Format products list
+                const productsText = order.items && order.items.length > 0
+                    ? order.items.map(item => `${item.name} (العدد: ${item.quantity})`).join(' | ')
+                    : 'لا توجد منتجات'
+
+                const statusLabel = orderStatusLabels[order.status] || order.status
+
+                aoa.push([
+                    `#${order.id}`,
+                    order.date,
+                    order.client,
+                    displayPhone,
+                    displayAddress,
+                    productsText,
+                    order.subtotal,
+                    order.shippingFee,
+                    order.total,
+                    statusLabel
+                ])
+            })
+
+            // Spacer row before summary
+            aoa.push([])
+
+            // Add Summary Rows
+            aoa.push([
+                'إجمالي عدد الطلبات',
+                `${filteredOrders.length} طلب`,
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
+            ])
+            aoa.push([
+                'إجمالي قيمة المبيعات',
+                formatCurrency(totalSalesAmount),
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                ''
+            ])
+
+            const wb = XLSX.utils.book_new()
+            const ws = XLSX.utils.aoa_to_sheet(aoa)
+
+            ws['!dir'] = 'rtl'
+
+            // Auto-fit column widths
+            const colWidths = []
+            aoa.forEach((row, rIdx) => {
+                row.forEach((val, cIdx) => {
+                    const valStr = String(val || '')
+                    let len = valStr.length
+                    // Ignore title/metadata row lengths for column sizing
+                    if (rIdx < 3) {
+                        len = 10
+                    }
+                    const wch = Math.max(len + 4, 12)
+                    if (!colWidths[cIdx] || colWidths[cIdx] < wch) {
+                        colWidths[cIdx] = wch
+                    }
+                })
+            })
+            ws['!cols'] = colWidths.map(w => ({ wch: w }))
+
+            XLSX.utils.book_append_sheet(wb, ws, 'سجل الطلبات')
+
+            if (!wb.Workbook) wb.Workbook = {}
+            if (!wb.Workbook.Views) wb.Workbook.Views = [{}]
+            wb.Workbook.Views[0].RTL = true
+
+            XLSX.writeFile(wb, 'تقرير_الطلبات_ميلانو.xlsx')
+        } catch (err) {
+            console.error('Error exporting orders:', err)
+            alert('حدث خطأ أثناء تصدير الطلبات.')
+        } finally {
+            setIsExporting(false)
+        }
+    }
+
     const detailsDrawerOpened = (order) => {
         setSelectedOrder(order)
         setIsDrawerOpen(true)
@@ -116,9 +257,9 @@ export default function OrdersPage() {
                             onChange={(event) => setSearchTerm(event.target.value)}
                         />
                     </div>
-                    <button className="export-btn" onClick={() => alert('تم تصدير الطلبات كملف CSV.')}>
+                    <button className="export-btn" onClick={handleExport} disabled={isExporting}>
                         <span className="material-symbols-outlined" style={{ verticalAlign: 'middle', marginLeft: '6px' }}>download</span>
-                        تصدير CSV
+                        {isExporting ? 'جاري التصدير...' : 'تصدير Excel'}
                     </button>
                 </div>
             </header>
