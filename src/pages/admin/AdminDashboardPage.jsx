@@ -1,10 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { dashboardOverview, trendLabel, exportDashboardToExcel } from '../../services/dashboardService.js'
 import { formatCurrency } from '../../services/productService.js'
 import { supabase } from '../../lib/supabaseClient.js'
-import { useAdminRealtime } from '../../context/AdminRealtimeContext.jsx'
+import { useAdminRealtime } from '../../context/adminRealtimeContext.js'
 
 const defaultMetrics = {
   totalSales: 0,
@@ -53,21 +53,6 @@ function formatPreciseArabicDate(dateInput) {
   }
 }
 
-function createRealtimeActivity({ id, title, desc, type = 'primary', timestamp = new Date() }) {
-  const normalizedTimestamp = timestamp instanceof Date ? timestamp : new Date(timestamp)
-
-  return {
-    id,
-    title,
-    desc,
-    type,
-    time: 'الآن',
-    timestamp: normalizedTimestamp,
-    absoluteTime: formatPreciseArabicDate(normalizedTimestamp),
-    isNew: true,
-  }
-}
-
 function TrendIndicator({ trend }) {
   const icon = trend.direction === 'down' ? 'arrow_downward' : trend.direction === 'up' ? 'arrow_upward' : 'remove'
   const color = trend.direction === 'down' ? 'var(--color-error)' : undefined
@@ -85,9 +70,6 @@ export default function AdminDashboardPage() {
     realtimeNotifications,
     isRealtimeConnected,
     audioNotice,
-    setAudioNotice,
-    notificationAudioRef,
-    subscribeToActivity,
     unreadCount,
     markAsRead,
     markAllAsRead,
@@ -98,7 +80,6 @@ export default function AdminDashboardPage() {
   const allActivities = realtimeNotifications
   const activityEvents = realtimeNotifications
 
-  const knownActivityIdsRef = useRef(new Set())
   const [timePeriod, setTimePeriod] = useState('all')
   const [customStart, setCustomStart] = useState('')
   const [customEnd, setCustomEnd] = useState('')
@@ -448,7 +429,7 @@ export default function AdminDashboardPage() {
   // Filter activities for the sliding drawer
   const filteredActivities = allActivities.filter(event => {
     if (activityFilter === 'all') return true
-    if (activityFilter === 'unread') return !readNotifications.includes(event.id)
+    if (activityFilter === 'unread') return !event.isRead
     if (activityFilter === 'orders') return event.id.startsWith('order-')
     if (activityFilter === 'stock') return event.id.startsWith('stock-')
     if (activityFilter === 'products') return event.id.startsWith('product-')
@@ -457,7 +438,6 @@ export default function AdminDashboardPage() {
   })
 
   const unreadNotificationsCount = unreadCount
-  const latestRealtimeNotification = realtimeNotifications[0] || null
 
   const handleOpenActivityDrawer = () => {
     setIsActivityDrawerOpen(true)
@@ -733,7 +713,7 @@ export default function AdminDashboardPage() {
       </header>
 
       {isAudioBlocked && (
-        <div 
+        <div
           onClick={unlockAudio}
           style={{
             background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05))',
@@ -761,13 +741,13 @@ export default function AdminDashboardPage() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: '280px' }}>
-            <div style={{ 
-              width: '46px', 
-              height: '46px', 
-              borderRadius: '50%', 
-              backgroundColor: 'rgba(212, 175, 55, 0.15)', 
-              display: 'flex', 
-              alignItems: 'center', 
+            <div style={{
+              width: '46px',
+              height: '46px',
+              borderRadius: '50%',
+              backgroundColor: 'rgba(212, 175, 55, 0.15)',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--color-primary)',
               flexShrink: 0
@@ -1280,12 +1260,12 @@ export default function AdminDashboardPage() {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>
-              <span 
+              <span
                 onClick={unlockAudio}
-                style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '4px', 
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
                   cursor: 'pointer',
                   padding: '4px 8px',
                   borderRadius: '6px',
@@ -1622,10 +1602,10 @@ export default function AdminDashboardPage() {
             {filteredActivities.map((event) => {
               const isUnread = !event.isRead
               return (
-                <div 
-                  className={`timeline-item ${event.isNew ? 'is-new' : ''}`} 
-                  key={event.id} 
-                  style={{ 
+                <div
+                  className={`timeline-item ${event.isNew ? 'is-new' : ''}`}
+                  key={event.id}
+                  style={{
                     marginBottom: '20px',
                     position: 'relative',
                     transition: 'all 0.3s ease',

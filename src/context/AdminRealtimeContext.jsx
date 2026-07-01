@@ -1,8 +1,7 @@
-import { createContext, useContext, useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabaseClient.js'
 import notificationSound from '../assets/mixkit-long-pop-2358.wav'
-
-const AdminRealtimeContext = createContext(null)
+import { AdminRealtimeContext } from './adminRealtimeContext.js'
 
 function formatPreciseArabicDate(dateInput) {
   if (!dateInput) return 'الآن'
@@ -33,13 +32,13 @@ function getRelativeTimeString(dateInput) {
     if (diffMins === 2) return 'منذ دقيقتين'
     if (diffMins < 11) return `منذ ${diffMins} دقائق`
     if (diffMins < 60) return `منذ ${diffMins} دقيقة`
-    
+
     const diffHours = Math.floor(diffMins / 60)
     if (diffHours === 1) return 'منذ ساعة'
     if (diffHours === 2) return 'منذ ساعتين'
     if (diffHours < 11) return `منذ ${diffHours} ساعات`
     if (diffHours < 24) return `منذ ${diffHours} ساعة`
-    
+
     const diffDays = Math.floor(diffHours / 24)
     if (diffDays === 1) return 'منذ يوم'
     if (diffDays === 2) return 'منذ يومين'
@@ -81,7 +80,7 @@ export function AdminRealtimeProvider({ children }) {
 
   const markAsRead = async (id) => {
     // Optimistic local state update
-    setRealtimeNotifications(current => 
+    setRealtimeNotifications(current =>
       current.map(n => n.id === id ? { ...n, isRead: true } : n)
     )
 
@@ -90,7 +89,7 @@ export function AdminRealtimeProvider({ children }) {
         .from('notifications')
         .update({ is_read: true })
         .eq('activity_id', id)
-      
+
       if (error) throw error
     } catch (err) {
       console.error('Failed to mark notification as read in database:', err)
@@ -101,7 +100,7 @@ export function AdminRealtimeProvider({ children }) {
     if (ids.length === 0) return
 
     // Optimistic local state update
-    setRealtimeNotifications(current => 
+    setRealtimeNotifications(current =>
       current.map(n => ids.includes(n.id) ? { ...n, isRead: true } : n)
     )
 
@@ -110,7 +109,7 @@ export function AdminRealtimeProvider({ children }) {
         .from('notifications')
         .update({ is_read: true })
         .in('activity_id', ids)
-      
+
       if (error) throw error
     } catch (err) {
       console.error('Failed to mark all notifications as read in database:', err)
@@ -150,7 +149,7 @@ export function AdminRealtimeProvider({ children }) {
           setIsAudioBlocked(false)
           setAudioNotice('صوت التنبيهات مفعّل ونشط 🔊')
         }
-        
+
         // Remove interaction listeners once unlocked
         window.removeEventListener('click', handleFirstInteraction)
         window.removeEventListener('keydown', handleFirstInteraction)
@@ -216,7 +215,7 @@ export function AdminRealtimeProvider({ children }) {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications' }, async (payload) => {
         if (payload.eventType === 'INSERT') {
           const nextActivity = mapDbNotificationToActivity(payload.new)
-          
+
           setRealtimeNotifications(current => {
             // Avoid duplicate inserts
             if (current.some(n => n.id === nextActivity.id)) return current
@@ -234,15 +233,15 @@ export function AdminRealtimeProvider({ children }) {
           })
 
           await playNotificationSound()
-        } 
+        }
         else if (payload.eventType === 'UPDATE') {
           const updated = mapDbNotificationToActivity(payload.new)
-          setRealtimeNotifications(current => 
+          setRealtimeNotifications(current =>
             current.map(n => n.id === updated.id ? { ...n, isRead: updated.isRead } : n)
           )
-        } 
+        }
         else if (payload.eventType === 'DELETE') {
-          setRealtimeNotifications(current => 
+          setRealtimeNotifications(current =>
             current.filter(n => n.id !== payload.old.activity_id)
           )
         }
@@ -276,12 +275,4 @@ export function AdminRealtimeProvider({ children }) {
       {children}
     </AdminRealtimeContext.Provider>
   )
-}
-
-export function useAdminRealtime() {
-  const context = useContext(AdminRealtimeContext)
-  if (!context) {
-    throw new Error('useAdminRealtime must be used within an AdminRealtimeProvider')
-  }
-  return context
 }
