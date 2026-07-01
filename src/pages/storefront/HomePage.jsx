@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { StorefrontNav } from '../../components/layout/StorefrontNav.jsx'
+import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
@@ -539,54 +539,55 @@ export default function HomePage() {
   })
 
   return (
-    <div className="home-page" dir="rtl">
-      <StorefrontNav />
-      <header className="home-hero">
-        <img src={heroImage} alt="خلفية مستحضرات تجميل فاخرة" />
-        <span className="home-hero__overlay" />
-        <div className="home-container home-hero__content">
-          <h1>
-            إعادة تعريف الأناقة <br />
-            <span>الحياة الحلوة.</span>
-          </h1>
-          <p>
-            اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
-          </p>
-          <div className="home-hero__cta">
-            <Link to="/collection">تسوقي المجموعة</Link>
+    <StorefrontLayout>
+      <div className="home-page" dir="rtl">
+        <header className="home-hero">
+          <img src={heroImage} alt="خلفية مستحضرات تجميل فاخرة" />
+          <span className="home-hero__overlay" />
+          <div className="home-container home-hero__content">
+            <h1>
+              إعادة تعريف الأناقة <br />
+              <span>الحياة الحلوة.</span>
+            </h1>
+            <p>
+              اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
+            </p>
+            <div className="home-hero__cta">
+              <Link to="/collection">تسوقي المجموعة</Link>
+            </div>
           </div>
-        </div>
-      </header>
-      {homeErrorMessage ? (
-        <p className="home-container text-on-surface-variant font-body-md">{homeErrorMessage}</p>
-      ) : null}
-      <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
-      <ArrivalGrid
-        products={dynamicArrivals}
-        isLoading={isLoading}
-        wishlistProductIdSet={wishlistProductIdSet}
-        isLoadingSession={isLoadingSession}
-        cartProductIdSet={cartProductIdSet}
-        addingProductId={addingProductId}
-        onQuickBuyClick={handleQuickBuyClick}
-        onWishlistClick={handleWishlistClick}
-        onAddToCartClick={handleAddToCartClick}
-      />
-      <PromotionBanner />
-      <SaleGrid
-        products={dynamicSaleItems}
-        isLoading={isLoading}
-        wishlistProductIdSet={wishlistProductIdSet}
-        isLoadingSession={isLoadingSession}
-        cartProductIdSet={cartProductIdSet}
-        addingProductId={addingProductId}
-        onQuickBuyClick={handleQuickBuyClick}
-        onWishlistClick={handleWishlistClick}
-        onAddToCartClick={handleAddToCartClick}
-      />
-      <BrandsMarquee />
-      <BeautyConsultation customerPhone={customerPhone} />
-      <HomeFooter customerPhone={customerPhone} />
-    </div>
+        </header>
+        {homeErrorMessage ? (
+          <p className="home-container text-on-surface-variant font-body-md">{homeErrorMessage}</p>
+        ) : null}
+        <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
+        <ArrivalGrid
+          products={dynamicArrivals}
+          isLoading={isLoading}
+          wishlistProductIdSet={wishlistProductIdSet}
+          isLoadingSession={isLoadingSession}
+          cartProductIdSet={cartProductIdSet}
+          addingProductId={addingProductId}
+          onQuickBuyClick={handleQuickBuyClick}
+          onWishlistClick={handleWishlistClick}
+          onAddToCartClick={handleAddToCartClick}
+        />
+        <PromotionBanner />
+        <SaleGrid
+          products={dynamicSaleItems}
+          isLoading={isLoading}
+          wishlistProductIdSet={wishlistProductIdSet}
+          isLoadingSession={isLoadingSession}
+          cartProductIdSet={cartProductIdSet}
+          addingProductId={addingProductId}
+          onQuickBuyClick={handleQuickBuyClick}
+          onWishlistClick={handleWishlistClick}
+          onAddToCartClick={handleAddToCartClick}
+        />
+        <BrandsMarquee />
+        <BeautyConsultation customerPhone={customerPhone} />
+        <HomeFooter customerPhone={customerPhone} />
+      </div>
+    </StorefrontLayout>
   )
 }
