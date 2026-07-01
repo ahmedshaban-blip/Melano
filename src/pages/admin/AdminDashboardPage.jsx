@@ -403,7 +403,52 @@ export default function AdminDashboardPage() {
       if (!data) throw new Error('الطلب غير موجود في قاعدة البيانات.')
 
       // Format order using orderFromRow
-      setSelectedActivityOrder(orderFromRow(data))
+      const formatted = orderFromRow(data)
+
+      // Calculate fees and payment method mathematically
+      const itemsSubtotal = data.order_items
+        ? data.order_items.reduce((sum, item) => sum + Number(item?.unit_price || 0) * (item?.quantity || 0), 0)
+        : Number(data.total_amount || 0)
+      const diff = Number(data.total_amount || 0) - itemsSubtotal
+
+      const dbShippingFee = Number(shippingFeeInput || 50)
+      const dbCodFee = Number(codFeeInput || 15)
+
+      let resolvedShippingFee = 0
+      let resolvedCodFee = 0
+      let resolvedPaymentMethod = 'wallet'
+
+      if (diff > 0) {
+        if (Math.abs(diff - dbCodFee) < 0.01) {
+          resolvedShippingFee = 0
+          resolvedCodFee = dbCodFee
+          resolvedPaymentMethod = 'cash'
+        } else if (Math.abs(diff - dbShippingFee) < 0.01) {
+          resolvedShippingFee = dbShippingFee
+          resolvedCodFee = 0
+          resolvedPaymentMethod = 'wallet'
+        } else if (Math.abs(diff - (dbShippingFee + dbCodFee)) < 0.01) {
+          resolvedShippingFee = dbShippingFee
+          resolvedCodFee = dbCodFee
+          resolvedPaymentMethod = 'cash'
+        } else {
+          if (diff >= dbShippingFee) {
+            resolvedShippingFee = dbShippingFee
+            resolvedCodFee = diff - dbShippingFee
+            resolvedPaymentMethod = resolvedCodFee > 0 ? 'cash' : 'wallet'
+          } else {
+            resolvedShippingFee = 0
+            resolvedCodFee = diff
+            resolvedPaymentMethod = 'cash'
+          }
+        }
+      }
+
+      formatted.resolvedShippingFee = resolvedShippingFee
+      formatted.resolvedCodFee = resolvedCodFee
+      formatted.paymentMethod = resolvedPaymentMethod
+
+      setSelectedActivityOrder(formatted)
     } catch (err) {
       console.error('Failed to fetch order details for activity:', err)
       setOrderModalError(err.message || 'تعذر تحميل تفاصيل الطلب.')
@@ -1857,6 +1902,22 @@ export default function AdminDashboardPage() {
                       <p dir="ltr">{selectedActivityOrder.date}</p>
                     </div>
                     <div className="order-info-block">
+                      <span>طريقة الدفع</span>
+                      <p style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold', color: 'var(--color-primary)', marginTop: '4px' }}>
+                        {selectedActivityOrder.paymentMethod === 'cash' ? (
+                          <>
+                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#735c00' }}>payments</span>
+                            الدفع عند الاستلام 💵
+                          </>
+                        ) : (
+                          <>
+                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#735c00' }}>account_balance_wallet</span>
+                            المحافظ الإلكترونية 📱
+                          </>
+                        )}
+                      </p>
+                    </div>
+                    <div className="order-info-block" style={{ gridColumn: 'span 2' }}>
                       <span>حالة الطلب</span>
                       <div style={{ display: 'flex', alignItems: 'center', marginTop: '4px' }}>
                         <select
@@ -1946,10 +2007,18 @@ export default function AdminDashboardPage() {
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px' }}>
                       <span style={{ color: 'var(--color-on-surface-variant)' }}>الشحن:</span>
-                      <span style={selectedActivityOrder.shippingFee === 'مجاني' ? { color: '#065f46', fontWeight: 'bold' } : { color: 'var(--color-primary)', fontWeight: 'bold' }}>
-                        {selectedActivityOrder.shippingFee}
+                      <span style={selectedActivityOrder.resolvedShippingFee === 0 ? { color: '#065f46', fontWeight: 'bold' } : { color: 'var(--color-primary)', fontWeight: 'bold' }}>
+                        {selectedActivityOrder.resolvedShippingFee === 0 ? 'مجاني' : formatCurrency(selectedActivityOrder.resolvedShippingFee)}
                       </span>
                     </div>
+                    {selectedActivityOrder.paymentMethod === 'cash' && selectedActivityOrder.resolvedCodFee > 0 && (
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px' }}>
+                        <span style={{ color: 'var(--color-on-surface-variant)' }}>رسوم الدفع عند الاستلام:</span>
+                        <span style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>
+                          {formatCurrency(selectedActivityOrder.resolvedCodFee)}
+                        </span>
+                      </div>
+                    )}
                     <div className="order-details-summary__grand" style={{ 
                       display: 'flex', 
                       justifyContent: 'space-between', 
