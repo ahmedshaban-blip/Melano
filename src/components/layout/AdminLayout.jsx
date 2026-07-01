@@ -41,7 +41,7 @@ export function AdminLayout({ children, title }) {
   const avatarLetter = displayName[0].toUpperCase()
 
   return (
-    <div className="admin-layout-root" dir="rtl">
+    <div className="admin-layout-root page-shell--admin" dir="rtl">
       {/* Sidebar Navigation */}
       <aside className={`admin-sidebar ${isSidebarOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
@@ -50,8 +50,8 @@ export function AdminLayout({ children, title }) {
               <h1>ميلانو - لوحة التحكم</h1>
               <p className="font-label-sm text-inverse-on-surface/60 mt-1">بوابة الإدارة</p>
             </div>
-            <button 
-              className="admin-sidebar-close" 
+            <button
+              className="admin-sidebar-close"
               onClick={() => setIsSidebarOpen(false)}
               aria-label="إغلاق القائمة"
             >
@@ -59,10 +59,10 @@ export function AdminLayout({ children, title }) {
             </button>
           </div>
         </div>
-        
+
         <nav className="sidebar-nav">
-          <NavLink 
-            to="/admin" 
+          <NavLink
+            to="/admin"
             end
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             onClick={() => setIsSidebarOpen(false)}
@@ -70,36 +70,36 @@ export function AdminLayout({ children, title }) {
             <span className="material-symbols-outlined">dashboard</span>
             لوحة القيادة
           </NavLink>
-          
-          <NavLink 
-            to="/admin/inventory" 
+
+          <NavLink
+            to="/admin/inventory"
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">inventory_2</span>
             المخزون
           </NavLink>
-          
-          <NavLink 
-            to="/admin/orders" 
+
+          <NavLink
+            to="/admin/orders"
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">receipt_long</span>
             الطلبات
           </NavLink>
-          
-          <NavLink 
-            to="/admin/clients" 
+
+          <NavLink
+            to="/admin/clients"
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined">group</span>
             العملاء
           </NavLink>
-          
-          <NavLink 
-            to="/admin/analytics" 
+
+          <NavLink
+            to="/admin/analytics"
             className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             onClick={() => setIsSidebarOpen(false)}
           >
@@ -107,12 +107,12 @@ export function AdminLayout({ children, title }) {
             التحليلات
           </NavLink>
         </nav>
-        
+
         <div className="sidebar-footer" style={{ position: 'relative' }}>
-          <div 
-            className="user-profile" 
+          <div
+            className="user-profile"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            style={{ 
+            style={{
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -147,11 +147,11 @@ export function AdminLayout({ children, title }) {
               {avatarLetter}
             </div>
             <div className="profile-details" style={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <p className="profile-name" style={{ 
-                margin: 0, 
-                fontWeight: '600', 
-                color: 'var(--admin-color-inverse-on-surface)', 
-                fontSize: '14px', 
+              <p className="profile-name" style={{
+                margin: 0,
+                fontWeight: '600',
+                color: 'var(--admin-color-inverse-on-surface)',
+                fontSize: '14px',
                 lineHeight: '1.3',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -159,13 +159,13 @@ export function AdminLayout({ children, title }) {
               }}>
                 {displayName}
               </p>
-              <p className="profile-email" style={{ 
-                margin: 0, 
-                fontSize: '11px', 
-                color: 'rgba(248, 240, 242, 0.45)', 
-                overflow: 'hidden', 
-                textOverflow: 'ellipsis', 
-                whiteSpace: 'nowrap' 
+              <p className="profile-email" style={{
+                margin: 0,
+                fontSize: '11px',
+                color: 'rgba(248, 240, 242, 0.45)',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap'
               }}>
                 {displayEmail}
               </p>
@@ -178,7 +178,7 @@ export function AdminLayout({ children, title }) {
           {isMenuOpen && (
             <>
               {/* Click outside to close */}
-              <div 
+              <div
                 style={{
                   position: 'fixed',
                   inset: 0,
@@ -187,9 +187,9 @@ export function AdminLayout({ children, title }) {
                 }}
                 onClick={() => setIsMenuOpen(false)}
               />
-              
+
               {/* Dropdown Menu Card */}
-              <div 
+              <div
                 style={{
                   position: 'absolute',
                   bottom: '100%',
@@ -212,7 +212,7 @@ export function AdminLayout({ children, title }) {
                     {displayName}
                   </p>
                 </div>
-                <button 
+                <button
                   onClick={handleSignOut}
                   style={{
                     display: 'flex',
@@ -243,15 +243,15 @@ export function AdminLayout({ children, title }) {
 
       {/* Backdrop overlay for mobile sidebar */}
       {isSidebarOpen && (
-        <div 
-          className="admin-sidebar-backdrop" 
+        <div
+          className="admin-sidebar-backdrop"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Mobile Top Header */}
       <header className="admin-mobile-header">
-        <button 
+        <button
           className="admin-mobile-toggle"
           onClick={() => setIsSidebarOpen(true)}
           aria-label="فتح القائمة"
@@ -260,7 +260,7 @@ export function AdminLayout({ children, title }) {
         </button>
         <span className="mobile-header-brand">ميلانو - لوحة التحكم</span>
       </header>
-      
+
       {/* Main Content Area */}
       <main className="admin-main-content">
         {title && (

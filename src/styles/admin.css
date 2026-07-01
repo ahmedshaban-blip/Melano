@@ -23,8 +23,26 @@
   display: flex;
   background-color: var(--color-surface);
   color: var(--color-on-surface);
-  font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+  font-family: var(--font-admin-body);
   overflow-x: hidden;
+}
+
+.admin-sidebar .sidebar-brand h1,
+.admin-main-content .dashboard-header h2,
+.admin-main-content .dashboard-header p {
+  animation: admin-heading-rise 180ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes admin-heading-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Scrollbar styling */
@@ -61,11 +79,12 @@
     padding: 2rem 1.5rem 1.5rem;
 
     h1 {
-      font-family: var(--font-heading);
+      font-family: var(--font-admin-heading);
       font-size: var(--font-size-headline-sm);
       color: var(--admin-color-primary-fixed);
       letter-spacing: 0.05em;
       margin: 0;
+      text-shadow: 0 0.5rem 1.5rem rgba(233, 195, 73, 0.12);
     }
 
     p {
@@ -180,15 +199,33 @@
     margin-bottom: var(--space-6);
 
     h2 {
-      font-family: var(--font-heading);
+      font-family: var(--font-admin-heading);
       font-size: var(--font-size-headline-md);
       color: var(--color-on-surface);
       margin: 0;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      font-weight: 700;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-end: -0.35rem;
+        width: clamp(3rem, 24%, 4.5rem);
+        height: 1px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(90deg, rgba(115, 92, 0, 0.6), rgba(212, 175, 55, 0.28));
+      }
     }
 
     p {
       color: var(--color-on-surface-variant);
       margin: 4px 0 0 0;
+      max-width: 48ch;
+      font-family: var(--font-admin-body);
     }
 
     .header-actions {
@@ -316,6 +353,15 @@
         }
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .admin-sidebar .sidebar-brand h1,
+  .admin-main-content .dashboard-header h2,
+  .admin-main-content .dashboard-header p {
+    animation: none;
   }
 }
 
@@ -540,6 +586,29 @@
   }
 }
 
+/* Luxury Text Animation Keyframes */
+@keyframes luxuryFadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes luxuryFadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
 .dashboard-live-pill {
   width: fit-content;
   display: inline-flex;
@@ -567,6 +636,7 @@
     border-radius: 50%;
     background: currentColor;
     box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 15%, transparent);
+    animation: luxuryFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
