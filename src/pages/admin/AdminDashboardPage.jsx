@@ -5,6 +5,8 @@ import { dashboardOverview, trendLabel, exportDashboardToExcel } from '../../ser
 import { formatCurrency } from '../../services/productService.js'
 import { supabase } from '../../lib/supabaseClient.js'
 import { useAdminRealtime } from '../../context/adminRealtimeContext.js'
+import { orderFromRow, orderStatusLabels, updateOrderStatus } from '../../services/orderService.js'
+
 
 const defaultMetrics = {
   totalSales: 0,
@@ -114,6 +116,12 @@ export default function AdminDashboardPage() {
   const [isUpdatingStock, setIsUpdatingStock] = useState(false)
   const [stockError, setStockError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
+  const [selectedActivityOrder, setSelectedActivityOrder] = useState(null)
+  const [isOrderModalLoading, setIsOrderModalLoading] = useState(false)
+  const [orderModalError, setOrderModalError] = useState('')
+  const [isUpdatingModalOrderStatus, setIsUpdatingModalOrderStatus] = useState(false)
+  const [associatedNotificationId, setAssociatedNotificationId] = useState(null)
+
 
   useEffect(() => {
     let isMounted = true
@@ -369,6 +377,56 @@ export default function AdminDashboardPage() {
       setIsUpdatingStock(false)
     }
   }
+
+  const handleActivityClick = async (event) => {
+    if (!event.id.startsWith('order-')) return
+
+    const orderId = event.id.substring(6) // Remove 'order-' prefix
+    setSelectedActivityOrder(null)
+    setIsOrderModalLoading(true)
+    setOrderModalError('')
+    setAssociatedNotificationId(event.id)
+
+    // Automatically mark notification as read
+    if (!event.isRead) {
+      markAsRead(event.id)
+    }
+
+    try {
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*, customers(*), order_items(*)')
+        .eq('id', orderId)
+        .single()
+
+      if (error) throw error
+      if (!data) throw new Error('الطلب غير موجود في قاعدة البيانات.')
+
+      // Format order using orderFromRow
+      setSelectedActivityOrder(orderFromRow(data))
+    } catch (err) {
+      console.error('Failed to fetch order details for activity:', err)
+      setOrderModalError(err.message || 'تعذر تحميل تفاصيل الطلب.')
+    } finally {
+      setIsOrderModalLoading(false)
+    }
+  }
+
+  const handleModalStatusChanged = async (orderId, newStatus) => {
+    if (!selectedActivityOrder) return
+    setIsUpdatingModalOrderStatus(true)
+    try {
+      await updateOrderStatus(orderId, newStatus)
+      setSelectedActivityOrder(prev => prev ? { ...prev, status: newStatus } : null)
+      setRefreshKey(prev => prev + 1)
+    } catch (err) {
+      console.error('Failed to update order status from modal:', err)
+      alert(err.message || 'تعذر تحديث حالة الطلب.')
+    } finally {
+      setIsUpdatingModalOrderStatus(false)
+    }
+  }
+
 
   const periodChanged = (e) => {
     const val = e.target.value
@@ -1599,14 +1657,17 @@ export default function AdminDashboardPage() {
             ) : null}
             {filteredActivities.map((event) => {
               const isUnread = !event.isRead
+              const isOrder = event.id.startsWith('order-')
               return (
                 <div
                   className={`timeline-item ${event.isNew ? 'is-new' : ''}`}
                   key={event.id}
+                  onClick={() => isOrder && handleActivityClick(event)}
                   style={{
                     marginBottom: '20px',
                     position: 'relative',
                     transition: 'all 0.3s ease',
+                    cursor: isOrder ? 'pointer' : 'default',
                     ...(isUnread && {
                       background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.95))',
                       boxShadow: '0 8px 24px rgba(115, 92, 0, 0.05)',
@@ -1614,6 +1675,18 @@ export default function AdminDashboardPage() {
                       borderRadius: '16px',
                       padding: '12px 16px'
                     })
+                  }}
+                  onMouseEnter={(e) => {
+                    if (isOrder) {
+                      e.currentTarget.style.transform = 'translateY(-2px)'
+                      e.currentTarget.style.boxShadow = '0 12px 30px rgba(115, 92, 0, 0.08)'
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (isOrder) {
+                      e.currentTarget.style.transform = 'none'
+                      e.currentTarget.style.boxShadow = isUnread ? '0 8px 24px rgba(115, 92, 0, 0.05)' : 'none'
+                    }
                   }}
                 >
                   <div className="timeline-badge" style={{ marginTop: '6px' }}>
@@ -1652,7 +1725,10 @@ export default function AdminDashboardPage() {
                     </div>
                     {isUnread && (
                       <button
-                        onClick={() => markAsRead(event.id)}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          markAsRead(event.id)
+                        }}
                         className="mark-read-btn"
                         title="تعليم كمقروء"
                         style={{
@@ -1686,9 +1762,227 @@ export default function AdminDashboardPage() {
                 </div>
               )
             })}
+
           </div>
         </div>
       </div>
+
+      {/* Order Details Modal from Notifications */}
+      {(selectedActivityOrder || isOrderModalLoading || orderModalError) && (
+        <div className="order-details-modal" role="dialog" aria-modal="true" style={{ direction: 'rtl', zIndex: 110 }}>
+          <div className="order-details-modal__backdrop" onClick={() => {
+            setSelectedActivityOrder(null)
+            setIsOrderModalLoading(false)
+            setOrderModalError('')
+          }} />
+          <section className="order-details-modal__panel" style={{ maxWidth: '560px', width: '90%' }}>
+            <header className="order-details-modal__header">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h2>
+                  {isOrderModalLoading ? 'جاري تحميل الطلب...' : (selectedActivityOrder ? `تفاصيل الطلب #${selectedActivityOrder.id}` : 'خطأ')}
+                </h2>
+                {/* Visual marker confirming notification status */}
+                {selectedActivityOrder && (
+                  <span style={{
+                    fontSize: '11px',
+                    padding: '2px 8px',
+                    borderRadius: '12px',
+                    backgroundColor: 'rgba(115, 92, 0, 0.1)',
+                    color: 'var(--color-primary)',
+                    fontWeight: 'bold',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px'
+                  }}>
+                    <span className="material-symbols-outlined" style={{ fontSize: '12px' }}>done_all</span>
+                    تم المقروءة تلقائياً
+                  </span>
+                )}
+              </div>
+              <button className="order-details-modal__close" onClick={() => {
+                setSelectedActivityOrder(null)
+                setIsOrderModalLoading(false)
+                setOrderModalError('')
+              }}>
+                ×
+              </button>
+            </header>
+
+            <div className="order-details-modal__body">
+              {isOrderModalLoading && (
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px', gap: '16px' }}>
+                  <div style={{
+                    width: '40px',
+                    height: '40px',
+                    border: '3px solid rgba(115, 92, 0, 0.1)',
+                    borderTopColor: 'var(--color-primary)',
+                    borderRadius: '50%',
+                    animation: 'spin 1s linear infinite'
+                  }} />
+                  <p style={{ color: 'var(--color-on-surface-variant)', fontSize: '14px', fontWeight: 'bold' }}>جاري جلب تفاصيل الطلب من الخادم...</p>
+                  
+                  {/* CSS for loading spinner keyframes if not defined */}
+                  <style>{`
+                    @keyframes spin {
+                      to { transform: rotate(360deg); }
+                    }
+                  `}</style>
+                </div>
+              )}
+
+              {orderModalError && (
+                <div style={{ padding: '24px', textAlign: 'center', color: 'var(--color-error)' }}>
+                  <span className="material-symbols-outlined" style={{ fontSize: '48px', marginBottom: '12px' }}>error</span>
+                  <p style={{ fontWeight: 'bold' }}>{orderModalError}</p>
+                  <button 
+                    className="submit-btn" 
+                    style={{ marginTop: '16px', padding: '8px 16px' }}
+                    onClick={() => {
+                      if (associatedNotificationId) {
+                        handleActivityClick({ id: associatedNotificationId, isRead: true })
+                      }
+                    }}
+                  >
+                    إعادة المحاولة
+                  </button>
+                </div>
+              )}
+
+              {selectedActivityOrder && (
+                <div>
+                  {/* Order info grid */}
+                  <div className="order-details-info-grid">
+                    <div className="order-info-block">
+                      <span>تاريخ الطلب</span>
+                      <p dir="ltr">{selectedActivityOrder.date}</p>
+                    </div>
+                    <div className="order-info-block">
+                      <span>حالة الطلب</span>
+                      <div style={{ display: 'flex', alignItems: 'center', marginTop: '4px' }}>
+                        <select
+                          className={`status-dropdown-badge status-${selectedActivityOrder.status}`}
+                          value={selectedActivityOrder.status}
+                          disabled={isUpdatingModalOrderStatus}
+                          onChange={(event) => handleModalStatusChanged(selectedActivityOrder.rowId, event.target.value)}
+                          style={{
+                            padding: '4px 8px',
+                            fontSize: '13px',
+                            fontWeight: '600',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--color-outline-variant)',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {Object.entries(orderStatusLabels).map(([status, label]) => (
+                            <option key={status} value={status}>{label}</option>
+                          ))}
+                        </select>
+                        {isUpdatingModalOrderStatus && (
+                          <span style={{ fontSize: '11px', color: 'var(--color-primary)', marginRight: '8px' }}>جاري التحديث...</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Purchased Items */}
+                  <h4 className="order-details-subtitle" style={{ fontSize: '14px', fontWeight: 'bold', borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginBottom: '12px' }}>
+                    المنتجات المطلوبة ({selectedActivityOrder.items.length})
+                  </h4>
+                  <div className="order-details-items" style={{ maxHeight: '200px', overflowY: 'auto' }}>
+                    {selectedActivityOrder.items.map((orderItem) => (
+                      <div className="order-details-item" key={`${selectedActivityOrder.rowId}-${orderItem.name}`} style={{ borderRadius: 'var(--radius-md)', padding: '10px' }}>
+                        <img 
+                          src={orderItem.imageUrl} 
+                          alt={orderItem.name} 
+                          style={{ 
+                            width: '48px', 
+                            height: '56px', 
+                            borderRadius: '4px',
+                            objectFit: 'cover',
+                            border: '1px solid rgba(208, 197, 175, 0.2)'
+                          }} 
+                        />
+                        <div className="order-details-item__info">
+                          <h4 style={{ fontSize: '13px', fontWeight: '600', margin: 0 }}>{orderItem.name}</h4>
+                          <p style={{ fontSize: '12px', color: 'var(--color-on-surface-variant)', margin: '2px 0 0 0' }}>
+                            {orderItem.meta}
+                          </p>
+                        </div>
+                        <div className="order-details-item__total" style={{ fontWeight: 'bold', fontSize: '13px' }}>
+                          {orderItem.price}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Shipping address info */}
+                  <h4 className="order-details-subtitle" style={{ fontSize: '14px', fontWeight: 'bold', borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginTop: '20px', marginBottom: '12px' }}>
+                    معلومات الشحن والتوصيل
+                  </h4>
+                  {(() => {
+                    const parts = selectedActivityOrder.address.split('|').map(p => p.trim());
+                    const hasParts = parts.length >= 3;
+                    return (
+                      <div className="drawer-address-block" style={{ 
+                        backgroundColor: 'rgba(208, 197, 175, 0.1)', 
+                        padding: '12px 16px', 
+                        borderRadius: 'var(--radius-md)',
+                        fontSize: '13px',
+                        lineHeight: '1.6',
+                        color: 'var(--color-on-surface)'
+                      }}>
+                        <p style={{ margin: '0', fontWeight: 'bold' }}>العميل: {hasParts ? parts[0] : selectedActivityOrder.client}</p>
+                        <p style={{ margin: '4px 0 0 0' }}>العنوان: {hasParts ? parts[2] : selectedActivityOrder.address}</p>
+                        <p style={{ margin: '4px 0 0 0' }} dir="ltr">الهاتف: {hasParts ? parts[1] : (selectedActivityOrder.phone || 'غير مسجل')}</p>
+                      </div>
+                    );
+                  })()}
+
+                  {/* Financial summary block */}
+                  <div className="order-details-summary" style={{ marginTop: '20px', paddingTop: '16px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '6px' }}>
+                      <span style={{ color: 'var(--color-on-surface-variant)' }}>المجموع الفرعي:</span>
+                      <span style={{ fontWeight: '600' }}>{selectedActivityOrder.subtotal}</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '8px' }}>
+                      <span style={{ color: 'var(--color-on-surface-variant)' }}>الشحن:</span>
+                      <span style={selectedActivityOrder.shippingFee === 'مجاني' ? { color: '#065f46', fontWeight: 'bold' } : { color: 'var(--color-primary)', fontWeight: 'bold' }}>
+                        {selectedActivityOrder.shippingFee}
+                      </span>
+                    </div>
+                    <div className="order-details-summary__grand" style={{ 
+                      display: 'flex', 
+                      justifyContent: 'space-between', 
+                      alignItems: 'center', 
+                      borderTop: '2px double var(--color-outline-variant)', 
+                      paddingTop: '12px',
+                      marginTop: '8px'
+                    }}>
+                      <span style={{ fontWeight: 'bold', fontSize: '16px' }}>الإجمالي الكلي:</span>
+                      <span style={{ color: 'var(--color-primary)', fontWeight: 'bold', fontSize: '18px' }}>{selectedActivityOrder.total}</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)', padding: '16px 24px', display: 'flex', justifyContent: 'flex-end', gap: '12px', backgroundColor: 'var(--color-surface-container-low)' }}>
+              <button 
+                className="submit-btn" 
+                onClick={() => {
+                  setSelectedActivityOrder(null)
+                  setIsOrderModalLoading(false)
+                  setOrderModalError('')
+                }}
+                style={{ minWidth: '100px' }}
+              >
+                إغلاق
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </AdminLayout>
   )
 }
+
