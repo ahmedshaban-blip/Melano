@@ -146,7 +146,13 @@ export function ProductCard({
           </>
         )}
 
-        {product.badge ? <span className="product-card__badge">{product.badge}</span> : null}
+        {product.discountPercent ? (
+          <span className="product-card__badge product-card__badge--discount">
+            خصم {product.discountPercent}٪
+          </span>
+        ) : product.badge ? (
+          <span className="product-card__badge">{product.badge}</span>
+        ) : null}
       </div>
       <div className="product-card__body">
         <span className="eyebrow-label">{product.brand}</span>
@@ -155,6 +161,9 @@ export function ProductCard({
             {product.title}
           </Link>
         </h3>
+        {layout === 'list' && product.description && (
+          <p className="product-card__description">{product.description}</p>
+        )}
         <div className="product-card__price-row">
           <p>{formatCurrency(product.price)}</p>
           {product.originalPrice ? <span>{formatCurrency(product.originalPrice)}</span> : null}

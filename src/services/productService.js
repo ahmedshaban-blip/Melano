@@ -108,6 +108,8 @@ export function productCardFromRow(productRow) {
         imageUrl: imageUrlFromProduct(productRow),
         imageAlt: productRow.title,
         badge: productRow.tags?.[0] || null,
+        description: productRow.description || null,
+        discountPercent: hasDiscount ? Math.round(((originalPrice - price) / originalPrice) * 100) : null,
     }
 }
 
