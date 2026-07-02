@@ -1442,18 +1442,16 @@ export default function AdminDashboardPage() {
                   src={prod.imageUrl}
                   alt={prod.title}
                 />
+                <span className={`spotlight-stock-badge ${prod.statusClass}`}>{prod.status}</span>
               </div>
               <div className="card-body">
-                <div className="product-meta">
-                  <span className={`stock-status-badge ${prod.statusClass}`}>{prod.status}</span>
-                </div>
                 <h5>{prod.title}</h5>
                 <p className="product-price">{prod.price}</p>
                 <div className="product-actions">
-                  <button onClick={() => navigate(`/admin/inventory/${prod.id}/edit`)}>
+                  <button className="btn-edit" onClick={() => navigate(`/admin/inventory/${prod.id}/edit`)}>
                     تعديل المنتج
                   </button>
-                  <button onClick={() => {
+                  <button className="btn-restock" onClick={() => {
                     setSelectedRestockProduct(prod)
                     setRestockAmount(10)
                     setStockError('')

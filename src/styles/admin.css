@@ -905,6 +905,7 @@
   box-sizing: border-box;
 
   .image-container {
+    position: relative;
     aspect-ratio: 4 / 5;
     background-color: var(--color-surface-variant);
     overflow: hidden;
@@ -919,70 +920,90 @@
     &:hover img {
       transform: scale(1.05);
     }
+
+    .spotlight-stock-badge {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: var(--space-2);
+      inset-inline-end: var(--space-2);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+      &.status-available {
+        background-color: var(--admin-color-secondary-fixed);
+        color: var(--admin-color-on-secondary-fixed-variant);
+      }
+
+      &.status-low {
+        background-color: var(--admin-color-primary-fixed-dim);
+        color: var(--admin-color-on-primary-fixed);
+      }
+    }
   }
 
   .card-body {
-    padding: 24px;
-
-    .product-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-
-      .stock-status-badge {
-        padding: 2px 8px;
-        border-radius: var(--radius-sm);
-        font-size: 10px;
-        font-weight: bold;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-
-        &.status-available {
-          background-color: var(--admin-color-secondary-fixed);
-          color: var(--admin-color-on-secondary-fixed-variant);
-        }
-
-        &.status-low {
-          background-color: var(--admin-color-primary-fixed-dim);
-          color: var(--admin-color-on-primary-fixed);
-        }
-      }
-
-    }
+    padding: 16px;
 
     h5 {
       font-family: var(--font-heading);
-      font-size: 18px;
+      font-size: 15px;
       color: var(--color-on-surface);
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
       font-weight: 600;
+      line-height: 1.35;
     }
 
     .product-price {
       color: var(--color-primary);
       font-weight: bold;
-      font-size: var(--font-size-body-lg);
+      font-size: var(--font-size-body-md);
       margin: 0;
     }
 
     .product-actions {
-      margin-top: 24px;
+      margin-top: 16px;
       display: flex;
       gap: 8px;
+      flex-direction: row;
 
-      button {
+      .btn-edit,
+      .btn-restock {
         flex: 1;
-        padding: 8px 0;
-        background-color: transparent;
-        border: 1px solid var(--color-outline-variant);
-        color: var(--color-on-surface-variant);
-        font-size: 12px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        border: none;
         cursor: pointer;
         transition: all 150ms ease;
+        border-radius: var(--radius-sm);
+        box-sizing: border-box;
+      }
+
+      .btn-edit {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
 
         &:hover {
-          background-color: var(--color-surface);
+          background-color: var(--color-primary-container);
+        }
+      }
+
+      .btn-restock {
+        background-color: var(--color-surface-container-high);
+        color: var(--color-on-surface-variant);
+        border: 1px solid var(--color-outline-variant);
+
+        &:hover {
+          background-color: var(--color-surface-container-highest);
+          color: var(--color-on-surface);
         }
       }
     }
