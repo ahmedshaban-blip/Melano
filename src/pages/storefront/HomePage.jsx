@@ -407,6 +407,7 @@ export default function HomePage() {
   const [homeErrorMessage, setHomeErrorMessage] = useState('')
   const [customerPhone, setCustomerPhone] = useState('01013857887')
   const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
+  const [wishlistMessage, setWishlistMessage] = useState('')
 
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
@@ -478,7 +479,17 @@ export default function HomePage() {
     }
   }, [user])
 
+  useEffect(() => {
+    if (wishlistMessage) {
+      const timer = setTimeout(() => {
+        setWishlistMessage('')
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [wishlistMessage])
+
   const handleWishlistClick = (product) => {
+    setWishlistMessage('')
     handleAction('ADD_TO_WISHLIST', product, async () => {
       const isWishlisted = wishlistProductIdSet.has(product.id)
       if (isWishlisted) {
@@ -489,15 +500,19 @@ export default function HomePage() {
             next.delete(product.id)
             return next
           })
+          setWishlistMessage('تم حذف المنتج من المفضلة.')
         } catch (err) {
           console.error(err)
+          setWishlistMessage('تعذر إزالة المنتج من المفضلة.')
         }
       } else {
         try {
           await addWishlistItem({ productId: product.id, userId: user.id })
           setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+          setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
         } catch (err) {
           console.error(err)
+          setWishlistMessage('تعذر إضافة المنتج إلى المفضلة.')
         }
       }
     })
@@ -510,19 +525,24 @@ export default function HomePage() {
   }
 
   const handleAddToCartClick = (product) => {
+    setWishlistMessage('')
     handleAction('ADD_TO_CART', product, async () => {
       const existingItem = cartItems.find((item) => item.product.id === product.id)
       if (existingItem) {
         try {
           await removeItem(existingItem.id)
+          setWishlistMessage('تمت إزالة المنتج من حقيبة التسوق.')
         } catch (err) {
           console.error(err)
+          setWishlistMessage('تعذر إزالة المنتج من حقيبة التسوق.')
         }
       } else {
         try {
           await addItem(product)
+          setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
         } catch (err) {
           console.error(err)
+          setWishlistMessage('تعذر إضافة المنتج إلى حقيبة التسوق.')
         }
       }
     })
@@ -611,6 +631,14 @@ export default function HomePage() {
         <BeautyConsultation customerPhone={customerPhone} />
         <HomeFooter customerPhone={customerPhone} />
       </div>
+      {wishlistMessage && (
+        <div className={`melano-toast${wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
+          <span className="material-symbols-outlined melano-toast__icon">
+            {wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? 'error' : 'check_circle'}
+          </span>
+          <span className="melano-toast__text">{wishlistMessage}</span>
+        </div>
+      )}
     </StorefrontLayout>
   )
 }
