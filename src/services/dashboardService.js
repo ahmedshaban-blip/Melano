@@ -461,7 +461,7 @@ export async function dashboardOverview(period = 'all', customStart = null, cust
         chartData: getChartData(filteredOrders, period, customStart, customEnd),
         activities: allActivitiesList.slice(0, 6),
         allActivities: allActivitiesList,
-        spotlightProducts: activeProducts.slice(0, 3).map(dashboardProductFromRow),
+        spotlightProducts: activeProducts.slice(0, 4).map(dashboardProductFromRow),
     }
 }
 
