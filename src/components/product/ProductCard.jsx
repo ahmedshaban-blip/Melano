@@ -159,6 +159,15 @@ export function ProductCard({
           <p>{formatCurrency(product.price)}</p>
           {product.originalPrice ? <span>{formatCurrency(product.originalPrice)}</span> : null}
         </div>
+        {layout === 'grid' && (
+          <button
+            className="product-card__mobile-quick-buy"
+            type="button"
+            onClick={() => onQuickBuyClick?.(product)}
+          >
+            شراء سريع
+          </button>
+        )}
       </div>
       {layout === 'list' && (
         <div className="product-card__list-actions">
