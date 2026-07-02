@@ -170,15 +170,11 @@ export function ProductCard({
         </div>
         {layout === 'grid' && (
           <button
-            className={`product-card__mobile-cart-button${isInCart ? ' product-card__mobile-cart-button--in' : ''}`}
+            className="product-card__mobile-quick-buy"
             type="button"
-            disabled={isAddingToCart}
-            onClick={() => onAddToCartClick?.(product)}
+            onClick={() => onQuickBuyClick?.(product)}
           >
-            {isAddingToCart ? (
-              <span className="product-card__spinner" aria-hidden="true" style={{ width: '12px', height: '12px', borderTopColor: 'var(--color-primary)' }} />
-            ) : null}
-            <span>{isInCart ? 'في الحقيبة' : 'أضيفي للسلة'}</span>
+            شراء سريع
           </button>
         )}
       </div>
