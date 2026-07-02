@@ -628,9 +628,14 @@ export default function CollectionPage() {
                 </button>
               </div>
             </div>
-            {wishlistMessage ? (
-              <p className="collection-status-message text-on-surface-variant font-body-md">{wishlistMessage}</p>
-            ) : null}
+            {wishlistMessage && (
+              <div className={`melano-toast${wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
+                <span className="material-symbols-outlined melano-toast__icon">
+                  {wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? 'error' : 'check_circle'}
+                </span>
+                <span className="melano-toast__text">{wishlistMessage}</span>
+              </div>
+            )}
             {isLoading ? (
               <div className={viewMode === 'list' ? 'skeleton-list' : 'skeleton-grid'}>
                 {Array.from({ length: 6 }).map((_, i) => (

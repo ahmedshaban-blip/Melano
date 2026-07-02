@@ -101,9 +101,14 @@ export default function WishlistPage() {
         {isLoadingSession || isLoadingWishlist ? (
           <MelanoLoader message="جاري تحميل قائمة المفضلة..." minHeight="32vh" />
         ) : null}
-        {wishlistErrorMessage ? (
-          <p className="text-on-surface-variant font-body-md">{wishlistErrorMessage}</p>
-        ) : null}
+        {wishlistErrorMessage && (
+          <div className={`melano-toast${wishlistErrorMessage.includes('تعذر') || wishlistErrorMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
+            <span className="material-symbols-outlined melano-toast__icon">
+              {wishlistErrorMessage.includes('تعذر') || wishlistErrorMessage.includes('خطأ') ? 'error' : 'check_circle'}
+            </span>
+            <span className="melano-toast__text">{wishlistErrorMessage}</span>
+          </div>
+        )}
         {!isLoadingSession && !user ? (
           <EmptyState
             icon="♡"
