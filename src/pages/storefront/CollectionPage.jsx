@@ -403,6 +403,15 @@ export default function CollectionPage() {
     }
   }, [user])
 
+  useEffect(() => {
+    if (wishlistMessage) {
+      const timer = setTimeout(() => {
+        setWishlistMessage('')
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [wishlistMessage])
+
   // Toggle category and update URL search params preserving others
   const handleCategoryToggle = (categoryName) => {
     const nextCategories = selectedCategories.includes(categoryName)

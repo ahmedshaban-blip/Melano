@@ -85,6 +85,15 @@ export default function WishlistPage() {
     }
   }, [isLoadingSession, user])
 
+  useEffect(() => {
+    if (wishlistErrorMessage) {
+      const timer = setTimeout(() => {
+        setWishlistErrorMessage('')
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [wishlistErrorMessage])
+
   return (
     <StorefrontLayout>
       <section className="app-container page-section">

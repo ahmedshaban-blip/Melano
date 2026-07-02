@@ -349,6 +349,15 @@ export default function OffersPage() {
     }
   }, [user])
 
+  useEffect(() => {
+    if (wishlistMessage) {
+      const timer = setTimeout(() => {
+        setWishlistMessage('')
+      }, 3000)
+      return () => clearTimeout(timer)
+    }
+  }, [wishlistMessage])
+
   // Dynamic filter limits and choices based only on discounted items
   const discountedBrands = useMemo(() => {
     return [...new Set(products.map((p) => p.brand).filter(Boolean))].sort()
