@@ -4492,8 +4492,8 @@
   display: flex;
   width: max-content;
   align-items: center;
-  animation: home-marquee 30s linear infinite;
   white-space: nowrap;
+  will-change: transform;
 }
 
 .home-brands span {
@@ -4612,11 +4612,11 @@
 
 @keyframes home-marquee {
   from {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 
   to {
-    transform: translateX(50%);
+    transform: translateX(0);
   }
 }
 

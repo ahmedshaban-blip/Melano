@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -310,9 +310,33 @@ function SaleGrid({
 }
 
 function BrandsMarquee() {
+  const trackRef = useRef(null)
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    let pos = 0
+    let rafId
+    const speed = 0.6 // pixels per frame (~30s feel at 60fps for typical widths)
+
+    function step() {
+      pos += speed
+      const halfWidth = track.scrollWidth / 2
+      if (pos >= halfWidth) {
+        pos -= halfWidth
+      }
+      track.style.transform = `translateX(${pos}px)`
+      rafId = requestAnimationFrame(step)
+    }
+
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
+  }, [])
+
   return (
     <section className="home-brands" aria-label="العلامات التجارية">
-      <div>
+      <div ref={trackRef}>
         {[...brandNames, ...brandNames].map((brandName, index) => (
           <span key={`${brandName}-${index}`}>{brandName}</span>
         ))}
