@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
 import { fetchCodFee, fetchCustomerServicePhone, fetchWalletNumber, fetchInstaPayAddress, fetchInstaPayPhone } from '../../services/cartService.js'
+import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 
 function getWhatsAppPhone(rawPhone) {
   const cleaned = (rawPhone || '').replace(/\s+/g, '')
@@ -614,7 +615,7 @@ export default function PaymentPage() {
         )}
 
         {isLoadingProduct ? (
-          <p style={{ color: 'var(--color-on-surface-variant)', marginBottom: 'var(--space-4)' }}>جاري تحميل تفاصيل المنتج...</p>
+          <MelanoLoader message="جاري تحميل تفاصيل المنتج..." minHeight="30vh" />
         ) : (
           <form className="payment-layout" onSubmit={handleSubmit}>
             <div className="payment-content">

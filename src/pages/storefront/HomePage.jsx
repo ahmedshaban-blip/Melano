@@ -5,7 +5,7 @@ import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
-import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import {
   activeProductRows,
   productCardFromRow,
@@ -410,7 +410,7 @@ export default function HomePage() {
 
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
-  const { addItem, cartItems, addingProductId } = useCart()
+  const { addItem, removeItem, cartItems, addingProductId } = useCart()
   const { handleAction } = useAuthInterception()
   const { pathname } = useLocation()
   useEffect(() => {
@@ -480,15 +480,25 @@ export default function HomePage() {
 
   const handleWishlistClick = (product) => {
     handleAction('ADD_TO_WISHLIST', product, async () => {
-      if (wishlistProductIdSet.has(product.id)) {
-        return
-      }
-
-      try {
-        await addWishlistItem({ productId: product.id, userId: user.id })
-        setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
-      } catch (err) {
-        console.error(err)
+      const isWishlisted = wishlistProductIdSet.has(product.id)
+      if (isWishlisted) {
+        try {
+          await removeWishlistItem({ productId: product.id, userId: user.id })
+          setWishlistProductIdSet((currentIds) => {
+            const next = new Set(currentIds)
+            next.delete(product.id)
+            return next
+          })
+        } catch (err) {
+          console.error(err)
+        }
+      } else {
+        try {
+          await addWishlistItem({ productId: product.id, userId: user.id })
+          setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+        } catch (err) {
+          console.error(err)
+        }
       }
     })
   }
@@ -500,8 +510,21 @@ export default function HomePage() {
   }
 
   const handleAddToCartClick = (product) => {
-    handleAction('ADD_TO_CART', product, () => {
-      addItem(product)
+    handleAction('ADD_TO_CART', product, async () => {
+      const existingItem = cartItems.find((item) => item.product.id === product.id)
+      if (existingItem) {
+        try {
+          await removeItem(existingItem.id)
+        } catch (err) {
+          console.error(err)
+        }
+      } else {
+        try {
+          await addItem(product)
+        } catch (err) {
+          console.error(err)
+        }
+      }
     })
   }
 

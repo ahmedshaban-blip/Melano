@@ -10,7 +10,7 @@ import {
   fetchAllBrands,
   productCardFromRow,
 } from '../../services/productService.js'
-import { addWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 
 const PRODUCTS_PER_PAGE = 6
 
@@ -307,7 +307,7 @@ export default function CollectionPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
-  const { addItem, cartItems, addingProductId } = useCart()
+  const { addItem, removeItem, cartItems, addingProductId } = useCart()
   const { handleAction } = useAuthInterception()
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
@@ -471,17 +471,27 @@ export default function CollectionPage() {
   const handleWishlistClick = (product) => {
     setWishlistMessage('')
     handleAction('ADD_TO_WISHLIST', product, async () => {
-      if (wishlistProductIdSet.has(product.id)) {
-        setWishlistMessage('المنتج موجود بالفعل في المفضلة.')
-        return
-      }
-
-      try {
-        await addWishlistItem({ productId: product.id, userId: user.id })
-        setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
-        setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
-      } catch (wishlistError) {
-        setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
+      const isWishlisted = wishlistProductIdSet.has(product.id)
+      if (isWishlisted) {
+        try {
+          await removeWishlistItem({ productId: product.id, userId: user.id })
+          setWishlistProductIdSet((currentIds) => {
+            const next = new Set(currentIds)
+            next.delete(product.id)
+            return next
+          })
+          setWishlistMessage('تم حذف المنتج من المفضلة.')
+        } catch (wishlistError) {
+          setWishlistMessage(wishlistError.message || 'تعذر حذف المنتج من المفضلة.')
+        }
+      } else {
+        try {
+          await addWishlistItem({ productId: product.id, userId: user.id })
+          setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
+          setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
+        } catch (wishlistError) {
+          setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
+        }
       }
     })
   }
@@ -493,9 +503,23 @@ export default function CollectionPage() {
   }
 
   const handleAddToCartClick = (product) => {
-    handleAction('ADD_TO_CART', product, () => {
-      addItem(product)
-      setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+    handleAction('ADD_TO_CART', product, async () => {
+      const existingItem = cartItems.find((item) => item.product.id === product.id)
+      if (existingItem) {
+        try {
+          await removeItem(existingItem.id)
+          setWishlistMessage('تمت إزالة المنتج من حقيبة التسوق.')
+        } catch (err) {
+          setWishlistMessage(err.message || 'تعذر إزالة المنتج من حقيبة التسوق.')
+        }
+      } else {
+        try {
+          await addItem(product)
+          setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+        } catch (err) {
+          setWishlistMessage(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
+        }
+      }
     })
   }
 
