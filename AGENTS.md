@@ -2,12 +2,19 @@
 
 This file provides guidance to agents when working with code in this repository.
 
-- This is a minimal React 19 + Vite 8 app with npm lockfile; available scripts are `npm run dev`, `npm run build`, `npm run lint`, and `npm run preview`.
-- No test runner or single-test command is configured yet; add one before claiming tests were run.
-- Vite uses React Compiler via `@rolldown/plugin-babel` and `reactCompilerPreset()` in `vite.config.js`; keep components compatible with compiler/lint rules.
-- ESLint is flat config and only targets `**/*.{js,jsx}`; non-JS assets/design docs are not linted.
-- Current app is still Vite template scaffolding: `src/main.jsx` mounts `src/App.jsx`, which imports `src/App.css`; expect substantial replacement work for production features.
-- CSS currently relies on native nested selectors inside plain `.css` files; preserve nested-CSS syntax or verify Vite CSS processing if refactoring.
-- Primary product/design source is `Design/milano_luxury_cosmetics/DESIGN.md`; generated HTML/screenshots under `Design/*/` are page references for the cosmetics storefront/admin flows.
-- Brand system is "Modern Italian Opulence": Playfair Display headings, Inter body text, metallic gold `#735c00`/`#d4af37`, soft beige surfaces, 8px spacing baseline, 1280px desktop container, 20px mobile margins.
-- Keep UI vocabulary aligned with the provided flows: home, collection, product details, cart, wishlist, login/sign-up, account, shipping/payment, and admin product/inventory dashboard.
+- This is a React 19 + Vite 8 storefront/admin app with Supabase integration and Vitest configured; available scripts are `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`, and `npm run test`.
+- App entry is `src/main.jsx`, which mounts the router-driven app from `src/app/App.jsx`; route definitions live in `src/app/routes.jsx`, so new pages should be wired there instead of reintroducing the old Vite template structure.
+- The current route map already covers storefront, checkout, auth, account, and admin flows; keep naming and URL patterns consistent with the existing routes such as `/collection`, `/checkout/shipping`, `/auth/callback`, and `/admin/inventory/:productId/edit`.
+- Admin pages are protected through `src/components/auth/AdminRoute.jsx`; preserve that boundary for any new admin-only screens instead of adding ad-hoc role checks inside pages.
+- Supabase client configuration depends on `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from `.env`; do not hardcode project credentials in source files.
+- Service-layer logic lives under `src/services/`; prefer adding data access and business rules there, keeping page components focused on composition, view state, and user interaction.
+- Shared UI building blocks live under `src/components/common/`, while layout shells are under `src/components/layout/`; reuse those before creating page-local duplicates.
+- Domain seed/mock data currently lives under `src/data/`; when replacing mock data with live data, keep interfaces stable enough that pages and tests do not require broad rewrites.
+- Tests already exist with Vitest and Testing Library in colocated `*.test.jsx` and `*.test.js` files; extend that pattern for new coverage instead of introducing a second test layout.
+- ESLint is flat config and primarily targets `**/*.{js,jsx}`; non-JS assets and design docs are not linted, so be extra careful with manual consistency in CSS, Markdown, and design-reference updates.
+- Vite uses React Compiler via `@rolldown/plugin-babel` and `reactCompilerPreset()` in `vite.config.js`; keep components compatible with compiler assumptions and `react-hooks` lint rules.
+- CSS currently relies on native nested selectors inside plain `.css` files, with shared styling organized in `src/styles/`; preserve nested-CSS syntax and prefer extending the shared token/base/utility files before scattering one-off styles.
+- Primary product/design source is `Design/milano_luxury_cosmetics/DESIGN.md`; generated HTML/screenshots under `Design/*/` are reference artifacts only, so port designs into `src/` rather than editing snapshot files.
+- Database reference notes live in `dataBase Tabels/`; use those Markdown files as schema/context documentation when working on Supabase-backed cart, orders, products, settings, customers, and wishlist features.
+- Brand system is "Modern Italian Opulence": Playfair Display headings, Inter body text, metallic gold `#735c00`/`#d4af37`, soft beige surfaces, 8px spacing baseline, 1280px desktop container, and 20px mobile margins.
+- Keep UI vocabulary aligned with the provided flows: home, collection, product details, cart, wishlist, login/sign-up, account, shipping/payment, analytics, clients, orders, and inventory/admin dashboard.
