@@ -162,8 +162,8 @@ export default function SignUpPage() {
             <label className="signup-terms" htmlFor="terms">
               <input id="terms" name="terms" type="checkbox" required />
               <span>
-                أوافق على <Link to="/signup">شروط الخدمة</Link> و{' '}
-                <Link to="/signup">سياسة الخصوصية</Link>.
+                أوافق على <Link to="/terms">شروط الخدمة</Link> و{' '}
+                <Link to="/privacy-policy">سياسة الخصوصية</Link>.
               </span>
             </label>
 

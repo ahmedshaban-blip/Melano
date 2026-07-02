@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 import { StorefrontNav } from './StorefrontNav.jsx'
 
 export function StorefrontLayout({ children }) {
@@ -14,7 +14,12 @@ export function StorefrontLayout({ children }) {
       <StorefrontNav />
       <main className="storefront-main">{children}</main>
       <footer className="site-footer app-container">
-        © 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.
+        <div>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</div>
+        <div className="site-footer__links">
+          <Link to="/terms">شروط الخدمة</Link>
+          <span className="site-footer__separator">|</span>
+          <Link to="/privacy-policy">سياسة الخصوصية</Link>
+        </div>
       </footer>
     </div>
   )

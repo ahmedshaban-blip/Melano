@@ -20,6 +20,8 @@ import OffersPage from '../pages/storefront/OffersPage.jsx'
 import HomePage from '../pages/storefront/HomePage.jsx'
 import ProductDetailsPage from '../pages/storefront/ProductDetailsPage.jsx'
 import WishlistPage from '../pages/storefront/WishlistPage.jsx'
+import PrivacyPolicyPage from '../pages/storefront/PrivacyPolicyPage.jsx'
+import TermsPage from '../pages/storefront/TermsPage.jsx'
 
 export const router = createBrowserRouter([
   {
@@ -69,6 +71,14 @@ export const router = createBrowserRouter([
   {
     path: '/signup',
     element: <SignUpPage />,
+  },
+  {
+    path: '/privacy-policy',
+    element: <PrivacyPolicyPage />,
+  },
+  {
+    path: '/terms',
+    element: <TermsPage />,
   },
   {
     path: '/auth/callback',
