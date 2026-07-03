@@ -403,7 +403,7 @@ function HomeFooter({ customerPhone }) {
           </div>
         </section>
         <section>
-          <h3>تسوقي</h3>
+          <h3>تسوق</h3>
           <Link to="/collection">العناية بالبشرة</Link>
           <Link to="/collection">المكياج</Link>
           <Link to="/collection">العطور</Link>
@@ -416,10 +416,10 @@ function HomeFooter({ customerPhone }) {
           <Link to="/privacy-policy">سياسة الخصوصية</Link>
         </section>
         <section>
-          <h3>اتصلي بنا</h3>
+          <h3>اتصل بنا</h3>
           <p>شارع معمل الشمس المتفرع من شارع الجمهورية او السلام بجوار المدرسة الانجيلية</p>
           <p>contact@melanocosmetics.com</p>
-          <p dir="ltr">{customerPhone}</p>
+          <p dir="ltr" style={{ textAlign: 'right' }}>{customerPhone}</p>
         </section>
       </div>
       <p className="home-footer__copyright">© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
