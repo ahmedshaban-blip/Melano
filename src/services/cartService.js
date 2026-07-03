@@ -253,3 +253,17 @@ export async function fetchInstaPayPhone() {
 
     return data?.value || ''
 }
+
+export async function fetchFreeShippingActive() {
+    const { data, error } = await supabase
+        .from('settings')
+        .select('value')
+        .eq('key', 'free_shipping_active')
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return data?.value !== 'false'
+}

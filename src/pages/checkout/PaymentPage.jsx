@@ -142,7 +142,7 @@ export default function PaymentPage() {
   const quickBuyId = searchParams.get('quick_buy')
 
   const { isLoadingSession, user } = useAuthSession()
-  const { selectedItems, freeShippingThreshold, baseShippingFee } = useCart()
+  const { selectedItems, freeShippingThreshold, freeShippingActive, baseShippingFee } = useCart()
   const [paymentMethod, setPaymentMethod] = useState('cash')
   const [isConfirming, setIsConfirming] = useState(false)
   const [isConfirmed, setIsConfirmed] = useState(false)
@@ -507,11 +507,11 @@ export default function PaymentPage() {
   )
 
   const shippingFee = useMemo(() => {
-    if (subtotal >= freeShippingThreshold) {
+    if (freeShippingActive && subtotal >= freeShippingThreshold) {
       return 0
     }
     return baseShippingFee
-  }, [subtotal, freeShippingThreshold, baseShippingFee])
+  }, [subtotal, freeShippingThreshold, freeShippingActive, baseShippingFee])
 
   const total = subtotal + shippingFee + (paymentMethod === 'cash' ? codFee : 0)
 

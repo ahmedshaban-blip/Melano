@@ -52,6 +52,7 @@ describe('CartPage Redesign', () => {
     cartError: null,
     shippingFee: 50,
     freeShippingThreshold: 500,
+    freeShippingActive: true,
     updateQuantity: vi.fn(),
     removeItem: vi.fn(),
     toggleSelection: vi.fn(),
@@ -129,5 +130,21 @@ describe('CartPage Redesign', () => {
     // Subtotal of selected items (item 1 only): 2 * 150 = 300
     // freeShippingThreshold = 500, remaining = 200
     expect(screen.getByText(/بقي لك 200 جنيه للحصول على شحن مجاني/i)).toBeInTheDocument()
+  })
+
+  it('does not render shipping note and progress bar when freeShippingActive is false', () => {
+    useCart.mockReturnValue({
+      ...defaultCartContext,
+      freeShippingActive: false,
+    })
+
+    render(
+      <MemoryRouter>
+        <CartPage />
+      </MemoryRouter>
+    )
+
+    expect(screen.queryByText(/بقي لك 200 جنيه للحصول على شحن مجاني/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/توصيل مجاني/i)).not.toBeInTheDocument()
   })
 })

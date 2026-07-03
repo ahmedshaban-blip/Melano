@@ -104,6 +104,7 @@ export default function AdminDashboardPage() {
   const [phoneInput, setPhoneInput] = useState('01013857887')
   const [isSavingPhone, setIsSavingPhone] = useState(false)
   const [freeShippingThresholdInput, setFreeShippingThresholdInput] = useState('250')
+  const [freeShippingActiveInput, setFreeShippingActiveInput] = useState('true')
   const [isSavingThreshold, setIsSavingThreshold] = useState(false)
   const [walletNumberInput, setWalletNumberInput] = useState('01013857887')
   const [isSavingWallet, setIsSavingWallet] = useState(false)
@@ -176,6 +177,16 @@ export default function AdminDashboardPage() {
 
         if (isMounted && thresholdData) {
           setFreeShippingThresholdInput(thresholdData.value)
+        }
+
+        const { data: activeData } = await supabase
+          .from('settings')
+          .select('value')
+          .eq('key', 'free_shipping_active')
+          .maybeSingle()
+
+        if (isMounted) {
+          setFreeShippingActiveInput(activeData?.value !== 'false' ? 'true' : 'false')
         }
 
         const { data: walletData } = await supabase
@@ -293,19 +304,26 @@ export default function AdminDashboardPage() {
     }
   }
 
-  const handleSaveFreeShippingThreshold = async () => {
+  const handleSaveFreeShippingSettings = async () => {
     setIsSavingThreshold(true)
     setDashboardError('')
     try {
-      const { error } = await supabase
+      const { error: activeError } = await supabase
+        .from('settings')
+        .upsert({ key: 'free_shipping_active', value: freeShippingActiveInput })
+
+      if (activeError) throw activeError
+
+      const { error: thresholdError } = await supabase
         .from('settings')
         .upsert({ key: 'free_shipping_threshold', value: freeShippingThresholdInput })
 
-      if (error) throw error
-      alert('تم حفظ الحد الأدنى للشحن المجاني بنجاح.')
+      if (thresholdError) throw thresholdError
+
+      alert('تم حفظ إعدادات الشحن المجاني بنجاح.')
     } catch (err) {
       console.error(err)
-      setDashboardError('تعذر حفظ الحد الأدنى للشحن المجاني: ' + err.message)
+      setDashboardError('تعذر حفظ إعدادات الشحن المجاني: ' + err.message)
     } finally {
       setIsSavingThreshold(false)
     }
@@ -1002,33 +1020,55 @@ export default function AdminDashboardPage() {
         {/* Free Shipping Threshold Management Panel */}
         <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
           <div style={{ flex: 1, minWidth: '200px' }}>
-            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>حد الشحن المجاني</h4>
-            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>الحد الأدنى لقيمة السلة التي يحصل عندها العميل على توصيل مجاني.</p>
+            <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>الشحن المجاني</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>التحكم في تفعيل أو تعطيل الشحن المجاني، وتحديد الحد الأدنى المطلوب.</p>
           </div>
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-            <input
-              type="number"
-              value={freeShippingThresholdInput}
-              onChange={(e) => setFreeShippingThresholdInput(e.target.value)}
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <select
+              value={freeShippingActiveInput}
+              onChange={(e) => setFreeShippingActiveInput(e.target.value)}
               style={{
                 padding: '8px 12px',
                 border: '1px solid var(--color-outline-variant)',
                 borderRadius: 'var(--radius-md)',
-                width: '100px',
-                textAlign: 'center',
-                fontWeight: 'bold',
                 background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)'
+                color: 'var(--color-on-surface)',
+                fontWeight: 'bold',
+                cursor: 'pointer'
               }}
-            />
-            <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
+            >
+              <option value="true">مفعّل</option>
+              <option value="false">معطّل تماماً</option>
+            </select>
+
+            {freeShippingActiveInput === 'true' && (
+              <>
+                <input
+                  type="number"
+                  value={freeShippingThresholdInput}
+                  onChange={(e) => setFreeShippingThresholdInput(e.target.value)}
+                  style={{
+                    padding: '8px 12px',
+                    border: '1px solid var(--color-outline-variant)',
+                    borderRadius: 'var(--radius-md)',
+                    width: '100px',
+                    textAlign: 'center',
+                    fontWeight: 'bold',
+                    background: 'var(--color-surface-container-lowest)',
+                    color: 'var(--color-on-surface)'
+                  }}
+                />
+                <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
+              </>
+            )}
+
             <button
-              onClick={handleSaveFreeShippingThreshold}
+              onClick={handleSaveFreeShippingSettings}
               disabled={isSavingThreshold}
               className="export-btn"
               style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
             >
-              {isSavingThreshold ? 'جاري الحفظ...' : 'حفظ التعديل'}
+              {isSavingThreshold ? 'جاري الحفظ...' : 'حفظ التعديلات'}
             </button>
           </div>
         </section>
