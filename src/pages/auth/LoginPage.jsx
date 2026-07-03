@@ -39,6 +39,18 @@ export default function LoginPage() {
       .catch((err) => console.error('Failed to load support phone:', err))
   }, [])
 
+  useEffect(() => {
+    function handlePageShow(event) {
+      if (event.persisted) {
+        setIsSubmitting(false)
+      }
+    }
+    window.addEventListener('pageshow', handlePageShow)
+    return () => {
+      window.removeEventListener('pageshow', handlePageShow)
+    }
+  }, [])
+
   function getWhatsAppPhone(rawPhone) {
     const cleaned = (rawPhone || '').replace(/\s+/g, '')
     if (cleaned.startsWith('0')) {
