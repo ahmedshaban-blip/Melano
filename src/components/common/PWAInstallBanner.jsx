@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 
 // Configurations for easy customization
 const SHOW_DELAY_MS = 5000 // 5 seconds delay before showing the banner
-const DISMISS_DURATION_DAYS = 7 // Hide banner for 7 days if dismissed
+const DISMISS_DURATION_HOURS = 24 // Hide banner for 168 hours (7 days) if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
 
 export default function PWAInstallBanner() {
@@ -28,7 +28,7 @@ export default function PWAInstallBanner() {
     // 3. Check if the banner was recently dismissed
     const dismissedTime = localStorage.getItem(DISMISS_TIME_KEY)
     if (dismissedTime) {
-      const durationMs = DISMISS_DURATION_DAYS * 24 * 60 * 60 * 1000
+      const durationMs = DISMISS_DURATION_HOURS * 60 * 60 * 1000
       if (Date.now() - Number(dismissedTime) < durationMs) {
         return
       }
