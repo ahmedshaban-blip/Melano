@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
+import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
 
 function GoogleIcon() {
   return (
@@ -72,9 +73,7 @@ export default function LoginPage() {
       const signedInUser = await signInWithEmailPassword({ email, password })
       navigate(isAdminUser(signedInUser) ? '/admin' : '/account')
     } catch (error) {
-      if (error instanceof Error) {
-        setAuthErrorMessage(error.message)
-      }
+      setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
     } finally {
       setIsSubmitting(false)
     }
@@ -87,10 +86,7 @@ export default function LoginPage() {
     try {
       await signInWithGoogle()
     } catch (error) {
-      if (error instanceof Error) {
-        setAuthErrorMessage(error.message)
-      }
-
+      setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
       setIsSubmitting(false)
     }
   }
