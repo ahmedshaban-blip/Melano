@@ -412,6 +412,8 @@ function HomeFooter({ customerPhone }) {
         <section>
           <h3>المساعدة</h3>
           <a href={`https://wa.me/${getWhatsAppPhone(customerPhone)}`} target="_blank" rel="noopener noreferrer">خدمة العملاء</a>
+          <Link to="/terms">شروط الخدمة</Link>
+          <Link to="/privacy-policy">سياسة الخصوصية</Link>
         </section>
         <section>
           <h3>اتصلي بنا</h3>
