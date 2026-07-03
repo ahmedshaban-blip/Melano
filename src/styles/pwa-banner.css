@@ -20,11 +20,15 @@
   pointer-events: none;
   direction: rtl;
 
-  &.pwa-visible {
-    transform: translate(-50%, 0);
-    opacity: 1;
-    pointer-events: auto;
-  }
+}
+
+.pwa-install-banner.pwa-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pwa-install-banner {
 
   .pwa-container {
     display: flex;
@@ -130,14 +134,18 @@
   pointer-events: none;
   transition: opacity 0.4s ease;
 
-  &.ios-visible {
-    opacity: 1;
-    pointer-events: auto;
+}
 
-    .pwa-ios-sheet {
-      transform: translateY(0);
-    }
-  }
+.pwa-ios-overlay.ios-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pwa-ios-overlay.ios-visible .pwa-ios-sheet {
+  transform: translateY(0);
+}
+
+.pwa-ios-overlay {
 
   .pwa-ios-sheet {
     width: 100%;

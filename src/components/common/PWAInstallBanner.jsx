@@ -21,7 +21,7 @@ export default function PWAInstallBanner() {
     if (!isMobile) return
 
     // 2. Check if the app is already running in standalone mode (installed PWA)
-    const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) 
+    const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
       || window.navigator.standalone === true
     if (isStandalone) return
 
@@ -48,7 +48,7 @@ export default function PWAInstallBanner() {
       e.preventDefault()
       // Save the event so it can be triggered later
       setDeferredPrompt(e)
-      
+
       // Delay showing the custom banner
       const androidTimer = setTimeout(() => {
         setIsVisible(true)
@@ -105,9 +105,9 @@ export default function PWAInstallBanner() {
       {/* Main Bottom Floating Banner */}
       <div className={`pwa-install-banner ${isVisible ? 'pwa-visible' : ''}`}>
         <div className="pwa-container">
-          <img 
-            src="/favicon.png" 
-            alt="شعار ميلانو" 
+          <img
+            src="/favicon.png"
+            alt="شعار ميلانو"
             className="pwa-logo"
           />
           <div className="pwa-info">
