@@ -17,60 +17,56 @@ function CartHeader() {
 }
 
 function CartTableHeader() {
-  return (
-    <div className="shopping-cart-table-header" aria-hidden="true">
-      <span>المنتج</span>
-      <span>السعر</span>
-      <span>الكمية</span>
-      <span>المجموع الفرعي</span>
-    </div>
-  )
+  return null; // Removed table header for modern card list style
 }
 
 function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }) {
-  const lineTotal = cartLine.product.price * cartLine.quantity
-
   return (
     <article className="shopping-cart-line">
-      <div className="shopping-cart-line__product">
-        <label className="shopping-cart-line__select">
-          <input
-            type="checkbox"
-            checked={isSelected}
-            onChange={() => onSelect(cartLine.id)}
-          />
-          <span className="shopping-cart-line__checkbox" aria-hidden="true" />
-        </label>
-        <div className="shopping-cart-line__image-frame">
-          <img src={cartLine.product.imageUrl} alt={cartLine.product.imageAlt} loading="lazy" />
-        </div>
-        <div className="shopping-cart-line__copy">
+      <label className="shopping-cart-line__select">
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onChange={() => onSelect(cartLine.id)}
+        />
+        <span className="shopping-cart-line__checkbox" aria-hidden="true" />
+      </label>
+
+      <div className="shopping-cart-line__image-frame">
+        <img src={cartLine.product.imageUrl} alt={cartLine.product.imageAlt} loading="lazy" />
+      </div>
+
+      <div className="shopping-cart-line__content">
+        <div className="shopping-cart-line__details">
           <h2>{cartLine.product.title}</h2>
-          <p>{cartLine.detail}</p>
-          <button
-            type="button"
-            className="shopping-cart-line__remove"
-            onClick={() => onRemove(cartLine.id)}
-            aria-label={`حذف ${cartLine.product.title} من السلة`}
-            title="حذف المنتج"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="3 6 5 6 21 6" />
-              <path d="M19 6l-1 14H6L5 6" />
-              <path d="M10 11v6M14 11v6" />
-              <path d="M9 6V4h6v2" />
-            </svg>
-          </button>
+          <p className="shopping-cart-line__detail-text">{cartLine.detail}</p>
+        </div>
+
+        <div className="shopping-cart-line__actions">
+          <QuantityStepper
+            quantity={cartLine.quantity}
+            onDecrease={() => onQuantityChange(cartLine.id, cartLine.quantity - 1)}
+            onIncrease={() => onQuantityChange(cartLine.id, cartLine.quantity + 1)}
+            onChange={(val) => onQuantityChange(cartLine.id, val)}
+          />
+          <div className="shopping-cart-line__prices-block">
+            <span className="shopping-cart-line__unit-price">{formatCurrency(cartLine.product.price)}</span>
+          </div>
         </div>
       </div>
-      <p className="shopping-cart-line__price">{formatCurrency(cartLine.product.price)}</p>
-      <QuantityStepper
-        quantity={cartLine.quantity}
-        onDecrease={() => onQuantityChange(cartLine.id, cartLine.quantity - 1)}
-        onIncrease={() => onQuantityChange(cartLine.id, cartLine.quantity + 1)}
-        onChange={(val) => onQuantityChange(cartLine.id, val)}
-      />
-      <p className="shopping-cart-line__total">{formatCurrency(lineTotal)}</p>
+
+      <button
+        type="button"
+        className="shopping-cart-line__remove"
+        onClick={() => onRemove(cartLine.id)}
+        aria-label={`حذف ${cartLine.product.title} من السلة`}
+        title="حذف المنتج"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </article>
   )
 }
@@ -146,6 +142,12 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
           <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>local_shipping</span>
           توصيل مجاني
         </p>
+        <div className="free-shipping-progress-container" aria-hidden="true">
+          <div 
+            className="free-shipping-progress-bar" 
+            style={{ width: `${Math.min((subtotal / freeShippingThreshold) * 100, 100)}%` }} 
+          />
+        </div>
         {subtotal >= freeShippingThreshold ? (
           <span style={{ color: '#065f46', fontWeight: 'bold' }}>لقد حصلت على شحن مجاني لطلبك! 🎉</span>
         ) : (
