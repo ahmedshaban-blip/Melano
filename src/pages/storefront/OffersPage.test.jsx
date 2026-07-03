@@ -168,7 +168,7 @@ describe('OffersPage', () => {
     )
 
     await waitFor(() => {
-      expect(screen.getByText('لا توجد تخفيضات مطابقة حالياً')).toBeInTheDocument()
+      expect(screen.getByText('لا توجد عروض متاحة حالياً')).toBeInTheDocument()
     })
   })
 
