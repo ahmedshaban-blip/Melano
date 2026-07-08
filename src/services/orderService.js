@@ -107,7 +107,7 @@ export async function orderRows() {
     const { data: orders, error: orderError } = await supabase
         .from('orders')
         .select('*, customers(*), order_items(*)')
-        .order('placed_at', { ascending: false })
+        .order('created_at', { ascending: false })
 
     if (orderError) {
         throw orderError

@@ -35,7 +35,7 @@ async function fetchAnalyticsTables() {
     const [productsResponse, customersResponse, ordersResponse, orderItemsResponse, wishlistItemsResponse] = await Promise.all([
         supabase.from('products').select('*').order('created_at', { ascending: false }),
         supabase.from('customers').select('*').order('created_at', { ascending: false }),
-        supabase.from('orders').select('*, customers(*)').order('placed_at', { ascending: false }),
+        supabase.from('orders').select('*, customers(*)').order('created_at', { ascending: false }),
         supabase.from('order_items').select('*'),
         supabase.from('wishlist_items').select('*'),
     ])

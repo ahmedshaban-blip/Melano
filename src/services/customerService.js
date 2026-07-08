@@ -53,6 +53,7 @@ export async function customerRows() {
         .from('customers')
         .select('*, orders(*)')
         .order('created_at', { ascending: false })
+        .order('created_at', { foreignTable: 'orders', ascending: false })
 
     if (customersError) {
         throw customersError
@@ -72,6 +73,7 @@ export async function createCustomer(customerForm) {
             loyalty_tier: customerForm.status === 'نشط' ? 'نشط' : 'غير نشط',
         })
         .select('*, orders(*)')
+        .order('created_at', { foreignTable: 'orders', ascending: false })
         .single()
 
     if (createError) {
@@ -97,6 +99,7 @@ export async function getOrCreateCustomerProfile(user) {
         .from('customers')
         .select('*, orders(*, order_items(*))')
         .eq('id', user.id)
+        .order('created_at', { foreignTable: 'orders', ascending: false })
         .maybeSingle()
 
     if (fetchError) {
@@ -119,6 +122,7 @@ export async function getOrCreateCustomerProfile(user) {
             loyalty_tier: 'نشط'
         })
         .select('*, orders(*, order_items(*))')
+        .order('created_at', { foreignTable: 'orders', ascending: false })
         .single()
 
     if (insertError) {
@@ -143,6 +147,7 @@ export async function updateCustomerProfile(customerId, profileForm) {
         .update(updatePayload)
         .eq('id', customerId)
         .select('*, orders(*, order_items(*))')
+        .order('created_at', { foreignTable: 'orders', ascending: false })
         .single()
 
     if (error) {
@@ -167,6 +172,7 @@ export async function createAdminUser(adminForm) {
         .from('customers')
         .select('*, orders(*)')
         .eq('id', data.id)
+        .order('created_at', { foreignTable: 'orders', ascending: false })
         .single()
 
     if (fetchError) {
