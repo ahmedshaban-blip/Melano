@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { StorefrontNav } from './StorefrontNav.jsx'
-import PWAInstallBanner from '../common/PWAInstallBanner.jsx'
 
 export function StorefrontLayout({ children }) {
   const { pathname } = useLocation()
@@ -26,7 +25,6 @@ export function StorefrontLayout({ children }) {
           </div>
         </footer>
       )}
-      <PWAInstallBanner />
     </div>
   )
 }

@@ -1,18 +1,37 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 
 // Configurations for easy customization
-const SHOW_DELAY_MS = 5000 // 5 seconds delay before showing the banner
-const DISMISS_DURATION_HOURS = 24 // Hide banner for 168 hours (7 days) if dismissed
+const SHOW_DELAY_MS = 1000 // 1 second delay before showing the banner
+const DISMISS_DURATION_HOURS = 2 // Hide banner for 168 hours (7 days) if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
+const MANUAL_INSTALL_MESSAGE = 'الرجاء استخدام خيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" من قائمة Chrome.'
 
 export default function PWAInstallBanner() {
+  const { pathname } = useLocation()
+
   const [isVisible, setIsVisible] = useState(false)
   const [showIosGuide, setShowIosGuide] = useState(false)
   const [deferredPrompt, setDeferredPrompt] = useState(null)
+  const [usesManualInstallHint, setUsesManualInstallHint] = useState(false)
   const [isIOSDevice] = useState(() => {
     if (typeof window === 'undefined' || !navigator) return false
     return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
   })
+  const [isAndroidChrome] = useState(() => {
+    if (typeof window === 'undefined' || !navigator) return false
+    return /Android/i.test(navigator.userAgent) && /Chrome/i.test(navigator.userAgent)
+  })
+
+  // Exclude banner on admin, checkout, login, and signup pages
+  const isExcluded = pathname.startsWith('/admin') ||
+    pathname.startsWith('/checkout') ||
+    pathname === '/login' ||
+    pathname === '/signup'
+
+  if (isExcluded) {
+    return null
+  }
 
   useEffect(() => {
     // 1. Check if the user is using a mobile device
@@ -36,8 +55,17 @@ export default function PWAInstallBanner() {
 
     // For iOS Safari: Since it doesn't support 'beforeinstallprompt', we show the banner directly after the delay
     let iosTimer
+    let androidPromptTimer
+    let androidFallbackTimer
     if (isIOSDevice) {
       iosTimer = setTimeout(() => {
+        setIsVisible(true)
+      }, SHOW_DELAY_MS)
+    }
+
+    if (isAndroidChrome) {
+      androidFallbackTimer = setTimeout(() => {
+        setUsesManualInstallHint(true)
         setIsVisible(true)
       }, SHOW_DELAY_MS)
     }
@@ -46,25 +74,37 @@ export default function PWAInstallBanner() {
     const handleBeforeInstallPrompt = (e) => {
       // Prevent browser's default prompt mini-infobar
       e.preventDefault()
+
+      if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
+
       // Save the event so it can be triggered later
       setDeferredPrompt(e)
+      setUsesManualInstallHint(false)
 
       // Delay showing the custom banner
-      const androidTimer = setTimeout(() => {
+      androidPromptTimer = setTimeout(() => {
         setIsVisible(true)
       }, SHOW_DELAY_MS)
+    }
 
-      return () => clearTimeout(androidTimer)
+    const handleAppInstalled = () => {
+      setIsVisible(false)
+      setDeferredPrompt(null)
+      setUsesManualInstallHint(false)
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+    window.addEventListener('appinstalled', handleAppInstalled)
 
     // Cleanup listeners and timers
     return () => {
       if (iosTimer) clearTimeout(iosTimer)
+      if (androidPromptTimer) clearTimeout(androidPromptTimer)
+      if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      window.removeEventListener('appinstalled', handleAppInstalled)
     }
-  }, [isIOSDevice])
+  }, [isAndroidChrome, isIOSDevice])
 
   const handleInstallClick = async () => {
     if (isIOSDevice) {
@@ -83,10 +123,14 @@ export default function PWAInstallBanner() {
       }
       // Reset the deferred prompt variable
       setDeferredPrompt(null)
+      setUsesManualInstallHint(false)
     } else {
-      // Fallback if beforeinstallprompt wasn't caught yet but user clicked install on Android
-      // We can show a small message or guide
-      alert('الرجاء استخدام خيار "إضافة إلى الشاشة الرئيسية" من قائمة خيارات متصفحك.')
+      if (usesManualInstallHint) {
+        alert(MANUAL_INSTALL_MESSAGE)
+        return
+      }
+
+      alert(MANUAL_INSTALL_MESSAGE)
     }
   }
 
