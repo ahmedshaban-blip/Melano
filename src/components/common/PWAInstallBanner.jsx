@@ -29,11 +29,11 @@ export default function PWAInstallBanner() {
     pathname === '/login' ||
     pathname === '/signup'
 
-  if (isExcluded) {
-    return null
-  }
-
   useEffect(() => {
+    if (isExcluded) {
+      return
+    }
+
     // 1. Check if the user is using a mobile device
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
       || (window.innerWidth <= 768)
@@ -104,7 +104,7 @@ export default function PWAInstallBanner() {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)
     }
-  }, [isAndroidChrome, isIOSDevice])
+  }, [isAndroidChrome, isExcluded, isIOSDevice])
 
   const handleInstallClick = async () => {
     if (isIOSDevice) {
@@ -142,6 +142,10 @@ export default function PWAInstallBanner() {
   const closeIosGuide = () => {
     setShowIosGuide(false)
     handleDismiss() // Once they close the iOS guide, we dismiss the main banner for the configured duration
+  }
+
+  if (isExcluded) {
+    return null
   }
 
   return (

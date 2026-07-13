@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { Link, MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom/vitest'
 import PWAInstallBanner from './PWAInstallBanner.jsx'
 
@@ -12,6 +12,17 @@ function renderBanner(path = '/') {
     <MemoryRouter initialEntries={[path]}>
       <PWAInstallBanner />
     </MemoryRouter>
+  )
+}
+
+function BannerNavigationHarness() {
+  return (
+    <>
+      <Link to="/account">
+        Go to account
+      </Link>
+      <PWAInstallBanner />
+    </>
   )
 }
 
@@ -108,5 +119,19 @@ describe('PWAInstallBanner', () => {
     })
 
     expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
+  })
+
+  it('keeps hook ordering stable when navigating from an excluded route to an included route', () => {
+    expect(() => {
+      render(
+        <MemoryRouter initialEntries={['/login']}>
+          <BannerNavigationHarness />
+        </MemoryRouter>
+      )
+
+      act(() => {
+        screen.getByRole('button', { name: 'Go to account' }).click()
+      })
+    }).not.toThrow()
   })
 })
