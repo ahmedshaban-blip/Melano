@@ -5603,13 +5603,13 @@
 }
 
 .account-btn-secondary:hover {
-  background: rgba(115, 92, 0, 0.05);
+  background: rgba(210, 121, 175, 0.05);
 }
 
 .account-loyalty-card {
-  background: linear-gradient(135deg, #1b160e 0%, #3e321b 100%);
+  background: linear-gradient(135deg, #2b1724 0%, #4a213a 100%);
   color: #fff8f0;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  border: 1px solid rgba(231, 183, 213, 0.45);
   border-radius: var(--radius-xl);
   padding: var(--space-3);
   display: flex;
@@ -5627,7 +5627,7 @@
   left: -2.5rem;
   width: 10rem;
   height: 10rem;
-  background: rgba(212, 175, 55, 0.25);
+  background: rgba(231, 183, 213, 0.25);
   border-radius: var(--radius-full);
   filter: blur(40px);
 }
@@ -5654,7 +5654,7 @@
 .loyalty-header p {
   font-family: var(--font-heading);
   font-size: var(--font-size-headline-sm);
-  color: #ffe088;
+  color: #E7B7D5;
   margin-top: 0.25rem;
 }
 
@@ -5694,7 +5694,7 @@
   top: 1rem;
   left: 1.25rem;
   z-index: 1;
-  color: rgba(212, 175, 55, 0.6);
+  color: rgba(231, 183, 213, 0.6);
 }
 
 .loyalty-decor-icon .material-symbols-outlined {

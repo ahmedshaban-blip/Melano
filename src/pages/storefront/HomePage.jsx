@@ -13,11 +13,9 @@ import {
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 
 
-const heroImage =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuCkmZEE1qwVurJY2QRq0pj_JaHGzjfGA81_Q8rW2JkljDAr4E7-wqun7HaKM1pt-KCdsHf_x0mZNhXmwoBtw31qavJ4ldp1L-7WscpqNmic1xR2mzws7emqBUlVHkj0G3FMx4YbWF6GdktwkhMWZSgiZqML73IMHOKHRqFJIBb4eY1gwu8GOwchVdMok0ixScycEqjeZJn36LpQPsEg_GuHmiyUGpO36rux99f1DKfIhLmFmFIGh3DoyIzHjXrI0x75pIiEcB_XGNE'
+const heroImage = '/images/hero_pink_cosmetics.png'
 
-const promoImage =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuD_TssFeBgoISHBNbUoZKLyqK3dVuLCd-rCdlBU1Wb8IL9BgDBjlMtK3CO5WDsCEGSLFCYpCpn77e-TMRClQ3LPw0DuwN-7BsMihzWI-hPOzRDZ8J2ad9eyQNs3R6Qhk9pxfF21ksERe-YpbtMhO_iIT4xxKtHfJonC3eUtIfdybKGDT8YAheLpJ27yr3k86dlv8AqXWir3GZc8sMI2INcWaY-HFUOTT111QTw99oa-d3clKJh8Dwj2fSIRxm1tWnjV1bIAdS5mKPY'
+const promoImage = '/images/promo_pink_skincare.png'
 
 const categoryImageMap = {
   'العناية بالبشرة': 'https://lh3.googleusercontent.com/aida-public/AB6AXuADmqENhLxY9y0Ybi_2NEbswLvQDRDFziIm4QWUH1N-NczssOtSoZ6dfswx4EtU0ijESozjn0HMa3ZjEHIFV46Vl5-9K75YGpzED0EsMecCJ8WjOJcFw9QIFYEQ0j5qorMojIjm72E99lryZUDG4mzTeUskp4AKxD3A4F4A5kY9d5n9Tvd2xhFuunXfnAr6o8pBOKak3lMqaxi45Bc2zl20WFHdBvcYDVAYaOrbQUzgAC8ONEf-J4qnnz4OKKTdUyApGytffFfNj8I',
@@ -375,8 +373,8 @@ function BeautyConsultation({ customerPhone }) {
               textDecoration: 'none',
               transition: 'background-color 180ms ease'
             }}
-            onMouseOver={(e) => e.currentTarget.style.background = '#5e4b00'}
-            onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-primary, #735c00)'}
+            onMouseOver={(e) => e.currentTarget.style.background = '#c55f98'}
+            onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-primary, #d279af)'}
           >
             اطلب الاستشارة الآن عبر واتساب
           </a>

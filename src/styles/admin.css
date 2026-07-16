@@ -4,17 +4,17 @@
 */
 
 :root {
-  --admin-color-inverse-surface: #343027;
-  --admin-color-inverse-on-surface: #f8f0e2;
-  --admin-color-primary-fixed: #ffe088;
-  --admin-color-on-primary-fixed: #241a00;
-  --admin-color-primary-fixed-dim: #e9c349;
-  --admin-color-secondary-fixed: #f4dfce;
-  --admin-color-on-secondary-fixed-variant: #524438;
-  --admin-color-tertiary: #415ba4;
-  --admin-color-tertiary-container: rgba(151, 176, 255, 0.3);
-  --admin-color-on-tertiary-container: #254188;
-  --admin-shadow-luxury: 0px 4px 20px rgba(26, 26, 26, 0.05);
+  --admin-color-inverse-surface: #2b1724;
+  --admin-color-inverse-on-surface: #fff6fb;
+  --admin-color-primary-fixed: #E7B7D5;
+  --admin-color-on-primary-fixed: #471936;
+  --admin-color-primary-fixed-dim: #d279af;
+  --admin-color-secondary-fixed: #fbe6f1;
+  --admin-color-on-secondary-fixed-variant: #543f4c;
+  --admin-color-tertiary: #b04b86;
+  --admin-color-tertiary-container: rgba(231, 183, 213, 0.3);
+  --admin-color-on-tertiary-container: #471936;
+  --admin-shadow-luxury: 0px 4px 20px rgba(71, 25, 54, 0.05);
 }
 
 .admin-layout-root {

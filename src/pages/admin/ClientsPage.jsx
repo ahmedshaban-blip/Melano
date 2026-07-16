@@ -34,17 +34,17 @@ function renderClientAddress(addressJson) {
         lineHeight: '1.6'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
-          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary, #735c00)' }}>
+          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary, #d279af)' }}>
             {defaultAddr.title === 'المنزل' ? 'home' : defaultAddr.title === 'العمل' ? 'work' : 'location_on'}
           </span>
-          <span style={{ fontWeight: 'bold', color: 'var(--color-primary, #735c00)' }}>
+          <span style={{ fontWeight: 'bold', color: 'var(--color-primary, #d279af)' }}>
             {defaultAddr.title || 'العنوان'}
           </span>
           {defaultAddr.isDefault && (
             <span style={{
               fontSize: '10px',
-              background: 'rgba(115, 92, 0, 0.08)',
-              color: 'var(--color-primary, #735c00)',
+              background: 'rgba(210, 121, 175, 0.08)',
+              color: 'var(--color-primary, #d279af)',
               padding: '1px 6px',
               borderRadius: '4px',
               fontWeight: 'bold',
@@ -249,7 +249,7 @@ export default function ClientsPage() {
           </div>
         </div>
         <div className="luxury-dashboard-card" style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '20px' }}>
-          <div className="icon-wrapper" style={{ width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#ffe088', color: '#735c00' }}>
+          <div className="icon-wrapper" style={{ width: '48px', height: '48px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-primary-container)', color: 'var(--color-primary)' }}>
             <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>star</span>
           </div>
           <div>
@@ -523,7 +523,7 @@ export default function ClientsPage() {
                   {selectedClient.status}
                 </span>
                 {selectedClient.loyaltyTier && (
-                  <span style={{ marginTop: '8px', fontSize: '11px', color: '#735c00', fontWeight: '600', background: '#ffe088', padding: '2px 10px', borderRadius: '12px' }}>
+                  <span style={{ marginTop: '8px', fontSize: '11px', color: 'var(--color-primary)', fontWeight: '600', background: 'var(--color-primary-container)', padding: '2px 10px', borderRadius: '12px' }}>
                     {selectedClient.loyaltyTier}
                   </span>
                 )}

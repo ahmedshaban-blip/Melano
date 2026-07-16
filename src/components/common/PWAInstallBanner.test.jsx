@@ -130,7 +130,7 @@ describe('PWAInstallBanner', () => {
       )
 
       act(() => {
-        screen.getByRole('button', { name: 'Go to account' }).click()
+        screen.getByRole('link', { name: 'Go to account' }).click()
       })
     }).not.toThrow()
   })

@@ -413,8 +413,8 @@ export default function AnalyticsPage() {
                 <svg preserveAspectRatio="none" viewBox="0 0 1000 220" style={{ width: '100%', height: '100%' }}>
                   <defs>
                     <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#d4af37" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#d4af37" stopOpacity="0.00" />
+                      <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.00" />
                     </linearGradient>
                   </defs>
 
@@ -441,7 +441,7 @@ export default function AnalyticsPage() {
 
                   {/* Line path */}
                   {linePath && (
-                    <path d={linePath} fill="none" stroke="#d4af37" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={linePath} fill="none" stroke="var(--color-primary)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                   )}
 
                   {/* Intersecting vertical hover line */}
@@ -451,7 +451,7 @@ export default function AnalyticsPage() {
                       y1="30"
                       x2={chartPoints[hoveredPointIndex].x}
                       y2="200"
-                      stroke="rgba(115, 92, 0, 0.3)"
+                      stroke="rgba(var(--color-primary-rgb), 0.3)"
                       strokeDasharray="4 4"
                       strokeWidth="1.5"
                     />
@@ -464,8 +464,8 @@ export default function AnalyticsPage() {
                         cx={p.x}
                         cy={p.y}
                         r={hoveredPointIndex === idx ? 7 : 4}
-                        fill={hoveredPointIndex === idx ? "#ffe088" : "#d4af37"}
-                        stroke="#735c00"
+                        fill={hoveredPointIndex === idx ? "var(--color-primary-container)" : "var(--color-primary)"}
+                        stroke="var(--color-primary)"
                         strokeWidth={hoveredPointIndex === idx ? 3 : 1.5}
                         style={{ cursor: 'pointer', transition: 'r 0.15s ease' }}
                         onMouseEnter={() => setHoveredPointIndex(idx)}
@@ -549,7 +549,7 @@ export default function AnalyticsPage() {
               color: 'var(--color-on-surface-variant)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#d4af37', display: 'inline-block' }}></span>
+                <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: 'var(--color-primary)', display: 'inline-block' }}></span>
                 <span>{chartMode === 'sales' ? 'إجمالي المبيعات بالفترة' : 'إجمالي عدد الطلبات'}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -874,11 +874,11 @@ export default function AnalyticsPage() {
                           fontSize: '11px',
                           fontWeight: 'bold',
                           backgroundColor:
-                            cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? 'rgba(212, 175, 55, 0.15)' :
+                            cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? 'rgba(var(--color-accent-rgb), 0.15)' :
                               cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? 'rgba(229, 228, 226, 0.3)' :
                                 cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? 'rgba(192, 192, 192, 0.2)' : 'rgba(205, 127, 50, 0.15)',
                           color:
-                            cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? '#735c00' :
+                            cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? 'var(--color-primary)' :
                               cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? '#4d4635' :
                                 cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? '#524438' : '#7f7663'
                         }}>

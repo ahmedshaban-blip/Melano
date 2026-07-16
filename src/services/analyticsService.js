@@ -194,9 +194,9 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
     })
 
     const orderStatusDistribution = [
-        { statusKey: 'new', label: 'جديد', count: statusCounts.new, color: '#ffe088' },
+        { statusKey: 'new', label: 'جديد', count: statusCounts.new, color: '#E7B7D5' },
         { statusKey: 'processing', label: 'قيد التحضير', count: statusCounts.processing, color: '#415ba4' },
-        { statusKey: 'completed', label: 'مكتمل', count: statusCounts.completed, color: '#d4af37' },
+        { statusKey: 'completed', label: 'مكتمل', count: statusCounts.completed, color: '#d279af' },
         { statusKey: 'cancelled', label: 'ملغي', count: statusCounts.cancelled, color: '#ba1a1a' },
     ].map(item => ({
         ...item,
@@ -307,7 +307,7 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
     })
 
     const totalBrandSales = [...brandMap.values()].reduce((sum, b) => sum + b.sales, 0)
-    const brandColors = ['#d4af37', '#6b5c4f', '#415ba4', '#7f7663', '#a38f7d', '#554300']
+    const brandColors = ['#d279af', '#7c5d6e', '#415ba4', '#b04b86', '#dfc8d7', '#E7B7D5']
     const brandSales = [...brandMap.values()]
         .map((b, idx) => ({
             brand: b.brand,

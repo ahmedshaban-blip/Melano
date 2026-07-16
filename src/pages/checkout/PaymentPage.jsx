@@ -98,15 +98,15 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
         <div className="payment-shipping-alert" style={{
           marginTop: '1.25rem',
           padding: '0.85rem 1rem',
-          border: '1px solid rgba(115, 92, 0, 0.2)',
+          border: '1px solid rgba(210, 121, 175, 0.2)',
           borderRadius: '8px',
-          background: 'rgba(212, 175, 55, 0.08)',
+          background: 'rgba(231, 183, 213, 0.08)',
           display: 'flex',
           gap: '0.75rem',
           alignItems: 'flex-start'
         }}>
           <span className="material-symbols-outlined" style={{
-            color: '#735c00',
+            color: 'var(--color-primary)',
             fontSize: '20px',
             marginTop: '2px'
           }}>
@@ -114,7 +114,7 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
           </span>
           <div style={{ display: 'grid', gap: '0.25rem' }}>
             <strong style={{
-              color: '#735c00',
+              color: 'var(--color-primary)',
               fontSize: '0.85rem',
               fontWeight: '700'
             }}>

@@ -133,7 +133,7 @@ export function AdminLayout({ children, title }) {
               width: '42px',
               height: '42px',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, #d4af37 0%, #735c00 100%)',
+              background: 'linear-gradient(135deg, #E7B7D5 0%, #d279af 100%)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',

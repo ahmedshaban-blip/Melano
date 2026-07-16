@@ -1,53 +1,53 @@
 ---
 name: Milano Luxury Cosmetics
 colors:
-  surface: '#fff8f0'
-  surface-dim: '#e1d9cc'
-  surface-bright: '#fff8f0'
+  surface: '#ffffff'
+  surface-dim: '#fdf0f7'
+  surface-bright: '#ffffff'
   surface-container-lowest: '#ffffff'
-  surface-container-low: '#fbf3e5'
-  surface-container: '#f5eddf'
-  surface-container-high: '#efe7da'
-  surface-container-highest: '#eae1d4'
-  on-surface: '#1f1b13'
-  on-surface-variant: '#4d4635'
-  inverse-surface: '#343027'
-  inverse-on-surface: '#f8f0e2'
-  outline: '#7f7663'
-  outline-variant: '#d0c5af'
-  surface-tint: '#735c00'
-  primary: '#735c00'
+  surface-container-low: '#fffbfc'
+  surface-container: '#fff6fb'
+  surface-container-high: '#fdf0f7'
+  surface-container-highest: '#fae4f1'
+  on-surface: '#2b1724'
+  on-surface-variant: '#594151'
+  inverse-surface: '#2b1724'
+  inverse-on-surface: '#fff6fb'
+  outline: '#8c7383'
+  outline-variant: '#dfc8d7'
+  surface-tint: '#d279af'
+  primary: '#d279af'
   on-primary: '#ffffff'
-  primary-container: '#d4af37'
-  on-primary-container: '#554300'
-  inverse-primary: '#e9c349'
-  secondary: '#6b5c4f'
+  primary-container: '#E7B7D5'
+  on-primary-container: '#471936'
+  inverse-primary: '#d279af'
+  secondary: '#7c5d6e'
   on-secondary: '#ffffff'
-  secondary-container: '#f4dfce'
-  on-secondary-container: '#716155'
-  tertiary: '#415ba4'
+  secondary-container: '#f9e2ef'
+  on-secondary-container: '#543f4c'
+  tertiary: '#b04b86'
   on-tertiary: '#ffffff'
-  tertiary-container: '#97b0ff'
-  on-tertiary-container: '#254188'
+  tertiary-container: 'rgba(231, 183, 213, 0.3)'
+  on-tertiary-container: '#471936'
   error: '#ba1a1a'
   on-error: '#ffffff'
   error-container: '#ffdad6'
   on-error-container: '#93000a'
-  primary-fixed: '#ffe088'
-  primary-fixed-dim: '#e9c349'
-  on-primary-fixed: '#241a00'
-  on-primary-fixed-variant: '#574500'
-  secondary-fixed: '#f4dfce'
-  secondary-fixed-dim: '#d7c3b3'
-  on-secondary-fixed: '#241910'
-  on-secondary-fixed-variant: '#524438'
-  tertiary-fixed: '#dbe1ff'
-  tertiary-fixed-dim: '#b4c5ff'
-  on-tertiary-fixed: '#00174b'
-  on-tertiary-fixed-variant: '#27438a'
-  background: '#fff8f0'
-  on-background: '#1f1b13'
-  surface-variant: '#eae1d4'
+  primary-fixed: '#E7B7D5'
+  primary-fixed-dim: '#d279af'
+  on-primary-fixed: '#471936'
+  on-primary-fixed-variant: '#543f4c'
+  secondary-fixed: '#fbe6f1'
+  secondary-fixed-dim: '#dfc8d7'
+  on-secondary-fixed: '#2b1724'
+  on-secondary-fixed-variant: '#543f4c'
+  tertiary-fixed: '#fbe6f1'
+  tertiary-fixed-dim: '#dfc8d7'
+  on-tertiary-fixed: '#471936'
+  on-tertiary-fixed-variant: '#543f4c'
+  background: '#ffffff'
+  on-background: '#2b1724'
+  surface-variant: '#fdf0f7'
 typography:
   display-lg:
     fontFamily: Playfair Display
@@ -118,12 +118,12 @@ The visual style follows a **Modern/Minimalist** approach with **Tactile** accen
 
 ## Colors
 
-The palette is rooted in a neutral foundation to ensure the cosmetic pigments of the products remain the focal point.
+The palette is rooted in a fresh white and premium pink foundation to convey modern luxury and warmth.
 
-- **Primary (Metallic Gold):** Used sparingly for high-impact accents, such as primary call-to-actions, active navigation states, and brand iconography.
-- **Secondary (Soft Nude):** Applied to secondary interactive elements and background washes to add warmth and femininity.
-- **Background & Surface:** A tiered approach using pure white for the primary canvas and soft beige for section differentiation and card surfaces.
-- **Text:** A deep, off-black is used to maintain high contrast while appearing softer and more premium than pure hex black.
+- **Primary (Luxurious Pink):** The brand pink `#E7B7D5` is used for primary button surfaces, highlight containers, and card accents, paired with a deeper, high-contrast rose `#d279af` for links, text, and active visual markers.
+- **Secondary (Plum Gray):** Applied to secondary interactive elements and background washes to add structure and luxury.
+- **Background & Surface:** A tiered approach using pure white for the primary canvas and soft pink-tinted white washes for section differentiation and card surfaces.
+- **Text:** A deep berry-plum off-black (`#2b1724`) is used to maintain high contrast while appearing softer and more tailored than pure hex black.
 
 ## Typography
 

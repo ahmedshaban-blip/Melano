@@ -1269,7 +1269,7 @@ export default function AdminDashboardPage() {
                   <path
                     d={linePathStr}
                     fill="none"
-                    stroke="#d4af37"
+                    stroke="var(--color-primary)"
                     strokeWidth="3"
                   />
                   {chartPoints.map((p, idx) => (
@@ -1279,7 +1279,7 @@ export default function AdminDashboardPage() {
                         cy={p.y}
                         r={hoveredPoint && hoveredPoint.index === idx ? 6 : 4}
                         fill={hoveredPoint && hoveredPoint.index === idx ? "var(--color-surface-container-lowest)" : "var(--color-primary)"}
-                        stroke="#d4af37"
+                        stroke="var(--color-primary)"
                         strokeWidth="2"
                         style={{ cursor: 'pointer', transition: 'all 0.15s ease' }}
                       />
@@ -1304,12 +1304,12 @@ export default function AdminDashboardPage() {
                   ))}
                 </>
               ) : (
-                <line x1="0" y1="170" x2="1000" y2="170" stroke="#d4af37" strokeWidth="2" strokeDasharray="5,5" />
+                <line x1="0" y1="170" x2="1000" y2="170" stroke="var(--color-primary)" strokeWidth="2" strokeDasharray="5,5" />
               )}
               <defs>
                 <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#d4af37" stopOpacity="0.25" />
-                  <stop offset="100%" stopColor="#d4af37" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.25" />
+                  <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
             </svg>
@@ -1364,7 +1364,7 @@ export default function AdminDashboardPage() {
           </div>
           <div className="chart-legend" style={{ direction: 'rtl' }}>
             <div className="legend-item">
-              <span className="dot" style={{ backgroundColor: '#d4af37' }}></span>
+              <span className="dot" style={{ backgroundColor: 'var(--color-primary)' }}></span>
               <span>إجمالي المبيعات (ج.م.)</span>
             </div>
           </div>
@@ -1944,12 +1944,12 @@ export default function AdminDashboardPage() {
                       <p style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 'bold', color: 'var(--color-primary)', marginTop: '4px' }}>
                         {selectedActivityOrder.paymentMethod === 'cash' ? (
                           <>
-                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#735c00' }}>payments</span>
+                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>payments</span>
                             الدفع عند الاستلام 💵
                           </>
                         ) : (
                           <>
-                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#735c00' }}>account_balance_wallet</span>
+                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>account_balance_wallet</span>
                             المحافظ الإلكترونية 📱
                           </>
                         )}
