@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
@@ -258,6 +259,12 @@ function InfiniteScrollPagination({ visibleCount, totalCount, onLoadMore }) {
 }
 
 export default function OffersPage() {
+  useSeo({
+    title: 'عروض الموسم والتخفيضات الحصرية',
+    description: 'استمتعي بخصومات وتخفيضات حصرية على أفضل منتجات العناية بالبشرة والمكياج والعطور الفاخرة من ميلانو.',
+    canonicalUrl: 'https://melano.store/offers',
+  })
+
   const [products, setProducts] = useState([])
   const [viewMode, setViewMode] = useState(() => {
     try {
@@ -549,6 +556,7 @@ export default function OffersPage() {
   return (
     <StorefrontLayout>
       <section className="collection-page app-container" dir="rtl">
+        <h1 className="visually-hidden">عروض الموسم والتخفيضات الحصرية</h1>
         {showMobileFilters && (
           <div className="filter-drawer-backdrop" onClick={() => setShowMobileFilters(false)} />
         )}

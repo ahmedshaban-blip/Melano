@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { QuantityStepper } from '../../components/common/FormFields.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { formatCurrency } from '../../services/productService.js'
 
@@ -171,6 +172,10 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
 }
 
 export default function CartPage() {
+  useSeo({
+    title: 'حقيبة التسوق',
+    noindex: true,
+  })
   const {
     cartItems,
     selectedIds,

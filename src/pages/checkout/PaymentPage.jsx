@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useSeo } from '../../hooks/useSeo.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
@@ -138,6 +139,10 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
 const generateAddressId = () => `address-${Date.now()}`
 
 export default function PaymentPage() {
+  useSeo({
+    title: 'إتمام عملية الشراء والدفع',
+    noindex: true,
+  })
   const [searchParams] = useSearchParams()
   const quickBuyId = searchParams.get('quick_buy')
 

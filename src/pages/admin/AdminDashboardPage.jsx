@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
 import { useEffect, useState } from 'react'
+import { useSeo } from '../../hooks/useSeo.js'
 import { dashboardOverview, trendLabel, exportDashboardToExcel } from '../../services/dashboardService.js'
 import { formatCurrency } from '../../services/productService.js'
 import { supabase } from '../../lib/supabaseClient.js'
@@ -67,6 +68,10 @@ function TrendIndicator({ trend }) {
 }
 
 export default function AdminDashboardPage() {
+  useSeo({
+    title: 'لوحة التحكم للمشرف',
+    noindex: true,
+  })
   const navigate = useNavigate()
   const {
     realtimeNotifications,

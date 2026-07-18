@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useSeo } from '../../hooks/useSeo.js'
 import { signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
 
@@ -30,6 +31,10 @@ function GoogleIcon() {
 }
 
 export default function SignUpPage() {
+  useSeo({
+    title: 'إنشاء حساب جديد',
+    noindex: true,
+  })
   const [authErrorMessage, setAuthErrorMessage] = useState('')
   const [authSuccessMessage, setAuthSuccessMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)

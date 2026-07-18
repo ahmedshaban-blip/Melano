@@ -1,6 +1,12 @@
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 
 export default function TermsPage() {
+  useSeo({
+    title: 'شروط الخدمة والاستخدام',
+    description: 'شروط الخدمة والاستخدام الخاصة بمتجر ميلانو لمستحضرات التجميل الفاخرة - القواعد والأحكام المنظمة.',
+    canonicalUrl: 'https://melano.store/terms',
+  })
   const sections = [
     {
       id: 'acceptance',

@@ -4,6 +4,7 @@ import { EmptyState } from '../../components/common/EmptyState.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { SectionHeader } from '../../components/common/SectionHeader.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
@@ -11,6 +12,10 @@ import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { removeWishlistItem, wishlistProducts } from '../../services/wishlistService.js'
 
 export default function WishlistPage() {
+  useSeo({
+    title: 'قائمة المفضلة',
+    noindex: true,
+  })
   const navigate = useNavigate()
   const [wishlistItems, setWishlistItems] = useState([])
   const [isLoadingWishlist, setIsLoadingWishlist] = useState(true)

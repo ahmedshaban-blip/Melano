@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
@@ -34,6 +35,14 @@ export default function ProductDetailsPage() {
   const { user, isLoadingSession } = useAuthSession()
   const { addItem, cartItems, addingProductId } = useCart()
   const { handleAction } = useAuthInterception()
+
+  useSeo({
+    title: product ? product.title : 'جاري التحميل...',
+    description: product ? (product.description ? product.description.substring(0, 160) : product.title) : 'جاري تحميل تفاصيل المنتج من ميلانو لمستحضرات التجميل الفاخرة.',
+    canonicalUrl: product ? `https://melano.store/product/${product.id}` : undefined,
+    ogType: 'product',
+    ogImage: product ? (product.imageUrl || product.image_urls?.[0]) : undefined,
+  })
 
   // Derived Values
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])

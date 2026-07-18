@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 
 const categories = [
     {
@@ -93,6 +94,11 @@ function CategoriesFeature() {
 }
 
 export default function CategoriesPage() {
+    useSeo({
+        title: 'تصفح الفئات والمجموعات',
+        description: 'اكتشفي فئات متجر ميلانو المتنوعة من مكياج، وعطور، وعناية بالبشرة والشعر والجسم لتجربة تسوق متكاملة.',
+        canonicalUrl: 'https://melano.store/categories',
+    })
     return (
         <StorefrontLayout>
             <main className="categories-page app-container">

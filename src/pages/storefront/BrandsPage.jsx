@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 
 const brands = [
     {
@@ -260,6 +261,11 @@ function BrandMatcherQuiz() {
 }
 
 export default function BrandsPage() {
+    useSeo({
+        title: 'العلامات التجارية الفاخرة',
+        description: 'تسوقي منتجات التجميل والعناية من أشهر الماركات العالمية والمحلية الفاخرة المتوفرة في متجر ميلانو.',
+        canonicalUrl: 'https://melano.store/brands',
+    })
     return (
         <StorefrontLayout>
             <main className="brands-page">

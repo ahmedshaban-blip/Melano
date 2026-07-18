@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useSeo } from '../../hooks/useSeo.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
@@ -28,6 +29,10 @@ function GoogleIcon() {
 }
 
 export default function LoginPage() {
+  useSeo({
+    title: 'تسجيل الدخول',
+    noindex: true,
+  })
   const navigate = useNavigate()
   const [authErrorMessage, setAuthErrorMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)

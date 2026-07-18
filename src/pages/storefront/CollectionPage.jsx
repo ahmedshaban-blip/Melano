@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
@@ -334,6 +335,29 @@ export default function CollectionPage() {
       : []
   }, [searchParams])
 
+  const dynamicSeoTitle = useMemo(() => {
+    if (selectedCategories.length === 1) {
+      return `مستحضرات ${selectedCategories[0]}`
+    }
+    if (selectedBrands.length === 1) {
+      return `ماركة ${selectedBrands[0]}`
+    }
+    return 'المجموعة الكاملة'
+  }, [selectedCategories, selectedBrands])
+
+  const dynamicSeoDescription = useMemo(() => {
+    if (selectedCategories.length === 1) {
+      return `تصفحي أحدث مستحضرات ${selectedCategories[0]} الفاخرة من متجر ميلانو. منتجات تجميل وعناية أصلية وعالية الجودة.`
+    }
+    return 'تصفحي مجموعتنا الكاملة من مستحضرات التجميل والعناية بالبشرة والشعر والعطور الفاخرة في متجر ميلانو.'
+  }, [selectedCategories])
+
+  useSeo({
+    title: dynamicSeoTitle,
+    description: dynamicSeoDescription,
+    canonicalUrl: 'https://melano.store/collection',
+  })
+
   const priceParam = searchParams.get('maxPrice')
   const maxPrice = priceParam ? Number(priceParam) : maxLimit
 
@@ -575,6 +599,7 @@ export default function CollectionPage() {
   return (
     <StorefrontLayout>
       <section className="collection-page app-container">
+        <h1 className="visually-hidden">{dynamicSeoTitle}</h1>
         {showMobileFilters && (
           <div className="filter-drawer-backdrop" onClick={() => setShowMobileFilters(false)} />
         )}

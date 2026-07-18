@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
@@ -17,6 +18,10 @@ import { orderStatusLabels } from '../../services/orderService.js'
 const generateAddressId = () => `address-${Date.now()}`
 
 export default function AccountPage() {
+  useSeo({
+    title: 'حسابي الشخصي',
+    noindex: true,
+  })
   const { isLoadingSession, user } = useAuthSession()
   const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState('all') // 'all', 'orders', 'addresses'

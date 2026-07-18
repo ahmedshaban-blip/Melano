@@ -1,6 +1,12 @@
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 
 export default function PrivacyPolicyPage() {
+  useSeo({
+    title: 'سياسة الخصوصية',
+    description: 'سياسة الخصوصية لمتجر ميلانو لمستحضرات التجميل الفاخرة - التزامنا بحماية سرية وسلامة بياناتك.',
+    canonicalUrl: 'https://melano.store/privacy-policy',
+  })
   const sections = [
     {
       id: 'intro',

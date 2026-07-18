@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
@@ -426,6 +427,12 @@ function HomeFooter({ customerPhone }) {
 }
 
 export default function HomePage() {
+  useSeo({
+    title: 'الرئيسية',
+    description: 'اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. متجر ميلانو يوفر لكِ أحدث مستحضرات التجميل والعناية الفاخرة والعطور الساحرة.',
+    canonicalUrl: 'https://melano.store/',
+  })
+
   const [products, setProducts] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [homeErrorMessage, setHomeErrorMessage] = useState('')
