@@ -5,7 +5,8 @@ import { useLocation } from 'react-router-dom'
 const SHOW_DELAY_MS = 1000 // 1 second delay before showing the banner
 const DISMISS_DURATION_HOURS = 2 // Hide banner for 168 hours (7 days) if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
-const ANDROID_MANUAL_INSTALL_MESSAGE = 'إذا لم تظهر نافذة التثبيت، افتح قائمة المتصفح ثم اختر "تثبيت التطبيق" أو "Install app".'
+const INSTALLED_STATE_KEY = 'melano_pwa_installed'
+const SUCCESS_MESSAGE_DURATION_MS = 2500
 
 function isIOS() {
   if (typeof window === 'undefined' || !navigator) return false
@@ -33,7 +34,8 @@ export default function PWAInstallBanner() {
   const [isVisible, setIsVisible] = useState(false)
   const [guideMode, setGuideMode] = useState(null)
   const [deferredPrompt, setDeferredPrompt] = useState(null)
-  const [usesManualInstallHint, setUsesManualInstallHint] = useState(false)
+  const [showManualInstallHint, setShowManualInstallHint] = useState(false)
+  const [showInstallSuccess, setShowInstallSuccess] = useState(false)
   const [isIOSDevice] = useState(() => isIOS())
   const [isIOSSafari] = useState(() => isSafariOnIOS())
   const [isAndroidChrome] = useState(() => isAndroidChromeBrowser())
@@ -57,7 +59,16 @@ export default function PWAInstallBanner() {
     // 2. Check if the app is already running in standalone mode (installed PWA)
     const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
       || window.navigator.standalone === true
+
+    if (!isStandalone && localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
+      localStorage.removeItem(INSTALLED_STATE_KEY)
+    }
+
     if (isStandalone) return
+
+    if (localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
+      return
+    }
 
     // 3. Check if the banner was recently dismissed
     const dismissedTime = localStorage.getItem(DISMISS_TIME_KEY)
@@ -80,7 +91,7 @@ export default function PWAInstallBanner() {
 
     if (isAndroidChrome) {
       androidFallbackTimer = setTimeout(() => {
-        setUsesManualInstallHint(true)
+        setShowManualInstallHint(true)
         setIsVisible(true)
       }, SHOW_DELAY_MS)
     }
@@ -94,7 +105,7 @@ export default function PWAInstallBanner() {
 
       // Save the event so it can be triggered later
       setDeferredPrompt(e)
-      setUsesManualInstallHint(false)
+      setShowManualInstallHint(false)
 
       // Delay showing the custom banner
       androidPromptTimer = setTimeout(() => {
@@ -103,9 +114,16 @@ export default function PWAInstallBanner() {
     }
 
     const handleAppInstalled = () => {
+      localStorage.setItem(INSTALLED_STATE_KEY, 'true')
       setIsVisible(false)
+      setGuideMode(null)
       setDeferredPrompt(null)
-      setUsesManualInstallHint(false)
+      setShowManualInstallHint(false)
+      setShowInstallSuccess(true)
+
+      window.setTimeout(() => {
+        setShowInstallSuccess(false)
+      }, SUCCESS_MESSAGE_DURATION_MS)
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
@@ -143,14 +161,10 @@ export default function PWAInstallBanner() {
       }
       // Reset the deferred prompt variable
       setDeferredPrompt(null)
-      setUsesManualInstallHint(false)
+      setShowManualInstallHint(false)
     } else {
-      if (usesManualInstallHint) {
-        alert(ANDROID_MANUAL_INSTALL_MESSAGE)
-        return
-      }
-
-      alert(ANDROID_MANUAL_INSTALL_MESSAGE)
+      setShowManualInstallHint(true)
+      setIsVisible(true)
     }
   }
 
@@ -182,7 +196,13 @@ export default function PWAInstallBanner() {
           />
           <div className="pwa-info">
             <h3>تطبيق متجر ميلانو</h3>
-            <p>تسوق أسرع وروتين جمال مخصص بلمسة واحدة</p>
+            <p>
+              {showInstallSuccess
+                ? 'تم تثبيت التطبيق بنجاح'
+                : showManualInstallHint
+                  ? 'إذا لم تظهر نافذة التثبيت، افتحي قائمة Chrome ثم اختاري تثبيت التطبيق أو Install app'
+                  : 'تسوق أسرع وروتين جمال مخصص بلمسة واحدة'}
+            </p>
           </div>
           <div className="pwa-actions">
             <button className="pwa-btn-install" onClick={handleInstallClick}>

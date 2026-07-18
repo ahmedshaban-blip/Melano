@@ -5,8 +5,6 @@ import '@testing-library/jest-dom/vitest'
 import PWAInstallBanner from './PWAInstallBanner.jsx'
 
 const SHOW_DELAY_MS = 1000
-const MANUAL_INSTALL_MESSAGE = 'إذا لم تظهر نافذة التثبيت، افتح قائمة المتصفح ثم اختر "تثبيت التطبيق" أو "Install app".'
-
 function renderBanner(path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -94,19 +92,13 @@ describe('PWAInstallBanner', () => {
   })
 
   it('renders Android fallback when beforeinstallprompt never fires', () => {
-    const { container } = renderBanner()
+    renderBanner()
 
     act(() => {
       vi.advanceTimersByTime(SHOW_DELAY_MS)
     })
 
-    expect(container.querySelector('.pwa-install-banner')).toHaveClass('pwa-visible')
-
-    act(() => {
-      screen.getByRole('button', { name: 'تثبيت' }).click()
-    })
-
-    expect(window.alert).toHaveBeenCalledWith(MANUAL_INSTALL_MESSAGE)
+    expect(screen.getByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).toBeInTheDocument()
   })
 
   it('opens the iOS Safari guide when install is clicked on Safari', () => {
@@ -166,6 +158,57 @@ describe('PWAInstallBanner', () => {
     })
 
     expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
+  })
+
+  it('shows a one-time success message after the appinstalled event then hides the banner', () => {
+    renderBanner()
+
+    act(() => {
+      const event = new Event('beforeinstallprompt')
+      event.preventDefault = vi.fn()
+      event.prompt = vi.fn()
+      event.userChoice = Promise.resolve({ outcome: 'accepted' })
+      window.dispatchEvent(event)
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    act(() => {
+      window.dispatchEvent(new Event('appinstalled'))
+    })
+
+    expect(screen.getByText('تم تثبيت التطبيق بنجاح')).toBeInTheDocument()
+
+    act(() => {
+      vi.advanceTimersByTime(2500)
+    })
+
+    expect(screen.queryByText('تم تثبيت التطبيق بنجاح')).not.toBeInTheDocument()
+  })
+
+  it('does not render when install state is stored and the site is reopened in browser', () => {
+    localStorage.setItem('melano_pwa_installed', 'true')
+
+    const { container } = renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
+  })
+
+  it('restores the banner after stored install state exists but the app is no longer opened in standalone mode', () => {
+    localStorage.setItem('melano_pwa_installed', 'true')
+
+    renderBanner()
+
+    expect(localStorage.getItem('melano_pwa_installed')).toBeNull()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    expect(screen.getByRole('button', { name: 'تثبيت' })).toBeInTheDocument()
   })
 
   it('does not render when recently dismissed', () => {
