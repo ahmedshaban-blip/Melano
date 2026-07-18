@@ -5,6 +5,7 @@ import '@testing-library/jest-dom/vitest'
 import PWAInstallBanner from './PWAInstallBanner.jsx'
 
 const SHOW_DELAY_MS = 1000
+const RECHECK_INSTALL_STATE_DELAY_MS = 1500
 function renderBanner(path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -197,18 +198,60 @@ describe('PWAInstallBanner', () => {
     expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
   })
 
-  it('restores the banner after stored install state exists but the app is no longer opened in standalone mode', () => {
+  it('keeps stored install state across browser reloads', () => {
     localStorage.setItem('melano_pwa_installed', 'true')
 
     renderBanner()
 
-    expect(localStorage.getItem('melano_pwa_installed')).toBeNull()
+    expect(localStorage.getItem('melano_pwa_installed')).toBe('true')
 
     act(() => {
       vi.advanceTimersByTime(SHOW_DELAY_MS)
     })
 
-    expect(screen.getByRole('button', { name: 'تثبيت' })).toBeInTheDocument()
+    expect(screen.queryByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).not.toBeInTheDocument()
+  })
+
+  it('restores installability only when beforeinstallprompt fires again', () => {
+    localStorage.setItem('melano_pwa_installed', 'true')
+
+    const { container } = renderBanner()
+
+    act(() => {
+      const event = new Event('beforeinstallprompt')
+      event.preventDefault = vi.fn()
+      window.dispatchEvent(event)
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    expect(localStorage.getItem('melano_pwa_installed')).toBeNull()
+    expect(container.querySelector('.pwa-install-banner')).toHaveClass('pwa-visible')
+  })
+
+  it('does not show manual hint after install succeeds', async () => {
+    renderBanner()
+
+    const event = new Event('beforeinstallprompt')
+    event.preventDefault = vi.fn()
+    event.prompt = vi.fn()
+    event.userChoice = Promise.resolve({ outcome: 'accepted' })
+
+    act(() => {
+      window.dispatchEvent(event)
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    await act(async () => {
+      screen.getByRole('button', { name: 'تثبيت' }).click()
+      await event.userChoice
+    })
+
+    act(() => {
+      window.dispatchEvent(new Event('appinstalled'))
+      vi.advanceTimersByTime(RECHECK_INSTALL_STATE_DELAY_MS)
+    })
+
+    expect(screen.queryByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).not.toBeInTheDocument()
   })
 
   it('does not render when recently dismissed', () => {

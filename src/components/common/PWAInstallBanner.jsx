@@ -7,6 +7,7 @@ const DISMISS_DURATION_HOURS = 2 // Hide banner for 168 hours (7 days) if dismis
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
 const INSTALLED_STATE_KEY = 'melano_pwa_installed'
 const SUCCESS_MESSAGE_DURATION_MS = 2500
+const RECHECK_INSTALL_STATE_DELAY_MS = 1500
 
 function isIOS() {
   if (typeof window === 'undefined' || !navigator) return false
@@ -60,10 +61,6 @@ export default function PWAInstallBanner() {
     const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
       || window.navigator.standalone === true
 
-    if (!isStandalone && localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
-      localStorage.removeItem(INSTALLED_STATE_KEY)
-    }
-
     if (isStandalone) return
 
     if (localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
@@ -83,6 +80,8 @@ export default function PWAInstallBanner() {
     let iosTimer
     let androidPromptTimer
     let androidFallbackTimer
+    let installStateRecheckTimer
+    let successMessageTimer
     if (isIOSDevice) {
       iosTimer = setTimeout(() => {
         setIsVisible(true)
@@ -102,10 +101,14 @@ export default function PWAInstallBanner() {
       e.preventDefault()
 
       if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
+      if (installStateRecheckTimer) clearTimeout(installStateRecheckTimer)
 
       // Save the event so it can be triggered later
+      localStorage.removeItem(INSTALLED_STATE_KEY)
       setDeferredPrompt(e)
       setShowManualInstallHint(false)
+      setShowInstallSuccess(false)
+      setIsVisible(false)
 
       // Delay showing the custom banner
       androidPromptTimer = setTimeout(() => {
@@ -120,8 +123,11 @@ export default function PWAInstallBanner() {
       setDeferredPrompt(null)
       setShowManualInstallHint(false)
       setShowInstallSuccess(true)
+      if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
+      if (androidPromptTimer) clearTimeout(androidPromptTimer)
+      if (installStateRecheckTimer) clearTimeout(installStateRecheckTimer)
 
-      window.setTimeout(() => {
+      successMessageTimer = window.setTimeout(() => {
         setShowInstallSuccess(false)
       }, SUCCESS_MESSAGE_DURATION_MS)
     }
@@ -134,6 +140,8 @@ export default function PWAInstallBanner() {
       if (iosTimer) clearTimeout(iosTimer)
       if (androidPromptTimer) clearTimeout(androidPromptTimer)
       if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
+      if (installStateRecheckTimer) clearTimeout(installStateRecheckTimer)
+      if (successMessageTimer) clearTimeout(successMessageTimer)
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)
     }
@@ -156,8 +164,20 @@ export default function PWAInstallBanner() {
       if (outcome === 'accepted') {
         console.log('User accepted the PWA install prompt')
         setIsVisible(false)
+
+        window.setTimeout(() => {
+          if (localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
+            setShowManualInstallHint(false)
+            return
+          }
+
+          setShowManualInstallHint(true)
+          setIsVisible(true)
+        }, RECHECK_INSTALL_STATE_DELAY_MS)
       } else {
         console.log('User dismissed the PWA install prompt')
+        setShowManualInstallHint(true)
+        setIsVisible(true)
       }
       // Reset the deferred prompt variable
       setDeferredPrompt(null)
