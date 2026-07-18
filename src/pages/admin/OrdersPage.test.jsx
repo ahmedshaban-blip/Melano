@@ -172,4 +172,47 @@ describe('OrdersPage', () => {
             expect(drawerContainer).not.toHaveClass('show')
         })
     })
+
+    it('copies order details and has a WhatsApp link in the drawer', async () => {
+        const writeTextMock = vi.fn().mockResolvedValue()
+        Object.assign(navigator, {
+            clipboard: {
+                writeText: writeTextMock,
+            },
+        })
+
+        const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {})
+
+        render(
+            <MemoryRouter>
+                <OrdersPage />
+            </MemoryRouter>
+        )
+
+        await waitFor(() => {
+            expect(screen.getByText('#MLN-123456')).toBeInTheDocument()
+        })
+
+        const detailsBtn = screen.getByRole('button', { name: 'عرض التفاصيل' })
+        fireEvent.click(detailsBtn)
+
+        // Check WhatsApp link
+        const whatsappLink = screen.getByRole('link', { name: /مراسلة واتساب/ })
+        expect(whatsappLink).toBeInTheDocument()
+        expect(whatsappLink.getAttribute('href')).toContain('https://wa.me/201012345678')
+        expect(whatsappLink.getAttribute('href')).toContain(encodeURIComponent('MLN-123456'))
+
+        // Check Copy Details button
+        const copyBtn = screen.getByRole('button', { name: /نسخ التفاصيل/ })
+        fireEvent.click(copyBtn)
+
+        expect(writeTextMock).toHaveBeenCalled()
+        const copiedText = writeTextMock.mock.calls[0][0]
+        expect(copiedText).toContain('MLN-123456')
+        expect(copiedText).toContain('أحمد شاهين')
+        expect(copiedText).toContain('شارع المعز')
+
+        alertMock.mockRestore()
+    })
 })
+

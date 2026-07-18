@@ -841,15 +841,17 @@ export default function PaymentPage() {
                         />
                       </div>
                       <div className="field">
-                        <label htmlFor="shipping-phone">رقم الهاتف</label>
+                        <label htmlFor="shipping-phone">رقم الهاتف (الواتساب) *</label>
                         <input
-                          type="text"
+                          type="tel"
                           id="shipping-phone"
                           value={addressForm.phone}
                           onChange={(e) => setAddressForm({ ...addressForm, phone: e.target.value })}
                           required
+                          pattern="^01[0125][0-9]{8}$"
+                          title="يرجى إدخال رقم هاتف محمول مصري صحيح مكون من 11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015"
                           style={{ direction: 'ltr', textAlign: 'right' }}
-                          placeholder="+20 10..."
+                          placeholder="مثال: 01012345678"
                         />
                       </div>
                     </div>
@@ -1117,13 +1119,15 @@ export default function PaymentPage() {
               </div>
 
               <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
-                <label htmlFor="addr-phone" style={{ fontWeight: '600' }}>رقم الهاتف *</label>
+                <label htmlFor="addr-phone" style={{ fontWeight: '600' }}>رقم الهاتف (الواتساب) *</label>
                 <input
-                  type="text"
+                  type="tel"
                   id="addr-phone"
                   value={addressModalForm.phone}
                   onChange={(e) => setAddressModalForm({ ...addressModalForm, phone: e.target.value })}
                   required
+                  pattern="^01[0125][0-9]{8}$"
+                  title="يرجى إدخال رقم هاتف محمول مصري صحيح مكون من 11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015"
                   dir="ltr"
                   placeholder="مثال: 01012345678"
                   style={{

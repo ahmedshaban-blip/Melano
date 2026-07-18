@@ -237,6 +237,47 @@ export default function OrdersPage() {
         setIsDrawerOpen(true)
     }
 
+    const handleCopyDetails = () => {
+        if (!selectedOrder) return
+
+        const parts = selectedOrder.address.split('|').map(p => p.trim())
+        const hasParts = parts.length >= 3
+        const displayPhone = hasParts ? parts[1] : (selectedOrder.phone || 'غير مسجل')
+        const displayAddress = hasParts ? parts[2] : selectedOrder.address
+
+        const itemsText = selectedOrder.items
+            .map((item) => `- ${item.name} (العدد: ${item.quantity})`)
+            .join('\n')
+
+        const textToCopy = `طلب رقم: #${selectedOrder.id}
+العميل: ${selectedOrder.client}
+الهاتف: ${displayPhone}
+العنوان: ${displayAddress}
+المنتجات:
+${itemsText}
+المجموع الفرعي: ${selectedOrder.subtotal}
+الشحن: ${selectedOrder.shippingFee}
+الإجمالي: ${selectedOrder.total}`
+
+        navigator.clipboard.writeText(textToCopy)
+            .then(() => alert('تم نسخ تفاصيل الطلب بنجاح!'))
+            .catch((err) => console.error('Failed to copy details: ', err))
+    }
+
+    let whatsappUrl = '#'
+    if (selectedOrder) {
+        const parts = selectedOrder.address.split('|').map(p => p.trim())
+        const hasParts = parts.length >= 3
+        const phoneNumber = hasParts ? parts[1] : (selectedOrder.phone || '')
+        const cleanPhone = phoneNumber.replace(/[^\d]/g, '')
+        let whatsappPhone = cleanPhone
+        if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
+            whatsappPhone = '20' + cleanPhone.substring(1)
+        }
+        const message = `السلام عليكم أستاذ(ة) ${selectedOrder.client}، بخصوص طلبكم رقم #${selectedOrder.id} من ميلانو لمستحضرات التجميل`
+        whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`
+    }
+
     return (
         <AdminLayout>
             <header className="dashboard-header">
@@ -470,11 +511,26 @@ export default function OrdersPage() {
                     )}
                 </div>
                 <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)' }}>
-                    <button className="cancel-btn" onClick={() => alert('تحميل وطباعة الفاتورة الفاخرة...')}>
-                        طباعة الفاتورة
-                    </button>
-                    <button className="submit-btn" onClick={() => setIsDrawerOpen(false)}>
-                        إغلاق التفاصيل
+                    <div className="footer-actions-row">
+                        <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="cancel-btn whatsapp-btn"
+                        >
+                            <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>chat</span>
+                            مراسلة واتساب
+                        </a>
+                        <button
+                            className="cancel-btn copy-btn"
+                            onClick={handleCopyDetails}
+                        >
+                            <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>content_copy</span>
+                            نسخ التفاصيل
+                        </button>
+                    </div>
+                    <button className="submit-btn close-btn" onClick={() => setIsDrawerOpen(false)}>
+                        إغلاق
                     </button>
                 </div>
             </div>
