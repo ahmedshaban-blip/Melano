@@ -5,23 +5,38 @@ import { useLocation } from 'react-router-dom'
 const SHOW_DELAY_MS = 1000 // 1 second delay before showing the banner
 const DISMISS_DURATION_HOURS = 2 // Hide banner for 168 hours (7 days) if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
-const MANUAL_INSTALL_MESSAGE = 'الرجاء استخدام خيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" من قائمة Chrome.'
+const ANDROID_MANUAL_INSTALL_MESSAGE = 'إذا لم تظهر نافذة التثبيت، افتح قائمة المتصفح ثم اختر "تثبيت التطبيق" أو "Install app".'
+
+function isIOS() {
+  if (typeof window === 'undefined' || !navigator) return false
+
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
+}
+
+function isSafariOnIOS() {
+  if (!isIOS()) return false
+
+  const userAgent = navigator.userAgent
+  return /Safari/i.test(userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(userAgent)
+}
+
+function isAndroidChromeBrowser() {
+  if (typeof window === 'undefined' || !navigator) return false
+
+  const userAgent = navigator.userAgent
+  return /Android/i.test(userAgent) && /Chrome/i.test(userAgent) && !/EdgA|OPR|SamsungBrowser/i.test(userAgent)
+}
 
 export default function PWAInstallBanner() {
   const { pathname } = useLocation()
 
   const [isVisible, setIsVisible] = useState(false)
-  const [showIosGuide, setShowIosGuide] = useState(false)
+  const [guideMode, setGuideMode] = useState(null)
   const [deferredPrompt, setDeferredPrompt] = useState(null)
   const [usesManualInstallHint, setUsesManualInstallHint] = useState(false)
-  const [isIOSDevice] = useState(() => {
-    if (typeof window === 'undefined' || !navigator) return false
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
-  })
-  const [isAndroidChrome] = useState(() => {
-    if (typeof window === 'undefined' || !navigator) return false
-    return /Android/i.test(navigator.userAgent) && /Chrome/i.test(navigator.userAgent)
-  })
+  const [isIOSDevice] = useState(() => isIOS())
+  const [isIOSSafari] = useState(() => isSafariOnIOS())
+  const [isAndroidChrome] = useState(() => isAndroidChromeBrowser())
 
   // Exclude banner on admin, checkout, login, and signup pages
   const isExcluded = pathname.startsWith('/admin') ||
@@ -53,7 +68,7 @@ export default function PWAInstallBanner() {
       }
     }
 
-    // For iOS Safari: Since it doesn't support 'beforeinstallprompt', we show the banner directly after the delay
+    // For iOS Safari: show a custom install guide because iOS does not support programmatic install prompts.
     let iosTimer
     let androidPromptTimer
     let androidFallbackTimer
@@ -107,9 +122,14 @@ export default function PWAInstallBanner() {
   }, [isAndroidChrome, isExcluded, isIOSDevice])
 
   const handleInstallClick = async () => {
+    if (isIOSSafari) {
+      setGuideMode('ios-safari')
+      return
+    }
+
     if (isIOSDevice) {
-      // iOS doesn't support programatic install, show the custom instructions overlay
-      setShowIosGuide(true)
+      setGuideMode('ios-non-safari')
+      return
     } else if (deferredPrompt) {
       // Show browser's native install prompt
       deferredPrompt.prompt()
@@ -126,11 +146,11 @@ export default function PWAInstallBanner() {
       setUsesManualInstallHint(false)
     } else {
       if (usesManualInstallHint) {
-        alert(MANUAL_INSTALL_MESSAGE)
+        alert(ANDROID_MANUAL_INSTALL_MESSAGE)
         return
       }
 
-      alert(MANUAL_INSTALL_MESSAGE)
+      alert(ANDROID_MANUAL_INSTALL_MESSAGE)
     }
   }
 
@@ -140,9 +160,11 @@ export default function PWAInstallBanner() {
   }
 
   const closeIosGuide = () => {
-    setShowIosGuide(false)
+    setGuideMode(null)
     handleDismiss() // Once they close the iOS guide, we dismiss the main banner for the configured duration
   }
+
+  const showIosGuide = guideMode !== null
 
   if (isExcluded) {
     return null
@@ -177,7 +199,7 @@ export default function PWAInstallBanner() {
       <div className={`pwa-ios-overlay ${showIosGuide ? 'ios-visible' : ''}`} onClick={closeIosGuide}>
         <div className="pwa-ios-sheet" onClick={(e) => e.stopPropagation()}>
           <div className="pwa-ios-header">
-            <h3>تثبيت التطبيق على آيفون</h3>
+            <h3>{guideMode === 'ios-non-safari' ? 'افتحي الموقع في سفاري أولاً' : 'تثبيت التطبيق على آيفون'}</h3>
             <button className="pwa-ios-close" onClick={closeIosGuide} aria-label="إغلاق">
               <span className="material-symbols-outlined">close</span>
             </button>
@@ -189,34 +211,51 @@ export default function PWAInstallBanner() {
             <p>ميلانو لمستحضرات التجميل الفاخرة</p>
           </div>
 
-          <div className="pwa-ios-steps">
-            <div className="pwa-ios-step">
-              <div className="step-number">١</div>
-              <div className="step-text">
-                اضغطي على زر <strong>المشاركة</strong>
-                <span className="ios-icon-inline">
-                  <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>ios_share</span>
-                </span>
-                في شريط الأدوات السفلي لمتصفح سفاري.
+          {guideMode === 'ios-non-safari' ? (
+            <div className="pwa-ios-steps">
+              <div className="pwa-ios-step">
+                <div className="step-number">١</div>
+                <div className="step-text">
+                  افتحي هذا الموقع في <strong>Safari</strong> لأن آيفون يسمح بإضافة التطبيق إلى الشاشة الرئيسية من سفاري فقط.
+                </div>
+              </div>
+              <div className="pwa-ios-step">
+                <div className="step-number">٢</div>
+                <div className="step-text">
+                  بعد فتح الموقع في سفاري، اضغطي مرة أخرى على زر <strong>تثبيت</strong> ليظهر لك دليل التثبيت.
+                </div>
               </div>
             </div>
-            <div className="pwa-ios-step">
-              <div className="step-number">٢</div>
-              <div className="step-text">
-                مرري القائمة لأسفل ثم اضغطي على خيار <strong>إضافة إلى الصفحة الرئيسية</strong>
-                <span className="ios-icon-inline">
-                  <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>add_box</span>
-                </span>
-                .
+          ) : (
+            <div className="pwa-ios-steps">
+              <div className="pwa-ios-step">
+                <div className="step-number">١</div>
+                <div className="step-text">
+                  اضغطي على زر <strong>المشاركة</strong>
+                  <span className="ios-icon-inline">
+                    <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>ios_share</span>
+                  </span>
+                  في شريط الأدوات السفلي لمتصفح سفاري.
+                </div>
+              </div>
+              <div className="pwa-ios-step">
+                <div className="step-number">٢</div>
+                <div className="step-text">
+                  مرري القائمة لأسفل ثم اضغطي على خيار <strong>إضافة إلى الصفحة الرئيسية</strong>
+                  <span className="ios-icon-inline">
+                    <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>add_box</span>
+                  </span>
+                  .
+                </div>
+              </div>
+              <div className="pwa-ios-step">
+                <div className="step-number">٣</div>
+                <div className="step-text">
+                  اضغطي على <strong>إضافة (Add)</strong> في الزاوية العلوية اليمنى لتأكيد التثبيت.
+                </div>
               </div>
             </div>
-            <div className="pwa-ios-step">
-              <div className="step-number">٣</div>
-              <div className="step-text">
-                اضغطي على <strong>إضافة (Add)</strong> في الزاوية العلوية اليمنى لتأكيد التثبيت.
-              </div>
-            </div>
-          </div>
+          )}
 
           <div className="pwa-ios-arrow">
             <span className="material-symbols-outlined">keyboard_double_arrow_down</span>

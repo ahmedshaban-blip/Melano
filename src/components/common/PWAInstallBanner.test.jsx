@@ -4,8 +4,8 @@ import { Link, MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom/vitest'
 import PWAInstallBanner from './PWAInstallBanner.jsx'
 
-const SHOW_DELAY_MS = 5000
-const MANUAL_INSTALL_MESSAGE = 'الرجاء استخدام خيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية" من قائمة Chrome.'
+const SHOW_DELAY_MS = 1000
+const MANUAL_INSTALL_MESSAGE = 'إذا لم تظهر نافذة التثبيت، افتح قائمة المتصفح ثم اختر "تثبيت التطبيق" أو "Install app".'
 
 function renderBanner(path = '/') {
   return render(
@@ -107,6 +107,65 @@ describe('PWAInstallBanner', () => {
     })
 
     expect(window.alert).toHaveBeenCalledWith(MANUAL_INSTALL_MESSAGE)
+  })
+
+  it('opens the iOS Safari guide when install is clicked on Safari', () => {
+    Object.defineProperty(window.navigator, 'userAgent', {
+      configurable: true,
+      value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
+    })
+
+    renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    act(() => {
+      screen.getByRole('button', { name: 'تثبيت' }).click()
+    })
+
+    expect(screen.getByText('تثبيت التطبيق على آيفون')).toBeInTheDocument()
+    expect(screen.getByText(/إضافة إلى الصفحة الرئيسية/)).toBeInTheDocument()
+  })
+
+  it('opens Safari guidance when install is clicked on iPhone non-Safari browser', () => {
+    Object.defineProperty(window.navigator, 'userAgent', {
+      configurable: true,
+      value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0.0.0 Mobile/15E148 Safari/604.1',
+    })
+
+    renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    act(() => {
+      screen.getByRole('button', { name: 'تثبيت' }).click()
+    })
+
+    expect(screen.getByText('افتحي الموقع في سفاري أولاً')).toBeInTheDocument()
+    expect(screen.getByText(/Safari/)).toBeInTheDocument()
+  })
+
+  it('hides the banner when the app is already installed in standalone mode', () => {
+    window.matchMedia = vi.fn().mockImplementation((query) => ({
+      matches: query === '(display-mode: standalone)',
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }))
+
+    const { container } = renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
   })
 
   it('does not render when recently dismissed', () => {
