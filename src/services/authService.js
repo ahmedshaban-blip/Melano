@@ -46,7 +46,7 @@ export async function signUpWithEmailPassword({ email, password, firstName, last
 }
 
 export function isAdminUser(user) {
-    return user?.app_metadata?.role === adminRole || user?.user_metadata?.role === adminRole
+    return user?.app_metadata?.role === adminRole
 }
 
 export async function currentUser() {

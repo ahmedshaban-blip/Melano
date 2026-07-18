@@ -184,6 +184,26 @@ export default function AddProductPage() {
       return
     }
 
+    // Validate file size (max 5MB)
+    const maxSizeBytes = 5 * 1024 * 1024
+    if (selectedFile.size > maxSizeBytes) {
+      alert('حجم الصورة كبير جداً. الحد الأقصى المسموح به هو 5 ميجابايت.')
+      e.target.value = '' // Reset file input
+      setUploadedImageFile(null)
+      setImagePreviewUrl(externalImageUrl || productImageUrlFallback())
+      return
+    }
+
+    // Validate file type (image only)
+    const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+    if (!allowedMimeTypes.includes(selectedFile.type)) {
+      alert('نوع الملف غير مدعوم. يرجى اختيار صورة بصيغة JPG أو PNG أو WEBP أو GIF.')
+      e.target.value = '' // Reset file input
+      setUploadedImageFile(null)
+      setImagePreviewUrl(externalImageUrl || productImageUrlFallback())
+      return
+    }
+
     setUploadedImageFile(selectedFile)
     setImagePreviewUrl(URL.createObjectURL(selectedFile))
   }

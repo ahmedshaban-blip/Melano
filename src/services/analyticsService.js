@@ -31,31 +31,62 @@ function getPeriodRanges(period, customStart = null, customEnd = null) {
     return { startDate, endDate }
 }
 
-async function fetchAnalyticsTables() {
-    const [productsResponse, customersResponse, ordersResponse, orderItemsResponse, wishlistItemsResponse] = await Promise.all([
-        supabase.from('products').select('*').order('created_at', { ascending: false }),
-        supabase.from('customers').select('*').order('created_at', { ascending: false }),
-        supabase.from('orders').select('*, customers(*)').order('created_at', { ascending: false }),
-        supabase.from('order_items').select('*'),
-        supabase.from('wishlist_items').select('*'),
+async function fetchAnalyticsTables(startDate, endDate) {
+    let productsQuery = supabase.from('products').select('id, title, category, price, image_urls, brand').order('created_at', { ascending: false })
+    
+    let customersQuery = supabase.from('customers').select('id, loyalty_tier, created_at').order('created_at', { ascending: false })
+    if (startDate) {
+        customersQuery = customersQuery.gte('created_at', startDate.toISOString()).lte('created_at', endDate.toISOString())
+    }
+
+    let ordersQuery = supabase.from('orders').select('id, placed_at, created_at, total_amount, status, customers(id, full_name, email, phone, loyalty_tier)').order('created_at', { ascending: false })
+    if (startDate) {
+        ordersQuery = ordersQuery.gte('placed_at', startDate.toISOString()).lte('placed_at', endDate.toISOString())
+    }
+
+    let wishlistItemsQuery = supabase.from('wishlist_items').select('id, created_at, product_id')
+    if (startDate) {
+        wishlistItemsQuery = wishlistItemsQuery.gte('created_at', startDate.toISOString()).lte('created_at', endDate.toISOString())
+    }
+
+    const [productsResponse, customersResponse, ordersResponse, wishlistItemsResponse] = await Promise.all([
+        productsQuery,
+        customersQuery,
+        ordersQuery,
+        wishlistItemsQuery,
     ])
 
-    const tableError = 
+    const queryError = 
         productsResponse.error || 
         customersResponse.error || 
         ordersResponse.error || 
-        orderItemsResponse.error || 
         wishlistItemsResponse.error
 
-    if (tableError) {
-        throw tableError
+    if (queryError) {
+        throw queryError
+    }
+
+    const ordersData = ordersResponse.data || []
+    let orderItemsData = []
+
+    if (ordersData.length > 0) {
+        const orderIds = ordersData.map(o => o.id)
+        const { data: orderItemsResponse, error: orderItemsError } = await supabase
+            .from('order_items')
+            .select('id, order_id, product_id, product_name, unit_price, quantity, image_url')
+            .in('order_id', orderIds)
+            
+        if (orderItemsError) {
+            throw orderItemsError
+        }
+        orderItemsData = orderItemsResponse || []
     }
 
     return {
         products: productsResponse.data || [],
         customers: customersResponse.data || [],
-        orders: ordersResponse.data || [],
-        orderItems: orderItemsResponse.data || [],
+        orders: ordersData,
+        orderItems: orderItemsData,
         wishlistItems: wishlistItemsResponse.data || [],
     }
 }
@@ -79,9 +110,8 @@ function formatDateKey(date, formatType) {
 }
 
 export async function fetchAnalyticsOverview(period = 'all', customStart = null, customEnd = null) {
-    const { products, customers, orders, orderItems, wishlistItems } = await fetchAnalyticsTables()
-
     const { startDate, endDate } = getPeriodRanges(period, customStart, customEnd)
+    const { products, customers, orders, orderItems, wishlistItems } = await fetchAnalyticsTables(startDate, endDate)
 
     // Filter orders and customers and wishlist items by date
     const filteredOrders = orders.filter(order => {
