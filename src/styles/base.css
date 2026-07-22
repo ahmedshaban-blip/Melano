@@ -141,6 +141,18 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Policy and Terms Pages styling (Modern Italian Opulence) */
 .policy-page {
   max-width: var(--container-max);
@@ -249,7 +261,7 @@ input[type="number"] {
     position: relative;
     top: 0;
   }
-  
+
   .policy-toc ul {
     flex-direction: row;
     flex-wrap: wrap;
