@@ -792,7 +792,7 @@
   justify-content: center;
   cursor: pointer;
   transition: all 200ms ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   font-size: 1.25rem;
 }
 
@@ -952,15 +952,16 @@
   border: 1px solid rgba(208, 197, 175, 0.25);
   border-radius: var(--radius-lg);
   box-sizing: border-box;
-  transition: box-shadow 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              border-color 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: product-card-reveal var(--motion-duration-reveal) var(--motion-ease-out-quart) both;
+  transition: box-shadow var(--motion-duration-state) var(--motion-ease-out-quart),
+    border-color var(--motion-duration-state) var(--motion-ease-out-quart),
+    transform var(--motion-duration-state) var(--motion-ease-out-quart);
 }
 
 .product-card:hover {
   border-color: var(--color-primary-container);
-  box-shadow: 0 12px 30px rgba(115, 92, 0, 0.06);
-  transform: translateY(-4px);
+  box-shadow: var(--motion-glow-primary);
+  transform: translateY(-3px);
 }
 
 .product-card__media {
@@ -971,7 +972,8 @@
 }
 
 .product-card__media::after {
-  display: none; /* Keep image bright and premium */
+  display: none;
+  /* Keep image bright and premium */
 }
 
 .product-detail__media {
@@ -994,11 +996,11 @@
 .product-card__image {
   height: 100%;
   background: transparent;
-  transition: transform 700ms ease;
+  transition: transform 700ms var(--motion-ease-out-quart);
 }
 
 .product-card:hover .product-card__image {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .product-detail__media {
@@ -1006,12 +1008,18 @@
 }
 
 .product-card__body {
-  display: grid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: 0.25rem;
   padding: 0.75rem;
 }
 
 .product-card__body h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   font-size: 1rem;
   line-height: 1.35;
   font-weight: 500;
@@ -1022,6 +1030,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-top: auto;
   font-size: 0.95rem;
 }
 
@@ -1054,7 +1063,7 @@
   color: var(--color-on-surface-variant);
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
-  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  transition: color var(--motion-duration-micro) var(--motion-ease-out-quart), background-color var(--motion-duration-micro) var(--motion-ease-out-quart), transform var(--motion-duration-micro) var(--motion-ease-out-quart);
 }
 
 .product-card__wishlist:hover {
@@ -1111,7 +1120,7 @@
   gap: 4px;
   opacity: 0;
   transform: translateY(-8px);
-  transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity var(--motion-duration-state) var(--motion-ease-out-expo), transform var(--motion-duration-state) var(--motion-ease-out-expo);
 }
 
 /* Make actions overlay visible on hover */
@@ -1135,7 +1144,12 @@
   color: var(--color-on-surface-variant);
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(115, 92, 0, 0.05);
-  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color var(--motion-duration-micro) var(--motion-ease-out-quart),
+    border-color var(--motion-duration-micro) var(--motion-ease-out-quart),
+    box-shadow var(--motion-duration-micro) var(--motion-ease-out-quart),
+    color var(--motion-duration-micro) var(--motion-ease-out-quart),
+    transform var(--motion-duration-micro) var(--motion-ease-out-quart);
   padding: 0;
 }
 
@@ -1146,10 +1160,14 @@
 }
 
 .product-card__action-btn:hover {
-  transform: scale(1.08);
+  transform: translateY(-1px) scale(1.04);
   background: var(--color-surface-container-lowest);
   border-color: var(--color-primary-container);
   color: var(--color-primary);
+}
+
+.product-card__action-btn:active {
+  transform: scale(0.96);
 }
 
 /* Active wishlist state */
@@ -1218,9 +1236,9 @@
   box-shadow: 0 -4px 12px rgba(115, 92, 0, 0.12);
   opacity: 0;
   transform: translateY(100%);
-  transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 300ms cubic-bezier(0.16, 1, 0.3, 1), 
-              background-color 200ms ease;
+  transition: opacity var(--motion-duration-state) var(--motion-ease-out-expo),
+    transform var(--motion-duration-state) var(--motion-ease-out-expo),
+    background-color var(--motion-duration-micro) var(--motion-ease-out-quart);
 }
 
 /* Hover effect on card to show the quick buy bar */
@@ -1235,6 +1253,33 @@
 
 .product-card__quick-buy-bar:active {
   transform: scale(0.98);
+}
+
+.home-arrivals-grid .product-card:nth-child(2),
+.home-sale-grid .product-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.home-arrivals-grid .product-card:nth-child(3),
+.home-sale-grid .product-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.home-arrivals-grid .product-card:nth-child(4),
+.home-sale-grid .product-card:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+@keyframes product-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Hide mobile quick buy button on desktop */
@@ -1356,6 +1401,7 @@
     opacity: 0;
     transform: translate(-50%, -24px);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -2684,7 +2730,8 @@
 }
 
 .shopping-cart-table-header {
-  display: none; /* Hide header for new card layout */
+  display: none;
+  /* Hide header for new card layout */
 }
 
 .shopping-cart-line {
@@ -2730,7 +2777,7 @@
   transition: all 180ms ease;
 }
 
-.shopping-cart-line__select input:checked ~ .shopping-cart-line__checkbox {
+.shopping-cart-line__select input:checked~.shopping-cart-line__checkbox {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
 }
@@ -2748,7 +2795,7 @@
   transform: rotate(45deg);
 }
 
-.shopping-cart-line__select input:checked ~ .shopping-cart-line__checkbox::after {
+.shopping-cart-line__select input:checked~.shopping-cart-line__checkbox::after {
   display: block;
 }
 
