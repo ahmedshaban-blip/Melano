@@ -56,7 +56,7 @@ export default function OrdersPage() {
                 }
             } catch (ordersLoadError) {
                 if (isMounted) {
-                    setErrorMessage(ordersLoadError.message || 'تعذر تحميل الطلبات من Supabase.')
+                    setErrorMessage(ordersLoadError.message || 'تعذر تحميل الطلبات من قاعدة البيانات.')
                 }
             } finally {
                 if (isMounted) {
@@ -370,7 +370,7 @@ ${itemsText}
                             {isLoading ? (
                                 <tr>
                                     <td colSpan="6" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
-                                        جاري تحميل الطلبات من Supabase...
+                                        جاري تحميل الطلبات من قاعدة البيانات...
                                     </td>
                                 </tr>
                             ) : filteredOrders.length > 0 ? (

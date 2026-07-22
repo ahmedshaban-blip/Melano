@@ -272,7 +272,7 @@ export default function AddProductPage() {
       }, 1500)
     } catch (productSaveError) {
       setSaveStatus('idle')
-      setErrorMessage(productSaveError.message || 'تعذر حفظ المنتج في Supabase.')
+      setErrorMessage(productSaveError.message || 'تعذر حفظ المنتج في قاعدة البيانات.')
     }
   }
 
@@ -315,7 +315,7 @@ export default function AddProductPage() {
 
       {isLoadingProduct ? (
         <div className="luxury-dashboard-card" style={{ marginBottom: '24px', padding: '16px' }}>
-          جاري تحميل بيانات المنتج من Supabase...
+          جاري تحميل بيانات المنتج من قاعدة البيانات...
         </div>
       ) : null}
 

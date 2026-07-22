@@ -41,7 +41,7 @@ export default function InventoryPage() {
 
   const filteredProducts = products.filter((prod) => {
     const term = searchTerm.toLowerCase()
-    
+
     // Search Term Filter
     const matchesSearch = (
       prod.title.toLowerCase().includes(term) ||
@@ -99,7 +99,7 @@ export default function InventoryPage() {
         }
       } catch (productsLoadError) {
         if (isMounted) {
-          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات من Supabase.')
+          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات من قاعدة البيانات.')
         }
       } finally {
         if (isMounted) {
@@ -254,7 +254,7 @@ export default function InventoryPage() {
         await deleteProduct(id)
         setProducts(products.filter((p) => p.id !== id))
       } catch (productDeleteError) {
-        setErrorMessage(productDeleteError.message || 'تعذر حذف المنتج من Supabase.')
+        setErrorMessage(productDeleteError.message || 'تعذر حذف المنتج من قاعدة البيانات.')
       } finally {
         setDeletingProductId(null)
       }
@@ -320,7 +320,7 @@ export default function InventoryPage() {
             />
           </div>
           <div className="action-buttons">
-            <button 
+            <button
               className={`action-btn ${isFilterOpen ? 'active' : ''}`}
               onClick={() => setIsFilterOpen(!isFilterOpen)}
               style={{
@@ -340,8 +340,8 @@ export default function InventoryPage() {
               <span className="material-symbols-outlined">filter_list</span>
               تصفية
             </button>
-            <button 
-              className="action-btn" 
+            <button
+              className="action-btn"
               onClick={handleExport}
               disabled={isExporting}
               style={{
@@ -509,7 +509,7 @@ export default function InventoryPage() {
               {isLoading ? (
                 <tr>
                   <td colSpan="8" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
-                    جاري تحميل المنتجات من Supabase...
+                    جاري تحميل المنتجات من قاعدة البيانات...
                   </td>
                 </tr>
               ) : paginatedProducts.length > 0 ? (
@@ -579,18 +579,18 @@ export default function InventoryPage() {
               عرض {startIndex + 1} إلى {Math.min(endIndex, sortedProducts.length)} من إجمالي {sortedProducts.length} منتج
             </p>
             <div className="pagination-controls">
-              <button 
-                className="page-btn" 
+              <button
+                className="page-btn"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(prev => prev - 1)}
               >
                 السابق
               </button>
-              
+
               {Array.from({ length: totalPages }, (_, index) => {
                 const pageNum = index + 1
                 return (
-                  <button 
+                  <button
                     key={pageNum}
                     className={`page-btn ${currentPage === pageNum ? 'active-page' : ''}`}
                     onClick={() => setCurrentPage(pageNum)}
@@ -600,8 +600,8 @@ export default function InventoryPage() {
                 )
               })}
 
-              <button 
-                className="page-btn" 
+              <button
+                className="page-btn"
                 disabled={currentPage === totalPages || totalPages === 0}
                 onClick={() => setCurrentPage(prev => prev + 1)}
               >
