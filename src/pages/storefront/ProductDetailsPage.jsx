@@ -321,7 +321,7 @@ export default function ProductDetailsPage() {
         )}
 
         {/* Product Details Section */}
-        <div className="product-detail-layout">
+        <div className="product-detail-layout" data-testid="product-details-section">
           {/* Right Column: Images Gallery */}
           <div className="product-gallery">
             {/* Thumbnails list */}
@@ -479,7 +479,7 @@ export default function ProductDetailsPage() {
 
         {/* Related Products Grid */}
         {formattedRelated.length > 0 && (
-          <div className="related-products-wrapper">
+          <div className="related-products-wrapper" data-testid="related-products-section">
             <h2>قد يعجبك أيضاً</h2>
             <div className="related-grid">
               {formattedRelated.map((relatedProd) => (
