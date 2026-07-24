@@ -6,8 +6,8 @@ const baseStyles = await readFile(resolve(process.cwd(), 'src/styles/base.css'),
 
 describe('floating WhatsApp button styles', () => {
   it('lifts the button above a visible PWA install banner while keeping it on the right', () => {
-    expect(baseStyles).toContain(':root:has(.pwa-install-banner.pwa-visible) .floating-whatsapp-button')
-    expect(baseStyles).toContain('bottom: calc(8rem + env(safe-area-inset-bottom, 0px));')
+    expect(baseStyles).toContain('.pwa-install-banner.pwa-visible ~ .floating-whatsapp-button')
+    expect(baseStyles).toContain('bottom: calc(12rem + env(safe-area-inset-bottom, 0px));')
   })
 
   it('respects the global reduced-motion preference', () => {
