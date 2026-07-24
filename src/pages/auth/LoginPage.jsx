@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../hooks/useSeo.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
@@ -34,6 +34,8 @@ export default function LoginPage() {
     noindex: true,
   })
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const returnTo = searchParams.get('returnTo') || ''
   const [authErrorMessage, setAuthErrorMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -76,7 +78,7 @@ export default function LoginPage() {
 
     try {
       const signedInUser = await signInWithEmailPassword({ email, password })
-      navigate(isAdminUser(signedInUser) ? '/admin' : '/account')
+      navigate(returnTo.startsWith('/') ? returnTo : isAdminUser(signedInUser) ? '/admin' : '/account')
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
     } finally {
@@ -89,6 +91,7 @@ export default function LoginPage() {
     setIsSubmitting(true)
 
     try {
+      if (returnTo.startsWith('/')) window.sessionStorage.setItem('melano_auth_return_to', returnTo)
       await signInWithGoogle()
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
@@ -172,7 +175,7 @@ export default function LoginPage() {
             </form>
 
             <p className="login-signup-copy">
-              جديد في ميلانو؟ <Link to="/signup">إنشاء حساب</Link>
+              جديد في ميلانو؟ <Link to={returnTo ? `/signup?returnTo=${encodeURIComponent(returnTo)}` : '/signup'}>إنشاء حساب</Link>
             </p>
           </div>
         </section>

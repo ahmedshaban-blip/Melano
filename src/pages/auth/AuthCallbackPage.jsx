@@ -50,7 +50,9 @@ export default function AuthCallbackPage() {
                     throw new Error('No active session found')
                 }
 
-                navigate(isAdminUser(authenticatedUser) ? '/admin' : '/account', { replace: true })
+                const returnTo = window.sessionStorage.getItem('melano_auth_return_to')
+                window.sessionStorage.removeItem('melano_auth_return_to')
+                navigate(returnTo?.startsWith('/') ? returnTo : isAdminUser(authenticatedUser) ? '/admin' : '/account', { replace: true })
             } catch (err) {
                 console.error('Auth callback error:', err)
                 setErrorMessage('رابط تأكيد الحساب غير صالح أو انتهت صلاحيته. يرجى محاولة التسجيل أو تسجيل الدخول مرة أخرى.')

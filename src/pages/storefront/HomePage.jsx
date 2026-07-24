@@ -417,7 +417,7 @@ function HomeFooter({ customerPhone }) {
         <section>
           <h3>اتصل بنا</h3>
           <p>شارع معمل الشمس المتفرع من شارع الجمهورية او السلام بجوار المدرسة الانجيلية</p>
-          <p>contact@melanocosmetics.com</p>
+          {/* <p>contact@melanocosmetics.com</p> */}
           <p dir="ltr" style={{ textAlign: 'right' }}>{customerPhone}</p>
         </section>
       </div>

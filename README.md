@@ -25,6 +25,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 - **Wishlist**: Save favorite items for later
 - **Secure Checkout**: Multiple payment options (card, cash transfer, wallet)
 - **User Accounts**: Sign up and login with Google authentication
+- **Unavailable Product Requests**: Signed-in customers can request a callback for searches with no catalog matches, using an Egyptian phone number and explicit contact consent
 - **Responsive Design**: Optimized for mobile, tablet, and desktop
 
 ### Admin Dashboard
@@ -33,6 +34,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 - **Pricing & Discounts**: Set prices and configure promotional offers
 - **Category Management**: Organize products by brand and category
 - **Analytics & Reports**: Monitor sales and inventory performance
+- **Search Insights & Availability Requests**: Review zero-result searches and manage notify-me requests with realtime updates, manual WhatsApp/phone actions, notes, status transitions, and product links
 
 ---
 
@@ -167,6 +169,7 @@ Melano uses **Supabase** (PostgreSQL-based backend) for:
 - Inventory and stock management
 - Cart and wishlist persistence
 - Order history and transactions
+- Search analytics and product-availability requests with consent, rate limiting, lifecycle controls, and scheduled retention cleanup
 
 Detailed schema documentation is available in the `dataBase Tabels/` directory.
 
@@ -178,6 +181,7 @@ Detailed schema documentation is available in the `dataBase Tabels/` directory.
 - **Session Management** via Supabase Auth
 - **Protected Routes** for account and admin areas
 - **Role-based Access Control** (customer vs. admin)
+- **Availability-request controls**: submissions require authentication and consent; the database normalizes Egyptian numbers, prevents duplicate open requests, limits submissions per phone number, and restricts request management to administrators
 
 ---
 
@@ -223,6 +227,7 @@ vercel
 - **Brand & Design System**: See `Design/milano_luxury_cosmetics/DESIGN.md`
 - **Architecture Guidelines**: See `.roo/rules-architect/AGENTS.md`
 - **Product Requirements**: See `PRODUCT.md`
+- **Search & Availability-Request Schema Notes**: See `dataBase Tabels/search_events.md`
 - **Implementation Phases**: See `phases/README.md`
 - **Page Flows**: See design mockups in `Design/*/`
 

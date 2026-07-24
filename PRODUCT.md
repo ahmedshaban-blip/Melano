@@ -12,6 +12,17 @@ Melano serves two primary user groups. The first is customers browsing and buyin
 
 Melano exists to present beauty products through a polished luxury retail experience while keeping shopping and store operations straightforward. On the storefront, success means customers can discover, compare, and purchase products with confidence. On the admin side, success means operators can manage the catalog and customer activity efficiently without visual noise or workflow friction.
 
+## Product Availability Requests
+
+When a signed-in customer searches for a product that has no matching catalog results, Melano offers an optional **“Notify me when available”** request. The customer provides a valid Egyptian phone number and explicitly consents to contact about that search.
+
+- The request stores the search term, a normalized term for matching, the requesting account, the submitted phone number, and the consent timestamp.
+- A customer can have one open request for the same normalized search and phone number. Open requests are `new` and `contacted`; a new request is possible after `available` or `closed`.
+- Administrators manage requests from the **Customer Search** area: they can copy the phone number, open WhatsApp, call the number, add internal notes, associate an available product, and update the request lifecycle.
+- Lifecycle: `new` → `contacted` → `available` or `closed`. A request can also be closed directly from `new`; closed requests record either customer cancellation or another reason.
+- The initial release uses manual outreach only. WhatsApp availability is never assumed, so the admin UI always provides both WhatsApp and phone-call actions.
+- Closed requests are retained for 90 days, then removed automatically. Available requests remain for demand reporting.
+
 ## Brand Personality
 
 Melano should feel luxurious, soft, and professional. The tone is confident and elegant, never loud. The interface should communicate quality through restraint, careful typography, warm neutrals, and selective gold emphasis rather than flashy visuals or aggressive animation.

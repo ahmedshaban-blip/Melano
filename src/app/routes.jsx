@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AdminRoute } from '../components/auth/AdminRoute.jsx'
 import AccountPage from '../pages/account/AccountPage.jsx'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx'
@@ -7,6 +7,7 @@ import OrdersPage from '../pages/admin/OrdersPage.jsx'
 import ClientsPage from '../pages/admin/ClientsPage.jsx'
 import AddProductPage from '../pages/admin/AddProductPage.jsx'
 import AnalyticsPage from '../pages/admin/AnalyticsPage.jsx'
+import SearchInsightsPage from '../pages/admin/SearchInsightsPage.jsx'
 import AuthCallbackPage from '../pages/auth/AuthCallbackPage.jsx'
 import LoginPage from '../pages/auth/LoginPage.jsx'
 import SignUpPage from '../pages/auth/SignUpPage.jsx'
@@ -16,22 +17,14 @@ import ShippingPage from '../pages/checkout/ShippingPage.jsx'
 import BrandsPage from '../pages/storefront/BrandsPage.jsx'
 import CategoriesPage from '../pages/storefront/CategoriesPage.jsx'
 import CollectionPage from '../pages/storefront/CollectionPage.jsx'
+import SearchResultsPage from '../pages/storefront/SearchResultsPage.jsx'
 import OffersPage from '../pages/storefront/OffersPage.jsx'
 import HomePage from '../pages/storefront/HomePage.jsx'
 import ProductDetailsPage from '../pages/storefront/ProductDetailsPage.jsx'
 import WishlistPage from '../pages/storefront/WishlistPage.jsx'
 import PrivacyPolicyPage from '../pages/storefront/PrivacyPolicyPage.jsx'
 import TermsPage from '../pages/storefront/TermsPage.jsx'
-import PWAInstallBanner from '../components/common/PWAInstallBanner.jsx'
-
-function RootLayout() {
-  return (
-    <>
-      <Outlet />
-      <PWAInstallBanner />
-    </>
-  )
-}
+import RootLayout from './RootLayout.jsx'
 
 export const router = createBrowserRouter([
   {
@@ -44,6 +37,10 @@ export const router = createBrowserRouter([
       {
         path: '/collection',
         element: <CollectionPage />,
+      },
+      {
+        path: '/search',
+        element: <SearchResultsPage />,
       },
       {
         path: '/offers',
@@ -131,6 +128,10 @@ export const router = createBrowserRouter([
           {
             path: '/admin/analytics',
             element: <AnalyticsPage />,
+          },
+          {
+            path: '/admin/search-insights',
+            element: <SearchInsightsPage />,
           },
         ],
       },

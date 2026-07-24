@@ -7,6 +7,7 @@ import { formatCurrency } from '../../services/productService.js'
 import { supabase } from '../../lib/supabaseClient.js'
 import { useAdminRealtime } from '../../context/adminRealtimeContext.js'
 import { orderFromRow, orderStatusLabels, updateOrderStatus } from '../../services/orderService.js'
+import { fetchNewAvailabilityRequestCount, subscribeToAvailabilityRequests } from '../../services/productAvailabilityService.js'
 
 
 const defaultMetrics = {
@@ -127,6 +128,7 @@ export default function AdminDashboardPage() {
   const [orderModalError, setOrderModalError] = useState('')
   const [isUpdatingModalOrderStatus, setIsUpdatingModalOrderStatus] = useState(false)
   const [associatedNotificationId, setAssociatedNotificationId] = useState(null)
+  const [newAvailabilityRequests, setNewAvailabilityRequests] = useState(0)
 
 
   useEffect(() => {
@@ -240,6 +242,13 @@ export default function AdminDashboardPage() {
       isMounted = false
     }
   }, [timePeriod, appliedCustomStart, appliedCustomEnd, refreshKey])
+
+  useEffect(() => {
+    const refreshCount = () => fetchNewAvailabilityRequestCount().then(setNewAvailabilityRequests).catch(() => { })
+    refreshCount()
+    const channel = subscribeToAvailabilityRequests(refreshCount)
+    return () => { supabase.removeChannel(channel) }
+  }, [])
 
 
 
@@ -589,7 +598,8 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <AdminLayout>
+    <>
+      <AdminLayout>
       {/* Header section */}
       <header className="dashboard-header">
         <div>
@@ -1236,6 +1246,11 @@ export default function AdminDashboardPage() {
           <h3 className="card-value">{isLoading ? '...' : formatCurrency(metrics.inventoryValue)}</h3>
           <p className="card-footer-text">السعر × الكمية لكل المنتجات</p>
         </article>
+        <Link className="luxury-dashboard-card" style={{ padding: '20px', textDecoration: 'none' }} to="/admin/search-insights?tab=requests">
+          <p className="card-title">طلبات الإبلاغ الجديدة</p>
+          <h3 className="card-value">{newAvailabilityRequests}</h3>
+          <p className="card-footer-text">عرض طلبات المنتجات غير المتوفرة</p>
+        </Link>
       </section>
 
       {/* Charts and Feed Section */}
@@ -1519,8 +1534,9 @@ export default function AdminDashboardPage() {
           <a href="#" onClick={(e) => { e.preventDefault(); alert('وثائق واجهة البرمجيات'); }}>وثائق واجهة البرمجيات</a>
         </div> */}
       </footer>
+    </AdminLayout>
 
-      {/* Quick Restock Drawer */}
+    {/* Quick Restock Drawer */}
       <div
         className={`product-drawer-overlay ${selectedRestockProduct ? 'show' : ''}`}
         onClick={() => setSelectedRestockProduct(null)}
@@ -1908,7 +1924,7 @@ export default function AdminDashboardPage() {
                     animation: 'spin 1s linear infinite'
                   }} />
                   <p style={{ color: 'var(--color-on-surface-variant)', fontSize: '14px', fontWeight: 'bold' }}>جاري جلب تفاصيل الطلب من الخادم...</p>
-                  
+
                   {/* CSS for loading spinner keyframes if not defined */}
                   <style>{`
                     @keyframes spin {
@@ -1922,8 +1938,8 @@ export default function AdminDashboardPage() {
                 <div style={{ padding: '24px', textAlign: 'center', color: 'var(--color-error)' }}>
                   <span className="material-symbols-outlined" style={{ fontSize: '48px', marginBottom: '12px' }}>error</span>
                   <p style={{ fontWeight: 'bold' }}>{orderModalError}</p>
-                  <button 
-                    className="submit-btn" 
+                  <button
+                    className="submit-btn"
                     style={{ marginTop: '16px', padding: '8px 16px' }}
                     onClick={() => {
                       if (associatedNotificationId) {
@@ -1995,16 +2011,16 @@ export default function AdminDashboardPage() {
                   <div className="order-details-items" style={{ maxHeight: '200px', overflowY: 'auto' }}>
                     {selectedActivityOrder.items.map((orderItem) => (
                       <div className="order-details-item" key={`${selectedActivityOrder.rowId}-${orderItem.name}`} style={{ borderRadius: 'var(--radius-md)', padding: '10px' }}>
-                        <img 
-                          src={orderItem.imageUrl} 
-                          alt={orderItem.name} 
-                          style={{ 
-                            width: '48px', 
-                            height: '56px', 
+                        <img
+                          src={orderItem.imageUrl}
+                          alt={orderItem.name}
+                          style={{
+                            width: '48px',
+                            height: '56px',
                             borderRadius: '4px',
                             objectFit: 'cover',
                             border: '1px solid rgba(208, 197, 175, 0.2)'
-                          }} 
+                          }}
                         />
                         <div className="order-details-item__info">
                           <h4 style={{ fontSize: '13px', fontWeight: '600', margin: 0 }}>{orderItem.name}</h4>
@@ -2027,9 +2043,9 @@ export default function AdminDashboardPage() {
                     const parts = selectedActivityOrder.address.split('|').map(p => p.trim());
                     const hasParts = parts.length >= 3;
                     return (
-                      <div className="drawer-address-block" style={{ 
-                        backgroundColor: 'rgba(208, 197, 175, 0.1)', 
-                        padding: '12px 16px', 
+                      <div className="drawer-address-block" style={{
+                        backgroundColor: 'rgba(208, 197, 175, 0.1)',
+                        padding: '12px 16px',
                         borderRadius: 'var(--radius-md)',
                         fontSize: '13px',
                         lineHeight: '1.6',
@@ -2062,11 +2078,11 @@ export default function AdminDashboardPage() {
                         </span>
                       </div>
                     )}
-                    <div className="order-details-summary__grand" style={{ 
-                      display: 'flex', 
-                      justifyContent: 'space-between', 
-                      alignItems: 'center', 
-                      borderTop: '2px double var(--color-outline-variant)', 
+                    <div className="order-details-summary__grand" style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      borderTop: '2px double var(--color-outline-variant)',
                       paddingTop: '12px',
                       marginTop: '8px'
                     }}>
@@ -2079,8 +2095,8 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)', padding: '16px 24px', display: 'flex', justifyContent: 'flex-end', gap: '12px', backgroundColor: 'var(--color-surface-container-low)' }}>
-              <button 
-                className="submit-btn" 
+              <button
+                className="submit-btn"
                 onClick={() => {
                   setSelectedActivityOrder(null)
                   setIsOrderModalLoading(false)
@@ -2094,7 +2110,7 @@ export default function AdminDashboardPage() {
           </section>
         </div>
       )}
-    </AdminLayout>
+    </>
   )
 }
 

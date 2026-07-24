@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../hooks/useSeo.js'
 import { signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
@@ -39,6 +39,8 @@ export default function SignUpPage() {
   const [authSuccessMessage, setAuthSuccessMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [searchParams] = useSearchParams()
+  const returnTo = searchParams.get('returnTo') || ''
 
   useEffect(() => {
     function handlePageShow(event) {
@@ -84,6 +86,7 @@ export default function SignUpPage() {
     setIsSubmitting(true)
 
     try {
+      if (returnTo.startsWith('/')) window.sessionStorage.setItem('melano_auth_return_to', returnTo)
       await signInWithGoogle()
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
@@ -199,7 +202,7 @@ export default function SignUpPage() {
 
           <footer className="signup-footer">
             <p>
-              لديك حساب بالفعل؟ <Link to="/login">تسجيل الدخول من هنا</Link>
+              لديك حساب بالفعل؟ <Link to={returnTo ? `/login?returnTo=${encodeURIComponent(returnTo)}` : '/login'}>تسجيل الدخول من هنا</Link>
             </p>
           </footer>
         </div>

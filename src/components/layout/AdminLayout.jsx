@@ -106,6 +106,15 @@ export function AdminLayout({ children, title }) {
             <span className="material-symbols-outlined">trending_up</span>
             التحليلات
           </NavLink>
+
+          <NavLink
+            to="/admin/search-insights"
+            className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+            onClick={() => setIsSidebarOpen(false)}
+          >
+            <span className="material-symbols-outlined">manage_search</span>
+            بحث العملاء
+          </NavLink>
         </nav>
 
         <div className="sidebar-footer" style={{ position: 'relative' }}>

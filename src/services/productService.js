@@ -121,37 +121,79 @@ export function normalizeArabic(text) {
         .replace(/ى/g, 'ي')
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .trim()
+        .toLowerCase()
+}
+
+function matchSearchField(value, normalizedQuery) {
+    const normalizedValue = normalizeArabic(value)
+    return normalizedValue.includes(normalizedQuery)
+}
+
+export function rankProductSearchResults(products, searchTerm) {
+    const normalizedQuery = normalizeArabic(searchTerm)
+
+    if (!normalizedQuery) return []
+
+    return products
+        .filter((product) => (
+            matchSearchField(product.title, normalizedQuery)
+            || matchSearchField(product.brand, normalizedQuery)
+            || matchSearchField(product.category, normalizedQuery)
+            || matchSearchField(product.description, normalizedQuery)
+        ))
+        .map((product) => {
+            const titleMatch = matchSearchField(product.title, normalizedQuery)
+            const brandOrCategoryMatch = matchSearchField(product.brand, normalizedQuery)
+                || matchSearchField(product.category, normalizedQuery)
+            const descriptionMatch = matchSearchField(product.description, normalizedQuery)
+
+            return {
+                ...product,
+                searchRank: titleMatch ? 0 : brandOrCategoryMatch ? 1 : descriptionMatch ? 2 : 3,
+                isOutOfStock: Number(product.quantity ?? 0) <= 0,
+            }
+        })
+        .sort((first, second) => (
+            Number(first.isOutOfStock) - Number(second.isOutOfStock)
+            || first.searchRank - second.searchRank
+            || first.title.localeCompare(second.title, 'ar')
+        ))
+}
+
+export function searchSuggestionsFromProducts(products, searchTerm, limit = 5) {
+    const results = rankProductSearchResults(products, searchTerm)
+    const normalizedQuery = normalizeArabic(searchTerm)
+    const matchingValues = (field) => [...new Set(
+        results
+            .map((product) => product[field])
+            .filter((value) => value && matchSearchField(value, normalizedQuery)),
+    )].slice(0, limit)
+
+    return {
+        products: results.slice(0, limit),
+        brands: matchingValues('brand'),
+        categories: matchingValues('category'),
+    }
+}
+
+export async function searchProducts(searchTerm) {
+    const trimmed = searchTerm.trim()
+    if (!trimmed) return []
+
+    const products = await activeProductRows()
+    return rankProductSearchResults(products, trimmed)
 }
 
 export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 10 } = {}) {
-    const trimmed = searchTerm.trim()
-
-    if (!trimmed) {
-        return {
-            products: [],
-            hasMore: false,
-        }
-    }
-
-    const normalizedSearchTerm = normalizeArabic(trimmed)
+    const products = await searchProducts(searchTerm)
     const from = page * pageSize
-    const to = from + pageSize - 1
-
-    const { data: matchedProducts, error: searchError, count } = await supabase
-        .from('products')
-        .select('id, title, price, original_price, image_urls, status', { count: 'exact' })
-        .eq('status', 'نشط')
-        .ilike('searchable_title', `%${normalizedSearchTerm}%`)
-        .order('title', { ascending: true })
-        .range(from, to)
-
-    if (searchError) {
-        throw searchError
-    }
+    const pagedProducts = products.slice(from, from + pageSize)
 
     return {
-        products: matchedProducts ?? [],
-        hasMore: (count ?? 0) > to + 1,
+        products: pagedProducts,
+        hasMore: products.length > from + pageSize,
     }
 }
 
