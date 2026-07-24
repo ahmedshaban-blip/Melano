@@ -25,6 +25,8 @@ describe('FloatingWhatsAppButton', () => {
 
   it('normalizes international phone values and rejects invalid values', () => {
     expect(normalizeWhatsAppPhone('+20 100 123 4567')).toBe('201001234567')
+    expect(normalizeWhatsAppPhone('0100 123 4567')).toBe('201001234567')
+    expect(normalizeWhatsAppPhone('00201001234567')).toBe('201001234567')
     expect(normalizeWhatsAppPhone('not-a-phone')).toBeNull()
     expect(normalizeWhatsAppPhone('1234567')).toBeNull()
   })
