@@ -5857,10 +5857,12 @@
   }
 
   .home-nav__links.home-nav__links--open .home-search--mobile .home-search__dropdown {
-    position: static;
-    width: 100%;
-    max-height: none;
-    margin-top: var(--space-2);
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline: 0;
+    width: auto;
+    max-height: min(50svh, 24rem);
+    z-index: 50;
   }
 
   .home-search {
