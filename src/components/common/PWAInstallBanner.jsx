@@ -6,8 +6,19 @@ const SHOW_DELAY_MS = 1000 // 1 second delay before showing the banner
 const DISMISS_DURATION_HOURS = 2 // Hide banner for 168 hours (7 days) if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
 const INSTALLED_STATE_KEY = 'melano_pwa_installed'
+const INSTALLED_EXPIRY_DAYS = 30 // Re-show banner after 30 days in case the app was uninstalled
 const SUCCESS_MESSAGE_DURATION_MS = 2500
 const RECHECK_INSTALL_STATE_DELAY_MS = 1500
+
+function isInstalledFlagValid() {
+  const stored = localStorage.getItem(INSTALLED_STATE_KEY)
+  if (!stored) return false
+  // Support legacy 'true' values by treating them as expired
+  const ts = Number(stored)
+  if (Number.isNaN(ts)) return false
+  const expiryMs = INSTALLED_EXPIRY_DAYS * 24 * 60 * 60 * 1000
+  return Date.now() - ts < expiryMs
+}
 
 function isIOS() {
   if (typeof window === 'undefined' || !navigator) return false
@@ -63,36 +74,45 @@ export default function PWAInstallBanner() {
 
     if (isStandalone) return
 
-    if (localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
-      return
-    }
-
-    // 3. Check if the banner was recently dismissed
-    const dismissedTime = localStorage.getItem(DISMISS_TIME_KEY)
-    if (dismissedTime) {
-      const durationMs = DISMISS_DURATION_HOURS * 60 * 60 * 1000
-      if (Date.now() - Number(dismissedTime) < durationMs) {
-        return
-      }
-    }
-
     // For iOS Safari: show a custom install guide because iOS does not support programmatic install prompts.
     let iosTimer
     let androidPromptTimer
     let androidFallbackTimer
     let installStateRecheckTimer
     let successMessageTimer
-    if (isIOSDevice) {
-      iosTimer = setTimeout(() => {
-        setIsVisible(true)
-      }, SHOW_DELAY_MS)
+
+    const isInstalled = isInstalledFlagValid()
+
+    if (isIOSDevice && !isInstalled) {
+      const dismissedTime = localStorage.getItem(DISMISS_TIME_KEY)
+      let shouldShow = true
+      if (dismissedTime) {
+        const durationMs = DISMISS_DURATION_HOURS * 60 * 60 * 1000
+        if (Date.now() - Number(dismissedTime) < durationMs) {
+          shouldShow = false
+        }
+      }
+      if (shouldShow) {
+        iosTimer = setTimeout(() => {
+          setIsVisible(true)
+        }, SHOW_DELAY_MS)
+      }
     }
 
-    if (isAndroidChrome) {
-      androidFallbackTimer = setTimeout(() => {
-        setShowManualInstallHint(true)
-        setIsVisible(true)
-      }, SHOW_DELAY_MS)
+    if (isAndroidChrome && !isInstalled) {
+      const dismissedTime = localStorage.getItem(DISMISS_TIME_KEY)
+      let shouldShow = true
+      if (dismissedTime) {
+        const durationMs = DISMISS_DURATION_HOURS * 60 * 60 * 1000
+        if (Date.now() - Number(dismissedTime) < durationMs) {
+          shouldShow = false
+        }
+      }
+      if (shouldShow) {
+        androidFallbackTimer = setTimeout(() => {
+          setIsVisible(true)
+        }, SHOW_DELAY_MS)
+      }
     }
 
     // For Android/Chrome and other supporting browsers
@@ -110,14 +130,24 @@ export default function PWAInstallBanner() {
       setShowInstallSuccess(false)
       setIsVisible(false)
 
-      // Delay showing the custom banner
-      androidPromptTimer = setTimeout(() => {
-        setIsVisible(true)
-      }, SHOW_DELAY_MS)
+      // Delay showing the custom banner if not recently dismissed
+      const dismissedTime = localStorage.getItem(DISMISS_TIME_KEY)
+      let shouldShow = true
+      if (dismissedTime) {
+        const durationMs = DISMISS_DURATION_HOURS * 60 * 60 * 1000
+        if (Date.now() - Number(dismissedTime) < durationMs) {
+          shouldShow = false
+        }
+      }
+      if (shouldShow) {
+        androidPromptTimer = setTimeout(() => {
+          setIsVisible(true)
+        }, SHOW_DELAY_MS)
+      }
     }
 
     const handleAppInstalled = () => {
-      localStorage.setItem(INSTALLED_STATE_KEY, 'true')
+      localStorage.setItem(INSTALLED_STATE_KEY, Date.now().toString())
       setIsVisible(false)
       setGuideMode(null)
       setDeferredPrompt(null)
@@ -166,7 +196,7 @@ export default function PWAInstallBanner() {
         setIsVisible(false)
 
         window.setTimeout(() => {
-          if (localStorage.getItem(INSTALLED_STATE_KEY) === 'true') {
+          if (isInstalledFlagValid()) {
             setShowManualInstallHint(false)
             return
           }
@@ -181,8 +211,8 @@ export default function PWAInstallBanner() {
       }
       // Reset the deferred prompt variable
       setDeferredPrompt(null)
-      setShowManualInstallHint(false)
     } else {
+      // No native prompt available — show manual install instructions
       setShowManualInstallHint(true)
       setIsVisible(true)
     }
@@ -209,11 +239,13 @@ export default function PWAInstallBanner() {
       {/* Main Bottom Floating Banner */}
       <div className={`pwa-install-banner ${isVisible ? 'pwa-visible' : ''}`}>
         <div className="pwa-container">
-          <img
-            src="/favicon.png"
-            alt="شعار ميلانو"
-            className="pwa-logo"
-          />
+          <div className="pwa-logo-container">
+            <img
+              src="/favicon.png"
+              alt="شعار ميلانو"
+              className="pwa-logo"
+            />
+          </div>
           <div className="pwa-info">
             <h3>تطبيق متجر ميلانو</h3>
             <p>
@@ -246,7 +278,9 @@ export default function PWAInstallBanner() {
           </div>
 
           <div className="pwa-ios-appinfo">
-            <img src="/favicon.png" alt="شعار ميلانو" />
+            <div className="pwa-logo-container">
+              <img src="/favicon.png" alt="شعار ميلانو" className="pwa-logo" />
+            </div>
             <h4>متجر ميلانو</h4>
             <p>ميلانو لمستحضرات التجميل الفاخرة</p>
           </div>

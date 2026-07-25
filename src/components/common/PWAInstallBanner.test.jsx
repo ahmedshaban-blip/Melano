@@ -99,6 +99,27 @@ describe('PWAInstallBanner', () => {
       vi.advanceTimersByTime(SHOW_DELAY_MS)
     })
 
+    // Should show marketing text, not manual hint
+    expect(screen.getByText(/تسوق أسرع وروتين جمال مخصص بلمسة واحدة/)).toBeInTheDocument()
+    expect(screen.queryByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).not.toBeInTheDocument()
+  })
+
+  it('shows manual hint only after clicking install without a native prompt', () => {
+    renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    // Initially marketing text
+    expect(screen.getByText(/تسوق أسرع/)).toBeInTheDocument()
+
+    // Click install — no deferredPrompt available
+    act(() => {
+      screen.getByRole('button', { name: 'تثبيت' }).click()
+    })
+
+    // Now manual hint should appear
     expect(screen.getByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).toBeInTheDocument()
   })
 
@@ -187,7 +208,7 @@ describe('PWAInstallBanner', () => {
   })
 
   it('does not render when install state is stored and the site is reopened in browser', () => {
-    localStorage.setItem('melano_pwa_installed', 'true')
+    localStorage.setItem('melano_pwa_installed', Date.now().toString())
 
     const { container } = renderBanner()
 
@@ -199,11 +220,12 @@ describe('PWAInstallBanner', () => {
   })
 
   it('keeps stored install state across browser reloads', () => {
-    localStorage.setItem('melano_pwa_installed', 'true')
+    const installTime = Date.now().toString()
+    localStorage.setItem('melano_pwa_installed', installTime)
 
     renderBanner()
 
-    expect(localStorage.getItem('melano_pwa_installed')).toBe('true')
+    expect(localStorage.getItem('melano_pwa_installed')).toBe(installTime)
 
     act(() => {
       vi.advanceTimersByTime(SHOW_DELAY_MS)
@@ -212,8 +234,22 @@ describe('PWAInstallBanner', () => {
     expect(screen.queryByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).not.toBeInTheDocument()
   })
 
+  it('re-shows banner when installed flag has expired (30+ days)', () => {
+    const thirtyOneDaysAgo = Date.now() - (31 * 24 * 60 * 60 * 1000)
+    localStorage.setItem('melano_pwa_installed', thirtyOneDaysAgo.toString())
+
+    renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(SHOW_DELAY_MS)
+    })
+
+    // Expired flag — banner should appear with marketing text
+    expect(screen.getByText(/تسوق أسرع/)).toBeInTheDocument()
+  })
+
   it('restores installability only when beforeinstallprompt fires again', () => {
-    localStorage.setItem('melano_pwa_installed', 'true')
+    localStorage.setItem('melano_pwa_installed', Date.now().toString())
 
     const { container } = renderBanner()
 
