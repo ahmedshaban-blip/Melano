@@ -1,144 +1,46 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AdminRoute } from '../components/auth/AdminRoute.jsx'
-import AccountPage from '../pages/account/AccountPage.jsx'
-import AdminDashboardPage from '../pages/admin/AdminDashboardPage.jsx'
-import InventoryPage from '../pages/admin/InventoryPage.jsx'
-import OrdersPage from '../pages/admin/OrdersPage.jsx'
-import ClientsPage from '../pages/admin/ClientsPage.jsx'
-import AddProductPage from '../pages/admin/AddProductPage.jsx'
-import AnalyticsPage from '../pages/admin/AnalyticsPage.jsx'
-import SearchInsightsPage from '../pages/admin/SearchInsightsPage.jsx'
-import AuthCallbackPage from '../pages/auth/AuthCallbackPage.jsx'
-import LoginPage from '../pages/auth/LoginPage.jsx'
-import SignUpPage from '../pages/auth/SignUpPage.jsx'
-import CartPage from '../pages/checkout/CartPage.jsx'
-import PaymentPage from '../pages/checkout/PaymentPage.jsx'
-import ShippingPage from '../pages/checkout/ShippingPage.jsx'
-import BrandsPage from '../pages/storefront/BrandsPage.jsx'
-import CategoriesPage from '../pages/storefront/CategoriesPage.jsx'
-import CollectionPage from '../pages/storefront/CollectionPage.jsx'
-import SearchResultsPage from '../pages/storefront/SearchResultsPage.jsx'
-import OffersPage from '../pages/storefront/OffersPage.jsx'
-import HomePage from '../pages/storefront/HomePage.jsx'
-import ProductDetailsPage from '../pages/storefront/ProductDetailsPage.jsx'
-import WishlistPage from '../pages/storefront/WishlistPage.jsx'
-import PrivacyPolicyPage from '../pages/storefront/PrivacyPolicyPage.jsx'
-import TermsPage from '../pages/storefront/TermsPage.jsx'
 import RootLayout from './RootLayout.jsx'
+
+const lazyRoute = (importPage) => async () => ({
+  Component: (await importPage()).default,
+})
 
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
     children: [
-      {
-        path: '/',
-        element: <HomePage />,
-      },
-      {
-        path: '/collection',
-        element: <CollectionPage />,
-      },
-      {
-        path: '/search',
-        element: <SearchResultsPage />,
-      },
-      {
-        path: '/offers',
-        element: <OffersPage />,
-      },
-      {
-        path: '/categories',
-        element: <CategoriesPage />,
-      },
-      {
-        path: '/brands',
-        element: <BrandsPage />,
-      },
-      {
-        path: '/product/:productId',
-        element: <ProductDetailsPage />,
-      },
-      {
-        path: '/wishlist',
-        element: <WishlistPage />,
-      },
-      {
-        path: '/cart',
-        element: <CartPage />,
-      },
-      {
-        path: '/checkout/shipping',
-        element: <ShippingPage />,
-      },
-      {
-        path: '/checkout/payment',
-        element: <PaymentPage />,
-      },
-      {
-        path: '/login',
-        element: <LoginPage />,
-      },
-      {
-        path: '/signup',
-        element: <SignUpPage />,
-      },
-      {
-        path: '/privacy-policy',
-        element: <PrivacyPolicyPage />,
-      },
-      {
-        path: '/terms',
-        element: <TermsPage />,
-      },
-      {
-        path: '/auth/callback',
-        element: <AuthCallbackPage />,
-      },
-      {
-        path: '/account',
-        element: <AccountPage />,
-      },
+      { path: '/', lazy: lazyRoute(() => import('../pages/storefront/HomePage.jsx')) },
+      { path: '/collection', lazy: lazyRoute(() => import('../pages/storefront/CollectionPage.jsx')) },
+      { path: '/search', lazy: lazyRoute(() => import('../pages/storefront/SearchResultsPage.jsx')) },
+      { path: '/offers', lazy: lazyRoute(() => import('../pages/storefront/OffersPage.jsx')) },
+      { path: '/categories', lazy: lazyRoute(() => import('../pages/storefront/CategoriesPage.jsx')) },
+      { path: '/brands', lazy: lazyRoute(() => import('../pages/storefront/BrandsPage.jsx')) },
+      { path: '/product/:productId', lazy: lazyRoute(() => import('../pages/storefront/ProductDetailsPage.jsx')) },
+      { path: '/wishlist', lazy: lazyRoute(() => import('../pages/storefront/WishlistPage.jsx')) },
+      { path: '/cart', lazy: lazyRoute(() => import('../pages/checkout/CartPage.jsx')) },
+      { path: '/checkout/shipping', lazy: lazyRoute(() => import('../pages/checkout/ShippingPage.jsx')) },
+      { path: '/checkout/payment', lazy: lazyRoute(() => import('../pages/checkout/PaymentPage.jsx')) },
+      { path: '/login', lazy: lazyRoute(() => import('../pages/auth/LoginPage.jsx')) },
+      { path: '/signup', lazy: lazyRoute(() => import('../pages/auth/SignUpPage.jsx')) },
+      { path: '/privacy-policy', lazy: lazyRoute(() => import('../pages/storefront/PrivacyPolicyPage.jsx')) },
+      { path: '/terms', lazy: lazyRoute(() => import('../pages/storefront/TermsPage.jsx')) },
+      { path: '/auth/callback', lazy: lazyRoute(() => import('../pages/auth/AuthCallbackPage.jsx')) },
+      { path: '/account', lazy: lazyRoute(() => import('../pages/account/AccountPage.jsx')) },
       {
         element: <AdminRoute />,
         children: [
-          {
-            path: '/admin',
-            element: <AdminDashboardPage />,
-          },
-          {
-            path: '/admin/inventory',
-            element: <InventoryPage />,
-          },
-          {
-            path: '/admin/inventory/add',
-            element: <AddProductPage />,
-          },
-          {
-            path: '/admin/inventory/:productId/edit',
-            element: <AddProductPage />,
-          },
-          {
-            path: '/admin/orders',
-            element: <OrdersPage />,
-          },
-          {
-            path: '/admin/clients',
-            element: <ClientsPage />,
-          },
-          {
-            path: '/admin/analytics',
-            element: <AnalyticsPage />,
-          },
-          {
-            path: '/admin/search-insights',
-            element: <SearchInsightsPage />,
-          },
+          { path: '/admin', lazy: lazyRoute(() => import('../pages/admin/AdminDashboardPage.jsx')) },
+          { path: '/admin/inventory', lazy: lazyRoute(() => import('../pages/admin/InventoryPage.jsx')) },
+          { path: '/admin/inventory/add', lazy: lazyRoute(() => import('../pages/admin/AddProductPage.jsx')) },
+          { path: '/admin/inventory/:productId/edit', lazy: lazyRoute(() => import('../pages/admin/AddProductPage.jsx')) },
+          { path: '/admin/orders', lazy: lazyRoute(() => import('../pages/admin/OrdersPage.jsx')) },
+          { path: '/admin/clients', lazy: lazyRoute(() => import('../pages/admin/ClientsPage.jsx')) },
+          { path: '/admin/analytics', lazy: lazyRoute(() => import('../pages/admin/AnalyticsPage.jsx')) },
+          { path: '/admin/search-insights', lazy: lazyRoute(() => import('../pages/admin/SearchInsightsPage.jsx')) },
         ],
       },
-      {
-        path: '*',
-        element: <Navigate to="/" replace />,
-      },
+      { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
 ])

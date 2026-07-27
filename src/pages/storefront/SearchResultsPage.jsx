@@ -60,21 +60,25 @@ export default function SearchResultsPage() {
 
   useEffect(() => {
     let isMounted = true
+
     activeProductRows()
       .then((allProducts) => {
-        if (isMounted) {
-          const shuffled = [...allProducts].sort(() => 0.5 - Math.random())
-          const titles = shuffled.slice(0, 6).map((p) => p.title)
-          setPopularTags(titles)
-        }
+        if (!isMounted) return
+
+        const tags = allProducts
+          .map((product) => product.title)
+          .filter(Boolean)
+          .slice(0, 6)
+        setPopularTags(tags)
       })
-      .catch((err) => {
-        console.error('Failed to load popular tags:', err)
-        if (isMounted) {
-          setPopularTags(['أحمر شفاه', 'سيروم', 'مرطب', 'غسول', 'كحل', 'بودرة'])
-        }
+      .catch((error) => {
+        console.error('Failed to load popular tags:', error)
+        if (isMounted) setPopularTags(['أحمر شفاه', 'سيروم', 'مرطب', 'غسول', 'كحل', 'بودرة'])
       })
-    return () => { isMounted = false }
+
+    return () => {
+      isMounted = false
+    }
   }, [])
 
   useEffect(() => {

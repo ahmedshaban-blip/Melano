@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
@@ -44,6 +44,7 @@ export function StorefrontNav() {
   const navigate = useNavigate()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
+  const deferredSearchValue = useDeferredValue(searchValue)
   const [activeSearchSurface, setActiveSearchSurface] = useState(null)
   const [suggestions, setSuggestions] = useState({ products: [], brands: [], categories: [] })
   const [isLoading, setIsLoading] = useState(false)
@@ -51,15 +52,29 @@ export function StorefrontNav() {
   const navRef = useRef(null)
 
   useEffect(() => {
-    const query = searchValue.trim()
+    const query = deferredSearchValue.trim()
     if (!query) return undefined
+
     let isCurrent = true
     const timer = window.setTimeout(async () => {
-      setIsLoading(true); setError('')
-      try { const products = await searchProducts(query); if (isCurrent) setSuggestions(searchSuggestionsFromProducts(products, query)) } catch { if (isCurrent) setError('تعذر تحميل اقتراحات البحث حالياً.') } finally { if (isCurrent) setIsLoading(false) }
+      setIsLoading(true)
+      setError('')
+
+      try {
+        const products = await searchProducts(query)
+        if (isCurrent) setSuggestions(searchSuggestionsFromProducts(products, query))
+      } catch {
+        if (isCurrent) setError('تعذر تحميل اقتراحات البحث حالياً.')
+      } finally {
+        if (isCurrent) setIsLoading(false)
+      }
     }, 250)
-    return () => { isCurrent = false; window.clearTimeout(timer) }
-  }, [searchValue])
+
+    return () => {
+      isCurrent = false
+      window.clearTimeout(timer)
+    }
+  }, [deferredSearchValue])
 
   useEffect(() => {
     const handlePointerDown = (event) => { if (!navRef.current?.contains(event.target)) setActiveSearchSurface(null) }

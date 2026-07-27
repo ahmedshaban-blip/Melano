@@ -61,17 +61,29 @@ export function CartProvider({ children }) {
     }, [isLoadingSession, user])
 
     useEffect(() => {
-        fetchShippingFee()
-            .then((fee) => setShippingFee(fee))
-            .catch(() => setShippingFee(0))
+        let isMounted = true
 
-        fetchFreeShippingThreshold()
-            .then((threshold) => setFreeShippingThreshold(threshold))
-            .catch(() => setFreeShippingThreshold(250))
+        Promise.all([
+            fetchShippingFee(),
+            fetchFreeShippingThreshold(),
+            fetchFreeShippingActive(),
+        ])
+            .then(([fee, threshold, active]) => {
+                if (!isMounted) return
+                setShippingFee(fee)
+                setFreeShippingThreshold(threshold)
+                setFreeShippingActive(active)
+            })
+            .catch(() => {
+                if (!isMounted) return
+                setShippingFee(0)
+                setFreeShippingThreshold(250)
+                setFreeShippingActive(true)
+            })
 
-        fetchFreeShippingActive()
-            .then((active) => setFreeShippingActive(active))
-            .catch(() => setFreeShippingActive(true))
+        return () => {
+            isMounted = false
+        }
     }, [])
 
     const addItem = async (product, quantity = 1) => {
