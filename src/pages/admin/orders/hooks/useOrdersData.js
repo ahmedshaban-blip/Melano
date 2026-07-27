@@ -1,0 +1,212 @@
+import { useEffect, useState } from 'react'
+import {
+  orderFromRow,
+  orderRows,
+  orderStatusLabels,
+  updateOrderStatus,
+} from '../../../../services/orderService.js'
+import { formatCurrency } from '../../../../services/productService.js'
+import * as XLSX from 'xlsx'
+
+export function useOrdersData() {
+  const [orders, setOrders] = useState([])
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedOrder, setSelectedOrder] = useState(null)
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isExporting, setIsExporting] = useState(false)
+
+  const totalOrders = orders.length
+  const pendingOrders = orders.filter((order) => order.status === 'new' || order.status === 'processing').length
+  const shippedOrders = orders.filter((order) => order.status === 'shipped').length
+  const completedOrders = orders.filter((order) => order.status === 'delivered').length
+
+  const filteredOrders = orders.filter((order) => {
+    const term = searchTerm.toLowerCase()
+    return (
+      order.id.toLowerCase().includes(term) ||
+      order.client.toLowerCase().includes(term) ||
+      order.status.toLowerCase().includes(term)
+    )
+  })
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadOrders() {
+      try {
+        const supabaseOrders = await orderRows()
+        if (isMounted) {
+          setOrders(supabaseOrders.map(orderFromRow))
+        }
+      } catch (ordersLoadError) {
+        if (isMounted) {
+          setErrorMessage(ordersLoadError.message || 'تعذر تحميل الطلبات من قاعدة البيانات.')
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadOrders()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const statusChanged = async (orderId, status) => {
+    setErrorMessage('')
+    const previousOrders = orders
+    const updatedOrders = orders.map((order) => (order.rowId === orderId ? { ...order, status } : order))
+    setOrders(updatedOrders)
+
+    if (selectedOrder?.rowId === orderId) {
+      setSelectedOrder({ ...selectedOrder, status })
+    }
+
+    try {
+      await updateOrderStatus(orderId, status)
+    } catch (statusError) {
+      setOrders(previousOrders)
+      if (selectedOrder?.rowId === orderId) {
+        const originalOrder = previousOrders.find((o) => o.rowId === orderId)
+        setSelectedOrder(originalOrder || selectedOrder)
+      }
+      setErrorMessage(statusError.message || 'تعذر تحديث حالة الطلب.')
+    }
+  }
+
+  const handleExport = () => {
+    setIsExporting(true)
+    try {
+      const formattedDate = new Intl.DateTimeFormat('ar-EG', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(new Date())
+
+      const aoa = [
+        ['ميلانو لمستحضرات التجميل الفاخرة - تقرير سجل الطلبات التفصيلي'],
+        [`تاريخ التصدير: ${formattedDate}`],
+        []
+      ]
+
+      const headers = [
+        'رقم الطلب',
+        'تاريخ الطلب',
+        'اسم العميل',
+        'رقم الهاتف',
+        'عنوان الشحن بالكامل',
+        'المنتجات المطلوبة',
+        'المجموع الفرعي',
+        'رسوم الشحن',
+        'إجمالي الطلب الكلي',
+        'حالة الطلب'
+      ]
+      aoa.push(headers)
+
+      let totalSalesAmount = 0
+
+      filteredOrders.forEach((order) => {
+        const totalRaw = order.totalRaw || 0
+        totalSalesAmount += totalRaw
+
+        let displayPhone = order.phone || '-'
+        let displayAddress = order.address || '-'
+        if (order.address && order.address.includes('|')) {
+          const parts = order.address.split('|').map(p => p.trim())
+          if (parts.length >= 3) {
+            displayPhone = parts[1]
+            displayAddress = parts[2]
+          }
+        }
+
+        const productsText = order.items && order.items.length > 0
+          ? order.items.map(item => `${item.name} (العدد: ${item.quantity})`).join(' | ')
+          : 'لا توجد منتجات'
+
+        const statusLabel = orderStatusLabels[order.status] || order.status
+
+        aoa.push([
+          `#${order.id}`,
+          order.date,
+          order.client,
+          displayPhone,
+          displayAddress,
+          productsText,
+          order.subtotal,
+          order.shippingFee,
+          order.total,
+          statusLabel
+        ])
+      })
+
+      aoa.push([])
+      aoa.push(['إجمالي عدد الطلبات', `${filteredOrders.length} طلب`, '', '', '', '', '', '', '', ''])
+      aoa.push(['إجمالي قيمة المبيعات', formatCurrency(totalSalesAmount), '', '', '', '', '', '', '', ''])
+
+      const wb = XLSX.utils.book_new()
+      const ws = XLSX.utils.aoa_to_sheet(aoa)
+      ws['!dir'] = 'rtl'
+
+      const colWidths = []
+      aoa.forEach((row, rIdx) => {
+        row.forEach((val, cIdx) => {
+          const valStr = String(val || '')
+          let len = valStr.length
+          if (rIdx < 3) len = 10
+          const wch = Math.max(len + 4, 12)
+          if (!colWidths[cIdx] || colWidths[cIdx] < wch) {
+            colWidths[cIdx] = wch
+          }
+        })
+      })
+      ws['!cols'] = colWidths.map(w => ({ wch: w }))
+
+      XLSX.utils.book_append_sheet(wb, ws, 'سجل الطلبات')
+
+      if (!wb.Workbook) wb.Workbook = {}
+      if (!wb.Workbook.Views) wb.Workbook.Views = [{}]
+      wb.Workbook.Views[0].RTL = true
+
+      XLSX.writeFile(wb, 'تقرير_الطلبات_ميلانو.xlsx')
+    } catch (err) {
+      console.error('Error exporting orders:', err)
+      alert('حدث خطأ أثناء تصدير الطلبات.')
+    } finally {
+      setIsExporting(false)
+    }
+  }
+
+  const rowClicked = (order) => {
+    setSelectedOrder(order)
+    setIsDrawerOpen(true)
+  }
+
+  return {
+    orders,
+    searchTerm,
+    setSearchTerm,
+    selectedOrder,
+    setSelectedOrder,
+    isDrawerOpen,
+    setIsDrawerOpen,
+    isLoading,
+    errorMessage,
+    isExporting,
+    totalOrders,
+    pendingOrders,
+    shippedOrders,
+    completedOrders,
+    filteredOrders,
+    statusChanged,
+    handleExport,
+    rowClicked,
+  }
+}
