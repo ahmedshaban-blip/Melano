@@ -17,6 +17,7 @@ import { RestockModal } from './dashboard/components/RestockModal.jsx'
 import { AdminLowStockAlertCard } from './dashboard/components/AdminLowStockAlertCard.jsx'
 import { AdminClientDetailsModal } from './dashboard/components/AdminClientDetailsModal.jsx'
 import { productRow, dashboardProductFromRow } from '../../services/productService.js'
+import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
 export default function AdminDashboardPage() {
   useSeo({
@@ -613,7 +614,7 @@ export default function AdminDashboardPage() {
         />
 
         <footer className="admin-footer-copyright">
-          <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+          <CopyrightNotice />
         </footer>
       </AdminLayout>
 

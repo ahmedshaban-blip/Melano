@@ -4,6 +4,7 @@ import { useSeo } from '../../hooks/useSeo.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
+import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
 function GoogleIcon() {
   return (
@@ -181,7 +182,7 @@ export default function LoginPage() {
         </section>
       </main>
       <footer className="login-footer">
-        <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+        <CopyrightNotice />
         <nav aria-label="روابط تسجيل الدخول المساعدة">
           {/* <Link to="/login">سياسة الخصوصية</Link> */}
           {/* <Link to="/login">شروط الخدمة</Link> */}

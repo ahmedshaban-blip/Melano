@@ -1,4 +1,5 @@
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
+import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 import { useAnalyticsData } from './analytics/hooks/useAnalyticsData.js'
 import { AnalyticsHeader } from './analytics/components/AnalyticsHeader.jsx'
 import { AnalyticsMetricsGrid } from './analytics/components/AnalyticsMetricsGrid.jsx'
@@ -86,7 +87,7 @@ export default function AnalyticsPage() {
       />
 
       <footer className="admin-footer-copyright">
-        <p>© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+        <CopyrightNotice />
       </footer>
     </AdminLayout>
   )

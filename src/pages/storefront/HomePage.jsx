@@ -12,6 +12,7 @@ import {
   productCardFromRow,
 } from '../../services/productService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
+import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
 
 const heroImage = '/images/hero_pink_cosmetics.png'
@@ -416,12 +417,13 @@ function HomeFooter({ customerPhone }) {
         </section>
         <section>
           <h3>اتصل بنا</h3>
+          <p>المنيا - مركز مغاغة</p>
           <p>شارع معمل الشمس المتفرع من شارع الجمهورية او السلام بجوار المدرسة الانجيلية</p>
           {/* <p>contact@melanocosmetics.com</p> */}
           <p dir="ltr" style={{ textAlign: 'right' }}>{customerPhone}</p>
         </section>
       </div>
-      <p className="home-footer__copyright">© 2026 ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.</p>
+      <CopyrightNotice className="home-footer__copyright" />
     </footer>
   )
 }
