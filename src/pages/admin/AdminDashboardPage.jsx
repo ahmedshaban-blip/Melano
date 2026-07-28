@@ -465,7 +465,7 @@ export default function AdminDashboardPage() {
           </div>
         ) : null}
 
-        <AdminLowStockAlertCard />
+        <AdminLowStockAlertCard onSelectProduct={handleUnifiedActivityClick} />
 
         <AdminSettingsPanel
           shippingFeeInput={shippingFeeInput}

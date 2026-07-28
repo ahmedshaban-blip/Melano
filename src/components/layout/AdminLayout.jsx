@@ -4,12 +4,69 @@ import { currentUser } from '../../services/authService.js'
 import { supabase } from '../../lib/supabaseClient.js'
 import { AdminNotificationBell } from '../admin/AdminNotificationBell.jsx'
 import { AdminCommandPalette } from '../admin/AdminCommandPalette.jsx'
+import { RestockModal } from '../../pages/admin/dashboard/components/RestockModal.jsx'
+import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../services/productService.js'
 
 export function AdminLayout({ children, title }) {
   const [user, setUser] = useState(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
+  const [restockProduct, setRestockProduct] = useState(null)
+  const [restockAmount, setRestockAmount] = useState(10)
+  const [isUpdatingStock, setIsUpdatingStock] = useState(false)
+  const [stockError, setStockError] = useState('')
+
+  const handleNotificationClick = async (item) => {
+    const productId = item.productId || item.entityId || (item.id ? String(item.id).replace(/^(stock|product)-/, '') : null)
+    if (!productId) return
+    try {
+      const prodRow = await productRow(productId)
+      if (prodRow) {
+        setRestockProduct(dashboardProductFromRow(prodRow))
+      } else {
+        setRestockProduct({
+          id: productId,
+          title: item.title || 'منتج ميلانو',
+          status: 'مخزون منخفض',
+          statusClass: 'status-low',
+          quantity: 5,
+          imageUrl: item.imageUrl || productImageUrlFallback()
+        })
+      }
+    } catch {
+      setRestockProduct({
+        id: productId,
+        title: item.title || 'منتج ميلانو',
+        status: 'مخزون منخفض',
+        statusClass: 'status-low',
+        quantity: 5,
+        imageUrl: item.imageUrl || productImageUrlFallback()
+      })
+    }
+  }
+
+  const handleSaveStock = async () => {
+    if (!restockProduct) return
+    setIsUpdatingStock(true)
+    setStockError('')
+    try {
+      const newQty = Number(restockProduct.quantity || 0) + Number(restockAmount || 0)
+      const { error } = await supabase
+        .from('products')
+        .update({ quantity: newQty })
+        .eq('id', restockProduct.id)
+
+      if (error) throw error
+      setRestockProduct(null)
+      window.location.reload()
+    } catch (err) {
+      console.error('Error updating stock from AdminLayout:', err)
+      setStockError(err.message || 'تعذر تحديث المخزون')
+    } finally {
+      setIsUpdatingStock(false)
+    }
+  }
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -351,7 +408,7 @@ export function AdminLayout({ children, title }) {
               </kbd>
             </button>
 
-            <AdminNotificationBell />
+            <AdminNotificationBell onNotificationClick={handleNotificationClick} />
           </div>
         </header>
 
@@ -359,6 +416,16 @@ export function AdminLayout({ children, title }) {
       </main>
 
       <AdminCommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} />
+
+      <RestockModal
+        product={restockProduct}
+        restockAmount={restockAmount}
+        setRestockAmount={setRestockAmount}
+        isUpdatingStock={isUpdatingStock}
+        stockError={stockError}
+        onClose={() => setRestockProduct(null)}
+        onSaveStock={handleSaveStock}
+      />
     </div>
   )
 }

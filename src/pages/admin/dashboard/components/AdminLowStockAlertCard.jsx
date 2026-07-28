@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchStockNotifications } from '../../../../services/stockNotificationService.js'
 
-export function AdminLowStockAlertCard() {
+export function AdminLowStockAlertCard({ onSelectProduct }) {
   const [stockData, setStockData] = useState({ notifications: [], totalAlerts: 0 })
   const [loading, setLoading] = useState(true)
 
@@ -82,21 +82,41 @@ export function AdminLowStockAlertCard() {
                 {item.message}
               </p>
             </div>
-            <Link
-              to={`/admin/inventory/${item.productId}/edit`}
-              style={{
-                padding: '4px 10px',
-                backgroundColor: 'rgba(212, 175, 55, 0.2)',
-                color: '#d4af37',
-                borderRadius: '6px',
-                fontSize: '11px',
-                fontWeight: '600',
-                textDecoration: 'none',
-                flexShrink: 0
-              }}
-            >
-              تعديل
-            </Link>
+            {onSelectProduct ? (
+              <button
+                type="button"
+                onClick={() => onSelectProduct(item)}
+                style={{
+                  padding: '4px 10px',
+                  backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                  color: '#d4af37',
+                  border: '1px solid rgba(212, 175, 55, 0.3)',
+                  borderRadius: '6px',
+                  fontSize: '11px',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  flexShrink: 0
+                }}
+              >
+                تعديل
+              </button>
+            ) : (
+              <Link
+                to={`/admin/inventory/${item.productId}/edit`}
+                style={{
+                  padding: '4px 10px',
+                  backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                  color: '#d4af37',
+                  borderRadius: '6px',
+                  fontSize: '11px',
+                  fontWeight: '600',
+                  textDecoration: 'none',
+                  flexShrink: 0
+                }}
+              >
+                تعديل
+              </Link>
+            )}
           </div>
         ))}
       </div>

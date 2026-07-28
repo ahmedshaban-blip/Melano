@@ -211,7 +211,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
                       flexShrink: 0,
                     }}
                   >
-                    عرض التفاصيل
+                    تعديل
                   </button>
                 </div>
               ))
