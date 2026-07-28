@@ -84,7 +84,7 @@ export function InventoryTable({
                           <button
                             className="edit-btn"
                             title="إلغاء الخصم وإعادة السعر الأصلي"
-                            onClick={() => onResetProductDiscount(prod.id, prod.title, prod.originalPriceFormatted || prod.originalPrice)}
+                            onClick={() => onResetProductDiscount(prod.id, prod.title, prod.originalPrice, prod.originalPriceFormatted)}
                             disabled={resettingProductId === prod.id}
                             style={{ color: 'var(--color-primary)', backgroundColor: 'var(--color-primary-container)' }}
                           >

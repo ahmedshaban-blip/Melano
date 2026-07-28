@@ -5,6 +5,7 @@ import { InventoryMetrics } from './inventory/components/InventoryMetrics.jsx'
 import { InventoryToolbar } from './inventory/components/InventoryToolbar.jsx'
 import { InventoryTable } from './inventory/components/InventoryTable.jsx'
 import { BulkDiscountModal } from './inventory/components/BulkDiscountModal.jsx'
+import { ConfirmModal } from '../../components/common/ConfirmModal.jsx'
 
 export default function InventoryPage() {
   const navigate = useNavigate()
@@ -30,6 +31,8 @@ export default function InventoryPage() {
     isBulkDiscountOpen,
     setIsBulkDiscountOpen,
     isApplyingDiscount,
+    confirmModal,
+    closeConfirmModal,
     currentPage,
     setCurrentPage,
     totalProductsCount,
@@ -129,6 +132,18 @@ export default function InventoryPage() {
         onApplyDiscount={handleApplyBulkDiscount}
         onClearDiscounts={handleClearBulkDiscounts}
         isProcessing={isApplyingDiscount}
+      />
+
+      <ConfirmModal
+        isOpen={confirmModal.isOpen}
+        onClose={closeConfirmModal}
+        onConfirm={confirmModal.onConfirm}
+        title={confirmModal.title}
+        message={confirmModal.message}
+        confirmText={confirmModal.confirmText}
+        confirmVariant={confirmModal.confirmVariant}
+        icon={confirmModal.icon}
+        isLoading={confirmModal.isLoading}
       />
     </AdminLayout>
   )

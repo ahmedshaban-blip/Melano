@@ -198,11 +198,14 @@ export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 1
 }
 
 export function inventoryProductFromRow(productRow) {
+    const originalPrice = productRow.original_price ? Number(productRow.original_price) : null
     return {
         id: productRow.id,
         title: productRow.title,
         price: formatCurrency(Number(productRow.price)),
         priceRaw: Number(productRow.price),
+        originalPrice: originalPrice,
+        originalPriceFormatted: originalPrice ? formatCurrency(originalPrice) : null,
         discount: discountLabel(productRow),
         brand: productRow.brand,
         category: productRow.category,
@@ -381,12 +384,25 @@ export async function fetchAllBrands() {
 }
 
 export async function resetProductDiscount(productId, originalPrice) {
-    if (!originalPrice) return
+    let numericPrice = typeof originalPrice === 'number' ? originalPrice : Number(originalPrice)
+
+    if (isNaN(numericPrice) || !numericPrice) {
+        const { data: prod, error: fetchErr } = await supabase
+            .from('products')
+            .select('original_price')
+            .eq('id', productId)
+            .single()
+
+        if (fetchErr || !prod?.original_price) {
+            throw new Error(fetchErr?.message || 'تعذر تحديد السعر الأصلي للمنتج.')
+        }
+        numericPrice = Number(prod.original_price)
+    }
 
     const { data: updatedProduct, error } = await supabase
         .from('products')
         .update({
-            price: Number(originalPrice),
+            price: numericPrice,
             original_price: null,
         })
         .eq('id', productId)

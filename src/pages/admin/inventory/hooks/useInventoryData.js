@@ -29,8 +29,23 @@ export function useInventoryData() {
   const [isBulkDiscountOpen, setIsBulkDiscountOpen] = useState(false)
   const [isApplyingDiscount, setIsApplyingDiscount] = useState(false)
 
+  const [confirmModal, setConfirmModal] = useState({
+    isOpen: false,
+    title: '',
+    message: '',
+    confirmText: 'تأكيد',
+    confirmVariant: 'primary',
+    icon: 'help_outline',
+    isLoading: false,
+    onConfirm: null
+  })
+
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = 10
+
+  const closeConfirmModal = () => {
+    setConfirmModal(prev => ({ ...prev, isOpen: false, isLoading: false }))
+  }
 
   const loadProducts = useCallback(async () => {
     try {
@@ -181,32 +196,55 @@ export function useInventoryData() {
     setSearchTerm('')
   }
 
-  const productDeleted = async (id, name) => {
-    if (confirm(`هل أنت متأكد من حذف المنتج "${name}"؟`)) {
-      setDeletingProductId(id)
-      try {
-        await deleteProduct(id)
-        setProducts(prev => prev.filter(p => p.id !== id))
-      } catch (err) {
-        alert(err.message || 'تعذر حذف المنتج.')
-      } finally {
-        setDeletingProductId(null)
+  const productDeleted = (id, name) => {
+    setConfirmModal({
+      isOpen: true,
+      title: 'حذف المنتج',
+      message: `هل أنت متأكد من حذف المنتج "${name}" نهائياً من مخزون الشركة؟`,
+      confirmText: 'نعم، حذف المنتج',
+      confirmVariant: 'danger',
+      icon: 'delete',
+      isLoading: false,
+      onConfirm: async () => {
+        setConfirmModal(prev => ({ ...prev, isLoading: true }))
+        setDeletingProductId(id)
+        try {
+          await deleteProduct(id)
+          setProducts(prev => prev.filter(p => p.id !== id))
+        } catch (err) {
+          alert(err.message || 'تعذر حذف المنتج.')
+        } finally {
+          setDeletingProductId(null)
+          closeConfirmModal()
+        }
       }
-    }
+    })
   }
 
-  const handleResetProductDiscount = async (id, title, originalPrice) => {
-    if (confirm(`هل أنت متأكد من إلغاء الخصم عن المنتج "${title}" وإعادته للسعر الأصلي (${originalPrice})؟`)) {
-      setResettingProductId(id)
-      try {
-        await resetProductDiscount(id, originalPrice)
-        await loadProducts()
-      } catch (err) {
-        alert(err.message || 'تعذر إلغاء الخصم عن المنتج.')
-      } finally {
-        setResettingProductId(null)
+  const handleResetProductDiscount = (id, title, originalPrice, originalPriceFormatted) => {
+    const displayPrice = originalPriceFormatted || (originalPrice ? `${originalPrice} ج.م` : '')
+    setConfirmModal({
+      isOpen: true,
+      title: 'إلغاء الخصم للمنتج',
+      message: `هل أنت متأكد من إلغاء الخصم عن المنتج "${title}" وإعادة سعره الأصلي${displayPrice ? ` (${displayPrice})` : ''}؟`,
+      confirmText: 'نعم، استرجاع السعر الأصلي',
+      confirmVariant: 'primary',
+      icon: 'restart_alt',
+      isLoading: false,
+      onConfirm: async () => {
+        setConfirmModal(prev => ({ ...prev, isLoading: true }))
+        setResettingProductId(id)
+        try {
+          await resetProductDiscount(id, originalPrice)
+          await loadProducts()
+        } catch (err) {
+          alert(err.message || 'تعذر إلغاء الخصم عن المنتج.')
+        } finally {
+          setResettingProductId(null)
+          closeConfirmModal()
+        }
       }
-    }
+    })
   }
 
   const handleApplyBulkDiscount = async (percentage) => {
@@ -228,25 +266,36 @@ export function useInventoryData() {
     }
   }
 
-  const handleClearBulkDiscounts = async () => {
+  const handleClearBulkDiscounts = () => {
     const targetIds = sortedProducts.map(p => p.id)
     if (targetIds.length === 0) {
       alert('لا توجد منتجات مطابقة لإلغاء الخصومات عنها.')
       return
     }
 
-    if (confirm(`هل أنت متأكد من إلغاء جميع الخصومات عن ${targetIds.length} منتج معروض وإرجاعها لأسعارها الأصلية؟`)) {
-      setIsApplyingDiscount(true)
-      try {
-        await clearBulkDiscounts(targetIds)
-        await loadProducts()
-        setIsBulkDiscountOpen(false)
-      } catch (err) {
-        alert(err.message || 'حدث خطأ أثناء إلغاء الخصومات.')
-      } finally {
-        setIsApplyingDiscount(false)
+    setConfirmModal({
+      isOpen: true,
+      title: 'إلغاء جميع الخصومات',
+      message: `هل أنت متأكد من إلغاء الخصومات عن جميع المنتجات المعروضة (${targetIds.length} منتج) وإرجاعها لأسعارها الأصلية؟`,
+      confirmText: 'نعم، إلغاء الخصومات الجماعية',
+      confirmVariant: 'warning',
+      icon: 'restart_alt',
+      isLoading: false,
+      onConfirm: async () => {
+        setConfirmModal(prev => ({ ...prev, isLoading: true }))
+        setIsApplyingDiscount(true)
+        try {
+          await clearBulkDiscounts(targetIds)
+          await loadProducts()
+          setIsBulkDiscountOpen(false)
+        } catch (err) {
+          alert(err.message || 'حدث خطأ أثناء إلغاء الخصومات.')
+        } finally {
+          setIsApplyingDiscount(false)
+          closeConfirmModal()
+        }
       }
-    }
+    })
   }
 
   return {
@@ -273,6 +322,8 @@ export function useInventoryData() {
     isBulkDiscountOpen,
     setIsBulkDiscountOpen,
     isApplyingDiscount,
+    confirmModal,
+    closeConfirmModal,
     currentPage,
     setCurrentPage,
     totalProductsCount,
