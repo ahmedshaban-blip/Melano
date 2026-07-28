@@ -38,7 +38,23 @@ export function useOrdersData() {
       try {
         const supabaseOrders = await orderRows()
         if (isMounted) {
-          setOrders(supabaseOrders.map(orderFromRow))
+          const mapped = supabaseOrders.map(orderFromRow)
+          setOrders(mapped)
+
+          const searchParams = new URLSearchParams(window.location.search)
+          const targetOrderId = searchParams.get('orderId')
+          const targetOrderNum = searchParams.get('orderNumber')
+
+          if (targetOrderId || targetOrderNum) {
+            const found = mapped.find(o =>
+              (targetOrderId && (o.rowId === targetOrderId || o.id === targetOrderId)) ||
+              (targetOrderNum && (o.id === targetOrderNum || o.id.includes(targetOrderNum)))
+            )
+            if (found) {
+              setSelectedOrder(found)
+              setIsDrawerOpen(true)
+            }
+          }
         }
       } catch (ordersLoadError) {
         if (isMounted) {

@@ -105,13 +105,16 @@ export function AdminCommandPalette({ isOpen, onClose }) {
           path: `/admin/inventory/${p.id}/edit`
         }))
 
-        const orderMatches = (orders || []).map(o => ({
-          type: 'order',
-          title: `طلب #${o.order_number || (o.id ? o.id.slice(0, 8) : '101')}`,
-          subtitle: `العميل: ${o.customers?.full_name || 'زائر'} | ${o.status || 'جديد'} | ${o.total_amount || 0} ج.م`,
-          icon: 'shopping_bag',
-          path: `/admin/orders`
-        }))
+        const orderMatches = (orders || []).map(o => {
+          const num = o.order_number || (o.id ? o.id.slice(0, 8) : '')
+          return {
+            type: 'order',
+            title: `طلب #${num}`,
+            subtitle: `العميل: ${o.customers?.full_name || 'زائر'} | ${o.status || 'جديد'} | ${o.total_amount || 0} ج.م`,
+            icon: 'shopping_bag',
+            path: `/admin/orders?orderId=${o.id}&orderNumber=${encodeURIComponent(num)}`
+          }
+        })
 
         const clientMatches = (clients || []).map(c => ({
           type: 'client',
