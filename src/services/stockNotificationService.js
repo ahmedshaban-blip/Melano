@@ -5,10 +5,20 @@ export const DEFAULT_MIN_STOCK = 5
 
 export async function fetchStockNotifications() {
   try {
-    const { data: products, error } = await supabase
+    let { data: products, error } = await supabase
       .from('products')
       .select('id, title, brand, quantity, min_stock_level, image_urls, price, status')
       .order('quantity', { ascending: true })
+
+    if (error) {
+      // Retry without min_stock_level column in case DB schema doesn't have it yet
+      const retry = await supabase
+        .from('products')
+        .select('id, title, brand, quantity, image_urls, price, status')
+        .order('quantity', { ascending: true })
+      products = retry.data
+      error = retry.error
+    }
 
     if (error) {
       console.error('Error fetching stock notifications:', error)

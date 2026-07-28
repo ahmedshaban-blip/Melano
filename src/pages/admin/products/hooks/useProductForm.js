@@ -190,11 +190,13 @@ export function useProductForm() {
         finalImageUrl = await uploadedProductImageUrl(uploadedImageFile)
       }
 
+      const imageUrls = finalImageUrl ? [finalImageUrl] : []
+
       const fullProductForm = {
         ...formData,
         tags,
         imageUrls,
-        imageSourceType: uploadedImageFile ? 'upload' : externalImageUrl ? 'external' : 'fallback',
+        imageSourceType: uploadedImageFile ? 'upload' : 'external_url',
       }
 
       if (isEditMode) {

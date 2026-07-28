@@ -37,6 +37,13 @@ function imageUrlFromProduct(productRow) {
     return productRow.image_urls?.[0] || fallbackProductImageUrl
 }
 
+function resolveImageSourceType(sourceType, imageUrls = []) {
+    if (sourceType === 'upload' || (imageUrls && imageUrls[0] && imageUrls[0].includes('supabase.co'))) {
+        return 'upload'
+    }
+    return 'external_url'
+}
+
 function productInsertPayload(productForm, createdByUserId) {
     return {
         title: productForm.title.trim(),
@@ -49,9 +56,9 @@ function productInsertPayload(productForm, createdByUserId) {
         min_stock_level: Number(productForm.minStockLevel || 5),
         collection: productForm.collection,
         status: productForm.status,
-        tags: productForm.tags,
-        image_urls: productForm.imageUrls,
-        image_source_type: productForm.imageSourceType,
+        tags: productForm.tags || [],
+        image_urls: productForm.imageUrls || [],
+        image_source_type: resolveImageSourceType(productForm.imageSourceType, productForm.imageUrls),
         created_by: createdByUserId,
     }
 }
@@ -68,9 +75,9 @@ function productPayload(productForm) {
         min_stock_level: Number(productForm.minStockLevel || 5),
         collection: productForm.collection,
         status: productForm.status,
-        tags: productForm.tags,
-        image_urls: productForm.imageUrls,
-        image_source_type: productForm.imageSourceType,
+        tags: productForm.tags || [],
+        image_urls: productForm.imageUrls || [],
+        image_source_type: resolveImageSourceType(productForm.imageSourceType, productForm.imageUrls),
     }
 }
 
@@ -282,12 +289,24 @@ export async function uploadedProductImageUrl(imageFile) {
 
 export async function createProduct(productForm) {
     const createdByUserId = await currentUserId()
+    const payload = productInsertPayload(productForm, createdByUserId)
 
-    const { data: createdProduct, error: createError } = await supabase
+    let { data: createdProduct, error: createError } = await supabase
         .from('products')
-        .insert(productInsertPayload(productForm, createdByUserId))
+        .insert(payload)
         .select()
         .single()
+
+    if (createError && (createError.message?.includes('min_stock_level') || createError.code === 'PGRST204' || createError.status === 400)) {
+        delete payload.min_stock_level
+        const retry = await supabase
+            .from('products')
+            .insert(payload)
+            .select()
+            .single()
+        createdProduct = retry.data
+        createError = retry.error
+    }
 
     if (createError) {
         throw createError
@@ -311,12 +330,26 @@ export async function productRow(productId) {
 }
 
 export async function updateProduct(productId, productForm) {
-    const { data: updatedProduct, error: updateError } = await supabase
+    const payload = productPayload(productForm)
+
+    let { data: updatedProduct, error: updateError } = await supabase
         .from('products')
-        .update(productPayload(productForm))
+        .update(payload)
         .eq('id', productId)
         .select()
         .single()
+
+    if (updateError && (updateError.message?.includes('min_stock_level') || updateError.code === 'PGRST204' || updateError.status === 400)) {
+        delete payload.min_stock_level
+        const retry = await supabase
+            .from('products')
+            .update(payload)
+            .eq('id', productId)
+            .select()
+            .single()
+        updatedProduct = retry.data
+        updateError = retry.error
+    }
 
     if (updateError) {
         throw updateError
