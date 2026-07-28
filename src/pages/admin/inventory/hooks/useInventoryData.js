@@ -205,7 +205,7 @@ export function useInventoryData() {
     setConfirmModal({
       isOpen: true,
       title: 'حذف المنتج',
-      message: `هل أنت متأكد من حذف المنتج "${name}" نهائياً من مخزون الشركة؟`,
+      message: `هل أنت متأكد من حذف المنتج "${name}" نهائياً من المخزون؟`,
       confirmText: 'نعم، حذف المنتج',
       confirmVariant: 'danger',
       icon: 'delete',

@@ -102,7 +102,7 @@ export function ProductFormFields({
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
             <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label className="font-label-md text-on-surface-variant">السعر الحالي (ج.م)</label>
+              <label className="font-label-md text-on-surface-variant">السعر النهائي للبيع (ج.م)</label>
               <input
                 className="form-input"
                 placeholder="0.00"
