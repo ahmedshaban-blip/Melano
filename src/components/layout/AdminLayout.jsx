@@ -2,11 +2,25 @@ import { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { currentUser } from '../../services/authService.js'
 import { supabase } from '../../lib/supabaseClient.js'
+import { AdminNotificationBell } from '../admin/AdminNotificationBell.jsx'
+import { AdminCommandPalette } from '../admin/AdminCommandPalette.jsx'
 
 export function AdminLayout({ children, title }) {
   const [user, setUser] = useState(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setIsCommandPaletteOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   useEffect(() => {
     let isMounted = true
@@ -272,16 +286,58 @@ export function AdminLayout({ children, title }) {
 
       {/* Main Content Area */}
       <main className="admin-main-content">
-        {title && (
-          <header className="dashboard-header" style={{ marginBottom: '24px' }}>
-            <div>
-              <span className="eyebrow-label" style={{ fontSize: '12px', display: 'block', marginBottom: '4px' }}>إدارة المتجر</span>
-              <h2 style={{ fontSize: '24px', fontWeight: 'bold' }}>{title}</h2>
-            </div>
-          </header>
-        )}
+        <header
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '24px',
+            gap: '16px',
+            flexWrap: 'wrap'
+          }}
+        >
+          <div>
+            {title && (
+              <>
+                <span className="eyebrow-label" style={{ fontSize: '12px', display: 'block', marginBottom: '4px' }}>إدارة المتجر</span>
+                <h2 style={{ fontSize: '24px', fontWeight: 'bold', margin: 0 }}>{title}</h2>
+              </>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <button
+              type="button"
+              onClick={() => setIsCommandPaletteOpen(true)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '8px 16px',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                borderRadius: '24px',
+                color: 'rgba(255, 255, 255, 0.7)',
+                fontSize: '13px',
+                cursor: 'pointer',
+                transition: 'all 150ms ease'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)'}
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#d4af37' }}>search</span>
+              <span>ابحث عن صفحة، منتج، عميل...</span>
+              <kbd style={{ backgroundColor: 'rgba(255,255,255,0.1)', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold' }}>Ctrl+K</kbd>
+            </button>
+
+            <AdminNotificationBell />
+          </div>
+        </header>
+
         {children}
       </main>
+
+      <AdminCommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} />
     </div>
   )
 }

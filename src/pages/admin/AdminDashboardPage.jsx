@@ -14,6 +14,7 @@ import { AdminSettingsPanel } from './dashboard/components/AdminSettingsPanel.js
 import { AdminActivityDrawer } from './dashboard/components/AdminActivityDrawer.jsx'
 import { AdminOrderDetailsModal } from './dashboard/components/AdminOrderDetailsModal.jsx'
 import { RestockModal } from './dashboard/components/RestockModal.jsx'
+import { AdminLowStockAlertCard } from './dashboard/components/AdminLowStockAlertCard.jsx'
 
 export default function AdminDashboardPage() {
   useSeo({
@@ -402,6 +403,8 @@ export default function AdminDashboardPage() {
             {dashboardError}
           </div>
         ) : null}
+
+        <AdminLowStockAlertCard />
 
         <AdminSettingsPanel
           shippingFeeInput={shippingFeeInput}

@@ -12,11 +12,12 @@ function numericField(inputValue) {
 }
 
 function productStatus(productRow) {
+    const minLevel = productRow.min_stock_level ?? 5
     if (productRow.quantity === 0) {
         return 'نفد من المخزون'
     }
 
-    if (productRow.quantity <= 10) {
+    if (productRow.quantity <= minLevel) {
         return 'مخزون منخفض'
     }
 
@@ -45,6 +46,7 @@ function productInsertPayload(productForm, createdByUserId) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
+        min_stock_level: Number(productForm.minStockLevel || 5),
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags,
@@ -63,6 +65,7 @@ function productPayload(productForm) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
+        min_stock_level: Number(productForm.minStockLevel || 5),
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags,
@@ -234,6 +237,7 @@ export function productFormFromRow(productRow) {
         price: productRow.price ? String(productRow.price) : '',
         originalPrice: productRow.original_price ? String(productRow.original_price) : '',
         quantity: String(productRow.quantity ?? 0),
+        minStockLevel: String(productRow.min_stock_level ?? 5),
         collection: productRow.collection || 'مجموعة الصيف',
         status: productRow.status || 'نشط',
     }

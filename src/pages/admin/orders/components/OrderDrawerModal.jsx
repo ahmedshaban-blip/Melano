@@ -1,4 +1,5 @@
 import { orderStatusLabels } from '../../../../services/orderService.js'
+import { getWhatsAppUrl } from '../../../../utils/whatsappTemplates.js'
 
 function statusBadgeClass(status) {
   if (status === 'delivered') return 'badge-available'
@@ -41,13 +42,14 @@ ${itemsText}
   const parts = selectedOrder.address.split('|').map(p => p.trim())
   const hasParts = parts.length >= 3
   const phoneNumber = hasParts ? parts[1] : (selectedOrder.phone || '')
-  const cleanPhone = phoneNumber.replace(/[^\d]/g, '')
-  let whatsappPhone = cleanPhone
-  if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
-    whatsappPhone = '20' + cleanPhone.substring(1)
-  }
-  const message = `السلام عليكم أستاذ(ة) ${selectedOrder.client}، بخصوص طلبكم رقم #${selectedOrder.id} من ميلانو لمستحضرات التجميل`
-  const whatsappUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`
+
+  const statusLabel = orderStatusLabels[selectedOrder.status] || selectedOrder.status
+  const whatsappUrl = getWhatsAppUrl({
+    phone: phoneNumber,
+    customerName: selectedOrder.client,
+    orderId: selectedOrder.id,
+    status: statusLabel,
+  })
 
   return (
     <>

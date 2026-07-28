@@ -139,6 +139,18 @@ export function ProductFormFields({
                 onChange={inputChanged}
               />
             </div>
+
+            <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <label className="font-label-md text-on-surface-variant">حد أمان المخزون (للتنبيهات)</label>
+              <input
+                className="form-input"
+                placeholder="5"
+                type="number"
+                name="minStockLevel"
+                value={formData.minStockLevel ?? '5'}
+                onChange={inputChanged}
+              />
+            </div>
           </div>
         </section>
       </div>

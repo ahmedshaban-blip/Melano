@@ -41,6 +41,7 @@ export function useProductForm() {
     price: '',
     originalPrice: '',
     quantity: '100',
+    minStockLevel: '5',
     collection: 'مجموعة الصيف',
     status: 'نشط'
   })
@@ -189,12 +190,17 @@ export function useProductForm() {
         finalImageUrl = await uploadedProductImageUrl(uploadedImageFile)
       }
 
-      const imageUrls = finalImageUrl ? [finalImageUrl] : []
+      const fullProductForm = {
+        ...formData,
+        tags,
+        imageUrls,
+        imageSourceType: uploadedImageFile ? 'upload' : externalImageUrl ? 'external' : 'fallback',
+      }
 
       if (isEditMode) {
-        await updateProduct(productId, formData, tags, imageUrls)
+        await updateProduct(productId, fullProductForm)
       } else {
-        await createProduct(formData, tags, imageUrls)
+        await createProduct(fullProductForm)
       }
 
       setSaveStatus('success')
