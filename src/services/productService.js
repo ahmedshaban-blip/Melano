@@ -199,13 +199,21 @@ export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 1
 
 export function inventoryProductFromRow(productRow) {
     const originalPrice = productRow.original_price ? Number(productRow.original_price) : null
+    const previousDiscountPrice = productRow.previous_discounted_price ? Number(productRow.previous_discounted_price) : null
+    const currentPrice = Number(productRow.price)
+    const hasDiscount = Boolean(originalPrice && originalPrice > currentPrice)
+    const canReapplyDiscount = Boolean(!hasDiscount && previousDiscountPrice && previousDiscountPrice < currentPrice)
+
     return {
         id: productRow.id,
         title: productRow.title,
-        price: formatCurrency(Number(productRow.price)),
-        priceRaw: Number(productRow.price),
+        price: formatCurrency(currentPrice),
+        priceRaw: currentPrice,
         originalPrice: originalPrice,
         originalPriceFormatted: originalPrice ? formatCurrency(originalPrice) : null,
+        previousDiscountPrice: previousDiscountPrice,
+        previousDiscountPriceFormatted: previousDiscountPrice ? formatCurrency(previousDiscountPrice) : null,
+        canReapplyDiscount: canReapplyDiscount,
         discount: discountLabel(productRow),
         brand: productRow.brand,
         category: productRow.category,
@@ -383,13 +391,14 @@ export async function fetchAllBrands() {
     return unique
 }
 
-export async function resetProductDiscount(productId, originalPrice) {
+export async function resetProductDiscount(productId, originalPrice, currentDiscountPrice) {
     let numericPrice = typeof originalPrice === 'number' ? originalPrice : Number(originalPrice)
+    let currentPriceVal = typeof currentDiscountPrice === 'number' ? currentDiscountPrice : Number(currentDiscountPrice)
 
-    if (isNaN(numericPrice) || !numericPrice) {
+    if (isNaN(numericPrice) || !numericPrice || isNaN(currentPriceVal) || !currentPriceVal) {
         const { data: prod, error: fetchErr } = await supabase
             .from('products')
-            .select('original_price')
+            .select('price, original_price')
             .eq('id', productId)
             .single()
 
@@ -397,17 +406,83 @@ export async function resetProductDiscount(productId, originalPrice) {
             throw new Error(fetchErr?.message || 'تعذر تحديد السعر الأصلي للمنتج.')
         }
         numericPrice = Number(prod.original_price)
+        currentPriceVal = Number(prod.price)
     }
 
-    const { data: updatedProduct, error } = await supabase
+    const updatePayload = {
+        price: numericPrice,
+        original_price: null,
+        previous_discounted_price: currentPriceVal,
+    }
+
+    let { data: updatedProduct, error } = await supabase
         .from('products')
-        .update({
-            price: numericPrice,
-            original_price: null,
-        })
+        .update(updatePayload)
         .eq('id', productId)
         .select()
         .single()
+
+    if (error && error.message?.includes('previous_discounted_price')) {
+        delete updatePayload.previous_discounted_price
+        const retry = await supabase
+            .from('products')
+            .update(updatePayload)
+            .eq('id', productId)
+            .select()
+            .single()
+        updatedProduct = retry.data
+        error = retry.error
+    }
+
+    if (error) {
+        throw error
+    }
+
+    return updatedProduct
+}
+
+export async function reapplyProductDiscount(productId, previousDiscountPrice, currentPrice) {
+    let targetPrice = typeof previousDiscountPrice === 'number' ? previousDiscountPrice : Number(previousDiscountPrice)
+    let baselinePrice = typeof currentPrice === 'number' ? currentPrice : Number(currentPrice)
+
+    if (isNaN(targetPrice) || !targetPrice || isNaN(baselinePrice) || !baselinePrice) {
+        const { data: prod, error: fetchErr } = await supabase
+            .from('products')
+            .select('price, previous_discounted_price')
+            .eq('id', productId)
+            .single()
+
+        if (fetchErr || !prod?.previous_discounted_price) {
+            throw new Error(fetchErr?.message || 'تعذر تحديد خصم المنتج السابق.')
+        }
+        targetPrice = Number(prod.previous_discounted_price)
+        baselinePrice = Number(prod.price)
+    }
+
+    const updatePayload = {
+        price: targetPrice,
+        original_price: baselinePrice,
+        previous_discounted_price: null,
+    }
+
+    let { data: updatedProduct, error } = await supabase
+        .from('products')
+        .update(updatePayload)
+        .eq('id', productId)
+        .select()
+        .single()
+
+    if (error && error.message?.includes('previous_discounted_price')) {
+        delete updatePayload.previous_discounted_price
+        const retry = await supabase
+            .from('products')
+            .update(updatePayload)
+            .eq('id', productId)
+            .select()
+            .single()
+        updatedProduct = retry.data
+        error = retry.error
+    }
 
     if (error) {
         throw error

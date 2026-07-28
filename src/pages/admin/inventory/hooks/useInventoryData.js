@@ -5,6 +5,7 @@ import {
   productRows,
   formatCurrency,
   resetProductDiscount,
+  reapplyProductDiscount,
   applyBulkDiscount,
   clearBulkDiscounts,
 } from '../../../../services/productService.js'
@@ -221,7 +222,7 @@ export function useInventoryData() {
     })
   }
 
-  const handleResetProductDiscount = (id, title, originalPrice, originalPriceFormatted) => {
+  const handleResetProductDiscount = (id, title, originalPrice, originalPriceFormatted, priceRaw) => {
     const displayPrice = originalPriceFormatted || (originalPrice ? `${originalPrice} ج.م` : '')
     setConfirmModal({
       isOpen: true,
@@ -235,10 +236,36 @@ export function useInventoryData() {
         setConfirmModal(prev => ({ ...prev, isLoading: true }))
         setResettingProductId(id)
         try {
-          await resetProductDiscount(id, originalPrice)
+          await resetProductDiscount(id, originalPrice, priceRaw)
           await loadProducts()
         } catch (err) {
           alert(err.message || 'تعذر إلغاء الخصم عن المنتج.')
+        } finally {
+          setResettingProductId(null)
+          closeConfirmModal()
+        }
+      }
+    })
+  }
+
+  const handleReapplyProductDiscount = (id, title, previousDiscountPrice, previousDiscountPriceFormatted, currentPriceFormatted, priceRaw) => {
+    const displayPrevPrice = previousDiscountPriceFormatted || (previousDiscountPrice ? `${previousDiscountPrice} ج.م` : '')
+    setConfirmModal({
+      isOpen: true,
+      title: 'إعادة تطبيق الخصم السابق',
+      message: `هل أنت متأكد من إعادة تطبيق الخصم السابق على المنتج "${title}" ليصبح السعر ${displayPrevPrice} بدلاً من ${currentPriceFormatted || priceRaw}؟`,
+      confirmText: 'نعم، إعادة الخصم',
+      confirmVariant: 'primary',
+      icon: 'redo',
+      isLoading: false,
+      onConfirm: async () => {
+        setConfirmModal(prev => ({ ...prev, isLoading: true }))
+        setResettingProductId(id)
+        try {
+          await reapplyProductDiscount(id, previousDiscountPrice, priceRaw)
+          await loadProducts()
+        } catch (err) {
+          alert(err.message || 'تعذر إعادة تطبيق الخصم للمنتج.')
         } finally {
           setResettingProductId(null)
           closeConfirmModal()
@@ -340,6 +367,7 @@ export function useInventoryData() {
     handleResetFilters,
     productDeleted,
     handleResetProductDiscount,
+    handleReapplyProductDiscount,
     handleApplyBulkDiscount,
     handleClearBulkDiscounts,
   }

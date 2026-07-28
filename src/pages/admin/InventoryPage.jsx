@@ -48,6 +48,7 @@ export default function InventoryPage() {
     handleResetFilters,
     productDeleted,
     handleResetProductDiscount,
+    handleReapplyProductDiscount,
     handleApplyBulkDiscount,
     handleClearBulkDiscounts,
     isLoading,
@@ -116,6 +117,7 @@ export default function InventoryPage() {
           resettingProductId={resettingProductId}
           onDeleteProduct={productDeleted}
           onResetProductDiscount={handleResetProductDiscount}
+          onReapplyProductDiscount={handleReapplyProductDiscount}
           sortedProductsCount={sortedProducts.length}
           startIndex={startIndex}
           endIndex={endIndex}
