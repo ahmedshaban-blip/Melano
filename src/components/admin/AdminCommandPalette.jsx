@@ -52,21 +52,21 @@ export function AdminCommandPalette({ isOpen, onClose }) {
         const { data: products } = await supabase
           .from('products')
           .select('id, title, brand, price')
-          .ilike('title', `%${trimmed}%`)
+          .or(`title.ilike.%${trimmed}%,brand.ilike.%${trimmed}%,category.ilike.%${trimmed}%`)
           .limit(4)
 
-        // Search Orders
+        // Search Orders (by customer name, order ID, or phone in shipping address)
         const { data: orders } = await supabase
           .from('orders')
-          .select('id, customer_name, total_amount, status')
-          .or(`customer_name.ilike.%${trimmed}%,id.ilike.%${trimmed}%`)
+          .select('id, customer_name, shipping_address, total_amount, status')
+          .or(`customer_name.ilike.%${trimmed}%,id.ilike.%${trimmed}%,shipping_address.ilike.%${trimmed}%`)
           .limit(4)
 
-        // Search Clients / Profiles
+        // Search Customers (from customers table)
         const { data: clients } = await supabase
-          .from('profiles')
-          .select('id, full_name, phone')
-          .or(`full_name.ilike.%${trimmed}%,phone.ilike.%${trimmed}%`)
+          .from('customers')
+          .select('id, full_name, phone, email')
+          .or(`full_name.ilike.%${trimmed}%,phone.ilike.%${trimmed}%,email.ilike.%${trimmed}%`)
           .limit(4)
 
         if (!isMounted) return
@@ -90,7 +90,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
         const clientMatches = (clients || []).map(c => ({
           type: 'client',
           title: c.full_name || 'عميل',
-          subtitle: c.phone || 'بدون رقم',
+          subtitle: `هاتف: ${c.phone || 'غير مسجل'} ${c.email ? '| ' + c.email : ''}`,
           icon: 'person',
           path: `/admin/clients`
         }))

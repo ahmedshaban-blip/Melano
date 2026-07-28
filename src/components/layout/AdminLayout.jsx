@@ -305,29 +305,50 @@ export function AdminLayout({ children, title }) {
             )}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <button
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '10px',
-                padding: '8px 16px',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                borderRadius: '24px',
-                color: 'rgba(255, 255, 255, 0.7)',
+                gap: '12px',
+                padding: '9px 18px',
+                background: 'linear-gradient(135deg, #FAF4EB 0%, #F3E8D8 100%)',
+                border: '1px solid rgba(115, 92, 0, 0.22)',
+                borderRadius: '28px',
+                color: '#2B2118',
                 fontSize: '13px',
+                fontWeight: '600',
                 cursor: 'pointer',
+                boxShadow: '0 2px 8px rgba(115, 92, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
                 transition: 'all 150ms ease'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)'}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = '#735C00'
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(115, 92, 0, 0.15)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = 'rgba(115, 92, 0, 0.22)'
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(115, 92, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)'
+              }}
             >
-              <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#d4af37' }}>search</span>
-              <span>ابحث عن صفحة، منتج، عميل...</span>
-              <kbd style={{ backgroundColor: 'rgba(255,255,255,0.1)', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold' }}>Ctrl+K</kbd>
+              <span className="material-symbols-outlined" style={{ fontSize: '20px', color: '#735C00', fontWeight: '600' }}>search</span>
+              <span style={{ color: '#4D4635', fontWeight: '600' }}>البحث الشامل والتوجيه السريع...</span>
+              <kbd
+                style={{
+                  backgroundColor: '#735C00',
+                  color: '#FFFFFF',
+                  padding: '3px 8px',
+                  borderRadius: '6px',
+                  fontSize: '11px',
+                  fontWeight: '700',
+                  letterSpacing: '0.5px',
+                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.25)'
+                }}
+              >
+                Ctrl+K
+              </kbd>
             </button>
 
             <AdminNotificationBell />

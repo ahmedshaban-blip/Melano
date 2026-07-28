@@ -43,36 +43,44 @@ export function AdminNotificationBell() {
         aria-label="تنبيهات المخزون"
         style={{
           position: 'relative',
-          background: 'rgba(255, 255, 255, 0.06)',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
+          background: 'linear-gradient(135deg, #FAF4EB 0%, #F3E8D8 100%)',
+          border: '1px solid rgba(115, 92, 0, 0.22)',
           borderRadius: '50%',
-          width: '40px',
-          height: '40px',
+          width: '42px',
+          height: '42px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'var(--admin-color-inverse-on-surface)',
+          color: '#735C00',
           cursor: 'pointer',
+          boxShadow: '0 2px 8px rgba(115, 92, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           transition: 'all 150ms ease',
         }}
-        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.12)')}
-        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.06)')}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = '#735C00'
+          e.currentTarget.style.boxShadow = '0 4px 12px rgba(115, 92, 0, 0.18)'
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = 'rgba(115, 92, 0, 0.22)'
+          e.currentTarget.style.boxShadow = '0 2px 8px rgba(115, 92, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)'
+        }}
       >
-        <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>notifications</span>
+        <span className="material-symbols-outlined" style={{ fontSize: '22px', fontWeight: '600' }}>notifications</span>
         {data.totalAlerts > 0 && (
           <span
             style={{
               position: 'absolute',
-              top: '-2px',
-              right: '-2px',
-              backgroundColor: '#ef4444',
+              top: '-3px',
+              right: '-3px',
+              backgroundColor: '#e11d48',
               color: '#ffffff',
               fontSize: '11px',
-              fontWeight: '700',
-              borderRadius: '10px',
-              padding: '1px 6px',
-              lineHeight: '1.2',
-              boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+              fontWeight: '800',
+              borderRadius: '12px',
+              padding: '2px 6px',
+              lineHeight: '1',
+              boxShadow: '0 2px 6px rgba(225, 29, 72, 0.4)',
+              border: '2px solid #ffffff'
             }}
           >
             {data.totalAlerts}
