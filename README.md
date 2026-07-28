@@ -20,13 +20,14 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 ## ✨ Key Features
 
 ### Customer Storefront
-- **Product Discovery**: Browse collections and view detailed product pages
+- **Product Discovery**: Browse collections, categories, brands, offers, and detailed product pages
+- **Search**: Search the catalog and preserve the search context when authentication is needed for an unavailable-product request
 - **Shopping Cart**: Add items to cart with real-time updates
 - **Wishlist**: Save favorite items for later
 - **Secure Checkout**: Multiple payment options (card, cash transfer, wallet)
 - **User Accounts**: Sign up and login with Google authentication
 - **Unavailable Product Requests**: Signed-in customers can request a callback for searches with no catalog matches, using an Egyptian phone number and explicit contact consent
-- **Responsive Design**: Optimized for mobile, tablet, and desktop
+- **Responsive and installable experience**: Optimized for mobile, tablet, and desktop, with PWA assets and page-level SEO metadata
 
 ### Admin Dashboard
 - **Product Management**: Create, read, update, and delete products
@@ -35,6 +36,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 - **Category Management**: Organize products by brand and category
 - **Analytics & Reports**: Monitor sales and inventory performance
 - **Search Insights & Availability Requests**: Review zero-result searches and manage notify-me requests with realtime updates, manual WhatsApp/phone actions, notes, status transitions, and product links
+- **Operational Notifications**: Realtime low-stock and availability-request notifications with dashboard links and browser-notification support
 
 ---
 
@@ -48,6 +50,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 | **Spreadsheet Support** | XLSX for inventory imports/exports |
 | **Code Quality** | ESLint with React & Hooks plugins |
 | **Testing** | Vitest + React Testing Library |
+| **End-to-End Testing** | Playwright |
 | **Deployment** | Vercel |
 
 ### Core Dependencies
@@ -57,7 +60,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
   "react-dom": "^19.2.6",
   "react-router-dom": "^7.18.0",
   "@supabase/supabase-js": "^2.108.2",
-  "xlsx": "^0.18.5"
+  "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
 }
 ```
 
@@ -66,7 +69,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js** 16+ (with npm)
+- **Node.js** 20+ (with npm)
 - **Supabase Account** (for database & authentication)
 - **Environment Variables** configured (see `.env.example`)
 
@@ -102,10 +105,11 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start Vite dev server with hot module reload |
-| `npm run build` | Build optimized production bundle |
+| `npm run build` | Build the production bundle and generate `public/sitemap.xml` |
 | `npm run lint` | Check code quality with ESLint |
 | `npm run preview` | Preview production build locally |
 | `npm run test` | Run tests with Vitest |
+| `npm run test:e2e` | Run Playwright end-to-end tests |
 
 ---
 
@@ -114,16 +118,21 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 ```
 Melano/
 ├── src/                    # React application source
-│   ├── main.jsx           # Entry point
-│   ├── App.jsx            # Main component
-│   ├── App.css            # Root styles (nested CSS)
-│   └── ...                # Feature components
+│   ├── main.jsx            # Application entry point
+│   ├── app/                # App shell and router configuration
+│   ├── components/         # Shared UI, layouts, and auth boundaries
+│   ├── context/            # Cart, authentication barrier, and realtime state
+│   ├── pages/              # Storefront, checkout, auth, account, and admin routes
+│   ├── services/           # Supabase data access and business rules
+│   └── styles/             # Shared tokens, base styles, utilities, and admin styles
 ├── public/                # Static assets
 ├── Design/                # Brand & UX documentation
 │   ├── milano_luxury_cosmetics/
 │   │   └── DESIGN.md      # Design system & brand guidelines
 │   └── */                 # Page references and design mockups
 ├── dataBase Tabels/       # Database schema documentation
+├── docs/                   # Agent workflow and architecture documentation
+├── scripts/                # Build-time utilities, including sitemap generation
 ├── phases/                # Project phase documentation
 ├── package.json           # Dependencies & scripts
 ├── vite.config.js         # Vite configuration
@@ -170,6 +179,8 @@ Melano uses **Supabase** (PostgreSQL-based backend) for:
 - Cart and wishlist persistence
 - Order history and transactions
 - Search analytics and product-availability requests with consent, rate limiting, lifecycle controls, and scheduled retention cleanup
+- Analytics data for period-filtered admin performance views
+- Realtime operational notifications for low-stock activity and new availability requests
 
 Detailed schema documentation is available in the `dataBase Tabels/` directory.
 
@@ -225,7 +236,9 @@ vercel
 ## 📚 Documentation
 
 - **Brand & Design System**: See `Design/milano_luxury_cosmetics/DESIGN.md`
-- **Architecture Guidelines**: See `.roo/rules-architect/AGENTS.md`
+- **Agent Guidelines**: See `AGENTS.md`
+- **Domain Glossary**: See `CONTEXT.md`
+- **Architecture Decisions**: See `docs/adr/` when present
 - **Product Requirements**: See `PRODUCT.md`
 - **Search & Availability-Request Schema Notes**: See `dataBase Tabels/search_events.md`
 - **Implementation Phases**: See `phases/README.md`

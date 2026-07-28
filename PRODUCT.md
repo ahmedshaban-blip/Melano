@@ -23,6 +23,21 @@ When a signed-in customer searches for a product that has no matching catalog re
 - The initial release uses manual outreach only. WhatsApp availability is never assumed, so the admin UI always provides both WhatsApp and phone-call actions.
 - Closed requests are retained for 90 days, then removed automatically. Available requests remain for demand reporting.
 
+## Store Operations
+
+Store managers use an admin workspace to maintain the catalog, inventory, orders, customers, and operational insight without leaving the Melano brand system.
+
+- Inventory operations include product creation and editing, stock visibility, pricing and discount controls, and spreadsheet import/export support.
+- Order and customer workspaces support day-to-day fulfillment and customer-service workflows.
+- The admin analytics workspace provides a period-filtered view of historical revenue, order volume, average order value, sales trends, product/category/brand performance, top customers, order-status distribution, and wishlist additions. It is not an accounting or report-exporting tool.
+- Low-stock and availability activity can surface through realtime admin notifications so operators can respond promptly.
+
+## Customer Experience Foundations
+
+The storefront is mobile-first and includes product discovery, collections, search, offers, product details, cart, wishlist, account access, checkout, and legal pages. Search analytics and the unavailable-product flow help the store understand demand that the catalog does not yet satisfy.
+
+The customer experience also supports search-engine and installability foundations through per-page SEO metadata, a generated sitemap, and progressive-web-app assets.
+
 ## Brand Personality
 
 Melano should feel luxurious, soft, and professional. The tone is confident and elegant, never loud. The interface should communicate quality through restraint, careful typography, warm neutrals, and selective gold emphasis rather than flashy visuals or aggressive animation.

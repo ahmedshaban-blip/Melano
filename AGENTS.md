@@ -2,7 +2,7 @@
 
 This file provides guidance to agents when working with code in this repository.
 
-- This is a React 19 + Vite 8 storefront/admin app with Supabase integration and Vitest configured; available scripts are `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`, and `npm run test`.
+- This is a React 19 + Vite 8 storefront/admin app with Supabase integration, Vitest, and Playwright; available scripts are `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`, `npm run test`, and `npm run test:e2e`. `npm run build` also runs `scripts/generate-sitemap.js`.
 - App entry is `src/main.jsx`, which mounts the router-driven app from `src/app/App.jsx`; route definitions live in `src/app/routes.jsx`, so new pages should be wired there instead of reintroducing the old Vite template structure.
 - The current route map already covers storefront, checkout, auth, account, and admin flows; keep naming and URL patterns consistent with the existing routes such as `/collection`, `/checkout/shipping`, `/auth/callback`, and `/admin/inventory/:productId/edit`.
 - Admin pages are protected through `src/components/auth/AdminRoute.jsx`; preserve that boundary for any new admin-only screens instead of adding ad-hoc role checks inside pages.
@@ -11,6 +11,7 @@ This file provides guidance to agents when working with code in this repository.
 - Shared UI building blocks live under `src/components/common/`, while layout shells are under `src/components/layout/`; reuse those before creating page-local duplicates.
 - Domain seed/mock data currently lives under `src/data/`; when replacing mock data with live data, keep interfaces stable enough that pages and tests do not require broad rewrites.
 - Tests already exist with Vitest and Testing Library in colocated `*.test.jsx` and `*.test.js` files; extend that pattern for new coverage instead of introducing a second test layout.
+- Playwright end-to-end coverage is configured through `playwright.config.js`; add browser-flow coverage there when a change crosses routing, authentication, checkout, or a critical admin workflow.
 - ESLint is flat config and primarily targets `**/*.{js,jsx}`; non-JS assets and design docs are not linted, so be extra careful with manual consistency in CSS, Markdown, and design-reference updates.
 - Vite uses React Compiler via `@rolldown/plugin-babel` and `reactCompilerPreset()` in `vite.config.js`; keep components compatible with compiler assumptions and `react-hooks` lint rules.
 - CSS currently relies on native nested selectors inside plain `.css` files, with shared styling organized in `src/styles/`; preserve nested-CSS syntax and prefer extending the shared token/base/utility files before scattering one-off styles.
@@ -19,5 +20,22 @@ This file provides guidance to agents when working with code in this repository.
 - Product-availability requests are managed through `src/services/productAvailabilityService.js` and the `product_availability_requests` Supabase table. Preserve the authenticated submission RPC, admin-only management boundary, consent timestamp, normalized Egyptian number format (`20xxxxxxxxxx`), duplicate-open-request rule, two-per-phone 24-hour rate limit, and scheduled 90-day deletion of closed requests.
 - The unavailable-product storefront flow belongs in `src/pages/storefront/SearchResultsPage.jsx`: show it only when the catalog itself has no match, never merely because filters hide otherwise matching products. Unauthenticated visitors must return to the same search and have the request form reopened after authentication.
 - Availability request operations belong in the `طلبات الإبلاغ عند التوفر` tab of `src/pages/admin/SearchInsightsPage.jsx`; preserve manual WhatsApp and phone-call links because a phone number may not have WhatsApp. Keep the realtime new-request dashboard link pointing to `/admin/search-insights?tab=requests`.
+- Admin analytics are implemented at `src/pages/admin/AnalyticsPage.jsx` with supporting modules under `src/pages/admin/analytics/` and `src/services/analyticsService.js`. Keep this surface focused on period-filtered operational insight, not accounting or report export.
+- Realtime admin notification behavior is coordinated by `src/context/AdminRealtimeContext.jsx`, `src/services/stockNotificationService.js`, and `src/utils/browserNotification.js`; preserve dashboard links and explicit browser-notification permission handling.
+- SEO and PWA support are implemented through `src/hooks/useSeo.js`, `scripts/generate-sitemap.js`, and assets under `public/`; preserve the sitemap generation step in the production build.
 - Brand system is "Modern Italian Opulence": Playfair Display headings, Inter body text, metallic gold `#735c00`/`#d4af37`, soft beige surfaces, 8px spacing baseline, 1280px desktop container, and 20px mobile margins.
 - Keep UI vocabulary aligned with the provided flows: home, collection, product details, cart, wishlist, login/sign-up, account, shipping/payment, analytics, clients, orders, and inventory/admin dashboard.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues; external pull requests are not a triage surface. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The repository uses the canonical five-label triage vocabulary. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+The repository uses a single root context document and root ADR directory. See `docs/agents/domain.md`.
