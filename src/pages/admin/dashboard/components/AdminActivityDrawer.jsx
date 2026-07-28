@@ -1,3 +1,10 @@
+import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
+import {
+  getNotificationPermissionStatus,
+  requestBrowserNotificationPermission
+} from '../../../../utils/browserNotification.js'
+
 export function AdminActivityDrawer({
   isOpen,
   onClose,
@@ -8,6 +15,18 @@ export function AdminActivityDrawer({
   markAllAsRead,
   onActivityClick,
 }) {
+  const navigate = useNavigate()
+  const [permissionStatus, setPermissionStatus] = useState(getNotificationPermissionStatus())
+
+  useEffect(() => {
+    setPermissionStatus(getNotificationPermissionStatus())
+  }, [isOpen])
+
+  const handleEnableNotifications = async () => {
+    const status = await requestBrowserNotificationPermission()
+    setPermissionStatus(status)
+  }
+
   const filteredActivities = allActivities.filter(event => {
     if (activityFilter === 'all') return true
     if (activityFilter === 'unread') return !event.isRead
@@ -18,6 +37,30 @@ export function AdminActivityDrawer({
     return true
   })
 
+  const handleItemClick = (event) => {
+    onClose()
+    if (event.actionUrl) {
+      navigate(event.actionUrl)
+      return
+    }
+    if (event.id.startsWith('order-') || event.type === 'orders') {
+      if (onActivityClick) {
+        onActivityClick(event)
+      } else {
+        navigate('/admin/orders')
+      }
+    } else if (event.id.startsWith('stock-') || event.id.startsWith('product-')) {
+      const productId = event.entityId || event.productId
+      if (productId) {
+        navigate(`/admin/inventory/${productId}/edit`)
+      } else {
+        navigate('/admin/inventory')
+      }
+    } else if (event.id.startsWith('customer-')) {
+      navigate('/admin/clients')
+    }
+  }
+
   return (
     <>
       <div
@@ -26,15 +69,66 @@ export function AdminActivityDrawer({
       ></div>
       <div
         className={`product-drawer-container ${isOpen ? 'show' : ''}`}
-        style={{ maxWidth: '520px' }}
+        style={{ maxWidth: '540px' }}
       >
-        <div className="drawer-header">
-          <h3>سجل الأنشطة والإشعارات</h3>
+        <div className="drawer-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div>
+            <h3 style={{ margin: 0 }}>سجل الأنشطة والإشعارات</h3>
+            <p style={{ margin: '4px 0 0 0', fontSize: '11px', color: 'var(--color-outline)' }}>
+              إشعارات لحظية وتتبع التغييرات
+            </p>
+          </div>
           <button className="close-btn" onClick={onClose}>
             <span className="material-symbols-outlined">close</span>
           </button>
         </div>
+
         <div className="drawer-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {/* Browser Push Permission Banner */}
+          {permissionStatus !== 'granted' && permissionStatus !== 'unsupported' && (
+            <div
+              style={{
+                backgroundColor: 'rgba(115, 92, 0, 0.08)',
+                border: '1px solid rgba(115, 92, 0, 0.2)',
+                borderRadius: '12px',
+                padding: '12px 16px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                direction: 'rtl'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span className="material-symbols-outlined text-primary" style={{ fontSize: '22px' }}>notifications_active</span>
+                <div>
+                  <h4 style={{ margin: 0, fontSize: '13px', fontWeight: 'bold' }}>تفعيل إشعارات المتصفح</h4>
+                  <p style={{ margin: '2px 0 0 0', fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>
+                    احصل على تنبيهات سطح المكتب فور وصول طلب جديد أو نفاد مخزون
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleEnableNotifications}
+                style={{
+                  backgroundColor: 'var(--color-primary)',
+                  color: 'var(--color-on-primary)',
+                  border: 'none',
+                  borderRadius: '20px',
+                  padding: '6px 14px',
+                  fontSize: '11px',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
+                }}
+              >
+                تفعيل الإشعارات
+              </button>
+            </div>
+          )}
+
           {/* Filters */}
           <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '12px', direction: 'rtl', flexWrap: 'wrap' }}>
             {[
@@ -125,36 +219,28 @@ export function AdminActivityDrawer({
             ) : null}
             {filteredActivities.map((event) => {
               const isUnread = !event.isRead
-              const isOrder = event.id.startsWith('order-')
               return (
                 <div
                   className={`timeline-item ${event.isNew ? 'is-new' : ''}`}
                   key={event.id}
-                  onClick={() => isOrder && onActivityClick(event)}
+                  onClick={() => handleItemClick(event)}
                   style={{
-                    marginBottom: '20px',
+                    marginBottom: '16px',
                     position: 'relative',
-                    transition: 'all 0.3s ease',
-                    cursor: isOrder ? 'pointer' : 'default',
-                    ...(isUnread && {
-                      background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.95))',
-                      boxShadow: '0 8px 24px rgba(115, 92, 0, 0.05)',
-                      border: '1px solid rgba(212, 175, 55, 0.2)',
-                      borderRadius: '16px',
-                      padding: '12px 16px'
-                    })
+                    transition: 'all 0.2s ease',
+                    cursor: 'pointer',
+                    borderRadius: '14px',
+                    padding: '12px 16px',
+                    border: isUnread ? '1px solid rgba(212, 175, 55, 0.35)' : '1px solid rgba(0, 0, 0, 0.05)',
+                    backgroundColor: isUnread ? 'rgba(212, 175, 55, 0.08)' : 'rgba(255, 255, 255, 0.03)'
                   }}
                   onMouseEnter={(e) => {
-                    if (isOrder) {
-                      e.currentTarget.style.transform = 'translateY(-2px)'
-                      e.currentTarget.style.boxShadow = '0 12px 30px rgba(115, 92, 0, 0.08)'
-                    }
+                    e.currentTarget.style.transform = 'translateY(-2px)'
+                    e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.08)'
                   }}
                   onMouseLeave={(e) => {
-                    if (isOrder) {
-                      e.currentTarget.style.transform = 'none'
-                      e.currentTarget.style.boxShadow = isUnread ? '0 8px 24px rgba(115, 92, 0, 0.05)' : 'none'
-                    }
+                    e.currentTarget.style.transform = 'none'
+                    e.currentTarget.style.boxShadow = 'none'
                   }}
                 >
                   <div className="timeline-badge" style={{ marginTop: '6px' }}>
@@ -168,8 +254,10 @@ export function AdminActivityDrawer({
                   </div>
                   <div className="timeline-content">
                     <div className="timeline-content__headline-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <p className="item-title" style={{ fontWeight: isUnread ? 'bold' : '600', color: isUnread ? 'var(--color-primary)' : 'var(--color-on-surface)' }}>{event.title}</p>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <p className="item-title" style={{ fontWeight: isUnread ? 'bold' : '600', color: isUnread ? 'var(--color-primary)' : 'var(--color-on-surface)', margin: 0 }}>
+                        {event.title}
+                      </p>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         {isUnread && (
                           <span style={{
                             fontSize: '10px',
@@ -183,17 +271,17 @@ export function AdminActivityDrawer({
                             جديد
                           </span>
                         )}
-                        {isOrder && (
-                          <span className="material-symbols-outlined text-[16px]" style={{ color: 'var(--color-primary)', opacity: 0.8 }}>
-                            visibility
-                          </span>
-                        )}
+                        <span className="material-symbols-outlined text-[16px]" style={{ color: 'var(--color-primary)', opacity: 0.8 }}>
+                          open_in_new
+                        </span>
                       </div>
                     </div>
-                    <p className="item-desc" style={{ color: isUnread ? 'var(--color-on-surface)' : 'var(--color-on-surface-variant)', fontSize: '13px', marginTop: '4px' }}>{event.desc}</p>
+                    <p className="item-desc" style={{ color: isUnread ? 'var(--color-on-surface)' : 'var(--color-on-surface-variant)', fontSize: '13px', marginTop: '4px', marginBottom: 0 }}>
+                      {event.desc}
+                    </p>
                     <div className="timeline-content__meta-row" style={{ display: 'flex', gap: '12px', marginTop: '6px', fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>
-                      <p className="item-time">{event.time}</p>
-                      {event.absoluteTime ? <p className="item-time item-time-absolute" style={{ opacity: 0.75 }}>{event.absoluteTime}</p> : null}
+                      <p className="item-time" style={{ margin: 0 }}>{event.time}</p>
+                      {event.absoluteTime ? <p className="item-time item-time-absolute" style={{ margin: 0, opacity: 0.75 }}>{event.absoluteTime}</p> : null}
                     </div>
                   </div>
                 </div>
