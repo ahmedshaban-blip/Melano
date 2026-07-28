@@ -15,6 +15,8 @@ import { AdminActivityDrawer } from './dashboard/components/AdminActivityDrawer.
 import { AdminOrderDetailsModal } from './dashboard/components/AdminOrderDetailsModal.jsx'
 import { RestockModal } from './dashboard/components/RestockModal.jsx'
 import { AdminLowStockAlertCard } from './dashboard/components/AdminLowStockAlertCard.jsx'
+import { AdminClientDetailsModal } from './dashboard/components/AdminClientDetailsModal.jsx'
+import { productRow, dashboardProductFromRow } from '../../services/productService.js'
 
 export default function AdminDashboardPage() {
   useSeo({
@@ -103,6 +105,65 @@ export default function AdminDashboardPage() {
     handleActivityClick,
     handleModalStatusChanged,
   } = useAdminActivityOrderModal(shippingFeeInput, codFeeInput, markAsRead, setRefreshKey)
+
+  const [selectedClientModal, setSelectedClientModal] = useState(null)
+
+  const handleUnifiedActivityClick = async (event) => {
+    if (!event) return
+
+    const eventId = String(event.id || '')
+    if (event.isRead === false && markAsRead) {
+      markAsRead(eventId)
+    }
+
+    const isOrder = eventId.startsWith('order-') || event.type === 'orders' || event.type === 'order'
+    const isStock = eventId.startsWith('stock-') || eventId.startsWith('product-') || Boolean(event.productId) || event.type === 'stock' || event.type === 'products'
+    const isCustomer = eventId.startsWith('customer-') || event.type === 'customers' || event.type === 'customer'
+
+    if (isOrder) {
+      await handleActivityClick(event)
+    } else if (isStock) {
+      const rawProductId = event.productId || event.entityId || eventId.replace(/^(stock|product)-/, '')
+      try {
+        let prod = spotlightProducts.find(p => p.id === rawProductId)
+        if (!prod && rawProductId) {
+          const rawRow = await productRow(rawProductId)
+          if (rawRow) {
+            prod = dashboardProductFromRow(rawRow)
+          }
+        }
+        if (!prod && spotlightProducts.length > 0) {
+          prod = spotlightProducts[0]
+        }
+        if (prod) {
+          setSelectedRestockProduct(prod)
+        } else {
+          // Fallback product object if DB is offline or mock
+          setSelectedRestockProduct({
+            id: rawProductId || 'prod-1',
+            title: event.title || 'منتج ميلانو',
+            status: 'مخزون منخفض',
+            statusClass: 'status-low',
+            quantity: 5,
+            imageUrl: 'https://placehold.co/600x800/f7f0e3/735c00?text=Melano'
+          })
+        }
+      } catch (err) {
+        console.error('Error opening product restock modal:', err)
+        if (spotlightProducts.length > 0) {
+          setSelectedRestockProduct(spotlightProducts[0])
+        }
+      }
+    } else if (isCustomer) {
+      const customerId = event.entityId || eventId.replace(/^customer-/, '')
+      try {
+        const { data: cust } = await supabase.from('customers').select('*').eq('id', customerId).maybeSingle()
+        setSelectedClientModal(cust || { full_name: event.title, phone: event.desc || 'غير مسجل' })
+      } catch {
+        setSelectedClientModal({ full_name: event.title, phone: event.desc || 'غير مسجل' })
+      }
+    }
+  }
 
   const periodChanged = (e) => {
     const val = e.target.value
@@ -574,7 +635,7 @@ export default function AdminDashboardPage() {
         setActivityFilter={setActivityFilter}
         unreadCount={unreadCount}
         markAllAsRead={markAllAsRead}
-        onActivityClick={handleActivityClick}
+        onActivityClick={handleUnifiedActivityClick}
       />
 
       <AdminOrderDetailsModal
@@ -584,6 +645,11 @@ export default function AdminDashboardPage() {
         isUpdatingStatus={isUpdatingModalOrderStatus}
         onClose={() => setSelectedActivityOrder(null)}
         onStatusChange={handleModalStatusChanged}
+      />
+
+      <AdminClientDetailsModal
+        client={selectedClientModal}
+        onClose={() => setSelectedClientModal(null)}
       />
     </>
   )

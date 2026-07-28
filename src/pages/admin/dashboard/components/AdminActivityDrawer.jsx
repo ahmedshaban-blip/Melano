@@ -39,25 +39,12 @@ export function AdminActivityDrawer({
 
   const handleItemClick = (event) => {
     onClose()
-    if (event.actionUrl) {
-      navigate(event.actionUrl)
+    if (onActivityClick) {
+      onActivityClick(event)
       return
     }
-    if (event.id.startsWith('order-') || event.type === 'orders') {
-      if (onActivityClick) {
-        onActivityClick(event)
-      } else {
-        navigate('/admin/orders')
-      }
-    } else if (event.id.startsWith('stock-') || event.id.startsWith('product-')) {
-      const productId = event.entityId || event.productId
-      if (productId) {
-        navigate(`/admin/inventory/${productId}/edit`)
-      } else {
-        navigate('/admin/inventory')
-      }
-    } else if (event.id.startsWith('customer-')) {
-      navigate('/admin/clients')
+    if (event.actionUrl) {
+      navigate(event.actionUrl)
     }
   }
 

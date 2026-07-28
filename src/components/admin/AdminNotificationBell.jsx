@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchStockNotifications } from '../../services/stockNotificationService.js'
 
-export function AdminNotificationBell() {
+export function AdminNotificationBell({ onNotificationClick }) {
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [data, setData] = useState({ notifications: [], totalAlerts: 0, outOfStockCount: 0, lowStockCount: 0 })
@@ -13,6 +13,20 @@ export function AdminNotificationBell() {
     const result = await fetchStockNotifications()
     setData(result)
     setLoading(false)
+  }
+
+  const handleItemClick = (item) => {
+    setIsOpen(false)
+    if (onNotificationClick) {
+      onNotificationClick({
+        id: item.id || `stock-${item.productId}`,
+        type: 'stock',
+        productId: item.productId,
+        entityId: item.productId,
+        title: item.title,
+        desc: item.message
+      })
+    }
   }
 
   useEffect(() => {
@@ -182,22 +196,23 @@ export function AdminNotificationBell() {
                       {item.message}
                     </p>
                   </div>
-                  <Link
-                    to={`/admin/inventory/${item.productId}/edit`}
-                    onClick={() => setIsOpen(false)}
+                  <button
+                    type="button"
+                    onClick={() => handleItemClick(item)}
                     style={{
-                      padding: '4px 8px',
+                      padding: '4px 10px',
                       backgroundColor: 'rgba(212, 175, 55, 0.15)',
                       color: '#d4af37',
+                      border: '1px solid rgba(212, 175, 55, 0.3)',
                       borderRadius: '6px',
                       fontSize: '11px',
                       fontWeight: '600',
-                      textDecoration: 'none',
+                      cursor: 'pointer',
                       flexShrink: 0,
                     }}
                   >
-                    تعديل
-                  </Link>
+                    عرض التفاصيل
+                  </button>
                 </div>
               ))
             )}
