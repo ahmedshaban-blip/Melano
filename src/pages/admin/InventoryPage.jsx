@@ -5,6 +5,7 @@ import { InventoryMetrics } from './inventory/components/InventoryMetrics.jsx'
 import { InventoryToolbar } from './inventory/components/InventoryToolbar.jsx'
 import { InventoryTable } from './inventory/components/InventoryTable.jsx'
 import { BulkDiscountModal } from './inventory/components/BulkDiscountModal.jsx'
+import { QuickDiscountModal } from './inventory/components/QuickDiscountModal.jsx'
 import { ConfirmModal } from '../../components/common/ConfirmModal.jsx'
 
 export default function InventoryPage() {
@@ -31,6 +32,9 @@ export default function InventoryPage() {
     isBulkDiscountOpen,
     setIsBulkDiscountOpen,
     isApplyingDiscount,
+    quickDiscountProduct,
+    setQuickDiscountProduct,
+    isSavingQuickDiscount,
     confirmModal,
     closeConfirmModal,
     currentPage,
@@ -51,6 +55,7 @@ export default function InventoryPage() {
     handleReapplyProductDiscount,
     handleApplyBulkDiscount,
     handleClearBulkDiscounts,
+    handleSaveQuickDiscount,
     isLoading,
   } = useInventoryData()
 
@@ -118,6 +123,7 @@ export default function InventoryPage() {
           onDeleteProduct={productDeleted}
           onResetProductDiscount={handleResetProductDiscount}
           onReapplyProductDiscount={handleReapplyProductDiscount}
+          onOpenQuickDiscount={(prod) => setQuickDiscountProduct(prod)}
           sortedProductsCount={sortedProducts.length}
           startIndex={startIndex}
           endIndex={endIndex}
@@ -134,6 +140,14 @@ export default function InventoryPage() {
         onApplyDiscount={handleApplyBulkDiscount}
         onClearDiscounts={handleClearBulkDiscounts}
         isProcessing={isApplyingDiscount}
+      />
+
+      <QuickDiscountModal
+        isOpen={Boolean(quickDiscountProduct)}
+        onClose={() => setQuickDiscountProduct(null)}
+        product={quickDiscountProduct}
+        onSave={handleSaveQuickDiscount}
+        isSaving={isSavingQuickDiscount}
       />
 
       <ConfirmModal

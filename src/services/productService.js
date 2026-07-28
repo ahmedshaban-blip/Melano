@@ -556,3 +556,40 @@ export async function clearBulkDiscounts(productIds) {
     }
 }
 
+export async function updateProductDiscount(productId, newPrice, originalPrice) {
+    const priceVal = Number(newPrice)
+    const origPriceVal = originalPrice ? Number(originalPrice) : null
+
+    const payload = {
+        price: priceVal,
+        original_price: (origPriceVal && origPriceVal > priceVal) ? origPriceVal : null,
+        previous_discounted_price: null,
+    }
+
+    let { data: updatedProduct, error } = await supabase
+        .from('products')
+        .update(payload)
+        .eq('id', productId)
+        .select()
+        .single()
+
+    if (error && error.message?.includes('previous_discounted_price')) {
+        delete payload.previous_discounted_price
+        const retry = await supabase
+            .from('products')
+            .update(payload)
+            .eq('id', productId)
+            .select()
+            .single()
+        updatedProduct = retry.data
+        error = retry.error
+    }
+
+    if (error) {
+        throw error
+    }
+
+    return updatedProduct
+}
+
+

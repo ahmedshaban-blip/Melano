@@ -8,6 +8,7 @@ import {
   reapplyProductDiscount,
   applyBulkDiscount,
   clearBulkDiscounts,
+  updateProductDiscount,
 } from '../../../../services/productService.js'
 import * as XLSX from 'xlsx'
 
@@ -29,6 +30,9 @@ export function useInventoryData() {
 
   const [isBulkDiscountOpen, setIsBulkDiscountOpen] = useState(false)
   const [isApplyingDiscount, setIsApplyingDiscount] = useState(false)
+
+  const [quickDiscountProduct, setQuickDiscountProduct] = useState(null)
+  const [isSavingQuickDiscount, setIsSavingQuickDiscount] = useState(false)
 
   const [confirmModal, setConfirmModal] = useState({
     isOpen: false,
@@ -325,6 +329,19 @@ export function useInventoryData() {
     })
   }
 
+  const handleSaveQuickDiscount = async (productId, newPrice, originalPrice) => {
+    setIsSavingQuickDiscount(true)
+    try {
+      await updateProductDiscount(productId, newPrice, originalPrice)
+      await loadProducts()
+      setQuickDiscountProduct(null)
+    } catch (err) {
+      alert(err.message || 'حدث خطأ أثناء حفظ الخصم.')
+    } finally {
+      setIsSavingQuickDiscount(false)
+    }
+  }
+
   return {
     products,
     isLoading,
@@ -349,6 +366,9 @@ export function useInventoryData() {
     isBulkDiscountOpen,
     setIsBulkDiscountOpen,
     isApplyingDiscount,
+    quickDiscountProduct,
+    setQuickDiscountProduct,
+    isSavingQuickDiscount,
     confirmModal,
     closeConfirmModal,
     currentPage,
@@ -370,5 +390,6 @@ export function useInventoryData() {
     handleReapplyProductDiscount,
     handleApplyBulkDiscount,
     handleClearBulkDiscounts,
+    handleSaveQuickDiscount,
   }
 }

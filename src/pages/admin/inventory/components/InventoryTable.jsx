@@ -8,6 +8,7 @@ export function InventoryTable({
   onDeleteProduct,
   onResetProductDiscount,
   onReapplyProductDiscount,
+  onOpenQuickDiscount,
   sortedProductsCount,
   startIndex,
   endIndex,
@@ -81,6 +82,14 @@ export function InventoryTable({
                     </td>
                     <td>
                       <div className="action-icons-wrapper">
+                        <button
+                          className="edit-btn"
+                          title="خصم سريع / تعديل السعر"
+                          onClick={() => onOpenQuickDiscount(prod)}
+                          style={{ color: '#0369a1', backgroundColor: '#e0f2fe' }}
+                        >
+                          <span className="material-symbols-outlined">sell</span>
+                        </button>
                         {hasDiscount ? (
                           <button
                             className="edit-btn"
@@ -104,6 +113,7 @@ export function InventoryTable({
                         ) : null}
                         <button
                           className="edit-btn"
+                          title="تعديل تفاصيل المنتج"
                           onClick={() => navigate(`/admin/inventory/${prod.id}/edit`)}
                         >
                           <span className="material-symbols-outlined">edit</span>
