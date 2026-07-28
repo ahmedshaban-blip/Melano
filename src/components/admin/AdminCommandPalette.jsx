@@ -49,25 +49,51 @@ export function AdminCommandPalette({ isOpen, onClose }) {
 
       try {
         // Search Products
-        const { data: products } = await supabase
-          .from('products')
-          .select('id, title, brand, price')
-          .or(`title.ilike.%${trimmed}%,brand.ilike.%${trimmed}%,category.ilike.%${trimmed}%`)
-          .limit(4)
+        let products = []
+        try {
+          const { data } = await supabase
+            .from('products')
+            .select('id, title, brand, price')
+            .or(`title.ilike.%${trimmed}%,brand.ilike.%${trimmed}%,category.ilike.%${trimmed}%`)
+            .limit(4)
+          products = data || []
+        } catch (pErr) {
+          console.error('Error searching products in palette:', pErr)
+        }
 
-        // Search Orders (by customer name, order ID, or phone in shipping address)
-        const { data: orders } = await supabase
-          .from('orders')
-          .select('id, customer_name, shipping_address, total_amount, status')
-          .or(`customer_name.ilike.%${trimmed}%,id.ilike.%${trimmed}%,shipping_address.ilike.%${trimmed}%`)
-          .limit(4)
+        // Search Orders (by order_number or shipping_address, ignoring # and prefix)
+        let orders = []
+        try {
+          const cleanTerm = trimmed.replace(/^[#\s]+/, '').trim()
+          const rawNumTerm = cleanTerm.replace(/^[A-Za-z]+-?/, '').trim()
+          
+          let orConditions = `order_number.ilike.%${cleanTerm}%,shipping_address.ilike.%${cleanTerm}%`
+          if (rawNumTerm && rawNumTerm !== cleanTerm) {
+            orConditions += `,order_number.ilike.%${rawNumTerm}%`
+          }
+
+          const { data } = await supabase
+            .from('orders')
+            .select('id, order_number, shipping_address, total_amount, status, customers(full_name, phone)')
+            .or(orConditions)
+            .limit(4)
+          orders = data || []
+        } catch (oErr) {
+          console.error('Error searching orders in palette:', oErr)
+        }
 
         // Search Customers (from customers table)
-        const { data: clients } = await supabase
-          .from('customers')
-          .select('id, full_name, phone, email')
-          .or(`full_name.ilike.%${trimmed}%,phone.ilike.%${trimmed}%,email.ilike.%${trimmed}%`)
-          .limit(4)
+        let clients = []
+        try {
+          const { data } = await supabase
+            .from('customers')
+            .select('id, full_name, phone, email')
+            .or(`full_name.ilike.%${trimmed}%,phone.ilike.%${trimmed}%,email.ilike.%${trimmed}%`)
+            .limit(4)
+          clients = data || []
+        } catch (cErr) {
+          console.error('Error searching customers in palette:', cErr)
+        }
 
         if (!isMounted) return
 
@@ -81,8 +107,8 @@ export function AdminCommandPalette({ isOpen, onClose }) {
 
         const orderMatches = (orders || []).map(o => ({
           type: 'order',
-          title: `طلب #${o.id.slice(0, 8)}`,
-          subtitle: `العميل: ${o.customer_name || 'زائر'} | ${o.status || 'معلق'}`,
+          title: `طلب #${o.order_number || (o.id ? o.id.slice(0, 8) : '101')}`,
+          subtitle: `العميل: ${o.customers?.full_name || 'زائر'} | ${o.status || 'جديد'} | ${o.total_amount || 0} ج.م`,
           icon: 'shopping_bag',
           path: `/admin/orders`
         }))
