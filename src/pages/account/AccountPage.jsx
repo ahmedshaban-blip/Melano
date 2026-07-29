@@ -5,6 +5,8 @@ import { useSeo } from '../../hooks/useSeo.js'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { useCart } from '../../context/CartContext.jsx'
+import { OrderTrackerModal } from '../../components/account/OrderTrackerModal.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import {
   getOrCreateCustomerProfile,
@@ -23,6 +25,7 @@ export default function AccountPage() {
     noindex: true,
   })
   const { isLoadingSession, user } = useAuthSession()
+  const { addItem } = useCart()
   const navigate = useNavigate()
   const [activeSection, setActiveSection] = useState('all') // 'all', 'orders', 'addresses'
   const [isEditing, setIsEditing] = useState(false)
@@ -49,6 +52,26 @@ export default function AccountPage() {
     isDefault: false
   })
   const [addressToDeleteId, setAddressToDeleteId] = useState(null)
+
+  const handleReorderOrder = async (orderToReorder) => {
+    if (!orderToReorder?.order_items?.length) return
+    let addedCount = 0
+    for (const item of orderToReorder.order_items) {
+      const pId = item.product_id || item.productId
+      if (pId) {
+        try {
+          await addItem({ id: pId }, item.quantity || 1)
+          addedCount++
+        } catch (err) {
+          console.error('Failed to add item to cart during re-order:', err)
+        }
+      }
+    }
+    if (addedCount > 0) {
+      setSelectedOrder(null)
+      navigate('/cart')
+    }
+  }
 
   // Prepare addresses list using database address if available
   let userAddresses = []
@@ -619,7 +642,11 @@ export default function AccountPage() {
         </div>
       </section>
       {selectedOrder && (
-        <OrderDetailsModal order={selectedOrder} onClose={() => setSelectedOrder(null)} />
+        <OrderTrackerModal
+          order={selectedOrder}
+          onClose={() => setSelectedOrder(null)}
+          onReorder={handleReorderOrder}
+        />
       )}
       {addressModalOpen && (
         <div className="order-details-modal" role="dialog" aria-modal="true" aria-labelledby="address-modal-title">
