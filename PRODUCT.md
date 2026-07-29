@@ -28,13 +28,16 @@ When a signed-in customer searches for a product that has no matching catalog re
 Store managers use an admin workspace to maintain the catalog, inventory, orders, customers, and operational insight without leaving the Melano brand system.
 
 - Inventory operations include product creation and editing, stock visibility, pricing and discount controls, and spreadsheet import/export support.
-- Order and customer workspaces support day-to-day fulfillment and customer-service workflows.
+- Order and customer workspaces support day-to-day fulfillment and customer-service workflows, featuring reactive search order opening from the global Command Palette (`Ctrl + K`).
+- Order financials are dynamically computed from catalog items and Supabase settings (`shipping_fee`, `cod_fee`), explicitly storing `payment_method` (`cash` vs `wallet`) for transparent accounting and customer service tracking.
 - The admin analytics workspace provides a period-filtered view of historical revenue, order volume, average order value, sales trends, product/category/brand performance, top customers, order-status distribution, and wishlist additions. It is not an accounting or report-exporting tool.
 - Low-stock and availability activity can surface through realtime admin notifications so operators can respond promptly.
 
 ## Customer Experience Foundations
 
-The storefront is mobile-first and includes product discovery, collections, search, offers, product details, cart, wishlist, account access, checkout, and legal pages. Search analytics and the unavailable-product flow help the store understand demand that the catalog does not yet satisfy.
+The storefront is mobile-first and includes product discovery, collections, search, offers, product details, cart, wishlist, account access, checkout, interactive order tracking, and legal pages. Search analytics and the unavailable-product flow help the store understand demand that the catalog does not yet satisfy.
+
+- **Order Tracker Modal**: Customers can track order status visually through a 4-stage stepper (`new` ➔ `processing` ➔ `shipped` ➔ `delivered`), view itemized financial breakdowns matching checkout (`المجموع الفرعي`, `الشحن`, `رسوم الدفع عند الاستلام`, `طريقة الدفع`, `الإجمالي`), re-order in 1-click, and contact WhatsApp customer service using dynamic admin settings.
 
 The customer experience also supports search-engine and installability foundations through per-page SEO metadata, a generated sitemap, and progressive-web-app assets.
 

@@ -24,7 +24,8 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 - **Search**: Search the catalog and preserve the search context when authentication is needed for an unavailable-product request
 - **Shopping Cart**: Add items to cart with real-time updates
 - **Wishlist**: Save favorite items for later
-- **Secure Checkout**: Multiple payment options (card, cash transfer, wallet)
+- **Secure Checkout**: Multiple payment options (cash on delivery, wallet, InstaPay) with explicit payment method storage
+- **Interactive Order Tracking**: Visual 4-stage stepper (`new` ➔ `processing` ➔ `shipped` ➔ `delivered`), express 1-click re-ordering, WhatsApp customer service contact, and itemized financial breakdown matching checkout (`المجموع الفرعي`, `الشحن`, `رسوم الدفع عند الاستلام`, `طريقة الدفع`, `الإجمالي`)
 - **User Accounts**: Sign up and login with Google authentication
 - **Unavailable Product Requests**: Signed-in customers can request a callback for searches with no catalog matches, using an Egyptian phone number and explicit contact consent
 - **Responsive and installable experience**: Optimized for mobile, tablet, and desktop, with PWA assets and page-level SEO metadata
@@ -33,6 +34,7 @@ The platform emphasizes **luxury through restraint**, using premium design princ
 - **Product Management**: Create, read, update, and delete products
 - **Inventory Tracking**: Manage stock levels across categories
 - **Pricing & Discounts**: Set prices and configure promotional offers
+- **Order Management & Global Search**: Review order details with reactive URL auto-opening from Command Palette (`Ctrl + K`), dynamic Supabase `settings` integration (`shipping_fee`, `cod_fee`), and unified financial breakdown
 - **Category Management**: Organize products by brand and category
 - **Analytics & Reports**: Monitor sales and inventory performance
 - **Search Insights & Availability Requests**: Review zero-result searches and manage notify-me requests with realtime updates, manual WhatsApp/phone actions, notes, status transitions, and product links
