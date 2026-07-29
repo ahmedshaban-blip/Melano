@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import {
   orderFromRow,
   orderRows,
@@ -9,6 +10,8 @@ import { formatCurrency } from '../../../../services/productService.js'
 import * as XLSX from 'xlsx'
 
 export function useOrdersData() {
+  const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [orders, setOrders] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedOrder, setSelectedOrder] = useState(null)
@@ -31,6 +34,7 @@ export function useOrdersData() {
     )
   })
 
+  // Load all orders on mount
   useEffect(() => {
     let isMounted = true
 
@@ -40,21 +44,6 @@ export function useOrdersData() {
         if (isMounted) {
           const mapped = supabaseOrders.map(orderFromRow)
           setOrders(mapped)
-
-          const searchParams = new URLSearchParams(window.location.search)
-          const targetOrderId = searchParams.get('orderId')
-          const targetOrderNum = searchParams.get('orderNumber')
-
-          if (targetOrderId || targetOrderNum) {
-            const found = mapped.find(o =>
-              (targetOrderId && (o.rowId === targetOrderId || o.id === targetOrderId)) ||
-              (targetOrderNum && (o.id === targetOrderNum || o.id.includes(targetOrderNum)))
-            )
-            if (found) {
-              setSelectedOrder(found)
-              setIsDrawerOpen(true)
-            }
-          }
         }
       } catch (ordersLoadError) {
         if (isMounted) {
@@ -73,6 +62,34 @@ export function useOrdersData() {
       isMounted = false
     }
   }, [])
+
+  // React to URL query params changes (e.g. from Command Palette or direct links)
+  useEffect(() => {
+    const targetOrderId = searchParams.get('orderId')
+    const targetOrderNum = searchParams.get('orderNumber')
+
+    if ((targetOrderId || targetOrderNum) && orders.length > 0) {
+      const found = orders.find(
+        (o) =>
+          (targetOrderId && (o.rowId === targetOrderId || o.id === targetOrderId)) ||
+          (targetOrderNum && (o.id === targetOrderNum || o.id.includes(targetOrderNum)))
+      )
+      if (found) {
+        setSelectedOrder(found)
+        setIsDrawerOpen(true)
+      }
+    }
+  }, [location.search, orders, searchParams])
+
+  const handleSetIsDrawerOpen = (open) => {
+    setIsDrawerOpen(open)
+    if (!open && (searchParams.has('orderId') || searchParams.has('orderNumber'))) {
+      const nextParams = new URLSearchParams(searchParams)
+      nextParams.delete('orderId')
+      nextParams.delete('orderNumber')
+      setSearchParams(nextParams, { replace: true })
+    }
+  }
 
   const statusChanged = async (orderId, status) => {
     setErrorMessage('')
@@ -212,7 +229,7 @@ export function useOrdersData() {
     selectedOrder,
     setSelectedOrder,
     isDrawerOpen,
-    setIsDrawerOpen,
+    setIsDrawerOpen: handleSetIsDrawerOpen,
     isLoading,
     errorMessage,
     isExporting,
