@@ -40,6 +40,9 @@ describe('OrderTrackerModal', () => {
     expect(screen.getByText('تتبع الطلب #MEL-1001')).toBeInTheDocument()
     expect(screen.getByText('قيد التجهيز')).toBeInTheDocument()
     expect(screen.getByText('سيروم فيتامين سي')).toBeInTheDocument()
+    expect(screen.getByText('التفاصيل المالية')).toBeInTheDocument()
+    expect(screen.getByText('المجموع الفرعي')).toBeInTheDocument()
+    expect(screen.getByText('الإجمالي')).toBeInTheDocument()
 
     const whatsappLink = await screen.findByRole('link', { name: /تحتاج مساعدة/i })
     expect(whatsappLink).toHaveAttribute(

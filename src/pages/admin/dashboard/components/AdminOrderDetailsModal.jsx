@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { formatCurrency } from '../../../../services/productService.js'
 import { orderStatusLabels } from '../../../../services/orderService.js'
 import { formatPreciseArabicDate } from '../constants.jsx'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../../../services/orderFinancialsService.js'
 
 export function AdminOrderDetailsModal({
   order,
@@ -10,7 +12,24 @@ export function AdminOrderDetailsModal({
   onClose,
   onStatusChange,
 }) {
+  const [financialSettings, setFinancialSettings] = useState({ shippingFee: 50, codFee: 15 })
+
+  useEffect(() => {
+    let isMounted = true
+    fetchOrderFinancialSettings().then((settings) => {
+      if (isMounted) {
+        setFinancialSettings(settings)
+      }
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   if (!order && !isLoading && !error) return null
+
+  const financials = calculateOrderFinancials(order, financialSettings)
+  const { subtotal, shippingFee, codFee, discount, grandTotal, isCashOnDelivery } = financials
 
   return (
     <>
@@ -132,25 +151,32 @@ export function AdminOrderDetailsModal({
 
               {/* Price Breakdown */}
               <div style={{ backgroundColor: 'var(--color-surface-container-low)', padding: '16px', borderRadius: 'var(--radius-lg)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                  <span>إجمالي المنتجات:</span>
-                  <span>{formatCurrency(order.items ? order.items.reduce((sum, item) => sum + Number(item.unit_price || item.price || 0) * item.quantity, 0) : order.totalAmount)}</span>
+                <h5 style={{ margin: '0 0 4px 0', fontSize: '13px', fontWeight: 'bold', color: 'var(--color-on-surface)' }}>التفاصيل المالية</h5>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
+                  <span>المجموع الفرعي</span>
+                  <span>{formatCurrency(subtotal)}</span>
                 </div>
-                {order.resolvedShippingFee > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                    <span>مصاريف الشحن:</span>
-                    <span>{formatCurrency(order.resolvedShippingFee)}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
+                  <span>الشحن</span>
+                  <span style={shippingFee === 0 ? { color: '#065f46', fontWeight: '600' } : { color: 'inherit' }}>
+                    {shippingFee > 0 ? formatCurrency(shippingFee) : 'مجاني'}
+                  </span>
+                </div>
+                {(isCashOnDelivery || codFee > 0) && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
+                    <span>رسوم الدفع عند الاستلام</span>
+                    <span>{formatCurrency(codFee > 0 ? codFee : 15)}</span>
                   </div>
                 )}
-                {order.resolvedCodFee > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                    <span>رسوم الدفع عند الاستلام:</span>
-                    <span>{formatCurrency(order.resolvedCodFee)}</span>
+                {discount > 0 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#065f46' }}>
+                    <span>خصم العروض</span>
+                    <span>-{formatCurrency(discount)}</span>
                   </div>
                 )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: 'bold', borderTop: '1px solid rgba(208, 197, 175, 0.3)', paddingTop: '8px', color: 'var(--color-primary)' }}>
-                  <span>المبلغ الإجمالي المستحق:</span>
-                  <span>{formatCurrency(order.totalAmount)}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '800', borderTop: '2px dashed var(--color-outline-variant)', paddingTop: '8px', marginTop: '4px', color: 'var(--color-primary)' }}>
+                  <span>الإجمالي</span>
+                  <span>{formatCurrency(grandTotal > 0 ? grandTotal : Number(order.totalAmount || 0))}</span>
                 </div>
               </div>
             </div>

@@ -127,7 +127,7 @@ export async function updateOrderStatus(orderId, status) {
     }
 }
 
-export async function createStorefrontOrder({ customerId, shippingAddress, totalAmount, currency, items }) {
+export async function createStorefrontOrder({ customerId, shippingAddress, totalAmount, currency, items, paymentMethod }) {
     // 1. Generate unique order number (e.g. MLN-100000 to MLN-999999)
     const orderNumber = `MLN-${Math.floor(100000 + Math.random() * 900000)}`
 
@@ -141,6 +141,7 @@ export async function createStorefrontOrder({ customerId, shippingAddress, total
             total_amount: totalAmount,
             currency: currency || 'EGP',
             shipping_address: shippingAddress,
+            payment_method: paymentMethod || 'cash',
         })
         .select()
         .single()

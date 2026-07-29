@@ -547,10 +547,11 @@ export default function PaymentPage() {
 
       const orderData = await createStorefrontOrder({
         customerId: user?.id || null,
-        shippingAddress: `${addressForm.name} | ${addressForm.phone} | ${addressForm.address}`,
+        shippingAddress: `${addressForm.name} | ${addressForm.phone} | ${addressForm.address} | طريقة الدفع: ${paymentMethod === 'cash' ? 'كاش (الدفع عند الاستلام)' : 'إلكتروني'}`,
         totalAmount: total,
         currency: 'EGP',
         items: itemsPayload,
+        paymentMethod: paymentMethod === 'cash' ? 'cash' : 'wallet',
       })
 
       // Update customer address in DB or LocalStorage

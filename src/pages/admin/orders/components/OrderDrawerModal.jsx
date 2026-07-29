@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react'
 import { orderStatusLabels } from '../../../../services/orderService.js'
 import { getWhatsAppUrl } from '../../../../utils/whatsappTemplates.js'
+import { formatCurrency } from '../../../../services/productService.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../../../services/orderFinancialsService.js'
 
 function statusBadgeClass(status) {
   if (status === 'delivered') return 'badge-available'
@@ -12,7 +15,24 @@ export function OrderDrawerModal({
   setIsDrawerOpen,
   selectedOrder,
 }) {
+  const [financialSettings, setFinancialSettings] = useState({ shippingFee: 50, codFee: 15 })
+
+  useEffect(() => {
+    let isMounted = true
+    fetchOrderFinancialSettings().then((settings) => {
+      if (isMounted) {
+        setFinancialSettings(settings)
+      }
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   if (!selectedOrder) return null
+
+  const financials = calculateOrderFinancials(selectedOrder, financialSettings)
+  const { subtotal, shippingFee, codFee, discount, grandTotal, isCashOnDelivery, paymentMethodLabel } = financials
 
   const handleCopyDetails = () => {
     const parts = selectedOrder.address.split('|').map(p => p.trim())
@@ -108,20 +128,39 @@ ${itemsText}
             <p style={{ margin: '4px 0' }} dir="ltr">{hasParts ? parts[1] : (selectedOrder.phone || 'غير مسجل')}</p>
           </div>
 
-          <div className="drawer-totals-block">
+          <div className="drawer-totals-block" style={{ background: 'var(--color-surface-variant)', padding: '1rem', borderRadius: 'var(--radius-md)' }}>
+            <h5 className="font-label-md text-on-surface" style={{ marginBottom: '10px', fontSize: '14px', fontWeight: 'bold' }}>
+              التفاصيل المالية
+            </h5>
+            <div className="totals-row" style={{ paddingBottom: '6px', borderBottom: '1px solid var(--color-outline-variant)', marginBottom: '6px' }}>
+              <span style={{ fontWeight: 'bold' }}>طريقة الدفع</span>
+              <span style={{ fontWeight: 'bold', color: isCashOnDelivery ? 'var(--color-primary)' : '#065f46' }}>{paymentMethodLabel}</span>
+            </div>
             <div className="totals-row">
               <span>المجموع الفرعي</span>
-              <span>{selectedOrder.subtotal}</span>
+              <span>{formatCurrency(subtotal)}</span>
             </div>
             <div className="totals-row">
               <span>الشحن</span>
-              <span style={selectedOrder.shippingFee === 'مجاني' ? { color: '#065f46', fontWeight: '600' } : { color: 'var(--color-primary)', fontWeight: '600' }}>
-                {selectedOrder.shippingFee}
+              <span style={shippingFee > 0 ? { color: 'inherit' } : { color: '#065f46', fontWeight: '600' }}>
+                {shippingFee > 0 ? formatCurrency(shippingFee) : 'مجاني'}
               </span>
             </div>
-            <div className="totals-row grand-total">
+            {(isCashOnDelivery || codFee > 0) && (
+              <div className="totals-row">
+                <span>رسوم الدفع عند الاستلام</span>
+                <span>{formatCurrency(codFee > 0 ? codFee : 15)}</span>
+              </div>
+            )}
+            {discount > 0 && (
+              <div className="totals-row" style={{ color: '#065f46' }}>
+                <span>خصم العروض</span>
+                <span>-{formatCurrency(discount)}</span>
+              </div>
+            )}
+            <div className="totals-row grand-total" style={{ borderTop: '2px dashed var(--color-outline-variant)', paddingTop: '8px', marginTop: '8px' }}>
               <span>الإجمالي</span>
-              <span className="total-val">{selectedOrder.total}</span>
+              <span className="total-val" style={{ color: 'var(--color-primary)', fontWeight: '800' }}>{formatCurrency(grandTotal > 0 ? grandTotal : Number(selectedOrder.totalRaw || 0))}</span>
             </div>
           </div>
         </div>

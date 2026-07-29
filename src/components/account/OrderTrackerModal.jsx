@@ -3,6 +3,7 @@ import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'
 import { normalizeWhatsAppPhone } from '../../utils/whatsapp.js'
 import { formatCurrency } from '../../services/productService.js'
 import { orderStatusLabels } from '../../services/orderService.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../services/orderFinancialsService.js'
 
 const TRACKING_STEPS = [
   { key: 'new', label: 'تم الاستلام', icon: 'receipt_long' },
@@ -31,13 +32,14 @@ function getStepIndex(status) {
 export function OrderTrackerModal({ order, onClose, onReorder }) {
   const [supportPhone, setSupportPhone] = useState(null)
   const [isReordering, setIsReordering] = useState(false)
+  const [financialSettings, setFinancialSettings] = useState({ shippingFee: 50, codFee: 15 })
 
   const isCancelled = order.status === 'cancelled' || order.status === 'ملغي'
   const isCompleted = order.status === 'delivered' || order.status === 'completed' || order.status === 'تم التوصيل'
   const currentStepIndex = getStepIndex(order.status)
   const orderNumber = order.order_number || order.id?.slice(0, 8) || 'غير محدد'
 
-  // Fetch Admin Customer Service Phone
+  // Fetch Admin Customer Service Phone & Supabase Settings (cod_fee, shipping_fee)
   useEffect(() => {
     let isMounted = true
     getCustomerServiceWhatsApp()
@@ -51,16 +53,20 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
           setSupportPhone(null)
         }
       })
+
+    fetchOrderFinancialSettings().then((settings) => {
+      if (isMounted) {
+        setFinancialSettings(settings)
+      }
+    })
+
     return () => {
       isMounted = false
     }
   }, [])
 
-  const subtotal = order.order_items
-    ? order.order_items.reduce((sum, item) => sum + Number(item.unit_price) * item.quantity, 0)
-    : Number(order.total_amount)
-
-  const shippingFee = Number(order.total_amount) - subtotal
+  const financials = calculateOrderFinancials(order, financialSettings)
+  const { subtotal, shippingFee, codFee, discount, grandTotal, isCashOnDelivery, paymentMethodLabel, items: financialItems } = financials
 
   const handleReorderClick = async () => {
     if (!onReorder || isReordering) return
@@ -287,18 +293,18 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
           {/* Products List */}
           <h3 className="order-details-subtitle">محتويات الشحنة</h3>
           <div className="order-details-items" style={{ marginBottom: '1.5rem' }}>
-            {order.order_items && order.order_items.length > 0 ? (
-              order.order_items.map((item) => (
-                <article key={item.id} className="order-details-item">
-                  <img src={item.image_url || 'https://placehold.co/100x120?text=Melano'} alt={item.product_name} />
+            {financialItems && financialItems.length > 0 ? (
+              financialItems.map((item, idx) => (
+                <article key={item.id || idx} className="order-details-item">
+                  <img src={item.imageUrl || 'https://placehold.co/100x120?text=Melano'} alt={item.name} />
                   <div className="order-details-item__info">
-                    <h4>{item.product_name}</h4>
+                    <h4>{item.name}</h4>
                     <p>
-                      الكمية: {item.quantity} × {formatCurrency(Number(item.unit_price))}
+                      الكمية: {item.quantity} × {formatCurrency(item.unitPrice)}
                     </p>
                   </div>
                   <div className="order-details-item__total">
-                    {formatCurrency(Number(item.unit_price) * item.quantity)}
+                    {formatCurrency(item.lineTotal)}
                   </div>
                 </article>
               ))
@@ -310,29 +316,44 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
           </div>
 
           {/* Financial Summary */}
-          <div className="order-details-summary">
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-1)' }}>
-              <span>المجموع الفرعي</span>
-              <span>{formatCurrency(subtotal > 0 ? subtotal : Number(order.total_amount))}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-1)' }}>
-              <span>الشحن</span>
-              <span>{formatCurrency(shippingFee > 0 ? shippingFee : 0)}</span>
-            </div>
-            <div
-              className="order-details-summary__grand"
-              style={{
-                display: 'flex',
-                justify: 'space-between',
-                borderTop: '1px solid var(--color-outline-variant)',
-                paddingTop: 'var(--space-2)',
-                marginTop: 'var(--space-1)',
-                fontWeight: '700',
-              }}
-            >
-              <span>الإجمالي</span>
-              <span>{formatCurrency(Number(order.total_amount))}</span>
-            </div>
+          <div className="payment-summary" style={{ background: 'var(--color-surface-variant)', padding: '1.25rem', borderRadius: 'var(--radius-lg)' }}>
+            <h4 style={{ fontSize: 'var(--font-size-title-sm)', marginBottom: '0.75rem', fontWeight: '700', color: 'var(--color-on-surface)' }}>
+              التفاصيل المالية
+            </h4>
+            <dl className="payment-totals">
+              <div style={{ paddingBottom: '0.5rem', borderBottom: '1px solid var(--color-outline-variant)' }}>
+                <dt style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>طريقة الدفع</dt>
+                <dd style={{ fontWeight: '700', color: isCashOnDelivery ? 'var(--color-primary)' : '#065f46' }}>
+                  {paymentMethodLabel}
+                </dd>
+              </div>
+              <div>
+                <dt>المجموع الفرعي</dt>
+                <dd>{formatCurrency(subtotal)}</dd>
+              </div>
+              <div>
+                <dt>الشحن</dt>
+                <dd style={shippingFee === 0 ? { color: '#065f46', fontWeight: 'bold' } : {}}>
+                  {shippingFee === 0 ? 'مجاني' : formatCurrency(shippingFee)}
+                </dd>
+              </div>
+              {(isCashOnDelivery || codFee > 0) && (
+                <div>
+                  <dt>رسوم الدفع عند الاستلام</dt>
+                  <dd>{formatCurrency(codFee > 0 ? codFee : 15)}</dd>
+                </div>
+              )}
+              {discount > 0 && (
+                <div>
+                  <dt style={{ color: '#065f46' }}>خصم العروض</dt>
+                  <dd style={{ color: '#065f46' }}>-{formatCurrency(discount)}</dd>
+                </div>
+              )}
+              <div className="payment-totals__grand">
+                <dt>الإجمالي</dt>
+                <dd>{formatCurrency(grandTotal)}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
