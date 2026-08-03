@@ -33,6 +33,13 @@ html.material-symbols-pending .material-symbols-outlined {
   visibility: hidden;
 }
 
+.material-symbols-outlined[aria-hidden="true"],
+[aria-hidden="true"] {
+  user-select: none;
+  -webkit-user-select: none;
+  speak: none;
+}
+
 body {
   min-width: 320px;
   min-height: 100svh;

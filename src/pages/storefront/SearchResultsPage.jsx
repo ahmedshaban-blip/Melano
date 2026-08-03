@@ -222,7 +222,7 @@ export default function SearchResultsPage() {
       <section className="search-results-page app-container">
         <header className="search-results-hero">
           <p className="eyebrow-label">اكتشفي تشكيلتنا</p>
-          <h1>{query ? <>نتائج البحث عن <span>«{query}»</span></> : 'ابحثي عن منتجك'}</h1>
+          <h1>{query ? <>نتائج البحث عن <span>« {query} »</span></> : 'ابحثي عن منتجك'}</h1>
           <p>{query ? 'تُرتب النتائج حسب صلة المطابقة، مع إظهار المنتجات المتاحة أولاً.' : 'اكتبي اسم منتج أو علامة تجارية أو فئة للبحث.'}</p>
           
           <form className="storefront-search-form" onSubmit={handleSearchSubmit}>
@@ -236,7 +236,7 @@ export default function SearchResultsPage() {
                 required
               />
               <button className="storefront-search-btn" type="submit">
-                <span className="material-symbols-outlined">search</span>
+                <span className="material-symbols-outlined" aria-hidden="true">search</span>
                 بحث
               </button>
             </div>
@@ -313,7 +313,7 @@ export default function SearchResultsPage() {
               {!isLoading && !errorMessage && visibleProducts.length === 0 ? (
                 <div className="search-results-empty">
                   <span className="material-symbols-outlined" aria-hidden="true">search_off</span>
-                  <h2>لا توجد نتائج مطابقة لـ «{query}»</h2>
+                  <h2>لا توجد نتائج مطابقة لـ « {query} »</h2>
                   <p>جرّبي كلمة أقصر أو امسحي بعض الفلاتر، وسنسجل هذا البحث لتحسين تشكيلتنا.</p>
                   <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
                     <button className="button button--secondary" type="button" onClick={clearFilters}>مسح الفلاتر</button>
@@ -370,9 +370,9 @@ export default function SearchResultsPage() {
         {isRequestFormOpen ? (
           <div className="product-drawer-overlay show" onClick={() => setIsRequestFormOpen(false)}>
             <section className="product-drawer-container show" onClick={(event) => event.stopPropagation()} aria-label="طلب إبلاغ عند التوفر">
-              <div className="drawer-header"><h3>أبلغيني عند التوفر</h3><button className="close-btn" type="button" onClick={() => setIsRequestFormOpen(false)}><span className="material-symbols-outlined">close</span></button></div>
+              <div className="drawer-header"><h3>أبلغيني عند التوفر</h3><button className="close-btn" type="button" onClick={() => setIsRequestFormOpen(false)}><span className="material-symbols-outlined" aria-hidden="true">close</span></button></div>
               <form className="drawer-body drawer-form" onSubmit={handleAvailabilitySubmit}>
-                <p>سنتواصل معكِ عند توفر «{query}».</p>
+                <p>سنتواصل معكِ عند توفر « {query} ».</p>
                 <div className="form-group"><label htmlFor="availability-phone">رقم واتساب أو الهاتف</label><input id="availability-phone" className="form-input" type="tel" inputMode="tel" dir="ltr" placeholder="01012345678" value={requestPhone} onChange={(event) => setRequestPhone(event.target.value)} required /></div>
                 <label className="signup-terms" htmlFor="availability-consent"><input id="availability-consent" type="checkbox" checked={hasConsented} onChange={(event) => setHasConsented(event.target.checked)} required /><span>أوافق على استخدام رقم هاتفي للتواصل معي عند توفر المنتج الذي بحثت عنه. <Link to="/privacy-policy">سياسة الخصوصية</Link></span></label>
                 {requestError ? <p className="auth-form-message auth-form-message--error" role="alert">{requestError}</p> : null}

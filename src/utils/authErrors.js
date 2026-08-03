@@ -18,6 +18,8 @@ export function getFriendlyAuthErrorMessage(error) {
   const code = error.code || "";
   const status = Number(error.status || error.statusCode || 0);
 
+  const rateLimitMessage = "تم تجاوز عدد المحاولات حالياً، برجاء التسجيل عن طريق Google أو التواصل مع خدمة العملاء";
+
   // 1. Match by error.code (most stable and precise)
   const codeMap = {
     'invalid_credentials': "البريد الإلكتروني أو كلمة المرور غير صحيحة",
@@ -25,10 +27,11 @@ export function getFriendlyAuthErrorMessage(error) {
     'email_not_confirmed': "يرجى تفعيل بريدك الإلكتروني أولاً عبر الرابط المرسل إليك",
     'weak_password': "كلمة المرور ضعيفة، استخدم مزيجًا من الأحرف والأرقام",
     'invalid_email': "صيغة البريد الإلكتروني غير صحيحة",
-    'over_email_send_rate_limit': "تم إرسال عدد كبير من المحاولات، حاول لاحقًا",
-    'over_sms_send_rate_limit': "تم إرسال عدد كبير من المحاولات، حاول لاحقًا",
+    'over_email_send_rate_limit': rateLimitMessage,
+    'over_request_rate_limit': rateLimitMessage,
+    'over_sms_send_rate_limit': rateLimitMessage,
     'user_already_exists': "هذا البريد الإلكتروني مسجل مسبقًا، جرّب تسجيل الدخول",
-    'rate_limit': "تم إرسال عدد كبير من المحاولات، حاول لاحقًا"
+    'rate_limit': rateLimitMessage
   };
 
   if (code && codeMap[code]) {
@@ -37,7 +40,7 @@ export function getFriendlyAuthErrorMessage(error) {
 
   // 2. Match by error.status (e.g. rate limit HTTP 429)
   if (status === 429) {
-    return "تم إرسال عدد كبير من المحاولات، حاول لاحقًا";
+    return rateLimitMessage;
   }
 
   // 3. Match by message/substrings (regex and keyword check for wider compatibility)
@@ -78,16 +81,22 @@ export function getFriendlyAuthErrorMessage(error) {
   if (lowerMessage.includes("email not confirmed") || lowerMessage.includes("confirm your email")) {
     return "يرجى تفعيل بريدك الإلكتروني أولاً عبر الرابط المرسل إليك";
   }
-  if (lowerMessage.includes("invalid email") || lowerMessage.includes("email address is invalid")) {
+  if (
+    lowerMessage.includes("invalid email") ||
+    lowerMessage.includes("email address is invalid") ||
+    (lowerMessage.includes("email address") && lowerMessage.includes("is invalid")) ||
+    lowerMessage.includes("is invalid")
+  ) {
     return "صيغة البريد الإلكتروني غير صحيحة";
   }
   if (
     lowerMessage.includes("too many requests") ||
     lowerMessage.includes("rate limit") ||
     lowerMessage.includes("rate_limit") ||
-    lowerMessage.includes("rate limit exceeded")
+    lowerMessage.includes("security purposes") ||
+    lowerMessage.includes("once every")
   ) {
-    return "تم إرسال عدد كبير من المحاولات، حاول لاحقًا";
+    return rateLimitMessage;
   }
   if (lowerMessage.includes("weak password")) {
     return "كلمة المرور ضعيفة، استخدم مزيجًا من الأحرف والأرقام";

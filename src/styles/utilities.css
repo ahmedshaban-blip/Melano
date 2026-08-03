@@ -612,6 +612,10 @@
   color: var(--color-primary);
   font-size: 3rem;
   text-shadow: 0 4px 12px rgba(210, 121, 175, 0.15);
+  user-select: none;
+  -webkit-user-select: none;
+  speak: none;
+  pointer-events: none;
 }
 
 .search-results-empty h2,

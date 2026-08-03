@@ -53,7 +53,7 @@ describe('getFriendlyAuthErrorMessage', () => {
 
     it('handles over_email_send_rate_limit', () => {
       const err = { code: 'over_email_send_rate_limit', message: 'Rate limit exceeded' }
-      expect(getFriendlyAuthErrorMessage(err)).toBe('تم إرسال عدد كبير من المحاولات، حاول لاحقًا')
+      expect(getFriendlyAuthErrorMessage(err)).toBe('تم تجاوز عدد المحاولات حالياً، برجاء التسجيل عن طريق Google أو التواصل مع خدمة العملاء')
     })
   })
 
@@ -61,12 +61,12 @@ describe('getFriendlyAuthErrorMessage', () => {
   describe('Matching by error.status / statusCode', () => {
     it('handles status 429 as rate limit error', () => {
       const err = { status: 429, message: 'Too many requests' }
-      expect(getFriendlyAuthErrorMessage(err)).toBe('تم إرسال عدد كبير من المحاولات، حاول لاحقًا')
+      expect(getFriendlyAuthErrorMessage(err)).toBe('تم تجاوز عدد المحاولات حالياً، برجاء التسجيل عن طريق Google أو التواصل مع خدمة العملاء')
     })
 
     it('handles statusCode 429 as rate limit error', () => {
       const err = { statusCode: 429, message: 'Too many requests' }
-      expect(getFriendlyAuthErrorMessage(err)).toBe('تم إرسال عدد كبير من المحاولات، حاول لاحقًا')
+      expect(getFriendlyAuthErrorMessage(err)).toBe('تم تجاوز عدد المحاولات حالياً، برجاء التسجيل عن طريق Google أو التواصل مع خدمة العملاء')
     })
   })
 
@@ -109,7 +109,16 @@ describe('getFriendlyAuthErrorMessage', () => {
 
     it('handles rate limit substring in message', () => {
       expect(getFriendlyAuthErrorMessage({ message: 'rate limit exceeded' })).toBe(
-        'تم إرسال عدد كبير من المحاولات، حاول لاحقًا'
+        'تم تجاوز عدد المحاولات حالياً، برجاء التسجيل عن طريق Google أو التواصل مع خدمة العملاء'
+      )
+      expect(getFriendlyAuthErrorMessage({ message: 'For security purposes, you can only request this once every 60 seconds.' })).toBe(
+        'تم تجاوز عدد المحاولات حالياً، برجاء التسجيل عن طريق Google أو التواصل مع خدمة العملاء'
+      )
+    })
+
+    it('handles dynamic email address is invalid error messages from Supabase', () => {
+      expect(getFriendlyAuthErrorMessage({ message: 'Email address "test@gmail.com" is invalid' })).toBe(
+        'صيغة البريد الإلكتروني غير صحيحة'
       )
     })
   })
