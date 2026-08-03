@@ -1,4 +1,5 @@
 import { normalizeArabic } from '../../../../services/productService.js'
+import { AVAILABILITY_STATUS_MAP } from '../../../../services/productAvailabilityService.js'
 
 export function AvailabilityModal({
   modalData,
@@ -16,6 +17,7 @@ export function AvailabilityModal({
       <section className="availability-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <header className="availability-modal-header">
           <h3 id="modal-title">
+            {modalData.nextStatus === 'new' && <span className="material-symbols-outlined" style={{ color: 'var(--color-primary)' }}>fiber_new</span>}
             {modalData.nextStatus === 'contacted' && <span className="material-symbols-outlined" style={{ color: 'var(--color-secondary)' }}>chat_bubble</span>}
             {modalData.nextStatus === 'available' && <span className="material-symbols-outlined" style={{ color: '#10b981' }}>check_circle</span>}
             {modalData.nextStatus === 'closed' && <span className="material-symbols-outlined" style={{ color: 'var(--color-error)' }}>cancel</span>}
@@ -33,16 +35,30 @@ export function AvailabilityModal({
                 <strong>{modalData.request.search_query}</strong>
               </div>
               <div className="availability-modal-summary-row">
-                <span>الحالة الجديدة:</span>
-                <span className={`status-badge status-badge--${modalData.nextStatus}`}>
-                  {({ contacted: 'تم التواصل', available: 'تم التوفير', closed: 'مغلق' })[modalData.nextStatus]}
+                <span>الحالة الحالية:</span>
+                <span className={`status-badge status-badge--${modalData.request.status}`}>
+                  {AVAILABILITY_STATUS_MAP[modalData.request.status] || modalData.request.status}
                 </span>
               </div>
             </div>
 
+            <div className="availability-modal-field">
+              <label htmlFor="modal-status-select">الحالة الجديدة</label>
+              <select
+                id="modal-status-select"
+                value={modalData.nextStatus}
+                onChange={(e) => setModalData({ ...modalData, nextStatus: e.target.value })}
+              >
+                <option value="new">جديد</option>
+                <option value="contacted">تم التواصل</option>
+                <option value="available">تم التوفير</option>
+                <option value="closed">مغلق</option>
+              </select>
+            </div>
+
             {modalData.nextStatus === 'available' && (
               <div className="availability-modal-field">
-                <label htmlFor="modal-linked-product">المنتج المتوفر</label>
+                <label htmlFor="modal-linked-product">المنتج المتوفر (اختياري)</label>
                 <input
                   type="text"
                   placeholder="بحث سريع عن منتج..."
@@ -54,9 +70,8 @@ export function AvailabilityModal({
                   id="modal-linked-product"
                   value={modalData.linkedProductId}
                   onChange={(e) => setModalData({ ...modalData, linkedProductId: e.target.value })}
-                  required
                 >
-                  <option value="">اختاري المنتج المتوفر...</option>
+                  <option value="">اختياري عند التوفر...</option>
                   {products
                     .filter((product) => !modalProductSearch || normalizeArabic(product.title).includes(normalizeArabic(modalProductSearch)))
                     .map((product) => (
@@ -108,3 +123,4 @@ export function AvailabilityModal({
     </div>
   )
 }
+

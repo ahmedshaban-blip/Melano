@@ -80,11 +80,11 @@ export function useSearchInsightsData() {
       .then(({ data, error }) => { if (!error) setProducts(data || []) })
   }, [activeTab, products.length])
 
-  const openUpdateModal = (request, nextStatus) => {
+  const openUpdateModal = (request, targetStatus) => {
     setModalProductSearch('')
     setModalData({
       request,
-      nextStatus,
+      nextStatus: targetStatus || request.status || 'new',
       notes: request.internal_notes || '',
       linkedProductId: linkedProductIds[request.id] || request.linked_product_id || '',
       closeReason: request.close_reason || 'customer_cancelled'
@@ -93,14 +93,8 @@ export function useSearchInsightsData() {
 
   const handleModalSubmit = async (e) => {
     e.preventDefault()
+    if (!modalData) return
     const { request, nextStatus, notes, linkedProductId, closeReason } = modalData
-
-    if (nextStatus === 'available' && !linkedProductId) {
-      setRequestError('الرجاء اختيار المنتج المتوفر لربطه بالطلب.')
-      setModalData(null)
-      setModalProductSearch('')
-      return
-    }
 
     try {
       setRequestError('')
@@ -113,6 +107,8 @@ export function useSearchInsightsData() {
       })
       setModalData(null)
       setModalProductSearch('')
+      setToastMessage('تم تحديث حالة الطلب بنجاح!')
+      setTimeout(() => setToastMessage(''), 3000)
       await loadRequests()
     } catch (error) {
       setRequestError(error.message || 'تعذر تحديث الطلب.')

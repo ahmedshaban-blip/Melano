@@ -86,7 +86,19 @@ export function AvailabilityRequestsTab({
                 </td>
                 <td>{formatSearchDate(request.created_at)}</td>
                 <td>
-                  <span className={`status-badge status-badge--${request.status}`}>
+                  <span
+                    className={`status-badge status-badge--${request.status} is-clickable`}
+                    role="button"
+                    tabIndex={0}
+                    title="اضغطي لتعديل التفاصيل أو الحالة"
+                    onClick={() => openUpdateModal(request, request.status)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        openUpdateModal(request, request.status)
+                      }
+                    }}
+                  >
                     {request.status === 'new' && <span className="material-symbols-outlined" style={{ fontSize: '0.85rem' }}>fiber_new</span>}
                     {request.status === 'contacted' && <span className="material-symbols-outlined" style={{ fontSize: '0.85rem' }}>chat_bubble</span>}
                     {request.status === 'available' && <span className="material-symbols-outlined" style={{ fontSize: '0.85rem' }}>check_circle</span>}
@@ -153,7 +165,7 @@ export function AvailabilityRequestsTab({
                       <span className="material-symbols-outlined">call</span>
                       اتصال
                     </a>
-                    {request.status === 'new' ? (
+                    {request.status === 'new' && (
                       <button
                         className="action-pill-btn action-pill-btn--contacted"
                         type="button"
@@ -162,8 +174,8 @@ export function AvailabilityRequestsTab({
                         <span className="material-symbols-outlined">mark_chat_read</span>
                         تم التواصل
                       </button>
-                    ) : null}
-                    {request.status === 'contacted' ? (
+                    )}
+                    {request.status === 'contacted' && (
                       <>
                         <button
                           className="action-pill-btn action-pill-btn--available"
@@ -182,7 +194,16 @@ export function AvailabilityRequestsTab({
                           إغلاق
                         </button>
                       </>
-                    ) : null}
+                    )}
+                    <button
+                      className="action-pill-btn action-pill-btn--edit"
+                      type="button"
+                      title="تعديل الحالة أو الملاحظات"
+                      onClick={() => openUpdateModal(request, request.status)}
+                    >
+                      <span className="material-symbols-outlined">edit</span>
+                      تعديل
+                    </button>
                   </div>
                 </td>
               </tr>

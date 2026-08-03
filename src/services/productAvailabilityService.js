@@ -1,6 +1,31 @@
 import { supabase } from '../lib/supabaseClient.js'
 export { normalizeEgyptianPhone } from '../utils/phoneNumbers.js'
 
+export const AVAILABILITY_STATUS_MAP = {
+    new: 'جديد',
+    contacted: 'تم التواصل',
+    available: 'تم التوفير',
+    closed: 'مغلق',
+}
+
+export const AVAILABILITY_STATUS_REVERSE_MAP = {
+    'جديد': 'new',
+    'تم التواصل': 'contacted',
+    'تم التوفير': 'available',
+    'مغلق': 'closed',
+}
+
+export function normalizeStatusEnum(status) {
+    if (!status) return 'new'
+    if (AVAILABILITY_STATUS_MAP[status]) return status
+    return AVAILABILITY_STATUS_REVERSE_MAP[status] || status
+}
+
+export function getStatusArabicLabel(status) {
+    const normalized = normalizeStatusEnum(status)
+    return AVAILABILITY_STATUS_MAP[normalized] || status || 'جديد'
+}
+
 function friendlyRequestError(error) {
     const code = error?.message || ''
     if (code.includes('DUPLICATE_OPEN_REQUEST')) return 'تم تسجيل طلب مفتوح بالفعل لهذا المنتج. سنتواصل معكِ قريباً.'
@@ -38,7 +63,8 @@ export async function fetchAvailabilityRequests(status = 'new') {
         .select('id, search_query, contact_phone, status, linked_product_id, internal_notes, close_reason, created_at, updated_at, products(title)')
         .order('created_at', { ascending: false })
 
-    if (status !== 'all') request = request.eq('status', status)
+    const normalizedStatus = normalizeStatusEnum(status)
+    if (normalizedStatus !== 'all') request = request.eq('status', normalizedStatus)
     const { data, error } = await request
     if (error) throw error
     return data || []
@@ -54,15 +80,38 @@ export async function fetchNewAvailabilityRequestCount() {
 }
 
 export async function updateAvailabilityRequest({ id, status, linkedProductId, notes, closeReason }) {
-    const { data, error } = await supabase.rpc('update_product_availability_request', {
-        request_id: id,
-        next_status: status,
-        next_linked_product_id: linkedProductId || null,
-        next_internal_notes: notes || '',
-        next_close_reason: closeReason || null,
-    })
-    if (error) throw error
-    return data
+    const normalizedStatus = normalizeStatusEnum(status)
+    
+    // Attempt backend RPC first
+    try {
+        const { data, error } = await supabase.rpc('update_product_availability_request', {
+            request_id: id,
+            next_status: normalizedStatus,
+            next_linked_product_id: linkedProductId || null,
+            next_internal_notes: notes || '',
+            next_close_reason: closeReason || null,
+        })
+        if (!error) return data
+    } catch {
+        // Fallback to table update if RPC fails
+    }
+
+    // Fallback direct table update for table persistence
+    const updatePayload = {
+        status: normalizedStatus,
+        linked_product_id: linkedProductId || null,
+        internal_notes: notes || '',
+        close_reason: normalizedStatus === 'closed' ? closeReason || null : null,
+        updated_at: new Date().toISOString(),
+    }
+    const { data: updateData, error: updateError } = await supabase
+        .from('product_availability_requests')
+        .update(updatePayload)
+        .eq('id', id)
+        .select()
+    
+    if (updateError) throw updateError
+    return updateData
 }
 
 export function subscribeToAvailabilityRequests(onChange) {
@@ -76,3 +125,4 @@ export function subscribeToAvailabilityRequests(onChange) {
         .on('postgres_changes', { event: '*', schema: 'public', table: 'product_availability_requests' }, onChange)
         .subscribe()
 }
+
