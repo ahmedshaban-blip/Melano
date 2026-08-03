@@ -66,6 +66,11 @@ export async function updateAvailabilityRequest({ id, status, linkedProductId, n
 }
 
 export function subscribeToAvailabilityRequests(onChange) {
+    const existingChannels = typeof supabase.getChannels === 'function' ? supabase.getChannels() : []
+    const existingChannel = existingChannels.find(ch => ch.name === 'product-availability-requests' || ch.topic === 'realtime:product-availability-requests')
+    if (existingChannel) {
+        supabase.removeChannel(existingChannel)
+    }
     return supabase
         .channel('product-availability-requests')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'product_availability_requests' }, onChange)

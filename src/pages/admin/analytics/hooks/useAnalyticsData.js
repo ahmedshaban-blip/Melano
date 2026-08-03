@@ -28,7 +28,7 @@ export function useAnalyticsData() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMsg, setErrorMsg] = useState('')
   const [data, setData] = useState({
-    metrics: { totalSales: 0, totalOrders: 0, averageOrderValue: 0, wishlistAdditions: 0, loyaltySignups: 0 },
+    metrics: { totalSales: 0, totalOrders: 0, averageOrderValue: 0, newCustomers: 0, wishlistAdditions: 0, loyaltySignups: 0 },
     salesTrends: [],
     categorySales: [],
     orderStatusDistribution: [],

@@ -141,6 +141,7 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
     const averageOrderValue = totalOrders > 0 ? totalSales / totalOrders : 0
     const wishlistAdditions = filteredWishlistItems.length
     const loyaltySignups = filteredCustomers.filter(c => c.loyalty_tier).length
+    const newCustomers = filteredCustomers.length
 
     // 2. Compute Sales and Order trends (daily for 7/30 days/custom-short, monthly for year/all/custom-long)
     let formatType = 'month'
@@ -353,6 +354,7 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
             totalSales,
             totalOrders,
             averageOrderValue,
+            newCustomers,
             wishlistAdditions,
             loyaltySignups,
         },

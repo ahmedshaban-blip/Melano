@@ -42,12 +42,24 @@ export function AnalyticsMetricsGrid({ metrics, isLoading }) {
       <article className="luxury-dashboard-card">
         <div className="card-top">
           <div className="icon-wrapper customers-icon">
+            <span className="material-symbols-outlined">person_add</span>
+          </div>
+          <span className="trend-indicator highlight-badge" style={{ backgroundColor: 'var(--admin-color-tertiary-container)', color: 'var(--admin-color-on-tertiary-container)' }}>النمو</span>
+        </div>
+        <p className="card-title">العملاء الجدد</p>
+        <h3 className="card-value">{isLoading ? '...' : (metrics?.newCustomers || 0).toLocaleString()}</h3>
+        <p className="card-footer-text">عملاء جدد انضموا بالفترة</p>
+      </article>
+
+      <article className="luxury-dashboard-card">
+        <div className="card-top">
+          <div className="icon-wrapper customers-icon">
             <span className="material-symbols-outlined">favorite</span>
           </div>
           <span className="trend-indicator highlight-badge" style={{ backgroundColor: 'var(--admin-color-tertiary-container)', color: 'var(--admin-color-on-tertiary-container)' }}>الاهتمام</span>
         </div>
         <p className="card-title">إضافات المفضلة</p>
-        <h3 className="card-value">{isLoading ? '...' : metrics.wishlistAdditions.toLocaleString()}</h3>
+        <h3 className="card-value">{isLoading ? '...' : (metrics?.wishlistAdditions || 0).toLocaleString()}</h3>
         <p className="card-footer-text">عدد مرات الحفظ في المفضلة</p>
       </article>
     </section>
