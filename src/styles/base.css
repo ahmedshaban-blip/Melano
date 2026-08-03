@@ -78,6 +78,31 @@ h3 {
   min-height: 100svh;
 }
 
+.app-route-transition {
+  min-height: 100svh;
+}
+
+.melano-home-intro {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  pointer-events: auto;
+  contain: layout paint;
+}
+
+.melano-home-intro__wordmark {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 13vw, 7rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .floating-whatsapp-button {
   position: fixed;
   z-index: 50;

@@ -2,43 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
      <loc>https://melano.store</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>daily</changefreq>
      <priority>1.0</priority>
   </url>
   <url>
      <loc>https://melano.store/collection</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>daily</changefreq>
      <priority>0.8</priority>
   </url>
   <url>
      <loc>https://melano.store/offers</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>daily</changefreq>
      <priority>0.8</priority>
   </url>
   <url>
      <loc>https://melano.store/categories</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>weekly</changefreq>
      <priority>0.6</priority>
   </url>
   <url>
      <loc>https://melano.store/brands</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>weekly</changefreq>
      <priority>0.6</priority>
   </url>
   <url>
      <loc>https://melano.store/privacy-policy</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>monthly</changefreq>
      <priority>0.4</priority>
   </url>
   <url>
      <loc>https://melano.store/terms</loc>
-     <lastmod>2026-07-29</lastmod>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>monthly</changefreq>
      <priority>0.4</priority>
   </url>
@@ -109,12 +109,6 @@
      <priority>0.7</priority>
   </url>
   <url>
-     <loc>https://melano.store/product/d874b42a-79fc-44ed-8cec-daaa428c000c</loc>
-     <lastmod>2026-07-22</lastmod>
-     <changefreq>weekly</changefreq>
-     <priority>0.7</priority>
-  </url>
-  <url>
      <loc>https://melano.store/product/5a9eedcb-3d03-4264-a8cb-350aa344b299</loc>
      <lastmod>2026-07-24</lastmod>
      <changefreq>weekly</changefreq>
@@ -127,8 +121,26 @@
      <priority>0.7</priority>
   </url>
   <url>
+     <loc>https://melano.store/product/d874b42a-79fc-44ed-8cec-daaa428c000c</loc>
+     <lastmod>2026-08-03</lastmod>
+     <changefreq>weekly</changefreq>
+     <priority>0.7</priority>
+  </url>
+  <url>
      <loc>https://melano.store/product/21004e4b-518d-4d57-a37b-3ee339c049a2</loc>
      <lastmod>2026-07-28</lastmod>
+     <changefreq>weekly</changefreq>
+     <priority>0.7</priority>
+  </url>
+  <url>
+     <loc>https://melano.store/product/f97fc87c-44eb-47af-9356-5d178710d54e</loc>
+     <lastmod>2026-08-03</lastmod>
+     <changefreq>weekly</changefreq>
+     <priority>0.7</priority>
+  </url>
+  <url>
+     <loc>https://melano.store/product/132e789f-7937-438f-997b-3f129d27c884</loc>
+     <lastmod>2026-08-03</lastmod>
      <changefreq>weekly</changefreq>
      <priority>0.7</priority>
   </url>
