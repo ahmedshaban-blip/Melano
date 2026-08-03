@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../hooks/useSeo.js'
+import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
@@ -35,6 +36,7 @@ export default function LoginPage() {
     noindex: true,
   })
   const navigate = useNavigate()
+  const { isLoadingSession, user } = useAuthSession()
   const [searchParams] = useSearchParams()
   const returnTo = searchParams.get('returnTo') || ''
   const phone = searchParams.get('phone') || ''
@@ -42,6 +44,14 @@ export default function LoginPage() {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [supportPhone, setSupportPhone] = useState('01013857887')
+
+  useEffect(() => {
+    if (!isLoadingSession && user) {
+      const defaultPath = isAdminUser(user) ? '/admin' : '/account'
+      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+      navigate(destination, { replace: true })
+    }
+  }, [isLoadingSession, user, returnTo, phone, navigate])
 
   useEffect(() => {
     fetchCustomerServicePhone()

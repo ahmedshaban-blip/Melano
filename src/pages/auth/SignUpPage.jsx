@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../hooks/useSeo.js'
-import { signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
+import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { isAdminUser, signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
 import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
 
@@ -36,6 +37,8 @@ export default function SignUpPage() {
     title: 'إنشاء حساب جديد',
     noindex: true,
   })
+  const navigate = useNavigate()
+  const { isLoadingSession, user } = useAuthSession()
   const [authErrorMessage, setAuthErrorMessage] = useState('')
   const [authSuccessMessage, setAuthSuccessMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
@@ -43,6 +46,14 @@ export default function SignUpPage() {
   const [searchParams] = useSearchParams()
   const returnTo = searchParams.get('returnTo') || ''
   const phone = searchParams.get('phone') || ''
+
+  useEffect(() => {
+    if (!isLoadingSession && user) {
+      const defaultPath = isAdminUser(user) ? '/admin' : '/account'
+      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+      navigate(destination, { replace: true })
+    }
+  }, [isLoadingSession, user, returnTo, phone, navigate])
 
   useEffect(() => {
     function handlePageShow(event) {

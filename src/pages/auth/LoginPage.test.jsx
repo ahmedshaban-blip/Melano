@@ -5,6 +5,12 @@ import LoginPage from './LoginPage.jsx'
 import { signInWithEmailPassword, signInWithGoogle, isAdminUser } from '../../services/authService.js'
 import '@testing-library/jest-dom'
 
+import { useAuthSession } from '../../hooks/useAuthSession.js'
+
+vi.mock('../../hooks/useAuthSession.js', () => ({
+  useAuthSession: vi.fn().mockReturnValue({ isLoadingSession: false, user: null }),
+}))
+
 vi.mock('../../services/authService.js', () => ({
   signInWithEmailPassword: vi.fn(),
   signInWithGoogle: vi.fn(),
@@ -100,4 +106,22 @@ describe('LoginPage', () => {
     expect(window.sessionStorage.getItem('melano_auth_return_to')).toBe('/account?phone=01012345678')
     expect(window.sessionStorage.getItem('melano_auth_phone')).toBe('01012345678')
   })
+
+  it('automatically redirects authenticated users visiting /login to /account', async () => {
+    useAuthSession.mockReturnValue({ isLoadingSession: false, user: { id: 'user-1' } })
+    isAdminUser.mockReturnValue(false)
+
+    render(
+      <MemoryRouter initialEntries={['/login']}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith('/account', { replace: true })
+    })
+  })
 })
+
