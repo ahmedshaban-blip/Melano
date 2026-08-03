@@ -5902,7 +5902,7 @@
 
   /* Guest layout on mobile only */
   .home-nav__actions--guest .nav-action-icon {
-    display: none !important;
+    display: flex !important;
   }
 
   .home-nav__actions--guest .home-login-link {

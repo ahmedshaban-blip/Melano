@@ -40,7 +40,8 @@ function SearchAutocomplete({ instanceKey, isVisible, value, onChange, onFocus, 
 
 export function StorefrontNav() {
   const { isLoadingSession, user } = useAuthSession()
-  const { cartItems } = useCart()
+  const { cartItems = [], cartCount: contextCartCount } = useCart()
+  const cartCount = contextCartCount ?? cartItems?.reduce((sum, item) => sum + (Number(item?.quantity) || 1), 0) ?? 0
   const navigate = useNavigate()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
@@ -108,7 +109,7 @@ export function StorefrontNav() {
     <div className={`home-nav__actions ${!isLoadingSession && !user ? 'home-nav__actions--guest' : ''}`}>
       <SearchAutocomplete instanceKey="desktop" isVisible={activeSearchSurface === 'desktop'} onFocus={() => setActiveSearchSurface('desktop')} {...searchProps} />
       <Link className="nav-action-icon" to="/wishlist" aria-label="المفضلة"><span className="material-symbols-outlined">favorite</span></Link>
-      <Link className="home-bag-link nav-action-icon" to="/cart" aria-label={`سلة التسوق (${cartItems.length})`}><span className="material-symbols-outlined">shopping_bag</span><span className="home-bag-link__count">{cartItems.length}</span></Link>
+      <Link className="home-bag-link nav-action-icon" to="/cart" aria-label={`سلة التسوق (${cartCount})`}><span className="material-symbols-outlined" aria-hidden="true">shopping_bag</span><span className="home-bag-link__count">{cartCount}</span></Link>
       <Link className="nav-action-icon" to="/account" aria-label="حسابي"><span className="material-symbols-outlined">person</span></Link>
       {!isLoadingSession && user ? <button className="home-login-link home-login-link--logout" type="button" onClick={handleLogout}>تسجيل الخروج</button> : <Link className="home-login-link" to="/login">تسجيل الدخول</Link>}
     </div>

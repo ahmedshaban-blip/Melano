@@ -225,8 +225,14 @@ export function CartProvider({ children }) {
         return shippingFee
     }, [freeShippingActive, selectedSubtotal, freeShippingThreshold, shippingFee])
 
+    const cartCount = useMemo(
+        () => cartItems.reduce((sum, item) => sum + Number(item?.quantity || 1), 0),
+        [cartItems],
+    )
+
     const value = {
         cartItems,
+        cartCount,
         selectedIds,
         selectedItems,
         isLoadingCart,
