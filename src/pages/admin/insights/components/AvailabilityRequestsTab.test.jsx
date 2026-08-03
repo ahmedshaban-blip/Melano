@@ -131,4 +131,30 @@ describe('AvailabilityRequestsTab Component', () => {
 
     expect(mockOpenUpdateModal).toHaveBeenCalledWith(sampleRequests[0], 'new')
   })
+
+  it('renders accessible WhatsApp links with aria-hidden icon and unique aria-label per item', () => {
+    render(
+      <AvailabilityRequestsTab
+        requestStatus="all"
+        setRequestStatus={vi.fn()}
+        requestError=""
+        requests={sampleRequests}
+        copiedRequestId={null}
+        handleCopyPhone={vi.fn()}
+        tableProductSearches={{}}
+        setTableProductSearches={vi.fn()}
+        linkedProductIds={{}}
+        setLinkedProductIds={vi.fn()}
+        products={[]}
+        openUpdateModal={vi.fn()}
+      />
+    )
+
+    const whatsappLink = screen.getByRole('link', { name: `تواصل عبر واتساب ${sampleRequests[0].contact_phone}` })
+    expect(whatsappLink).toBeInTheDocument()
+    expect(whatsappLink.getAttribute('href')).toBe(`https://wa.me/${sampleRequests[0].contact_phone}`)
+
+    const iconSpan = whatsappLink.querySelector('.material-symbols-outlined')
+    expect(iconSpan).toHaveAttribute('aria-hidden', 'true')
+  })
 })

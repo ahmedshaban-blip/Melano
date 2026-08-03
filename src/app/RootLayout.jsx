@@ -8,8 +8,9 @@ import FloatingWhatsAppButton from '../components/common/FloatingWhatsAppButton.
 export default function RootLayout() {
   const { key, pathname } = useLocation()
   const navigationType = useNavigationType()
+  const [isInitialHistoryEntry] = useState(() => window.history.state?.idx === 0)
   const [completedHomeIntroKey, setCompletedHomeIntroKey] = useState(null)
-  const shouldStartHomeIntro = pathname === '/' && navigationType !== 'POP'
+  const shouldStartHomeIntro = pathname === '/' && (isInitialHistoryEntry || navigationType !== 'POP')
   const isHomeIntroActive = shouldStartHomeIntro && completedHomeIntroKey !== key
 
   const completeHomeIntro = useCallback(() => {

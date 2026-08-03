@@ -89,8 +89,8 @@ h3 {
   display: grid;
   place-items: center;
   padding: var(--space-6);
-  background: var(--color-surface);
-  color: var(--color-primary);
+  background: #f3d9d5;
+  color: #9b5870;
   pointer-events: auto;
   contain: layout paint;
 }
@@ -101,6 +101,19 @@ h3 {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.melano-home-intro__mark {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.melano-home-intro__rule {
+  width: min(14rem, 52vw);
+  height: 1px;
+  transform-origin: center;
+  background: #bc7186;
 }
 
 .floating-whatsapp-button {
@@ -136,9 +149,9 @@ h3 {
   }
 }
 
-.pwa-install-banner.pwa-visible~.floating-whatsapp-button {
+.pwa-install-banner.pwa-visible ~ .floating-whatsapp-button {
   z-index: 1000;
-  bottom: calc(11.5rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(12rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (max-width: 767px) {

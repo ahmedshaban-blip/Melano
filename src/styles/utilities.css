@@ -351,7 +351,7 @@
   padding: 4px;
   box-shadow: var(--shadow-ambient);
   transition: border-color var(--motion-duration-micro) ease,
-              box-shadow var(--motion-duration-micro) ease;
+    box-shadow var(--motion-duration-micro) ease;
 
   &:focus-within {
     border-color: var(--color-primary);
@@ -385,12 +385,12 @@
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--motion-duration-micro) ease,
-              transform var(--motion-duration-micro) ease;
+    transform var(--motion-duration-micro) ease;
 
   &:hover {
     background-color: var(--color-secondary);
   }
-  
+
   &:active {
     transform: scale(0.98);
   }
@@ -662,7 +662,8 @@
   position: fixed;
   top: 0;
   bottom: 0;
-  right: 0; /* slide out from right for RTL */
+  right: 0;
+  /* slide out from right for RTL */
   width: 100%;
   max-width: 460px;
   background-color: var(--color-surface);
@@ -828,7 +829,7 @@
         background-color: var(--color-secondary);
         box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.2);
       }
-      
+
       &:disabled {
         opacity: 0.6;
         cursor: not-allowed;
@@ -4684,6 +4685,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  animation: hero-image-settle 900ms var(--motion-ease-heading) both;
   /* filter: brightness(0.92) saturate(0.96) sepia(0.08); */
 }
 
@@ -4717,7 +4719,7 @@
   letter-spacing: -0.04em;
   text-wrap: balance;
   text-shadow: var(--text-heading-shadow-strong);
-  animation: hero-copy-reveal var(--motion-duration-heading-hero) var(--motion-ease-heading) both;
+  animation: hero-copy-reveal 520ms var(--motion-ease-heading) both;
 }
 
 .home-hero__content h1::after {
@@ -4740,14 +4742,14 @@
   font-weight: 500;
   line-height: 1.85;
   text-shadow: 0 1px 8px rgba(255, 248, 240, 0.4);
-  animation: text-lift-in var(--motion-duration-heading-slow) var(--motion-ease-heading) both;
-  animation-delay: 110ms;
+  animation: text-lift-in 480ms var(--motion-ease-heading) both;
+  animation-delay: 90ms;
 }
 
 .home-hero__cta {
   padding-block-start: var(--space-1);
   justify-self: start;
-  animation: text-lift-in var(--motion-duration-heading-slow) var(--motion-ease-heading) both;
+  animation: text-lift-in 480ms var(--motion-ease-heading) both;
   animation-delay: 180ms;
 }
 
@@ -4945,8 +4947,19 @@
   }
 }
 
+@keyframes hero-image-settle {
+  from {
+    transform: scale(1.035);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
+  .home-hero>img,
   .home-hero__content::before,
   .home-hero__content h1,
   .home-hero__content p,
