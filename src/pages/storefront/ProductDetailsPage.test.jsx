@@ -262,7 +262,7 @@ describe('ProductDetailsPage', () => {
     })
 
     // Initial state: not wishlisted
-    const wishlistButton = screen.getByRole('button', { name: /أضف إلى قائمة المفضلة/ })
+    const wishlistButton = screen.getByRole('button', { name: /إضافة سيروم الذهب الفاخر إلى المفضلة/ })
     expect(wishlistButton).toBeInTheDocument()
 
     // Click to add
@@ -273,9 +273,10 @@ describe('ProductDetailsPage', () => {
       expect(screen.getByText('تمت إضافة المنتج إلى المفضلة.')).toBeInTheDocument()
     })
 
-    // Verify it updates to wishlisted state in same render
-    const activeWishlistButton = screen.getByRole('button', { name: /موجود في قائمة المفضلة/ })
+    // Verify it updates to wishlisted state with exact accessible removal name
+    const activeWishlistButton = screen.getByRole('button', { name: 'حذف سيروم الذهب الفاخر من المفضلة' })
     expect(activeWishlistButton).toBeInTheDocument()
+    expect(activeWishlistButton).toHaveAttribute('aria-pressed', 'true')
 
     // Click to remove
     fireEvent.click(activeWishlistButton)
@@ -286,7 +287,7 @@ describe('ProductDetailsPage', () => {
     })
 
     // Verify it reverts back
-    expect(screen.getByRole('button', { name: /أضف إلى قائمة المفضلة/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /إضافة سيروم الذهب الفاخر إلى المفضلة/ })).toBeInTheDocument()
   })
 
   it('keeps responsive hook elements present for breadcrumbs, actions, and related products', async () => {

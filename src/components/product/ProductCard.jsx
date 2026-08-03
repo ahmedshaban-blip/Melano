@@ -27,7 +27,9 @@ export function ProductCard({
   layout = 'grid',
 }) {
   const navigate = useNavigate()
-  const wishlistLabel = isWishlisted ? 'موجود في المفضلة' : 'أضيفي للمفضلة'
+  const wishlistLabel = isWishlisted
+    ? (product?.title ? `حذف ${product.title} من المفضلة` : 'حذف من المفضلة')
+    : 'أضيفي للمفضلة'
   const cartLabel = isInCart ? 'في الحقيبة' : 'أضيفي إلى عربة التسوق'
   const isDisabled = isAddingToCart
 

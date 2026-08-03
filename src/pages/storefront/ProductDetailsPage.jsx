@@ -204,21 +204,37 @@ export default function ProductDetailsPage() {
     setStatusMessage('')
     handleAction('ADD_TO_WISHLIST', product, async () => {
       setIsWishlistPending(true)
+      const isCurrentlyWishlisted = isMainProductWishlisted
+      // Optimistically update wishlist state
+      setWishlistProductIdSet((prev) => {
+        const next = new Set(prev)
+        if (isCurrentlyWishlisted) {
+          next.delete(product.id)
+        } else {
+          next.add(product.id)
+        }
+        return next
+      })
+
       try {
-        if (isMainProductWishlisted) {
+        if (isCurrentlyWishlisted) {
           await removeWishlistItem({ productId: product.id, userId: user.id })
-          setWishlistProductIdSet((prev) => {
-            const next = new Set(prev)
-            next.delete(product.id)
-            return next
-          })
           setStatusMessage('تمت إزالة المنتج من المفضلة.')
         } else {
           await addWishlistItem({ productId: product.id, userId: user.id })
-          setWishlistProductIdSet((prev) => new Set(prev).add(product.id))
           setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
         }
       } catch (err) {
+        // Rollback optimistic update on error
+        setWishlistProductIdSet((prev) => {
+          const next = new Set(prev)
+          if (isCurrentlyWishlisted) {
+            next.add(product.id)
+          } else {
+            next.delete(product.id)
+          }
+          return next
+        })
         setStatusMessage(err.message || 'تعذر تحديث المفضلة.')
       } finally {
         setIsWishlistPending(false)
@@ -244,21 +260,36 @@ export default function ProductDetailsPage() {
     const isWishlisted = wishlistProductIdSet.has(targetProduct.id)
     handleAction('ADD_TO_WISHLIST', targetProduct, async () => {
       setIsWishlistPending(true)
+      // Optimistically update wishlist state
+      setWishlistProductIdSet((prev) => {
+        const next = new Set(prev)
+        if (isWishlisted) {
+          next.delete(targetProduct.id)
+        } else {
+          next.add(targetProduct.id)
+        }
+        return next
+      })
+
       try {
         if (isWishlisted) {
           await removeWishlistItem({ productId: targetProduct.id, userId: user.id })
-          setWishlistProductIdSet((prev) => {
-            const next = new Set(prev)
-            next.delete(targetProduct.id)
-            return next
-          })
           setStatusMessage('تمت إزالة المنتج من المفضلة.')
         } else {
           await addWishlistItem({ productId: targetProduct.id, userId: user.id })
-          setWishlistProductIdSet((prev) => new Set(prev).add(targetProduct.id))
           setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
         }
       } catch (err) {
+        // Rollback optimistic update on error
+        setWishlistProductIdSet((prev) => {
+          const next = new Set(prev)
+          if (isWishlisted) {
+            next.add(targetProduct.id)
+          } else {
+            next.delete(targetProduct.id)
+          }
+          return next
+        })
         setStatusMessage(err.message || 'تعذر تحديث المفضلة.')
       } finally {
         setIsWishlistPending(false)
@@ -464,9 +495,11 @@ export default function ProductDetailsPage() {
               )}
 
               <button
-                className="wishlist-btn"
+                className={`wishlist-btn${isMainProductWishlisted ? ' wishlist-btn--active' : ''}`}
                 onClick={handleMainWishlistToggle}
                 disabled={isLoadingSession || isWishlistPending}
+                aria-label={isMainProductWishlisted ? `حذف ${product.title} من المفضلة` : `إضافة ${product.title} إلى المفضلة`}
+                aria-pressed={isMainProductWishlisted}
               >
                 <span className="material-symbols-outlined" style={{ fontVariationSettings: isMainProductWishlisted ? "'FILL' 1" : "'FILL' 0" }}>
                   favorite
