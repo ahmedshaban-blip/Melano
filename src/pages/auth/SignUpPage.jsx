@@ -49,8 +49,9 @@ export default function SignUpPage() {
 
   useEffect(() => {
     if (!isLoadingSession && user) {
-      const defaultPath = isAdminUser(user) ? '/admin' : '/account'
-      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+      const userIsAdmin = isAdminUser(user)
+      const defaultPath = userIsAdmin ? '/admin' : '/account'
+      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath, userIsAdmin)
       navigate(destination, { replace: true })
     }
   }, [isLoadingSession, user, returnTo, phone, navigate])

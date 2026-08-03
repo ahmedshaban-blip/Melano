@@ -58,8 +58,9 @@ export default function AuthCallbackPage() {
                 window.sessionStorage.removeItem('melano_auth_phone')
 
                 const phone = phoneFromQuery || phoneFromStorage
-                const defaultPath = isAdminUser(authenticatedUser) ? '/admin' : '/account'
-                const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+                const userIsAdmin = isAdminUser(authenticatedUser)
+                const defaultPath = userIsAdmin ? '/admin' : '/account'
+                const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath, userIsAdmin)
                 navigate(destination, { replace: true })
             } catch (err) {
                 console.error('Auth callback error:', err)

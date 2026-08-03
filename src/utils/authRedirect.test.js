@@ -27,4 +27,13 @@ describe('buildAuthRedirectDestination', () => {
     expect(buildAuthRedirectDestination('https://malicious.example.com', '01012345678', '/account')).toBe('/account?phone=01012345678')
     expect(buildAuthRedirectDestination('//malicious.example.com', '01012345678', '/account')).toBe('/account?phone=01012345678')
   })
+
+  it('routes admin users to /admin when returnTo is customer path like /account', () => {
+    expect(buildAuthRedirectDestination('/account', null, '/admin', true)).toBe('/admin')
+    expect(buildAuthRedirectDestination('/checkout/shipping', null, '/admin', true)).toBe('/admin')
+  })
+
+  it('preserves admin sub-route when returnTo starts with /admin for admin users', () => {
+    expect(buildAuthRedirectDestination('/admin/inventory', null, '/admin', true)).toBe('/admin/inventory')
+  })
 })

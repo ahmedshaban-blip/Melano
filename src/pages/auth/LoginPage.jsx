@@ -47,8 +47,9 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isLoadingSession && user) {
-      const defaultPath = isAdminUser(user) ? '/admin' : '/account'
-      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+      const userIsAdmin = isAdminUser(user)
+      const defaultPath = userIsAdmin ? '/admin' : '/account'
+      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath, userIsAdmin)
       navigate(destination, { replace: true })
     }
   }, [isLoadingSession, user, returnTo, phone, navigate])
@@ -90,8 +91,9 @@ export default function LoginPage() {
 
     try {
       const signedInUser = await signInWithEmailPassword({ email, password })
-      const defaultPath = isAdminUser(signedInUser) ? '/admin' : '/account'
-      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+      const userIsAdmin = isAdminUser(signedInUser)
+      const defaultPath = userIsAdmin ? '/admin' : '/account'
+      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath, userIsAdmin)
       navigate(destination)
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))

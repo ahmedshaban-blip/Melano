@@ -123,5 +123,31 @@ describe('LoginPage', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/account', { replace: true })
     })
   })
+
+  it('redirects admin users logging in directly to /admin dashboard', async () => {
+    signInWithEmailPassword.mockResolvedValue({ id: 'admin-user', app_metadata: { role: 'admin' } })
+    isAdminUser.mockReturnValue(true)
+
+    const { container } = render(
+      <MemoryRouter initialEntries={['/login?returnTo=/account']}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    fireEvent.change(container.querySelector('#login-email'), { target: { value: 'admin@example.com' } })
+    fireEvent.change(container.querySelector('#login-password'), { target: { value: 'admin123' } })
+    fireEvent.submit(container.querySelector('form.login-form'))
+
+    await waitFor(() => {
+      expect(signInWithEmailPassword).toHaveBeenCalledWith({
+        email: 'admin@example.com',
+        password: 'admin123',
+      })
+    })
+
+    expect(mockNavigate).toHaveBeenCalledWith('/admin')
+  })
 })
 
