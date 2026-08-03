@@ -13,11 +13,12 @@ export function AdminRoute() {
     }
 
     if (!user) {
-        return <Navigate to="/login" replace state={{ from: location }} />
+        const returnTo = `${location.pathname}${location.search}`
+        return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace state={{ from: location }} />
     }
 
     if (!isAdminUser(user)) {
-        return <Navigate to="/account" replace />
+        return <Navigate to={`/account${location.search}`} replace />
     }
 
     return (

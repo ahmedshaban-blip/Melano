@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
@@ -27,6 +27,7 @@ export default function AccountPage() {
   const { isLoadingSession, user } = useAuthSession()
   const { addItem } = useCart()
   const navigate = useNavigate()
+  const location = useLocation()
   const [activeSection, setActiveSection] = useState('all') // 'all', 'orders', 'addresses'
   const [isEditing, setIsEditing] = useState(false)
   const [profile, setProfile] = useState(null)
@@ -309,6 +310,9 @@ export default function AccountPage() {
   }
 
   if (!user || !profile) {
+    const returnToTarget = `${location.pathname}${location.search}`
+    const loginCtaLink = `/login?returnTo=${encodeURIComponent(returnToTarget)}`
+
     return (
       <StorefrontLayout>
         <section className="account-page app-container" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
@@ -317,7 +321,7 @@ export default function AccountPage() {
             title="تسجيل الدخول مطلوب"
             description="يرجى تسجيل الدخول أولاً للوصول إلى حسابك."
             ctaText="تسجيل الدخول"
-            ctaLink="/login"
+            ctaLink={loginCtaLink}
           />
         </section>
       </StorefrontLayout>

@@ -74,6 +74,25 @@ describe('AuthCallbackPage', () => {
         expect(window.history.replaceState).toHaveBeenCalledWith({}, expect.any(String), '/auth/callback')
     })
 
+    it('successfully exchanges code for session and preserves phone parameter in final redirect', async () => {
+        window.location.search = '?code=phone-code-789&phone=01012345678'
+        supabase.auth.exchangeCodeForSession.mockResolvedValue({ error: null })
+        const mockUser = { id: 'user-123', email: 'customer@example.com' }
+        currentUser.mockResolvedValue(mockUser)
+        isAdminUser.mockReturnValue(false)
+
+        render(
+            <MemoryRouter>
+                <AuthCallbackPage />
+            </MemoryRouter>
+        )
+
+        await waitFor(() => {
+            expect(supabase.auth.exchangeCodeForSession).toHaveBeenCalledWith('phone-code-789')
+        })
+        expect(mockNavigate).toHaveBeenCalledWith('/account?phone=01012345678', { replace: true })
+    })
+
     it('successfully exchanges code for session and redirects admin to /admin', async () => {
         window.location.search = '?code=admin-code-456'
         supabase.auth.exchangeCodeForSession.mockResolvedValue({ error: null })

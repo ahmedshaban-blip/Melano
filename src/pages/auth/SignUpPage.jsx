@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../hooks/useSeo.js'
 import { signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
+import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
 
 const signupHeroImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuA9jovSkWbizZvMPxgAstaGENh67QqS_9Qc04BuWlUPB-oQuQzi6Qw3EMNyGNM--85KdX-C3URb3BOM3qTOIpBBHThiPu6UoMzK0QThPem6Q7rrp6kDvOQEIXUVz0GGkCfyFE85WqIm8JYx7aH1nETYFyhvQp3Ye9hc_ZlFDBOCHMoj-Uy5OiKKMGf5NVNxQ5JnUf03YcMlXn87Ias9sVEBEcvNjeT4fJqrC_FPbZGKYSmLI5TEIsgVcKpr7q05fnF4vxs5t7BFJ3k'
@@ -41,6 +42,7 @@ export default function SignUpPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [searchParams] = useSearchParams()
   const returnTo = searchParams.get('returnTo') || ''
+  const phone = searchParams.get('phone') || ''
 
   useEffect(() => {
     function handlePageShow(event) {
@@ -86,7 +88,9 @@ export default function SignUpPage() {
     setIsSubmitting(true)
 
     try {
-      if (returnTo.startsWith('/')) window.sessionStorage.setItem('melano_auth_return_to', returnTo)
+      const destination = buildAuthRedirectDestination(returnTo, phone, '/account')
+      window.sessionStorage.setItem('melano_auth_return_to', destination)
+      if (phone) window.sessionStorage.setItem('melano_auth_phone', phone)
       await signInWithGoogle()
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
@@ -202,7 +206,18 @@ export default function SignUpPage() {
 
           <footer className="signup-footer">
             <p>
-              لديك حساب بالفعل؟ <Link to={returnTo ? `/login?returnTo=${encodeURIComponent(returnTo)}` : '/login'}>تسجيل الدخول من هنا</Link>
+              لديك حساب بالفعل؟{' '}
+              <Link
+                to={(() => {
+                  const loginParams = new URLSearchParams()
+                  if (returnTo) loginParams.set('returnTo', returnTo)
+                  if (phone) loginParams.set('phone', phone)
+                  const str = loginParams.toString()
+                  return str ? `/login?${str}` : '/login'
+                })()}
+              >
+                تسجيل الدخول من هنا
+              </Link>
             </p>
           </footer>
         </div>

@@ -4,6 +4,7 @@ import { useSeo } from '../../hooks/useSeo.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
+import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
 function GoogleIcon() {
@@ -28,7 +29,6 @@ function GoogleIcon() {
     </svg>
   )
 }
-
 export default function LoginPage() {
   useSeo({
     title: 'تسجيل الدخول',
@@ -37,6 +37,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const returnTo = searchParams.get('returnTo') || ''
+  const phone = searchParams.get('phone') || ''
   const [authErrorMessage, setAuthErrorMessage] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -79,7 +80,9 @@ export default function LoginPage() {
 
     try {
       const signedInUser = await signInWithEmailPassword({ email, password })
-      navigate(returnTo.startsWith('/') ? returnTo : isAdminUser(signedInUser) ? '/admin' : '/account')
+      const defaultPath = isAdminUser(signedInUser) ? '/admin' : '/account'
+      const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+      navigate(destination)
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
     } finally {
@@ -92,7 +95,9 @@ export default function LoginPage() {
     setIsSubmitting(true)
 
     try {
-      if (returnTo.startsWith('/')) window.sessionStorage.setItem('melano_auth_return_to', returnTo)
+      const destination = buildAuthRedirectDestination(returnTo, phone, '/account')
+      window.sessionStorage.setItem('melano_auth_return_to', destination)
+      if (phone) window.sessionStorage.setItem('melano_auth_phone', phone)
       await signInWithGoogle()
     } catch (error) {
       setAuthErrorMessage(getFriendlyAuthErrorMessage(error))
@@ -176,7 +181,18 @@ export default function LoginPage() {
             </form>
 
             <p className="login-signup-copy">
-              جديد في ميلانو؟ <Link to={returnTo ? `/signup?returnTo=${encodeURIComponent(returnTo)}` : '/signup'}>إنشاء حساب</Link>
+              جديد في ميلانو؟{' '}
+              <Link
+                to={(() => {
+                  const signupParams = new URLSearchParams()
+                  if (returnTo) signupParams.set('returnTo', returnTo)
+                  if (phone) signupParams.set('phone', phone)
+                  const str = signupParams.toString()
+                  return str ? `/signup?${str}` : '/signup'
+                })()}
+              >
+                إنشاء حساب
+              </Link>
             </p>
           </div>
         </section>

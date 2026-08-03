@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { currentUser, isAdminUser } from '../../services/authService.js'
 import { supabase } from '../../lib/supabaseClient.js'
+import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
 
 // Track codes that are currently being processed or have been processed during the current app load
 const processedCodes = new Set()
@@ -21,6 +22,7 @@ export default function AuthCallbackPage() {
                 const hashParams = new URLSearchParams(window.location.hash.substring(1))
 
                 const code = searchParams.get('code')
+                const phoneFromQuery = searchParams.get('phone')
                 const error = searchParams.get('error') || hashParams.get('error')
                 const errorDescription = searchParams.get('error_description') || hashParams.get('error_description')
 
@@ -51,8 +53,14 @@ export default function AuthCallbackPage() {
                 }
 
                 const returnTo = window.sessionStorage.getItem('melano_auth_return_to')
+                const phoneFromStorage = window.sessionStorage.getItem('melano_auth_phone')
                 window.sessionStorage.removeItem('melano_auth_return_to')
-                navigate(returnTo?.startsWith('/') ? returnTo : isAdminUser(authenticatedUser) ? '/admin' : '/account', { replace: true })
+                window.sessionStorage.removeItem('melano_auth_phone')
+
+                const phone = phoneFromQuery || phoneFromStorage
+                const defaultPath = isAdminUser(authenticatedUser) ? '/admin' : '/account'
+                const destination = buildAuthRedirectDestination(returnTo, phone, defaultPath)
+                navigate(destination, { replace: true })
             } catch (err) {
                 console.error('Auth callback error:', err)
                 setErrorMessage('رابط تأكيد الحساب غير صالح أو انتهت صلاحيته. يرجى محاولة التسجيل أو تسجيل الدخول مرة أخرى.')
