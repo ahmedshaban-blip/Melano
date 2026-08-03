@@ -6,7 +6,7 @@ import {
   orderStatusLabels,
   updateOrderStatus,
 } from '../../../../services/orderService.js'
-import { formatCurrency } from '../../../../services/productService.js'
+import { formatCurrency, normalizeArabic } from '../../../../services/productService.js'
 import * as XLSX from 'xlsx'
 
 export function useOrdersData() {
@@ -14,24 +14,76 @@ export function useOrdersData() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [orders, setOrders] = useState([])
   const [searchTerm, setSearchTerm] = useState('')
+  const [localStatusFilter, setLocalStatusFilter] = useState('all')
+  const statusFilter = searchParams.get('status') || localStatusFilter
   const [selectedOrder, setSelectedOrder] = useState(null)
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [isExporting, setIsExporting] = useState(false)
 
+  const handleSetStatusFilter = (nextStatus) => {
+    const targetStatus = nextStatus === statusFilter ? 'all' : (nextStatus || 'all')
+    setLocalStatusFilter(targetStatus)
+    const nextParams = new URLSearchParams(searchParams)
+    if (targetStatus === 'all') {
+      nextParams.delete('status')
+    } else {
+      nextParams.set('status', targetStatus)
+    }
+    setSearchParams(nextParams, { replace: true })
+  }
+
   const totalOrders = orders.length
-  const pendingOrders = orders.filter((order) => order.status === 'new' || order.status === 'processing').length
+  const newOrders = orders.filter((order) => order.status === 'new').length
+  const processingOrders = orders.filter((order) => order.status === 'processing').length
   const shippedOrders = orders.filter((order) => order.status === 'shipped').length
-  const completedOrders = orders.filter((order) => order.status === 'delivered').length
+  const deliveredOrders = orders.filter((order) => order.status === 'delivered').length
+  const completedOrders = deliveredOrders
+  const cancelledOrders = orders.filter((order) => order.status === 'cancelled').length
+  const pendingOrders = newOrders + processingOrders
 
   const filteredOrders = orders.filter((order) => {
-    const term = searchTerm.toLowerCase()
-    return (
-      order.id.toLowerCase().includes(term) ||
-      order.client.toLowerCase().includes(term) ||
-      order.status.toLowerCase().includes(term)
-    )
+    // 1. Status Filter matching
+    if (statusFilter && statusFilter !== 'all') {
+      const normFilter = normalizeArabic(statusFilter)
+      const normStatusKey = normalizeArabic(order.status)
+      const normStatusLabel = normalizeArabic(orderStatusLabels[order.status] || '')
+
+      const statusMatches =
+        order.status === statusFilter ||
+        normStatusKey === normFilter ||
+        normStatusLabel === normFilter ||
+        normStatusLabel.includes(normFilter) ||
+        normFilter.includes(normStatusLabel)
+
+      if (!statusMatches) return false
+    }
+
+    // 2. Search Term matching
+    if (searchTerm && searchTerm.trim()) {
+      const term = normalizeArabic(searchTerm)
+      const normId = normalizeArabic(order.id)
+      const normClient = normalizeArabic(order.client)
+      const normPhone = order.phone || ''
+      const normAddress = normalizeArabic(order.address || '')
+      const normStatusKey = normalizeArabic(order.status)
+      const normStatusLabel = normalizeArabic(orderStatusLabels[order.status] || '')
+      const itemsMatch = (order.items || []).some((item) => normalizeArabic(item.name).includes(term))
+
+      const searchMatches =
+        normId.includes(term) ||
+        normClient.includes(term) ||
+        normPhone.includes(term) ||
+        normAddress.includes(term) ||
+        normStatusKey.includes(term) ||
+        normStatusLabel.includes(term) ||
+        itemsMatch
+
+      if (!searchMatches) return false
+    }
+
+    return true
   })
 
   // Load all orders on mount
@@ -226,6 +278,8 @@ export function useOrdersData() {
     orders,
     searchTerm,
     setSearchTerm,
+    statusFilter,
+    setStatusFilter: handleSetStatusFilter,
     selectedOrder,
     setSelectedOrder,
     isDrawerOpen,
@@ -234,9 +288,13 @@ export function useOrdersData() {
     errorMessage,
     isExporting,
     totalOrders,
+    newOrders,
+    processingOrders,
     pendingOrders,
     shippedOrders,
+    deliveredOrders,
     completedOrders,
+    cancelledOrders,
     filteredOrders,
     statusChanged,
     handleExport,

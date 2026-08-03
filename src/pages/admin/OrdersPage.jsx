@@ -8,6 +8,8 @@ export default function OrdersPage() {
   const {
     searchTerm,
     setSearchTerm,
+    statusFilter,
+    setStatusFilter,
     selectedOrder,
     isDrawerOpen,
     setIsDrawerOpen,
@@ -15,9 +17,13 @@ export default function OrdersPage() {
     errorMessage,
     isExporting,
     totalOrders,
+    newOrders,
+    processingOrders,
     pendingOrders,
     shippedOrders,
+    deliveredOrders,
     completedOrders,
+    cancelledOrders,
     filteredOrders,
     statusChanged,
     handleExport,
@@ -60,15 +66,23 @@ export default function OrdersPage() {
       <OrdersMetrics
         isLoading={isLoading}
         totalOrders={totalOrders}
+        newOrders={newOrders}
+        processingOrders={processingOrders}
         pendingOrders={pendingOrders}
         shippedOrders={shippedOrders}
+        deliveredOrders={deliveredOrders}
         completedOrders={completedOrders}
+        cancelledOrders={cancelledOrders}
+        statusFilter={statusFilter}
+        setStatusFilter={setStatusFilter}
       />
 
       <OrdersTable
         isLoading={isLoading}
         filteredOrders={filteredOrders}
         totalOrders={totalOrders}
+        statusFilter={statusFilter}
+        setStatusFilter={setStatusFilter}
         statusChanged={statusChanged}
         onRowClicked={rowClicked}
       />

@@ -425,12 +425,16 @@
       width: 40px;
       height: 40px;
       border-radius: var(--radius-full);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
 
       .material-symbols-outlined {
         font-size: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        margin: 0;
       }
 
       &.sales-icon {
@@ -2319,6 +2323,11 @@ select.status-dropdown-badge.status-shipped {
 select.status-dropdown-badge.status-delivered {
   background-color: #f0fdf4;
   color: #15803d;
+}
+
+select.status-dropdown-badge.status-cancelled {
+  background-color: #fef2f2;
+  color: #b91c1c;
 }
 
 /* Detailed Drawer Custom Layouts */

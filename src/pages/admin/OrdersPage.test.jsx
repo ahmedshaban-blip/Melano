@@ -107,7 +107,7 @@ describe('OrdersPage', () => {
             expect(screen.getByText('#MLN-123456')).toBeInTheDocument()
         })
 
-        const select = screen.getByRole('combobox')
+        const select = document.querySelector('select.status-dropdown-badge')
         expect(select.value).toBe('new')
 
         // Transition status from new to delivered
@@ -131,7 +131,7 @@ describe('OrdersPage', () => {
             expect(screen.getByText('#MLN-123456')).toBeInTheDocument()
         })
 
-        const select = screen.getByRole('combobox')
+        const select = document.querySelector('select.status-dropdown-badge')
         expect(select.value).toBe('new')
 
         // Attempt transition to delivered
@@ -143,6 +143,89 @@ describe('OrdersPage', () => {
             // Dropdown value should roll back to original status 'new'
             expect(select.value).toBe('new')
         })
+    })
+
+    it('filters orders when status cards are clicked', async () => {
+        const multiOrders = [
+            {
+                id: 'order-1',
+                order_number: 'MLN-100',
+                status: 'new',
+                total_amount: 500,
+                customers: { full_name: 'عميل 1' },
+            },
+            {
+                id: 'order-2',
+                order_number: 'MLN-200',
+                status: 'delivered',
+                total_amount: 900,
+                customers: { full_name: 'عميل 2' },
+            },
+        ]
+        orderRows.mockResolvedValue(multiOrders)
+
+        render(
+            <MemoryRouter>
+                <OrdersPage />
+            </MemoryRouter>
+        )
+
+        await waitFor(() => {
+            expect(screen.getByText('#MLN-100')).toBeInTheDocument()
+            expect(screen.getByText('#MLN-200')).toBeInTheDocument()
+        })
+
+        // Click on 'تم التوصيل' status card
+        const deliveredCardText = screen.getAllByText('تم التوصيل').find((el) => el.classList.contains('card-title'))
+        const deliveredCard = deliveredCardText.closest('.luxury-dashboard-card')
+        fireEvent.click(deliveredCard)
+
+        // Only order MLN-200 should be visible
+        expect(screen.getByText('#MLN-200')).toBeInTheDocument()
+        expect(screen.queryByText('#MLN-100')).not.toBeInTheDocument()
+    })
+
+    it('normalizes Arabic search queries including hamza and status terms', async () => {
+        const multiOrders = [
+            {
+                id: 'order-1',
+                order_number: 'MLN-101',
+                status: 'processing',
+                total_amount: 700,
+                customers: { full_name: 'أحمد شاهين' },
+            },
+            {
+                id: 'order-2',
+                order_number: 'MLN-102',
+                status: 'delivered',
+                total_amount: 300,
+                customers: { full_name: 'محمود علي' },
+            },
+        ]
+        orderRows.mockResolvedValue(multiOrders)
+
+        render(
+            <MemoryRouter>
+                <OrdersPage />
+            </MemoryRouter>
+        )
+
+        await waitFor(() => {
+            expect(screen.getByText('#MLN-101')).toBeInTheDocument()
+            expect(screen.getByText('#MLN-102')).toBeInTheDocument()
+        })
+
+        const searchInput = screen.getByPlaceholderText('البحث في الطلبات...')
+        
+        // Search using Arabic status label 'قيد التنفيذ'
+        fireEvent.change(searchInput, { target: { value: 'قيد التنفيذ' } })
+        expect(screen.getByText('#MLN-101')).toBeInTheDocument()
+        expect(screen.queryByText('#MLN-102')).not.toBeInTheDocument()
+
+        // Search using unnormalized name 'احمد' for 'أحمد'
+        fireEvent.change(searchInput, { target: { value: 'احمد' } })
+        expect(screen.getByText('#MLN-101')).toBeInTheDocument()
+        expect(screen.queryByText('#MLN-102')).not.toBeInTheDocument()
     })
 
     it('opens and closes the order details drawer correctly', async () => {
