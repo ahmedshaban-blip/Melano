@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
+import { motion, useInView, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
@@ -40,16 +41,130 @@ const brandNames = [
   'فيكتوريا سيكريت',
   'باث اند بودي',
   'لوريال',
+  'شيجلام',
+  'فيكتوريا سيكريت',
+  'باث اند بودي',
+  'لوريال',
+  'شيجلام',
+  'فيكتوريا سيكريت',
+  'باث اند بودي',
+  'لوريال',
 ]
+
+const revealTransition = { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
+
+const cardStaggerDelay = 0.12
+
+function ScrollReveal({ children, className, delay = 0, direction = 'right', once = true }) {
+  const initialX = direction === 'right' ? 120 : direction === 'left' ? -120 : 0
+  const initialY = direction === 'up' ? 70 : 0
+
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.92 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once, amount: 0.25 }}
+      transition={{ ...revealTransition, delay }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+function CinematicHero() {
+  const heroRef = useRef(null)
+  const isHeroInView = useInView(heroRef, { amount: 0.1 })
+
+  const { scrollY } = useScroll()
+  const heroParallaxY = useTransform(scrollY, [0, 800], [0, 140])
+  const heroScale = useTransform(scrollY, [0, 800], [1.035, 1.12])
+  const heroOpacity = useTransform(scrollY, [0, 600], [1, 0.45])
+  const goldBloomY = useTransform(scrollY, [0, 600], [0, 80])
+
+  // Pure Framer Motion spring values for pointer parallax - ZERO React re-renders!
+  const rawMouseX = useMotionValue(0)
+  const rawMouseY = useMotionValue(0)
+  const smoothMouseX = useSpring(rawMouseX, { stiffness: 90, damping: 25 })
+  const smoothMouseY = useSpring(rawMouseY, { stiffness: 90, damping: 25 })
+  const combinedHeroY = useTransform([heroParallaxY, smoothMouseY], ([pY, mY]) => pY + mY)
+
+  const handlePointerMove = (event) => {
+    if (event.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 18
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 14
+
+    rawMouseX.set(x)
+    rawMouseY.set(y)
+  }
+
+  const handlePointerLeave = () => {
+    rawMouseX.set(0)
+    rawMouseY.set(0)
+  }
+
+  return (
+    <header
+      ref={heroRef}
+      className={`home-hero${isHeroInView ? '' : ' home-hero--paused'}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
+      <motion.img
+        src={heroImage}
+        alt="خلفية مستحضرات تجميل فاخرة"
+        style={{
+          y: combinedHeroY,
+          x: smoothMouseX,
+          scale: heroScale,
+          opacity: heroOpacity,
+        }}
+      />
+      <span className="home-hero__overlay" />
+      <motion.span
+        className="home-hero__gold-bloom"
+        aria-hidden="true"
+        style={{ y: goldBloomY }}
+      />
+      <div className="home-container home-hero__content">
+        <motion.h1
+          initial={{ opacity: 0, x: 100, scale: 0.92 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ ...revealTransition, duration: 0.9 }}
+        >
+          إعادة تعريف الأناقة <br />
+          <span>الحياة الحلوة.</span>
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, x: 70 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ ...revealTransition, delay: 0.15, duration: 0.85 }}
+        >
+          اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
+        </motion.p>
+        <motion.div
+          className="home-hero__cta"
+          initial={{ opacity: 0, x: 50, scale: 0.9 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ ...revealTransition, delay: 0.3, duration: 0.8 }}
+        >
+          <Link to="/collection">تسوقي المجموعة</Link>
+        </motion.div>
+      </div>
+    </header>
+  )
+}
 
 function CategoryCards({ categories, isLoading }) {
   return (
     <section className="home-section">
       <div className="home-container">
-        <div className="home-section-heading">
+        <ScrollReveal className="home-section-heading" direction="right" once={false}>
           <h2>مجموعات مختارة</h2>
           <Link to="/collection">عرض الكل ←</Link>
-        </div>
+        </ScrollReveal>
         {isLoading ? (
           <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل المجموعات...</p>
         ) : categories.length === 0 ? (
@@ -98,16 +213,29 @@ function CategoryCards({ categories, isLoading }) {
           </div>
         ) : (
           <div className="home-category-grid">
-            {categories.map((category) => (
-              <Link className="home-category-card" key={category.id} to={`/collection?category=${encodeURIComponent(category.title)}`}>
-                <img src={category.image} alt={category.title} loading="lazy" />
-                <span className="home-card-shade" />
-                <div>
-                  <h3>{category.title}</h3>
-                  <p>{category.cta}</p>
-                </div>
-              </Link>
-            ))}
+            {categories.map((category, index) => {
+              const itemX = index % 2 === 0 ? 110 : -110
+              return (
+                <motion.div
+                  key={category.id}
+                  className="home-category-card-wrap"
+                  initial={{ opacity: 0, x: itemX, y: 30, scale: 0.88 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                >
+                  <Link className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
+                    <img src={category.image} alt={category.title} loading="lazy" />
+                    <span className="home-card-shade" />
+                    <div>
+                      <h3>{category.title}</h3>
+                      <p>{category.cta}</p>
+                    </div>
+                  </Link>
+                </motion.div>
+              )
+            })}
           </div>
         )}
       </div>
@@ -129,10 +257,10 @@ function ArrivalGrid({
   return (
     <section className="home-section home-section--muted">
       <div className="home-container">
-        <header className="home-centered-heading">
+        <ScrollReveal className="home-centered-heading" direction="right" once={false}>
           <p>أحدث الابتكارات</p>
           <h2>وصل حديثاً</h2>
-        </header>
+        </ScrollReveal>
         {isLoading ? (
           <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل المنتجات...</p>
         ) : products.length === 0 ? (
@@ -181,18 +309,26 @@ function ArrivalGrid({
           </div>
         ) : (
           <div className="home-arrivals-grid">
-            {products.map((product) => (
-              <ProductCard
+            {products.map((product, index) => (
+              <motion.div
                 key={product.id}
-                product={product}
-                isWishlisted={wishlistProductIdSet.has(product.id)}
-                isWishlistDisabled={isLoadingSession}
-                isInCart={cartProductIdSet.has(product.id)}
-                isAddingToCart={addingProductId === product.id}
-                onQuickBuyClick={onQuickBuyClick}
-                onWishlistClick={onWishlistClick}
-                onAddToCartClick={onAddToCartClick}
-              />
+                initial={{ opacity: 0, x: 140, y: 25, scale: 0.88 }}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
+                whileHover={{ y: -6, scale: 1.01 }}
+              >
+                <ProductCard
+                  product={product}
+                  isWishlisted={wishlistProductIdSet.has(product.id)}
+                  isWishlistDisabled={isLoadingSession}
+                  isInCart={cartProductIdSet.has(product.id)}
+                  isAddingToCart={addingProductId === product.id}
+                  onQuickBuyClick={onQuickBuyClick}
+                  onWishlistClick={onWishlistClick}
+                  onAddToCartClick={onAddToCartClick}
+                />
+              </motion.div>
             ))}
           </div>
         )}
@@ -203,16 +339,43 @@ function ArrivalGrid({
 
 
 function PromotionBanner() {
+  const bannerRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: bannerRef,
+    offset: ['start end', 'end start'],
+  })
+
+  const promoImageY = useTransform(scrollYProgress, [0, 1], [-40, 40])
+  const promoImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.18, 1.06, 1.0])
+
   return (
-    <section className="home-promo">
-      <img src={promoImage} alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" loading="lazy" />
+    <motion.section
+      ref={bannerRef}
+      className="home-promo"
+      initial={{ opacity: 0, x: -120, scale: 0.92 }}
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <motion.img
+        src={promoImage}
+        alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل"
+        loading="lazy"
+        style={{ y: promoImageY, scale: promoImageScale }}
+      />
       <span />
-      <div className="home-promo__content">
+      <motion.div
+        className="home-promo__content"
+        initial={{ opacity: 0, x: 120, scale: 0.92 }}
+        whileInView={{ opacity: 1, x: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+      >
         <h2>اختيارات ميلانو اليومية</h2>
         <p>اكتشفي منتجات العناية والمكياج والعطور المتوفرة الآن، واختاري ما يناسب روتينك من أحدث إضافات المتجر.</p>
         <Link to="/collection">تسوقي المنتجات المتوفرة</Link>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   )
 }
 
@@ -230,10 +393,10 @@ function SaleGrid({
   return (
     <section className="home-section">
       <div className="home-container">
-        <div className="home-section-heading">
+        <ScrollReveal className="home-section-heading" direction="left" once={false}>
           <h2>عروض الموسم</h2>
           <Link to="/offers">تسوقي كل التخفيضات</Link>
-        </div>
+        </ScrollReveal>
         {isLoading ? (
           <p style={{ textAlign: 'center', color: 'var(--color-on-surface-variant)', fontFamily: 'var(--font-body)', fontSize: 'var(--font-size-body-md)' }}>جاري تحميل العروض...</p>
         ) : products.length === 0 ? (
@@ -289,18 +452,27 @@ function SaleGrid({
           </div>
         ) : (
           <div className="home-sale-grid">
-            {products.map((product) => (
-              <ProductCard
+            {products.map((product, index) => (
+              <motion.div
                 key={product.id}
-                product={product}
-                isWishlisted={wishlistProductIdSet.has(product.id)}
-                isWishlistDisabled={isLoadingSession}
-                isInCart={cartProductIdSet.has(product.id)}
-                isAddingToCart={addingProductId === product.id}
-                onQuickBuyClick={onQuickBuyClick}
-                onWishlistClick={onWishlistClick}
-                onAddToCartClick={onAddToCartClick}
-              />
+                initial={{ opacity: 0, x: -140, y: 25, scale: 0.88 }}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
+                whileHover={{ y: -8, scale: 1.025 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <ProductCard
+                  product={product}
+                  isWishlisted={wishlistProductIdSet.has(product.id)}
+                  isWishlistDisabled={isLoadingSession}
+                  isInCart={cartProductIdSet.has(product.id)}
+                  isAddingToCart={addingProductId === product.id}
+                  onQuickBuyClick={onQuickBuyClick}
+                  onWishlistClick={onWishlistClick}
+                  onAddToCartClick={onAddToCartClick}
+                />
+              </motion.div>
             ))}
           </div>
         )}
@@ -311,14 +483,16 @@ function SaleGrid({
 
 function BrandsMarquee() {
   const trackRef = useRef(null)
+  const marqueeRef = useRef(null)
+  const isMarqueeInView = useInView(marqueeRef, { amount: 0.1 })
 
   useEffect(() => {
     const track = trackRef.current
-    if (!track) return
+    if (!track || !isMarqueeInView) return
 
     let pos = 0
     let rafId
-    const speed = 0.6 // pixels per frame (~30s feel at 60fps for typical widths)
+    const speed = 0.6 // pixels per frame
 
     function step() {
       pos += speed
@@ -332,16 +506,24 @@ function BrandsMarquee() {
 
     rafId = requestAnimationFrame(step)
     return () => cancelAnimationFrame(rafId)
-  }, [])
+  }, [isMarqueeInView])
 
   return (
-    <section className="home-brands" aria-label="العلامات التجارية">
+    <motion.section
+      ref={marqueeRef}
+      className="home-brands"
+      aria-label="العلامات التجارية"
+      initial={{ opacity: 0, x: 80, scale: 0.96 }}
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+    >
       <div ref={trackRef}>
         {[...brandNames, ...brandNames].map((brandName, index) => (
           <span key={`${brandName}-${index}`}>{brandName}</span>
         ))}
       </div>
-    </section>
+    </motion.section>
   )
 }
 
@@ -355,15 +537,41 @@ function getWhatsAppPhone(rawPhone) {
 
 function BeautyConsultation({ customerPhone }) {
   return (
-    <section className="home-newsletter">
-      <div>
-        <h2>استشارة جمالية مخصصة</h2>
-        <p>هل تحتاجين لمساعدة في اختيار المنتجات المناسبة لنوع بشرتك؟ تواصلي معنا فوراً للحصول على استشارة فورية ومجانية.</p>
+    <motion.section
+      className="home-newsletter"
+      initial={{ opacity: 0, y: 55, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div style={{ position: 'relative', zIndex: 2 }}>
+        <motion.h2
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          استشارة جمالية مخصصة
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          هل تحتاجين لمساعدة في اختيار المنتجات المناسبة لنوع بشرتك؟ تواصلي معنا فوراً للحصول على استشارة فورية ومجانية.
+        </motion.p>
         <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
-          <a
+          <motion.a
             href={`https://wa.me/${getWhatsAppPhone(customerPhone)}`}
             target="_blank"
             rel="noopener noreferrer"
+            initial={{ opacity: 0, scale: 0.88 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.05, boxShadow: '0 12px 30px rgba(115, 92, 0, 0.4)' }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
             style={{
               padding: '1rem 2.5rem',
               border: '1px solid var(--color-primary, #735c00)',
@@ -373,16 +581,17 @@ function BeautyConsultation({ customerPhone }) {
               fontWeight: '700',
               letterSpacing: '0.12em',
               textDecoration: 'none',
-              transition: 'background-color 180ms ease'
+              transition: 'background-color 180ms ease, border-color 180ms ease',
+              display: 'inline-block'
             }}
             onMouseOver={(e) => e.currentTarget.style.background = '#c55f98'}
             onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-primary, #d279af)'}
           >
             اطلب الاستشارة الآن عبر واتساب
-          </a>
+          </motion.a>
         </div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
@@ -617,22 +826,7 @@ export default function HomePage() {
   return (
     <StorefrontLayout>
       <div className="home-page" dir="rtl">
-        <header className="home-hero">
-          <img src={heroImage} alt="خلفية مستحضرات تجميل فاخرة" />
-          <span className="home-hero__overlay" />
-          <div className="home-container home-hero__content">
-            <h1>
-              إعادة تعريف الأناقة <br />
-              <span>الحياة الحلوة.</span>
-            </h1>
-            <p>
-              اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
-            </p>
-            <div className="home-hero__cta">
-              <Link to="/collection">تسوقي المجموعة</Link>
-            </div>
-          </div>
-        </header>
+        <CinematicHero />
         {homeErrorMessage ? (
           <p className="home-container text-on-surface-variant font-body-md">{homeErrorMessage}</p>
         ) : null}

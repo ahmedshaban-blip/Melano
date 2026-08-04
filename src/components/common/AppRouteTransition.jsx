@@ -6,7 +6,7 @@ export default function AppRouteTransition() {
     const location = useLocation()
     const outlet = useOutlet()
     const reduceMotion = useReducedMotion()
-    const transition = getRouteTransition(reduceMotion)
+    const transition = getRouteTransition(reduceMotion, location.pathname)
 
     return (
         <AnimatePresence initial={false} mode="popLayout">

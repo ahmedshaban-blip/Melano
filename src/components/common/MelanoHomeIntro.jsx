@@ -19,7 +19,7 @@ export default function MelanoHomeIntro({ onComplete }) {
         }
     }, [reduceMotion])
 
-    const exitDuration = reduceMotion ? 0.12 : 0.28
+    const exitDuration = reduceMotion ? 0.12 : 0.35
     const logoAnimation = reduceMotion
         ? { opacity: 1 }
         : { opacity: 1, scale: 1, y: 0 }
@@ -40,7 +40,7 @@ export default function MelanoHomeIntro({ onComplete }) {
                             className="melano-home-intro__wordmark"
                             initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
                             animate={logoAnimation}
-                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                         >
                             Melano
                         </motion.span>
@@ -49,7 +49,7 @@ export default function MelanoHomeIntro({ onComplete }) {
                                 className="melano-home-intro__rule"
                                 initial={{ scaleX: 0 }}
                                 animate={{ scaleX: 1 }}
-                                transition={{ delay: 0.42, duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                                transition={{ delay: 0.3, duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
                             />
                         ) : null}
                     </div>
