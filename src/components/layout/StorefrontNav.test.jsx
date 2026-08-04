@@ -64,6 +64,22 @@ describe('StorefrontNav', () => {
         expect(searchProducts).not.toHaveBeenCalled()
     })
 
+
+    it('renders a decorative favicon mark inside the home logo link', () => {
+        render(
+            <MemoryRouter>
+                <StorefrontNav />
+            </MemoryRouter>
+        )
+
+        const homeLogo = screen.getByRole('link', { name: 'MELANO' })
+        const logoMark = homeLogo.querySelector('.home-logo__mark')
+
+        expect(homeLogo).toHaveAttribute('href', '/')
+        expect(logoMark).toHaveAttribute('src', '/favicon.png')
+        expect(logoMark).toHaveAttribute('alt', '')
+    })
+
     it('debounces the first query and renders matching results', async () => {
         searchProducts.mockResolvedValue([
             {
@@ -186,7 +202,7 @@ describe('StorefrontNav', () => {
         expect(screen.queryByRole('link', { name: 'المفضلة' })).not.toBeInTheDocument()
         expect(screen.queryByRole('link', { name: 'سلة التسوق (0)' })).not.toBeInTheDocument()
         expect(screen.queryByRole('link', { name: 'حسابي' })).not.toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'تسجيل الدخول' })).toHaveAttribute('href', '/login')
+        expect(screen.getAllByRole('link', { name: 'تسجيل الدخول' }).at(-1)).toHaveAttribute('href', '/login')
     })
 
     it('renders the cart link reliably for authenticated users with the exact accessible name "سلة التسوق (2)"', () => {

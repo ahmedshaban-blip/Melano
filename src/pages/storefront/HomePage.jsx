@@ -221,7 +221,7 @@ function CategoryCards({ categories, isLoading }) {
                   className="home-category-card-wrap"
                   initial={{ opacity: 0, x: itemX, y: 30, scale: 0.88 }}
                   whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
                   whileHover={{ y: -8, scale: 1.02 }}
                 >
@@ -314,7 +314,7 @@ function ArrivalGrid({
                 key={product.id}
                 initial={{ opacity: 0, x: 140, y: 25, scale: 0.88 }}
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
                 whileHover={{ y: -6, scale: 1.01 }}
               >
@@ -457,7 +457,7 @@ function SaleGrid({
                 key={product.id}
                 initial={{ opacity: 0, x: -140, y: 25, scale: 0.88 }}
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
                 whileHover={{ y: -8, scale: 1.025 }}
                 whileTap={{ scale: 0.98 }}

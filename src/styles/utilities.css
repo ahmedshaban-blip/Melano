@@ -4388,6 +4388,19 @@
   letter-spacing: 0.18em;
 }
 
+.home-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.home-logo__mark {
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
 .home-nav__links,
 .home-nav__actions {
   display: flex;

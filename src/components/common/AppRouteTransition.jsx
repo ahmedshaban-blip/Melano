@@ -9,7 +9,7 @@ export default function AppRouteTransition() {
     const transition = getRouteTransition(reduceMotion, location.pathname)
 
     return (
-        <AnimatePresence initial={false} mode="popLayout">
+        <AnimatePresence mode="popLayout">
             <motion.main
                 key={location.pathname}
                 className="app-route-transition"

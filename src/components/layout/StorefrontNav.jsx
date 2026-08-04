@@ -100,7 +100,7 @@ export function StorefrontNav() {
 
   return <nav ref={navRef} className={`home-nav ${isMobileMenuOpen ? 'home-nav--open' : ''}`} aria-label="التنقل الرئيسي">
     <button className="home-nav__toggle" type="button" onClick={() => setIsMobileMenuOpen((open) => !open)} aria-label="قائمة التنقل" aria-expanded={isMobileMenuOpen}><span className="material-symbols-outlined">{isMobileMenuOpen ? 'close' : 'menu'}</span></button>
-    <Link className="home-logo" to="/" onClick={() => setIsMobileMenuOpen(false)}>MELANO</Link>
+    <Link className="home-logo" to="/" onClick={() => setIsMobileMenuOpen(false)}><img className="home-logo__mark" src="/favicon.png" alt="" />MELANO</Link>
     <div className={`home-nav__links ${isMobileMenuOpen ? 'home-nav__links--open' : ''}`}>
       <SearchAutocomplete instanceKey="mobile" isVisible={activeSearchSurface === 'mobile' && isMobileMenuOpen} onFocus={() => setActiveSearchSurface('mobile')} {...searchProps} />
       {primaryNavLinks.map((navLink) => <NavLink className={navLinkClass} end={navLink.end} key={navLink.label} to={navLink.href} onClick={() => setIsMobileMenuOpen(false)}>{navLink.label}</NavLink>)}
