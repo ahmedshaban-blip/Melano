@@ -55,17 +55,57 @@ const revealTransition = { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
 
 const cardStaggerDelay = 0.12
 
-function ScrollReveal({ children, className, delay = 0, direction = 'right', once = true }) {
+// Route transition duration (from routeMotion.js STOREFRONT_MOTION_DURATION_SECONDS)
+const ROUTE_TRANSITION_MS = 450
+
+function ScrollReveal({ children, className, delay = 0, direction = 'right', once = false }) {
   const initialX = direction === 'right' ? 120 : direction === 'left' ? -120 : 0
   const initialY = direction === 'up' ? 70 : 0
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once, amount: 0.25 })
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
+    return () => clearTimeout(t)
+  }, [])
+
+  const shouldAnimate = ready && isInView
 
   return (
     <motion.div
+      ref={ref}
       className={className}
       initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.92 }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once, amount: 0.25 }}
-      transition={{ ...revealTransition, delay }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, x: initialX, y: initialY, scale: 0.92 }}
+      transition={{ ...revealTransition, delay: shouldAnimate ? delay : 0 }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+function RevealCard({ children, index = 0, direction = 'right', className, hoverEffect, once = false }) {
+  const x = direction === 'right' ? 140 : -140
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once, amount: 0.15 })
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
+    return () => clearTimeout(t)
+  }, [])
+
+  const shouldAnimate = ready && isInView
+
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      initial={{ opacity: 0, x, y: 25, scale: 0.88 }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, x, y: 25, scale: 0.88 }}
+      transition={{ ...revealTransition, delay: shouldAnimate ? index * cardStaggerDelay : 0 }}
+      whileHover={hoverEffect || { y: -6, scale: 1.01 }}
     >
       {children}
     </motion.div>
@@ -213,29 +253,24 @@ function CategoryCards({ categories, isLoading }) {
           </div>
         ) : (
           <div className="home-category-grid">
-            {categories.map((category, index) => {
-              const itemX = index % 2 === 0 ? 110 : -110
-              return (
-                <motion.div
-                  key={category.id}
-                  className="home-category-card-wrap"
-                  initial={{ opacity: 0, x: itemX, y: 30, scale: 0.88 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
-                  whileHover={{ y: -8, scale: 1.02 }}
-                >
-                  <Link className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
-                    <img src={category.image} alt={category.title} loading="lazy" />
-                    <span className="home-card-shade" />
-                    <div>
-                      <h3>{category.title}</h3>
-                      <p>{category.cta}</p>
-                    </div>
-                  </Link>
-                </motion.div>
-              )
-            })}
+            {categories.map((category, index) => (
+              <RevealCard
+                key={category.id}
+                className="home-category-card-wrap"
+                index={index}
+                direction={index % 2 === 0 ? 'right' : 'left'}
+                hoverEffect={{ y: -8, scale: 1.02 }}
+              >
+                <Link className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
+                  <img src={category.image} alt={category.title} loading="lazy" />
+                  <span className="home-card-shade" />
+                  <div>
+                    <h3>{category.title}</h3>
+                    <p>{category.cta}</p>
+                  </div>
+                </Link>
+              </RevealCard>
+            ))}
           </div>
         )}
       </div>
@@ -310,13 +345,10 @@ function ArrivalGrid({
         ) : (
           <div className="home-arrivals-grid">
             {products.map((product, index) => (
-              <motion.div
+              <RevealCard
                 key={product.id}
-                initial={{ opacity: 0, x: 140, y: 25, scale: 0.88 }}
-                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
-                whileHover={{ y: -6, scale: 1.01 }}
+                index={index}
+                direction="right"
               >
                 <ProductCard
                   product={product}
@@ -328,7 +360,7 @@ function ArrivalGrid({
                   onWishlistClick={onWishlistClick}
                   onAddToCartClick={onAddToCartClick}
                 />
-              </motion.div>
+              </RevealCard>
             ))}
           </div>
         )}
@@ -348,13 +380,22 @@ function PromotionBanner() {
   const promoImageY = useTransform(scrollYProgress, [0, 1], [-40, 40])
   const promoImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.18, 1.06, 1.0])
 
+  const isInView = useInView(bannerRef, { once: false, amount: 0.25 })
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
+    return () => clearTimeout(t)
+  }, [])
+
+  const shouldAnimate = ready && isInView
+
   return (
     <motion.section
       ref={bannerRef}
       className="home-promo"
       initial={{ opacity: 0, x: -120, scale: 0.92 }}
-      whileInView={{ opacity: 1, x: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.35 }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -120, scale: 0.92 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.img
@@ -367,9 +408,8 @@ function PromotionBanner() {
       <motion.div
         className="home-promo__content"
         initial={{ opacity: 0, x: 120, scale: 0.92 }}
-        whileInView={{ opacity: 1, x: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 120, scale: 0.92 }}
+        transition={{ duration: 0.85, delay: shouldAnimate ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
       >
         <h2>اختيارات ميلانو اليومية</h2>
         <p>اكتشفي منتجات العناية والمكياج والعطور المتوفرة الآن، واختاري ما يناسب روتينك من أحدث إضافات المتجر.</p>
@@ -453,14 +493,11 @@ function SaleGrid({
         ) : (
           <div className="home-sale-grid">
             {products.map((product, index) => (
-              <motion.div
+              <RevealCard
                 key={product.id}
-                initial={{ opacity: 0, x: -140, y: 25, scale: 0.88 }}
-                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ ...revealTransition, delay: index * cardStaggerDelay }}
-                whileHover={{ y: -8, scale: 1.025 }}
-                whileTap={{ scale: 0.98 }}
+                index={index}
+                direction="left"
+                hoverEffect={{ y: -8, scale: 1.025 }}
               >
                 <ProductCard
                   product={product}
@@ -472,7 +509,7 @@ function SaleGrid({
                   onWishlistClick={onWishlistClick}
                   onAddToCartClick={onAddToCartClick}
                 />
-              </motion.div>
+              </RevealCard>
             ))}
           </div>
         )}
@@ -514,8 +551,7 @@ function BrandsMarquee() {
       className="home-brands"
       aria-label="العلامات التجارية"
       initial={{ opacity: 0, x: 80, scale: 0.96 }}
-      whileInView={{ opacity: 1, x: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      animate={isMarqueeInView ? { opacity: 1, x: 0, scale: 1 } : undefined}
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       <div ref={trackRef}>
@@ -536,28 +572,37 @@ function getWhatsAppPhone(rawPhone) {
 }
 
 function BeautyConsultation({ customerPhone }) {
+  const sectionRef = useRef(null)
+  const isInView = useInView(sectionRef, { once: false, amount: 0.2 })
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
+    return () => clearTimeout(t)
+  }, [])
+
+  const shouldAnimate = ready && isInView
+
   return (
     <motion.section
+      ref={sectionRef}
       className="home-newsletter"
       initial={{ opacity: 0, y: 55, scale: 0.94 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      animate={shouldAnimate ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 55, scale: 0.94 }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
     >
       <div style={{ position: 'relative', zIndex: 2 }}>
         <motion.h2
           initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          animate={shouldAnimate ? { opacity: 1, x: 0 } : { opacity: 0, x: 60 }}
+          transition={{ duration: 0.65, delay: shouldAnimate ? 0.1 : 0, ease: [0.16, 1, 0.3, 1] }}
         >
           استشارة جمالية مخصصة
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, x: -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          animate={shouldAnimate ? { opacity: 1, x: 0 } : { opacity: 0, x: -60 }}
+          transition={{ duration: 0.65, delay: shouldAnimate ? 0.2 : 0, ease: [0.16, 1, 0.3, 1] }}
         >
           هل تحتاجين لمساعدة في اختيار المنتجات المناسبة لنوع بشرتك؟ تواصلي معنا فوراً للحصول على استشارة فورية ومجانية.
         </motion.p>
@@ -567,11 +612,10 @@ function BeautyConsultation({ customerPhone }) {
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.88 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            animate={shouldAnimate ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.88 }}
             whileHover={{ scale: 1.05, boxShadow: '0 12px 30px rgba(115, 92, 0, 0.4)' }}
             whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: shouldAnimate ? 0.3 : 0 }}
             style={{
               padding: '1rem 2.5rem',
               border: '1px solid var(--color-primary, #735c00)',
