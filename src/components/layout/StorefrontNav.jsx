@@ -108,9 +108,11 @@ export function StorefrontNav() {
     </div>
     <div className={`home-nav__actions ${!isLoadingSession && !user ? 'home-nav__actions--guest' : ''}`}>
       <SearchAutocomplete instanceKey="desktop" isVisible={activeSearchSurface === 'desktop'} onFocus={() => setActiveSearchSurface('desktop')} {...searchProps} />
-      <Link className="nav-action-icon" to="/wishlist" aria-label="المفضلة"><span className="material-symbols-outlined">favorite</span></Link>
-      <Link className="home-bag-link nav-action-icon" to="/cart" aria-label={`سلة التسوق (${cartCount})`}><span className="material-symbols-outlined" aria-hidden="true">shopping_bag</span><span className="home-bag-link__count">{cartCount}</span></Link>
-      <Link className="nav-action-icon" to="/account" aria-label="حسابي"><span className="material-symbols-outlined">person</span></Link>
+      {isLoadingSession || user ? <>
+        <Link className="nav-action-icon" to="/wishlist" aria-label="المفضلة"><span className="material-symbols-outlined">favorite</span></Link>
+        <Link className="home-bag-link nav-action-icon" to="/cart" aria-label={`سلة التسوق (${cartCount})`}><span className="material-symbols-outlined" aria-hidden="true">shopping_bag</span><span className="home-bag-link__count">{cartCount}</span></Link>
+        <Link className="nav-action-icon" to="/account" aria-label="حسابي"><span className="material-symbols-outlined">person</span></Link>
+      </> : null}
       {!isLoadingSession && user ? <button className="home-login-link home-login-link--logout" type="button" onClick={handleLogout}>تسجيل الخروج</button> : <Link className="home-login-link" to="/login">تسجيل الدخول</Link>}
     </div>
   </nav>

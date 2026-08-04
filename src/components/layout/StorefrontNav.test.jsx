@@ -176,7 +176,21 @@ describe('StorefrontNav', () => {
         expect(mockNavigate).toHaveBeenCalledWith('/product/prod-7')
     })
 
-    it('renders the cart link reliably in the header with the exact accessible name "سلة التسوق (2)"', () => {
+    it('hides account, wishlist, and cart icons for logged-out visitors while keeping login available', () => {
+        render(
+            <MemoryRouter>
+                <StorefrontNav />
+            </MemoryRouter>
+        )
+
+        expect(screen.queryByRole('link', { name: 'المفضلة' })).not.toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: 'سلة التسوق (0)' })).not.toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: 'حسابي' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'تسجيل الدخول' })).toHaveAttribute('href', '/login')
+    })
+
+    it('renders the cart link reliably for authenticated users with the exact accessible name "سلة التسوق (2)"', () => {
+        useAuthSession.mockReturnValue({ isLoadingSession: false, user: { id: 'user-1' } })
         useCart.mockReturnValue({
             cartItems: [
                 { id: 'item-1', productId: 'p-1', quantity: 1 },
@@ -195,5 +209,7 @@ describe('StorefrontNav', () => {
         expect(cartLink).toBeInTheDocument()
         expect(cartLink).toHaveAttribute('href', '/cart')
         expect(cartLink).toHaveClass('home-bag-link')
+        expect(screen.getByRole('link', { name: 'المفضلة' })).toHaveAttribute('href', '/wishlist')
+        expect(screen.getByRole('link', { name: 'حسابي' })).toHaveAttribute('href', '/account')
     })
 })
