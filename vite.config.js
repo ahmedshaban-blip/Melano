@@ -10,6 +10,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    setupFiles: ['./src/test/setup.js'],
+    env: {
+      VITE_SUPABASE_URL: 'https://mock-project.supabase.co',
+      VITE_SUPABASE_PUBLISHABLE_KEY: 'mock-publishable-key-12345',
+    },
     exclude: ['node_modules', 'e2e/**'],
   }
 })
