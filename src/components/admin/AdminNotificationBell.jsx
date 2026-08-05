@@ -8,11 +8,14 @@ export function AdminNotificationBell({ onNotificationClick }) {
   const [data, setData] = useState({ notifications: [], totalAlerts: 0, outOfStockCount: 0, lowStockCount: 0 })
   const dropdownRef = useRef(null)
 
-  const loadNotifications = async () => {
-    setLoading(true)
-    const result = await fetchStockNotifications()
-    setData(result)
-    setLoading(false)
+  const loadNotifications = async (showLoading = true) => {
+    if (showLoading) setLoading(true)
+    try {
+      const result = await fetchStockNotifications()
+      setData(result)
+    } finally {
+      if (showLoading) setLoading(false)
+    }
   }
 
   const handleItemClick = (item) => {
@@ -30,10 +33,21 @@ export function AdminNotificationBell({ onNotificationClick }) {
   }
 
   useEffect(() => {
-    loadNotifications()
-    // Periodic refresh every 60s
-    const interval = setInterval(loadNotifications, 60000)
-    return () => clearInterval(interval)
+    let isMounted = true
+    async function init() {
+      const result = await fetchStockNotifications()
+      if (isMounted) setData(result)
+    }
+    init()
+
+    const interval = setInterval(() => {
+      loadNotifications(false)
+    }, 60000)
+
+    return () => {
+      isMounted = false
+      clearInterval(interval)
+    }
   }, [])
 
   useEffect(() => {

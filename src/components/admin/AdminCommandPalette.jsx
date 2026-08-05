@@ -3,29 +3,37 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient.js'
 import { normalizeArabic } from '../../services/productService.js'
 
+const STATIC_NAVIGATION = [
+  { type: 'nav', title: 'لوحة القيادة', icon: 'dashboard', path: '/admin' },
+  { type: 'nav', title: 'إدارة المخزون', icon: 'inventory_2', path: '/admin/inventory' },
+  { type: 'nav', title: 'إضافة منتج جديد', icon: 'add_box', path: '/admin/inventory/add' },
+  { type: 'nav', title: 'إدارة الطلبات', icon: 'receipt_long', path: '/admin/orders' },
+  { type: 'nav', title: 'إدارة العملاء', icon: 'group', path: '/admin/clients' },
+  { type: 'nav', title: 'التحليلات والتقارير', icon: 'trending_up', path: '/admin/analytics' },
+  { type: 'nav', title: 'طلبات التوفر والبحث', icon: 'manage_search', path: '/admin/search-insights' },
+]
+
 export function AdminCommandPalette({ isOpen, onClose }) {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState([])
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen)
   const inputRef = useRef(null)
 
-  const staticNavigation = [
-    { type: 'nav', title: 'لوحة القيادة', icon: 'dashboard', path: '/admin' },
-    { type: 'nav', title: 'إدارة المخزون', icon: 'inventory_2', path: '/admin/inventory' },
-    { type: 'nav', title: 'إضافة منتج جديد', icon: 'add_box', path: '/admin/inventory/add' },
-    { type: 'nav', title: 'إدارة الطلبات', icon: 'receipt_long', path: '/admin/orders' },
-    { type: 'nav', title: 'إدارة العملاء', icon: 'group', path: '/admin/clients' },
-    { type: 'nav', title: 'التحليلات والتقارير', icon: 'trending_up', path: '/admin/analytics' },
-    { type: 'nav', title: 'طلبات التوفر والبحث', icon: 'manage_search', path: '/admin/search-insights' },
-  ]
-
-  useEffect(() => {
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen)
     if (isOpen) {
       setQuery('')
       setSelectedIndex(0)
-      setTimeout(() => inputRef.current?.focus(), 50)
+    }
+  }
+
+  useEffect(() => {
+    if (isOpen) {
+      const timer = setTimeout(() => inputRef.current?.focus(), 50)
+      return () => clearTimeout(timer)
     }
   }, [isOpen])
 
@@ -35,7 +43,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
     async function executeSearch() {
       const trimmed = query.trim()
       if (!trimmed) {
-        setResults(staticNavigation)
+        setResults(STATIC_NAVIGATION)
         return
       }
 
@@ -43,7 +51,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
       const normalized = normalizeArabic(trimmed)
 
       // Filter static navigation first
-      const navMatches = staticNavigation.filter(item =>
+      const navMatches = STATIC_NAVIGATION.filter(item =>
         normalizeArabic(item.title).includes(normalized)
       )
 
@@ -132,7 +140,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
         ])
       } catch (err) {
         console.error('Error in command palette search:', err)
-        setResults(navMatches)
+        if (isMounted) setResults(navMatches)
       } finally {
         if (isMounted) setLoading(false)
       }

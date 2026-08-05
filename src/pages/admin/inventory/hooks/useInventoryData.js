@@ -63,8 +63,47 @@ export function useInventoryData() {
   }, [])
 
   useEffect(() => {
-    loadProducts()
-  }, [loadProducts])
+    let isMounted = true
+    async function init() {
+      try {
+        const inventoryRows = await productRows()
+        if (isMounted) {
+          setProducts(inventoryRows.map(inventoryProductFromRow))
+        }
+      } catch (productsLoadError) {
+        if (isMounted) {
+          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات من قاعدة البيانات.')
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false)
+        }
+      }
+    }
+    init()
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const [prevFilterParams, setPrevFilterParams] = useState({
+    searchTerm,
+    selectedCategory,
+    selectedStatus,
+    selectedBrand,
+    sortBy,
+  })
+
+  if (
+    prevFilterParams.searchTerm !== searchTerm ||
+    prevFilterParams.selectedCategory !== selectedCategory ||
+    prevFilterParams.selectedStatus !== selectedStatus ||
+    prevFilterParams.selectedBrand !== selectedBrand ||
+    prevFilterParams.sortBy !== sortBy
+  ) {
+    setPrevFilterParams({ searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy })
+    setCurrentPage(1)
+  }
 
   const totalProductsCount = products.length
   const activeBrandsCount = new Set(products.map(p => p.brand).filter(Boolean)).size
@@ -99,10 +138,6 @@ export function useInventoryData() {
   const startIndex = (currentPage - 1) * itemsPerPage
   const endIndex = startIndex + itemsPerPage
   const paginatedProducts = sortedProducts.slice(startIndex, endIndex)
-
-  useEffect(() => {
-    setCurrentPage(1)
-  }, [searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy])
 
   const handleExport = async () => {
     setIsExporting(true)

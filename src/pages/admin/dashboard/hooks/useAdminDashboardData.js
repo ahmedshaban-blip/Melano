@@ -55,9 +55,25 @@ export function useAdminDashboardData() {
   const [refreshKey, setRefreshKey] = useState(0)
   const [newAvailabilityRequests, setNewAvailabilityRequests] = useState(0)
 
+  const [prevFilterParams, setPrevFilterParams] = useState({
+    timePeriod,
+    appliedCustomStart,
+    appliedCustomEnd,
+    refreshKey,
+  })
+
+  if (
+    prevFilterParams.timePeriod !== timePeriod ||
+    prevFilterParams.appliedCustomStart !== appliedCustomStart ||
+    prevFilterParams.appliedCustomEnd !== appliedCustomEnd ||
+    prevFilterParams.refreshKey !== refreshKey
+  ) {
+    setPrevFilterParams({ timePeriod, appliedCustomStart, appliedCustomEnd, refreshKey })
+    setIsLoading(true)
+  }
+
   useEffect(() => {
     let isMounted = true
-    setIsLoading(true)
 
     async function loadDashboard() {
       try {
