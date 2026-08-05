@@ -6,6 +6,7 @@ import { AdminNotificationBell } from '../admin/AdminNotificationBell.jsx'
 import { AdminCommandPalette } from '../admin/AdminCommandPalette.jsx'
 import { RestockModal } from '../../pages/admin/dashboard/components/RestockModal.jsx'
 import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../services/productService.js'
+import '../../styles/admin.css'
 
 export function AdminLayout({ children, title }) {
   const [user, setUser] = useState(null)

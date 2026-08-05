@@ -3,9 +3,6 @@ import { createRoot } from 'react-dom/client'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/utilities.css'
-import './styles/admin.css'
-import './styles/product-details.css'
-import './styles/pwa-banner.css'
 import App from './app/App.jsx'
 
 createRoot(document.getElementById('root')).render(

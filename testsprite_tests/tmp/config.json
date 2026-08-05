@@ -1,0 +1,15 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:4173",
+  "executionArgs": {
+    "projectName": "Melano",
+    "projectPath": "d:\\Melano",
+    "testIds": [],
+    "additionalInstruction": "Prioritize anonymous homepage (/) coverage. Validate that the page loads with no console errors, primary navigation and hero/featured-product interactions work, no horizontal overflow occurs at mobile and desktop viewports, images render with dimensions, and record any observable loading or responsiveness/performance issues. Do not require login or exercise admin/checkout authenticated flows.",
+    "serverMode": "production",
+    "envs": {}
+  },
+  "serverPort": 60386
+}

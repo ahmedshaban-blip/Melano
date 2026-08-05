@@ -1,0 +1,199 @@
+version: "2"
+type: frontend
+tech_stack:
+  - JavaScript
+  - React 19
+  - Vite 8
+  - React Router 7
+  - Supabase
+  - Framer Motion
+routes:
+  - path: /
+    file: src/pages/storefront/HomePage.jsx
+    auth_required: false
+    description: Storefront home page with featured cosmetics, promotions, and category navigation.
+  - path: /collection
+    file: src/pages/storefront/CollectionPage.jsx
+    auth_required: false
+    description: Product collection with filters and infinite-scroll pagination.
+  - path: /search
+    file: src/pages/storefront/SearchResultsPage.jsx
+    auth_required: false
+    description: Product search and unavailable-product availability-request flow.
+  - path: /offers
+    file: src/pages/storefront/OffersPage.jsx
+    auth_required: false
+    description: Promotional offers listing.
+  - path: /categories
+    file: src/pages/storefront/CategoriesPage.jsx
+    auth_required: false
+    description: Product category browsing.
+  - path: /brands
+    file: src/pages/storefront/BrandsPage.jsx
+    auth_required: false
+    description: Brand browsing.
+  - path: /product/:productId
+    file: src/pages/storefront/ProductDetailsPage.jsx
+    auth_required: false
+    description: Product details and add-to-cart flow.
+  - path: /wishlist
+    file: src/pages/storefront/WishlistPage.jsx
+    auth_required: false
+    description: Customer wishlist.
+  - path: /cart
+    file: src/pages/checkout/CartPage.jsx
+    auth_required: false
+    description: Shopping cart management.
+  - path: /checkout/shipping
+    file: src/pages/checkout/ShippingPage.jsx
+    auth_required: true
+    description: Checkout shipping address and contact details.
+  - path: /checkout/payment
+    file: src/pages/checkout/PaymentPage.jsx
+    auth_required: true
+    description: Checkout payment-method selection and order submission.
+  - path: /login
+    file: src/pages/auth/LoginPage.jsx
+    auth_required: false
+    description: Email-password and Google authentication.
+  - path: /signup
+    file: src/pages/auth/SignUpPage.jsx
+    auth_required: false
+    description: Customer account registration.
+  - path: /auth/callback
+    file: src/pages/auth/AuthCallbackPage.jsx
+    auth_required: false
+    description: OAuth callback processing.
+  - path: /account
+    file: src/pages/account/AccountPage.jsx
+    auth_required: true
+    description: Customer account profile and order tracking.
+  - path: /privacy-policy
+    file: src/pages/storefront/PrivacyPolicyPage.jsx
+    auth_required: false
+    description: Privacy policy.
+  - path: /terms
+    file: src/pages/storefront/TermsPage.jsx
+    auth_required: false
+    description: Terms and conditions.
+  - path: /admin
+    file: src/pages/admin/AdminDashboardPage.jsx
+    auth_required: true
+    description: Admin operations dashboard.
+  - path: /admin/inventory
+    file: src/pages/admin/InventoryPage.jsx
+    auth_required: true
+    description: Admin product inventory management.
+  - path: /admin/inventory/add
+    file: src/pages/admin/AddProductPage.jsx
+    auth_required: true
+    description: Create a product.
+  - path: /admin/inventory/:productId/edit
+    file: src/pages/admin/AddProductPage.jsx
+    auth_required: true
+    description: Edit a product.
+  - path: /admin/orders
+    file: src/pages/admin/OrdersPage.jsx
+    auth_required: true
+    description: Admin order operations.
+  - path: /admin/clients
+    file: src/pages/admin/ClientsPage.jsx
+    auth_required: true
+    description: Customer management.
+  - path: /admin/analytics
+    file: src/pages/admin/AnalyticsPage.jsx
+    auth_required: true
+    description: Operational analytics.
+  - path: /admin/search-insights
+    file: src/pages/admin/SearchInsightsPage.jsx
+    auth_required: true
+    description: Search analytics and availability-request management.
+features:
+  - name: Storefront browsing
+    description: Browse featured products, collections, categories, brands, offers, and product detail pages.
+    files:
+      - src/pages/storefront/HomePage.jsx
+      - src/pages/storefront/CollectionPage.jsx
+      - src/pages/storefront/ProductDetailsPage.jsx
+      - src/services/productService.js
+    entry_route: /
+    user_interactions:
+      - View the home page
+      - Navigate to a catalog section
+      - Open a product
+      - Add a product to the cart
+    api_calls:
+      - method: GET
+        endpoint: Supabase products table
+  - name: Cart and checkout
+    description: Manage cart contents, provide shipping details, choose payment, and submit an order.
+    files:
+      - src/context/CartContext.jsx
+      - src/pages/checkout/CartPage.jsx
+      - src/pages/checkout/ShippingPage.jsx
+      - src/pages/checkout/PaymentPage.jsx
+      - src/services/cartService.js
+      - src/services/orderService.js
+    entry_route: /cart
+    user_interactions:
+      - Adjust item quantities
+      - Continue to shipping
+      - Select a payment method
+      - Submit an order
+    api_calls:
+      - method: GET/POST/UPDATE/DELETE
+        endpoint: Supabase carts and cart_items tables
+      - method: POST
+        endpoint: Supabase orders tables
+  - name: Authentication and account
+    description: Register, sign in, use Google OAuth, and view account orders.
+    files:
+      - src/pages/auth/LoginPage.jsx
+      - src/pages/auth/SignUpPage.jsx
+      - src/pages/account/AccountPage.jsx
+      - src/services/authService.js
+    entry_route: /login
+    user_interactions:
+      - Enter account credentials
+      - Submit sign-in or sign-up form
+      - Sign in with Google
+      - Review tracked orders
+    api_calls:
+      - method: POST
+        endpoint: Supabase Auth
+      - method: GET
+        endpoint: Supabase orders table
+  - name: Product availability requests
+    description: Request notification when a searched product is unavailable.
+    files:
+      - src/pages/storefront/SearchResultsPage.jsx
+      - src/services/productAvailabilityService.js
+    entry_route: /search
+    user_interactions:
+      - Search for a product
+      - Open the unavailable-product request form
+      - Submit an Egyptian phone number and consent
+    api_calls:
+      - method: POST
+        endpoint: Supabase authenticated availability-request RPC
+  - name: Admin operations
+    description: Manage inventory, orders, clients, analytics, and search insights through protected routes.
+    files:
+      - src/components/auth/AdminRoute.jsx
+      - src/pages/admin/AdminDashboardPage.jsx
+      - src/pages/admin/InventoryPage.jsx
+      - src/pages/admin/OrdersPage.jsx
+      - src/services/dashboardService.js
+    entry_route: /admin
+    user_interactions:
+      - Sign in as an administrator
+      - Navigate between dashboard sections
+      - Manage products and orders
+      - Review analytics and customer data
+    api_calls:
+      - method: GET/POST/UPDATE
+        endpoint: Supabase products, orders, customers, and analytics tables
+known_limitations:
+  - issue: Supabase environment variables are required for live backend data; without them the client is unavailable.
+    location: src/lib/supabaseClient.js
+    impact: Authenticated and data-dependent flows cannot complete against a local build without configured credentials.

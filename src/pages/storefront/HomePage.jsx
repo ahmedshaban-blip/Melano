@@ -14,23 +14,20 @@ import {
 } from '../../services/productService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
+import { staleWhileRevalidate } from '../../services/homePageCache.js'
 
-
-const heroImage = '/images/hero_pink_cosmetics.png'
-
-const promoImage = '/images/promo_pink_skincare.png'
 
 const categoryImageMap = {
-  'العناية بالبشرة': 'https://lh3.googleusercontent.com/aida-public/AB6AXuADmqENhLxY9y0Ybi_2NEbswLvQDRDFziIm4QWUH1N-NczssOtSoZ6dfswx4EtU0ijESozjn0HMa3ZjEHIFV46Vl5-9K75YGpzED0EsMecCJ8WjOJcFw9QIFYEQ0j5qorMojIjm72E99lryZUDG4mzTeUskp4AKxD3A4F4A5kY9d5n9Tvd2xhFuunXfnAr6o8pBOKak3lMqaxi45Bc2zl20WFHdBvcYDVAYaOrbQUzgAC8ONEf-J4qnnz4OKKTdUyApGytffFfNj8I',
-  'مكياج': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBjRE2abNGkURWejcNUB1JWvenF0d31Ff1W7o9KEy07kEGPZ4gpOiJ3OjrhWtxkALsqd2gPX09DhtsRGh4MKI8qskJChNVKGVObpBTYN6UllVY81jJ7lOSVB1uMnIgnlWhDV-Xg0b6ldA2eatbLbqd8tN53e9NZ15mjZgy6Lg2ewB3rNdHz6VKyPYxHZwGsLcC1m0o8RSWSmE01Nm7j3BAYQ5ZRTBgreYejQtpB5sr-LuS7vFqO542aKpmg3vSkKDd81lo6e8xMh2M',
-  'المكياج': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBjRE2abNGkURWejcNUB1JWvenF0d31Ff1W7o9KEy07kEGPZ4gpOiJ3OjrhWtxkALsqd2gPX09DhtsRGh4MKI8qskJChNVKGVObpBTYN6UllVY81jJ7lOSVB1uMnIgnlWhDV-Xg0b6ldA2eatbLbqd8tN53e9NZ15mjZgy6Lg2ewB3rNdHz6VKyPYxHZwGsLcC1m0o8RSWSmE01Nm7j3BAYQ5ZRTBgreYejQtpB5sr-LuS7vFqO542aKpmg3vSkKDd81lo6e8xMh2M',
-  'عطور': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDua4iV3DfaSHaBIXp4Ei6i2wXUhutt3OFQyam47Ty_ybAck_kUgyspl7c2mcf2QWk2TXgspxjzqRFf175xyHFVMpZhd5o9GtO52nO7niq098b2rCB6HRaW-85HeTTeUoPz4biDoXrwThZw9rC-Q8bHJaLMkRLIfvIC9dC51yJghmArx4hemsFkqVCS8x5OV9ZZbq3IV8S15d3KqWD0zxroqfVmu5d8-rC7EPrjZ41Q-_4Usb67PdqjuRDKJJAmVIyMrDJDVIWfEWo',
-  'العطور': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDua4iV3DfaSHaBIXp4Ei6i2wXUhutt3OFQyam47Ty_ybAck_kUgyspl7c2mcf2QWk2TXgspxjzqRFf175xyHFVMpZhd5o9GtO52nO7niq098b2rCB6HRaW-85HeTTeUoPz4biDoXrwThZw9rC-Q8bHJaLMkRLIfvIC9dC51yJghmArx4hemsFkqVCS8x5OV9ZZbq3IV8S15d3KqWD0zxroqfVmu5d8-rC7EPrjZ41Q-_4Usb67PdqjuRDKJJAmVIyMrDJDVIWfEWo',
-  'العناية بالشعر': 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=600&auto=format&fit=crop',
-  'مستلزمات الأطفال': 'https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600&auto=format&fit=crop',
-  'مستلزمات الاطفال': 'https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600&auto=format&fit=crop',
-  'إكسسوارات': 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600&auto=format&fit=crop',
-  'الإكسسوارات': 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600&auto=format&fit=crop',
+  'العناية بالبشرة': 'skincare',
+  'مكياج': 'makeup',
+  'المكياج': 'makeup',
+  'عطور': 'fragrance',
+  'العطور': 'fragrance',
+  'العناية بالشعر': 'hair',
+  'مستلزمات الأطفال': 'kids',
+  'مستلزمات الاطفال': 'kids',
+  'إكسسوارات': 'accessories',
+  'الإكسسوارات': 'accessories',
 }
 
 
@@ -152,16 +149,11 @@ function CinematicHero() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <motion.img
-        src={heroImage}
-        alt="خلفية مستحضرات تجميل فاخرة"
-        style={{
-          y: combinedHeroY,
-          x: smoothMouseX,
-          scale: heroScale,
-          opacity: heroOpacity,
-        }}
-      />
+      <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: heroScale, opacity: heroOpacity }}>
+        <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
+        <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
+        <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="900" fetchPriority="high" decoding="async" />
+      </motion.picture>
       <span className="home-hero__overlay" />
       <motion.span
         className="home-hero__gold-bloom"
@@ -262,7 +254,11 @@ function CategoryCards({ categories, isLoading }) {
                 hoverEffect={{ y: -8, scale: 1.02 }}
               >
                 <Link className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
-                  <img src={category.image} alt={category.title} loading="lazy" />
+                  <picture>
+                    <source srcSet={`/images/home-categories/${category.image}.avif`} type="image/avif" />
+                    <source srcSet={`/images/home-categories/${category.image}.webp`} type="image/webp" />
+                    <img src={`/images/home-categories/${category.image}.jpg`} alt={category.title} width="700" height="700" loading="lazy" decoding="async" />
+                  </picture>
                   <span className="home-card-shade" />
                   <div>
                     <h3>{category.title}</h3>
@@ -398,12 +394,11 @@ function PromotionBanner() {
       animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -120, scale: 0.92 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.img
-        src={promoImage}
-        alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل"
-        loading="lazy"
-        style={{ y: promoImageY, scale: promoImageScale }}
-      />
+      <motion.picture style={{ y: promoImageY, scale: promoImageScale }}>
+        <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
+        <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
+        <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="800" loading="lazy" decoding="async" />
+      </motion.picture>
       <span />
       <motion.div
         className="home-promo__content"
@@ -709,30 +704,31 @@ export default function HomePage() {
   useEffect(() => {
     let isMounted = true
 
-    fetchCustomerServicePhone()
-      .then((phone) => {
+    staleWhileRevalidate({
+      key: 'melano:home:customer-service-phone',
+      fetcher: fetchCustomerServicePhone,
+      onUpdate: (phone) => {
         if (isMounted) setCustomerPhone(phone)
-      })
+      },
+    })
       .catch((err) => console.error('Failed to load phone number:', err))
 
-    async function loadProducts() {
-      try {
-        const activeProducts = await activeProductRows()
+    staleWhileRevalidate({
+      key: 'melano:home:active-products',
+      fetcher: activeProductRows,
+      onUpdate: (activeProducts) => {
         if (isMounted) {
           setProducts(activeProducts)
-        }
-      } catch (err) {
-        if (isMounted) {
-          setHomeErrorMessage(err.message || 'تعذر تحميل المنتجات.')
-        }
-      } finally {
-        if (isMounted) {
           setIsLoading(false)
         }
-      }
-    }
-
-    loadProducts()
+      },
+    })
+      .catch((err) => {
+        if (isMounted) setHomeErrorMessage(err.message || 'تعذر تحميل المنتجات.')
+      })
+      .finally(() => {
+        if (isMounted) setIsLoading(false)
+      })
 
     return () => {
       isMounted = false
@@ -847,7 +843,7 @@ export default function HomePage() {
   const uniqueCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
 
   const dynamicCategories = uniqueCategories.map((catName) => {
-    const image = categoryImageMap[catName] || 'https://images.unsplash.com/photo-1522335939887-82a15e21106a?q=80&w=600&auto=format&fit=crop'
+    const image = categoryImageMap[catName] || 'skincare'
     let cta = 'اكتشفي المجموعة'
     if (catName.includes('بشرة') || catName.includes('البشرة')) {
       cta = 'اكتشفي الروتين'

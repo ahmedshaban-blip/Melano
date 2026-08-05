@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import '../../styles/pwa-banner.css'
 
 // Configurations for easy customization
 const SHOW_DELAY_MS = 1000 // 1 second delay before showing the banner

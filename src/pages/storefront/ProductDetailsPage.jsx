@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import '../../styles/product-details.css'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'

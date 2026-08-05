@@ -14,6 +14,20 @@
 				"get_advisors",
 				"execute_sql"
 			]
+		},
+		"testsprite": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@testsprite/testsprite-mcp@latest"
+			],
+			"alwaysAllow": [
+				"testsprite_bootstrap",
+				"testsprite_generate_code_summary",
+				"testsprite_generate_standardized_prd",
+				"testsprite_generate_frontend_test_plan",
+				"testsprite_generate_code_and_execute"
+			]
 		}
 	}
 }
