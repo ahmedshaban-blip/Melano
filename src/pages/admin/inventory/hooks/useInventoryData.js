@@ -10,7 +10,6 @@ import {
   clearBulkDiscounts,
   updateProductDiscount,
 } from '../../../../services/productService.js'
-import * as XLSX from 'xlsx'
 
 export function useInventoryData() {
   const [products, setProducts] = useState([])
@@ -105,9 +104,10 @@ export function useInventoryData() {
     setCurrentPage(1)
   }, [searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy])
 
-  const handleExport = () => {
+  const handleExport = async () => {
     setIsExporting(true)
     try {
+      const XLSX = await import('xlsx')
       const formattedDate = new Intl.DateTimeFormat('ar-EG', {
         day: 'numeric',
         month: 'long',

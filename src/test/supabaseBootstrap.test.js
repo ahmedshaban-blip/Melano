@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { supabase } from '../lib/supabaseClient.js'
-import { fetchProducts } from '../services/productService.js'
+import { productRows } from '../services/productService.js'
+import { customerRows } from '../services/customerService.js'
 
 describe('Vitest Supabase Bootstrap', () => {
   it('defines VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in the test environment', () => {
@@ -15,6 +16,7 @@ describe('Vitest Supabase Bootstrap', () => {
   })
 
   it('allows importing Supabase-backed services successfully', () => {
-    expect(typeof fetchProducts).toBe('function')
+    expect(typeof productRows).toBe('function')
+    expect(typeof customerRows).toBe('function')
   })
 })

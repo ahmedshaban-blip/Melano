@@ -3,7 +3,6 @@ import {
     dashboardProductFromRow,
     formatCurrency,
 } from './productService.js'
-import * as XLSX from 'xlsx'
 
 function emptyDashboardMetrics() {
     return {
@@ -465,7 +464,7 @@ export async function dashboardOverview(period = 'all', customStart = null, cust
     }
 }
 
-function createStyledSheet(title, data, headers, fields) {
+function createStyledSheet(XLSX, title, data, headers, fields) {
     const formattedDate = new Intl.DateTimeFormat('ar-EG', {
         day: 'numeric',
         month: 'long',
@@ -515,6 +514,7 @@ function createStyledSheet(title, data, headers, fields) {
 }
 
 export async function exportDashboardToExcel(period = 'all', customStart = null, customEnd = null) {
+    const XLSX = await import('xlsx')
     const tables = await dashboardTables()
     
     // Filter orders and customers by period
@@ -597,6 +597,7 @@ export async function exportDashboardToExcel(period = 'all', customStart = null,
     
     // Overview Sheet
     const wsOverview = createStyledSheet(
+        XLSX,
         'ميلانو لمستحضرات التجميل الفاخرة - نظرة عامة على الأداء',
         overviewData,
         ['المقياس', 'القيمة', 'الوصف'],
@@ -606,6 +607,7 @@ export async function exportDashboardToExcel(period = 'all', customStart = null,
 
     // Orders Sheet
     const wsOrders = createStyledSheet(
+        XLSX,
         'ميلانو لمستحضرات التجميل الفاخرة - سجل طلبات العملاء',
         ordersData,
         ['رقم الطلب', 'العميل', 'قيمة الطلب', 'حالة الطلب', 'تاريخ الطلب'],
@@ -615,6 +617,7 @@ export async function exportDashboardToExcel(period = 'all', customStart = null,
 
     // Customers Sheet
     const wsCustomers = createStyledSheet(
+        XLSX,
         'ميلانو لمستحضرات التجميل الفاخرة - دليل العملاء المسجلين',
         customersData,
         ['الاسم بالكامل', 'البريد الإلكتروني', 'رقم الهاتف', 'تاريخ التسجيل'],
@@ -624,6 +627,7 @@ export async function exportDashboardToExcel(period = 'all', customStart = null,
 
     // Stock Alerts Sheet
     const wsStockAlerts = createStyledSheet(
+        XLSX,
         'ميلانو لمستحضرات التجميل الفاخرة - تنبيهات المخزون المنخفض والنفاد',
         stockAlertsData,
         ['اسم المنتج', 'العلامة التجارية', 'الفئة', 'الكمية المتبقية', 'قيمة المخزون المتبقي', 'الحالة'],

@@ -7,7 +7,6 @@ import {
   updateOrderStatus,
 } from '../../../../services/orderService.js'
 import { formatCurrency, normalizeArabic } from '../../../../services/productService.js'
-import * as XLSX from 'xlsx'
 
 export function useOrdersData() {
   const location = useLocation()
@@ -165,9 +164,10 @@ export function useOrdersData() {
     }
   }
 
-  const handleExport = () => {
+  const handleExport = async () => {
     setIsExporting(true)
     try {
+      const XLSX = await import('xlsx')
       const formattedDate = new Intl.DateTimeFormat('ar-EG', {
         day: 'numeric',
         month: 'long',

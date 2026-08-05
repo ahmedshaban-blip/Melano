@@ -4,6 +4,17 @@ import { supabase } from '../../../../lib/supabaseClient.js'
 import { fetchNewAvailabilityRequestCount, subscribeToAvailabilityRequests } from '../../../../services/productAvailabilityService.js'
 import { defaultMetrics } from '../constants.jsx'
 
+const SETTINGS_KEYS = [
+  'shipping_fee',
+  'cod_fee',
+  'customer_service_phone',
+  'free_shipping_threshold',
+  'free_shipping_active',
+  'payment_wallet_number',
+  'payment_instapay_address',
+  'payment_instapay_phone',
+]
+
 export function useAdminDashboardData() {
   const [timePeriod, setTimePeriod] = useState('all')
   const [customStart, setCustomStart] = useState('')
@@ -50,92 +61,49 @@ export function useAdminDashboardData() {
 
     async function loadDashboard() {
       try {
-        const overview = await dashboardOverview(timePeriod, appliedCustomStart, appliedCustomEnd)
+        const [overview, settingsResult] = await Promise.all([
+          dashboardOverview(timePeriod, appliedCustomStart, appliedCustomEnd),
+          supabase
+            .from('settings')
+            .select('key, value')
+            .in('key', SETTINGS_KEYS),
+        ])
 
-        if (isMounted) {
-          setMetrics(overview.metrics)
-          setChartData(overview.chartData || [])
-          setSpotlightProducts(overview.spotlightProducts)
+        if (settingsResult.error) {
+          throw settingsResult.error
         }
 
-        const { data: shippingData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'shipping_fee')
-          .maybeSingle()
+        if (!isMounted) return
 
-        if (isMounted && shippingData) {
-          setShippingFeeInput(shippingData.value)
+        setMetrics(overview.metrics)
+        setChartData(overview.chartData || [])
+        setSpotlightProducts(overview.spotlightProducts)
+
+        const settingsMap = new Map((settingsResult.data || []).map((row) => [row.key, row.value]))
+
+        if (settingsMap.has('shipping_fee')) {
+          setShippingFeeInput(settingsMap.get('shipping_fee'))
         }
-
-        const { data: codData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'cod_fee')
-          .maybeSingle()
-
-        if (isMounted && codData) {
-          setCodFeeInput(codData.value)
+        if (settingsMap.has('cod_fee')) {
+          setCodFeeInput(settingsMap.get('cod_fee'))
         }
-
-        const { data: phoneData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'customer_service_phone')
-          .maybeSingle()
-
-        if (isMounted && phoneData) {
-          setPhoneInput(phoneData.value)
+        if (settingsMap.has('customer_service_phone')) {
+          setPhoneInput(settingsMap.get('customer_service_phone'))
         }
-
-        const { data: thresholdData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'free_shipping_threshold')
-          .maybeSingle()
-
-        if (isMounted && thresholdData) {
-          setFreeShippingThresholdInput(thresholdData.value)
+        if (settingsMap.has('free_shipping_threshold')) {
+          setFreeShippingThresholdInput(settingsMap.get('free_shipping_threshold'))
         }
-
-        const { data: activeData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'free_shipping_active')
-          .maybeSingle()
-
-        if (isMounted) {
-          setFreeShippingActiveInput(activeData?.value !== 'false' ? 'true' : 'false')
+        if (settingsMap.has('free_shipping_active')) {
+          setFreeShippingActiveInput(settingsMap.get('free_shipping_active') !== 'false' ? 'true' : 'false')
         }
-
-        const { data: walletData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'payment_wallet_number')
-          .maybeSingle()
-
-        if (isMounted && walletData) {
-          setWalletNumberInput(walletData.value)
+        if (settingsMap.has('payment_wallet_number')) {
+          setWalletNumberInput(settingsMap.get('payment_wallet_number'))
         }
-
-        const { data: instapayAddrData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'payment_instapay_address')
-          .maybeSingle()
-
-        if (isMounted && instapayAddrData) {
-          setInstapayAddressInput(instapayAddrData.value)
+        if (settingsMap.has('payment_instapay_address')) {
+          setInstapayAddressInput(settingsMap.get('payment_instapay_address'))
         }
-
-        const { data: instapayPhoneData } = await supabase
-          .from('settings')
-          .select('value')
-          .eq('key', 'payment_instapay_phone')
-          .maybeSingle()
-
-        if (isMounted && instapayPhoneData) {
-          setInstapayPhoneInput(instapayPhoneData.value)
+        if (settingsMap.has('payment_instapay_phone')) {
+          setInstapayPhoneInput(settingsMap.get('payment_instapay_phone'))
         }
       } catch (dashboardLoadError) {
         if (isMounted) {
