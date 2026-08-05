@@ -16,6 +16,7 @@ import { AdminOrderDetailsModal } from './dashboard/components/AdminOrderDetails
 import { RestockModal } from './dashboard/components/RestockModal.jsx'
 import { AdminLowStockAlertCard } from './dashboard/components/AdminLowStockAlertCard.jsx'
 import { AdminClientDetailsModal } from './dashboard/components/AdminClientDetailsModal.jsx'
+import { fetchCustomerById } from '../../services/customerService.js'
 import { productRow, dashboardProductFromRow } from '../../services/productService.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
@@ -158,7 +159,7 @@ export default function AdminDashboardPage() {
     } else if (isCustomer) {
       const customerId = event.entityId || eventId.replace(/^customer-/, '')
       try {
-        const { data: cust } = await supabase.from('customers').select('*').eq('id', customerId).maybeSingle()
+        const cust = await fetchCustomerById(customerId)
         setSelectedClientModal(cust || { full_name: event.title, phone: event.desc || 'غير مسجل' })
       } catch {
         setSelectedClientModal({ full_name: event.title, phone: event.desc || 'غير مسجل' })

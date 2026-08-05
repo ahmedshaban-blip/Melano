@@ -48,6 +48,21 @@ export function customerFromRow(customerRow, index = 0) {
     }
 }
 
+export async function fetchCustomerById(customerId) {
+    if (!customerId) return null
+    const { data: customer, error } = await supabase
+        .from('customers')
+        .select('*')
+        .eq('id', customerId)
+        .maybeSingle()
+
+    if (error) {
+        throw error
+    }
+
+    return customer
+}
+
 export async function customerRows() {
     const { data: customers, error: customersError } = await supabase
         .from('customers')
