@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 export function RestockModal({
   product,
@@ -9,14 +9,18 @@ export function RestockModal({
   onClose,
   onSaveStock,
 }) {
-  if (!product) return null
+  const currentQty = product ? Number(product.quantity || 0) : 0
+  const [prevProduct, setPrevProduct] = useState(product)
+  const [totalTargetQty, setTotalTargetQty] = useState(
+    () => currentQty + Number(restockAmount || 0)
+  )
 
-  const currentQty = Number(product.quantity || 0)
-  const [totalTargetQty, setTotalTargetQty] = useState(currentQty + (restockAmount || 10))
-
-  useEffect(() => {
+  if (product !== prevProduct) {
+    setPrevProduct(product)
     setTotalTargetQty(currentQty + Number(restockAmount || 0))
-  }, [restockAmount, currentQty])
+  }
+
+  if (!product) return null
 
   const handleTotalQtyChange = (e) => {
     const val = parseInt(e.target.value, 10)
@@ -112,7 +116,11 @@ export function RestockModal({
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center', direction: 'ltr' }}>
                 <button
                   type="button"
-                  onClick={() => setRestockAmount(prev => Math.max(1, prev - 1))}
+                  onClick={() => {
+                    const nextAmount = Math.max(0, Number(restockAmount || 0) - 1)
+                    setRestockAmount(nextAmount)
+                    setTotalTargetQty(currentQty + nextAmount)
+                  }}
                   style={{ width: '40px', height: '40px', borderRadius: '50%', border: '1px solid var(--color-outline-variant)', backgroundColor: 'var(--color-surface)', fontSize: '18px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
                   -
@@ -120,12 +128,20 @@ export function RestockModal({
                 <input
                   type="number"
                   value={restockAmount}
-                  onChange={(e) => setRestockAmount(Math.max(0, parseInt(e.target.value) || 0))}
+                  onChange={(e) => {
+                    const val = Math.max(0, parseInt(e.target.value, 10) || 0)
+                    setRestockAmount(val)
+                    setTotalTargetQty(currentQty + val)
+                  }}
                   style={{ flex: 1, height: '40px', border: '1px solid var(--color-outline-variant)', borderRadius: 'var(--radius-md)', textAlign: 'center', fontSize: '16px', fontWeight: 'bold' }}
                 />
                 <button
                   type="button"
-                  onClick={() => setRestockAmount(prev => prev + 1)}
+                  onClick={() => {
+                    const nextAmount = Number(restockAmount || 0) + 1
+                    setRestockAmount(nextAmount)
+                    setTotalTargetQty(currentQty + nextAmount)
+                  }}
                   style={{ width: '40px', height: '40px', borderRadius: '50%', border: '1px solid var(--color-outline-variant)', backgroundColor: 'var(--color-surface)', fontSize: '18px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
                   +
@@ -143,7 +159,10 @@ export function RestockModal({
                   <button
                     key={amt}
                     type="button"
-                    onClick={() => setRestockAmount(amt)}
+                    onClick={() => {
+                      setRestockAmount(amt)
+                      setTotalTargetQty(currentQty + amt)
+                    }}
                     style={{
                       flex: 1,
                       padding: '8px 0',
@@ -189,3 +208,4 @@ export function RestockModal({
     </>
   )
 }
+
