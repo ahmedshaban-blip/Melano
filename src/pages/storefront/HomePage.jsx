@@ -152,7 +152,7 @@ function CinematicHero() {
       <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: heroScale, opacity: heroOpacity }}>
         <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
         <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
-        <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="900" fetchPriority="high" decoding="async" />
+        <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="900" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
       </motion.picture>
       <span className="home-hero__overlay" />
       <motion.span
@@ -397,7 +397,7 @@ function PromotionBanner() {
       <motion.picture style={{ y: promoImageY, scale: promoImageScale }}>
         <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
         <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
-        <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="800" loading="lazy" decoding="async" />
+        <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="800" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
       </motion.picture>
       <span />
       <motion.div

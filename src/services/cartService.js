@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabaseClient.js'
+import { getSettingsByKeys } from './settingsService.js'
 
 function cartItemFromRow(row) {
     return {
@@ -156,18 +157,35 @@ export async function clearCart(userId) {
     }
 }
 
-export async function fetchShippingFee() {
-    const { data, error } = await supabase
-        .from('settings')
-        .select('value')
-        .eq('key', 'shipping_fee')
-        .maybeSingle()
-
-    if (error) {
-        throw error
+export async function fetchStorefrontSettings() {
+    const values = await getSettingsByKeys(['shipping_fee', 'free_shipping_threshold', 'free_shipping_active'])
+    return {
+        shippingFee: Number(values.shipping_fee || 0),
+        freeShippingThreshold: Number(values.free_shipping_threshold || 250),
+        freeShippingActive: values.free_shipping_active !== 'false',
     }
+}
 
-    return Number(data?.value || 0)
+export async function fetchPaymentSettings() {
+    const values = await getSettingsByKeys([
+        'cod_fee',
+        'customer_service_phone',
+        'payment_wallet_number',
+        'payment_instapay_address',
+        'payment_instapay_phone',
+    ])
+    return {
+        codFee: Number(values.cod_fee || 0),
+        customerPhone: values.customer_service_phone || '01013857887',
+        walletNumber: values.payment_wallet_number || '01013857887',
+        instapayAddress: values.payment_instapay_address || '',
+        instapayPhone: values.payment_instapay_phone || '',
+    }
+}
+
+export async function fetchShippingFee() {
+    const values = await getSettingsByKeys(['shipping_fee'])
+    return Number(values.shipping_fee || 0)
 }
 
 export async function fetchCodFee() {

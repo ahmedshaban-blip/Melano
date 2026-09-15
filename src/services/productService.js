@@ -1,7 +1,7 @@
 import { supabase } from '../lib/supabaseClient.js'
 
 const productImagesBucket = 'product-images'
-const fallbackProductImageUrl = 'https://placehold.co/600x800/f7f0e3/735c00?text=Melano'
+const fallbackProductImageUrl = '/images/product-fallback.svg'
 
 function numericField(inputValue) {
     if (inputValue === '' || inputValue === null || inputValue === undefined) {
@@ -131,9 +131,7 @@ export function normalizeArabic(text) {
         .replace(/ى/g, 'ي')
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
-        .replace(/ة/g, 'ه')
         .trim()
-        .toLowerCase()
 }
 
 function matchSearchField(value, normalizedQuery) {
@@ -374,7 +372,7 @@ export async function productRows() {
 export async function activeProductRows() {
     const { data: activeProducts, error: listError } = await supabase
         .from('products')
-        .select('*')
+        .select('id,title,brand,category,description,price,original_price,quantity,tags,image_urls,created_at')
         .eq('status', 'نشط')
         .order('created_at', { ascending: false })
 

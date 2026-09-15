@@ -1,14 +1,18 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { OptimizedImage } from '../common/OptimizedImage.jsx'
 import { formatCurrency } from '../../services/productService.js'
 
 function ProductImage({ product }) {
   return (
     <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
-      <img
+      <OptimizedImage
         className="product-card__image"
         src={product.imageUrl}
         alt={product.imageAlt}
+        width="600"
+        height="800"
         loading="lazy"
+        sizes="(max-width: 767px) 45vw, (max-width: 1100px) 30vw, 260px"
       />
     </Link>
   )

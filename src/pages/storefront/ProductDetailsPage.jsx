@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import '../../styles/product-details.css'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
+import { OptimizedImage } from '../../components/common/OptimizedImage.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
@@ -366,7 +367,7 @@ export default function ProductDetailsPage() {
                     onClick={() => setActiveImageIndex(idx)}
                     onMouseEnter={() => setActiveImageIndex(idx)}
                   >
-                    <img src={imgUrl} alt={`${product.title} - لقطة ${idx + 1}`} />
+                    <OptimizedImage src={imgUrl} alt={`${product.title} - لقطة ${idx + 1}`} width="96" height="120" sizes="96px" />
                   </button>
                 ))}
               </div>
@@ -377,7 +378,7 @@ export default function ProductDetailsPage() {
               {product.tags?.[0] && (
                 <span className="badge-spotlight">{product.tags[0]}</span>
               )}
-              <img src={images[activeImageIndex]} alt={product.title} />
+              <OptimizedImage src={images[activeImageIndex]} alt={product.title} width="600" height="750" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 92vw, 600px" />
             </div>
           </div>
 

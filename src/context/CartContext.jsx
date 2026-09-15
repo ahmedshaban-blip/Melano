@@ -4,9 +4,7 @@ import {
     addCartItem,
     clearCart,
     fetchCartItems,
-    fetchShippingFee,
-    fetchFreeShippingThreshold,
-    fetchFreeShippingActive,
+    fetchStorefrontSettings,
     removeCartItem,
     setCartItemSelection,
     updateCartItemQuantity,
@@ -63,12 +61,8 @@ export function CartProvider({ children }) {
     useEffect(() => {
         let isMounted = true
 
-        Promise.all([
-            fetchShippingFee(),
-            fetchFreeShippingThreshold(),
-            fetchFreeShippingActive(),
-        ])
-            .then(([fee, threshold, active]) => {
+        fetchStorefrontSettings()
+            .then(({ shippingFee: fee, freeShippingThreshold: threshold, freeShippingActive: active }) => {
                 if (!isMounted) return
                 setShippingFee(fee)
                 setFreeShippingThreshold(threshold)

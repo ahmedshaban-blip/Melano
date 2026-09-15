@@ -6,7 +6,7 @@ import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
 import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
-import { fetchCodFee, fetchCustomerServicePhone, fetchWalletNumber, fetchInstaPayAddress, fetchInstaPayPhone } from '../../services/cartService.js'
+import { fetchPaymentSettings } from '../../services/cartService.js'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 
 function getWhatsAppPhone(rawPhone) {
@@ -179,25 +179,15 @@ export default function PaymentPage() {
   }
 
   useEffect(() => {
-    fetchCodFee()
-      .then((fee) => setCodFee(fee))
-      .catch((err) => console.error('Failed to load COD fee:', err))
-
-    fetchCustomerServicePhone()
-      .then((phone) => setCustomerPhone(phone))
-      .catch((err) => console.error('Failed to load phone number:', err))
-
-    fetchWalletNumber()
-      .then((num) => setWalletNumber(num))
-      .catch((err) => console.error('Failed to load wallet number:', err))
-
-    fetchInstaPayAddress()
-      .then((addr) => setInstapayAddress(addr))
-      .catch((err) => console.error('Failed to load InstaPay address:', err))
-
-    fetchInstaPayPhone()
-      .then((phone) => setInstapayPhone(phone))
-      .catch((err) => console.error('Failed to load InstaPay phone number:', err))
+    fetchPaymentSettings()
+      .then(({ codFee, customerPhone: phone, walletNumber: num, instapayAddress: address, instapayPhone: instaPhone }) => {
+        setCodFee(codFee)
+        setCustomerPhone(phone)
+        setWalletNumber(num)
+        setInstapayAddress(address)
+        setInstapayPhone(instaPhone)
+      })
+      .catch((err) => console.error('Failed to load payment settings:', err))
   }, [])
 
   const [isLoadingProduct, setIsLoadingProduct] = useState(!!quickBuyId)
