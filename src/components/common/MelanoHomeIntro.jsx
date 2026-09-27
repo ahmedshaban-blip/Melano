@@ -1,8 +1,24 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
-const INTRO_VISIBLE_MS = 1100
-const REDUCED_MOTION_VISIBLE_MS = 280
+/* Measured on the live site (mobile, 4x CPU throttle) the previous
+   1100ms + 350ms was the single largest term in LCP. The chain, to the
+   millisecond, was:
+
+     3301ms  MelanoHomeIntro unmounted        <- RootLayout renders the intro
+     3302ms  <h1> entered the DOM              INSTEAD of the route outlet, so
+     3327ms  h1 present, computed opacity 0    nothing below could exist before
+     3952ms  h1 first frame with opacity != 0  this moment
+     4276ms  LCP
+
+   The LCP element is a text node, so it cannot be reported until it is
+   painted, and it could not be painted because it did not exist: the page
+   was not mounted yet. Shortening the splash is therefore the only way to
+   move LCP without changing what the user sees at the end. Fonts, hero
+   images and the Supabase queries all warm up in that window too, which is
+   why the second font-download wave used to start at 3754ms, after LCP. */
+const INTRO_VISIBLE_MS = 500
+const REDUCED_MOTION_VISIBLE_MS = 150
 
 export default function MelanoHomeIntro({ onComplete }) {
     const [isVisible, setIsVisible] = useState(true)
@@ -19,7 +35,10 @@ export default function MelanoHomeIntro({ onComplete }) {
         }
     }, [reduceMotion])
 
-    const exitDuration = reduceMotion ? 0.12 : 0.35
+    // The wordmark's own entrance is trimmed to match the shorter splash:
+    // 0.55s + 0.3s delay used to outlast a 500ms hold, which meant the logo
+    // was still travelling while the splash was already fading.
+    const exitDuration = reduceMotion ? 0.1 : 0.25
     const logoAnimation = reduceMotion
         ? { opacity: 1 }
         : { opacity: 1, scale: 1, y: 0 }
@@ -46,7 +65,13 @@ export default function MelanoHomeIntro({ onComplete }) {
                             className="melano-home-intro__wordmark"
                             initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
                             animate={logoAnimation}
-                            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                            /* 0.34s, not the previous 0.55s: the splash now holds
+                               for 500ms, and a 0.55s entrance finished *after* the
+                               hold expired — the wordmark was still travelling when
+                               the splash pulled it, which read as a freeze-frame
+                               rather than a fade-out. The rule below is compressed
+                               on the same ratio. */
+                            transition={{ duration: reduceMotion ? 0 : 0.34, ease: [0.16, 1, 0.3, 1] }}
                         >
                             Melano
                         </motion.span>
@@ -55,7 +80,7 @@ export default function MelanoHomeIntro({ onComplete }) {
                                 className="melano-home-intro__rule"
                                 initial={{ scaleX: 0 }}
                                 animate={{ scaleX: 1 }}
-                                transition={{ delay: 0.3, duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                                transition={{ delay: 0.16, duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
                             />
                         ) : null}
                     </div>

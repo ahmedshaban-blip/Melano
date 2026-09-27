@@ -1153,7 +1153,16 @@
   background: var(--color-surface-container-lowest);
   min-height: auto;
   height: auto;
-  transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* `all` -> the four properties this rule's own hover actually changes
+     (border-color, background, box-shadow, transform below). Under `all` a
+     hover also opened transitions on background-image, filter, backdrop-filter
+     and every other animatable property, so each one forced a re-paint +
+     style recalc the design never asked for. Duration and easing unchanged. */
+  transition:
+    border-color 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   width: 100%;
   box-sizing: border-box;
   position: relative;
@@ -1285,7 +1294,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: all 200ms ease;
+  /* `all` -> what the two :hover rules below actually change: background,
+     border-color and box-shadow. */
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .product-card--list .product-card__list-add-to-cart {
@@ -1334,7 +1348,15 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 200ms ease;
+  /* `all` -> what :hover below and :active (transform only) actually change.
+     Matters most here: this element carries `backdrop-filter: blur(4px)`, and
+     `all` also opened a transition on backdrop-filter itself, so any sampled
+     change to the backdrop below re-blurred the region mid-transition. */
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   font-size: 1.25rem;
 }
@@ -1702,9 +1724,20 @@
   height: 32px;
   border-radius: var(--radius-full);
   border: 1px solid rgba(208, 197, 175, 0.3);
+  /* The `backdrop-filter: blur(8px)` that used to sit here is gone. Two
+     reasons, one of them a shipping bug:
+
+     1. This button paints on top of the product photo at 0.85 white, so only
+        15% of the blurred backdrop ever reached the eye.
+     2. The rule also carried a hand-written `-webkit-backdrop-filter` twin.
+        lightningcss (Vite 8's CSS minifier) sees both, concludes the prefixed
+        form already satisfies the target, and emits ONLY the prefixed
+        declaration — which Chromium does not implement. Verified: the built
+        `index-*.css` shipped `.product-card__action-btn{-webkit-backdrop-filter:blur(8px)}`
+        with no unprefixed twin, and `CSS.supports('-webkit-backdrop-filter','blur(8px)')`
+        is false. So production was already blurring nothing, while dev blurred.
+        Dropping the pair removes the trap instead of leaving it to be re-armed. */
   background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   color: var(--color-on-surface-variant);
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(115, 92, 0, 0.05);
@@ -1900,7 +1933,10 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 180ms ease;
+    /* `all` -> what :active below actually changes. */
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
     box-sizing: border-box;
   }
 

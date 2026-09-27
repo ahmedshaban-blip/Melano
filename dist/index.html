@@ -30,19 +30,46 @@
   <title>melano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Storefront families (--font-storefront-heading / --font-storefront-body).
-       Loaded as a <link> instead of a CSS @import so the browser discovers them
-       from the HTML in parallel, rather than one serialized round trip after
-       utilities.css has already downloaded and parsed. Noto Sans Arabic is
-       intentionally omitted here: the link below already provides it. -->
+  <!-- The LCP element is the hero <h1>, which renders in IBM Plex Sans Arabic
+       700 (measured: the h1 computes to "IBM Plex Sans Arabic", 36px/700). A
+       browser only requests a webfont once an element that needs it is in the
+       layout, and the homepage does not mount until the splash has finished —
+       so the face was requested at ~2.5s, long after the bundle had parsed. The
+       heading then painted TWICE: once with a fallback face, then again when the
+       real one swapped in, and that second paint is the one LCP reported
+       (3680ms). Preloading the Arabic subset for that single weight starts the
+       download in the first pass, in parallel with the bundle, so the heading
+       paints once. Only the Arabic subset: the hero copy is entirely Arabic.
+       If Google ever rotates the v15 path this preload 404s, which is inert —
+       the browser logs the failure and the @font-face still loads the font. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2">
+  <!-- Every reachable family in ONE render-blocking request (3 -> 1).
+       Families kept, and why:
+         - IBM Plex Sans Arabic / Tajawal / Noto Sans Arabic carry the Arabic
+           glyphs for --font-storefront-heading and --font-storefront-body.
+         - Playfair Display (--font-heading) and Inter (--font-body) are NOT
+           storefront-only: tokens.css puts --font-body on the `html` root
+           (base.css:5) and --font-heading on h1/h2/h3 (base.css:80), and both
+           are also used by src/styles/admin.css and src/pages/admin/**. Dropping
+           them would silently change Latin text site-wide, admin included.
+         - Cairo is NOT requested, and this is measured, not assumed. It appears
+           only as a mid-stack fallback in the storefront font stacks; a CDP
+           sweep of every h1/h2/h3/p/span/a/button on the homepage returned
+           {IBM Plex Sans Arabic, Tajawal, Noto Sans Arabic, Inter, Playfair
+           Display, Material Symbols Outlined} and no Cairo. All 9 of its
+           @font-face rules stayed `unloaded`, so it cost ~1.7kB of CSS for
+           zero glyphs. Only the REQUEST is changed; the name stays in the
+           `font-family` stacks as a last-resort fallback.
+       Material Symbols Outlined is folded into the SAME request on purpose: the
+       inline script below resolves document.fonts.load() at DOMContentLoaded and
+       needs the @font-face already in the CSSOM, so this link must stay a real,
+       eagerly-parsed stylesheet. Keeping it in one file guarantees the @font-face
+       arrives with the first (and only) font round trip.
+       No rel="preload" is added: this <link> is already in the initial HTML, so
+       the preload scanner finds it in the same pass; a duplicate as="style"
+       entry would be matched to this very node and buy no extra request. -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@500;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap"
-    rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap"
-    rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..400,0..1,0&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&amp;family=Tajawal:wght@400;500;700&amp;family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..400,0..1,0&amp;display=swap"
     rel="stylesheet" />
   <script>
     document.documentElement.classList.add('material-symbols-pending')
@@ -65,14 +92,14 @@
         .catch(markIconsReady)
     })
   </script>
-  <script type="module" crossorigin src="/assets/index-BGIB2jFW.js"></script>
+  <script type="module" crossorigin src="/assets/index-GHn1KVN0.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Cyuzqnbw.js">
-  <link rel="modulepreload" crossorigin href="/assets/framer-motion-DM1sbbmJ.js">
-  <link rel="modulepreload" crossorigin href="/assets/react-vendor-sDFqKaG3.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabaseClient-CJN85p1A.js">
-  <link rel="modulepreload" crossorigin href="/assets/useAuthSession-DvrHxgiA.js">
-  <link rel="modulepreload" crossorigin href="/assets/cartService-KCUZ4um5.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-Db1dPHCF.css">
+  <link rel="modulepreload" crossorigin href="/assets/framer-motion-ffEem2Lq.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-vendor-C-lnhHGE.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabaseClient-DNBpSpXq.js">
+  <link rel="modulepreload" crossorigin href="/assets/useAuthSession-AM757MdM.js">
+  <link rel="modulepreload" crossorigin href="/assets/cartService-C9JQxm_4.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CXUsM9M7.css">
 </head>
 
 <body>

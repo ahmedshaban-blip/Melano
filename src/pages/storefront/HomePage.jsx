@@ -1,7 +1,11 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { motion, useInView, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { STOREFRONT_MOTION_DURATION_SECONDS } from '../../components/common/routeMotion.js'
+// Reveal gate: one shared signal for "the route transition has finished, the
+// entrance animations may start". It replaces ~20 per-element
+// `useState` + `setTimeout` gates, each of which allocated its own timer,
+// fired at the same instant, and triggered its own re-render.
+import { useRevealGate } from '../../utils/revealGate.js'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -51,14 +55,39 @@ const brandNames = [
 
 const revealTransition = { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
 
-const cardStaggerDelay = 0.12
+/* Hero entrance — one shared choreography for all three elements.
+   Measured before this change (mobile, 4x throttle), by tracing every inline
+   style Framer wrote on h1 / p / cta:
 
-// Reveal gate: hold the entrance animations until the route transition that is
-// playing on mount has finished, so the two do not overlap. Derived from the
-// single source of truth instead of being hardcoded — it had drifted to 450ms
-// while the route transition actually runs at 400ms, which left the reveal
-// animations starting 50ms after their container was already settled.
-const ROUTE_TRANSITION_MS = STOREFRONT_MOTION_DURATION_SECONDS * 1000
+     element  mounted      first animated frame   last frame   authored
+     h1       2489ms       3087ms                 3773ms       0.70s
+     p        2490ms       3215ms                 3965ms       0.85s
+     cta      2490ms       3517ms                 4064ms       0.80s
+
+   Three separate defects, all of which read as "choppy":
+
+   1. A ~600ms gap between mount and the first animated frame, on every
+      element. The homepage's first render blocks the main thread, so the
+      entrance begins frozen at its offset and then jumps into motion. The h1
+      managed only 5 style writes across 1.28s — roughly 4fps.
+   2. `revealTransition`'s ease is [0.22, 1, 0.36, 1], which is expo-shaped:
+      ~75% of the distance is covered in the first 10% of the duration. The
+      paragraph's opacity therefore went 0 -> 0.96 in a single write and read
+      as a pop rather than a fade.
+   3. Three different treatments at three different distances (60/70/50px)
+      over three different durations, one of them also scaling. Nothing in the
+      hero moved as one object.
+
+   So: a single distance, a single duration, a single ease, a fixed stagger,
+   and translate only. No opacity (it re-rasters a block of Arabic text and it
+   front-loads into a pop with this curve) and no scale. `easeOutCubic` ramps
+   in gradually instead of snapping, which is what makes the travel read as
+   coming in from the side. */
+const HERO_SLIDE_X = 72
+const HERO_STAGGER = 0.09
+const heroSlide = { duration: 0.72, ease: [0.33, 1, 0.68, 1] }
+
+const cardStaggerDelay = 0.12
 
 // Hover capability is fixed for a given device, but the pointer handler used to
 // re-evaluate window.matchMedia on every single pointermove. Resolve it once
@@ -70,6 +99,36 @@ function canHoverPointer() {
   }
   return hoverCapable === true
 }
+
+// Hover targets are written to the motion values on every render, and these
+// were being allocated fresh inside `.map()` callbacks — one new object per
+// card per render, which is exactly the identity churn Framer Motion has to
+// diff. They are constant; hoist them.
+const REVEAL_CARD_HOVER = { y: -6, scale: 1.01 }
+const CATEGORY_CARD_HOVER = { y: -8, scale: 1.02 }
+const SALE_CARD_HOVER = { y: -8, scale: 1.025 }
+
+// The hero image is a full-viewport raster. A scroll-linked `scale` forces the
+// compositor to re-raster it at a new raster scale on every frame of the first
+// 800px of scroll, which is what the CPU profile was actually spending its
+// time on (43.5% style/layout/paint/raster vs 5.5% JS). A constant scale is
+// written to the element once and the layer is rastered once. 1.06 sits
+// between the old 1.035 and 1.12 so the hero still reads as a slight zoom.
+const HERO_BASE_SCALE = 1.06
+
+// Same reasoning for the promo banner image. This is NOT 1.18, even though
+// 1.18 is what the old scroll-linked transform started at: the old value
+// shrank toward 1.0 as the section scrolled, so it was only ever 1.18 at the
+// exact moment it lined up with the -40px end of the parallax. A constant has
+// to hold for both extremes at once. `.home-promo` is 400px tall with
+// `overflow: hidden` and the picture is `position: absolute; inset: 0`, so the
+// box is 0..400 and a centre-origin scale of s leaves its top at 200-200s;
+// with the +/-40px translate that needs 200s - 40 >= 200, i.e. s >= 1.2. 1.18
+// would expose a 4px band at the top and bottom of the banner at the ends of
+// the scroll. 1.22 keeps ~4px of headroom past the threshold. This also fixes
+// a pre-existing bug: the old transform reached 1.0 at scrollYProgress 1,
+// which exposed a 40px band on the 400px banner.
+const PROMO_BASE_SCALE = 1.22
 
 // `once` defaults to true for every scroll-reveal on this page. With
 // `once: false` the observer re-fires on every scroll pass, the element snaps
@@ -83,12 +142,7 @@ function ScrollReveal({ children, className, delay = 0, direction = 'right', onc
   const initialY = direction === 'up' ? 70 : 0
   const ref = useRef(null)
   const isInView = useInView(ref, { once, amount: 0.25 })
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
-    return () => clearTimeout(t)
-  }, [])
+  const ready = useRevealGate()
 
   const shouldAnimate = ready && isInView
 
@@ -96,8 +150,8 @@ function ScrollReveal({ children, className, delay = 0, direction = 'right', onc
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.92 }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, x: initialX, y: initialY, scale: 0.92 }}
+      initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.97 }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, x: initialX, y: initialY, scale: 0.97 }}
       transition={{ ...revealTransition, delay: shouldAnimate ? delay : 0 }}
     >
       {children}
@@ -109,12 +163,7 @@ function RevealCard({ children, index = 0, direction = 'right', className, hover
   const x = direction === 'right' ? 140 : -140
   const ref = useRef(null)
   const isInView = useInView(ref, { once, amount: 0.15 })
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
-    return () => clearTimeout(t)
-  }, [])
+  const ready = useRevealGate()
 
   const shouldAnimate = ready && isInView
 
@@ -122,10 +171,16 @@ function RevealCard({ children, index = 0, direction = 'right', className, hover
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, x, y: 25, scale: 0.88 }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, x, y: 25, scale: 0.88 }}
+      // No `scale` here on purpose. These wrap 361x542 product photos: a scale
+      // animation re-rasters the image at a new raster scale on every frame of
+      // the reveal, and there are up to 8 of them on screen at once. The
+      // arrival is carried by the vertical distance instead — raised from 25 to
+      // 34 so it still reads as the same amount of travel. `whileHover` below
+      // is untouched: it is user-initiated and runs on one element at a time.
+      initial={{ opacity: 0, x, y: 34 }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y: 34 }}
       transition={{ ...revealTransition, delay: shouldAnimate ? index * cardStaggerDelay : 0 }}
-      whileHover={hoverEffect || { y: -6, scale: 1.01 }}
+      whileHover={hoverEffect || REVEAL_CARD_HOVER}
     >
       {children}
     </motion.div>
@@ -136,9 +191,20 @@ function CinematicHero() {
   const heroRef = useRef(null)
   const isHeroInView = useInView(heroRef, { amount: 0.1 })
 
+  // Deliberately still page-level. Scoping this to `heroRef` was tried and
+  // reverted: `useScroll({ target })` only changes the offset maths, it does not
+  // change the subscription. `track.mjs` keeps one scroll listener on
+  // `document.scrollingElement` for the component's whole lifetime and calls
+  // `measure()` on every event, target-scoped or not — the listener is only
+  // removed on unmount. Meanwhile the target path adds per-event work
+  // (`calcInset` walks the offsetParent chain, `getTargetSize` reads
+  // clientWidth/clientHeight) that the page-level path does not, and it
+  // silently changes these transforms' meaning: `scrollY` there is raw document
+  // scroll regardless of target, so `[0, 800]` still means 0..800px of page
+  // scroll. The only measurable win in this area is dropping the scroll-linked
+  // `scale` above, which is what the profile actually showed.
   const { scrollY } = useScroll()
   const heroParallaxY = useTransform(scrollY, [0, 800], [0, 140])
-  const heroScale = useTransform(scrollY, [0, 800], [1.035, 1.12])
   const heroOpacity = useTransform(scrollY, [0, 600], [1, 0.45])
 
   // Pure Framer Motion spring values for pointer parallax - ZERO React re-renders!
@@ -171,7 +237,7 @@ function CinematicHero() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: heroScale, opacity: heroOpacity }}>
+      <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: HERO_BASE_SCALE, opacity: heroOpacity }}>
         <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
         <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
         <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="1600" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
@@ -187,26 +253,32 @@ function CinematicHero() {
           `.home-hero--paused` rule suspends it once the hero scrolls away. */}
       <span className="home-hero__gold-bloom" aria-hidden="true" />
       <div className="home-container home-hero__content">
+        {/* The h1 is the LCP element, and a text node is only reported as
+            painted once it paints — so unlike the paragraph and the CTA it
+            must never start at `opacity: 0` (that cost 650ms of LCP when the
+            whole block faded in together; see the comment on `heroSlide`).
+            It is still translated, not faded, so it is visible from its first
+            frame while arriving from the side. */}
         <motion.h1
-          initial={{ opacity: 0, x: 100, scale: 0.92 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ ...revealTransition, duration: 0.9 }}
+          initial={{ x: HERO_SLIDE_X }}
+          animate={{ x: 0 }}
+          transition={heroSlide}
         >
           إعادة تعريف الأناقة <br />
           <span>الحياة الحلوة.</span>
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, x: 70 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ ...revealTransition, delay: 0.15, duration: 0.85 }}
+          initial={{ x: HERO_SLIDE_X }}
+          animate={{ x: 0 }}
+          transition={{ ...heroSlide, delay: HERO_STAGGER }}
         >
           اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
         </motion.p>
         <motion.div
           className="home-hero__cta"
-          initial={{ opacity: 0, x: 50, scale: 0.9 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ ...revealTransition, delay: 0.3, duration: 0.8 }}
+          initial={{ x: HERO_SLIDE_X }}
+          animate={{ x: 0 }}
+          transition={{ ...heroSlide, delay: HERO_STAGGER * 2 }}
         >
           <Link to="/collection">تسوقي المجموعة</Link>
         </motion.div>
@@ -277,7 +349,7 @@ function CategoryCards({ categories, isLoading }) {
                 className="home-category-card-wrap"
                 index={index}
                 direction={index % 2 === 0 ? 'right' : 'left'}
-                hoverEffect={{ y: -8, scale: 1.02 }}
+                hoverEffect={CATEGORY_CARD_HOVER}
               >
                 <Link className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
                   <picture>
@@ -400,15 +472,9 @@ function PromotionBanner() {
   })
 
   const promoImageY = useTransform(scrollYProgress, [0, 1], [-40, 40])
-  const promoImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.18, 1.06, 1.0])
 
   const isInView = useInView(bannerRef, { once: true, amount: 0.25 })
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
-    return () => clearTimeout(t)
-  }, [])
+  const ready = useRevealGate()
 
   const shouldAnimate = ready && isInView
 
@@ -416,11 +482,11 @@ function PromotionBanner() {
     <motion.section
       ref={bannerRef}
       className="home-promo"
-      initial={{ opacity: 0, x: -120, scale: 0.92 }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -120, scale: 0.92 }}
+      initial={{ opacity: 0, x: -120, scale: 0.97 }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -120, scale: 0.97 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.picture style={{ y: promoImageY, scale: promoImageScale }}>
+      <motion.picture style={{ y: promoImageY, scale: PROMO_BASE_SCALE }}>
         <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
         <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
         <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
@@ -428,8 +494,8 @@ function PromotionBanner() {
       <span />
       <motion.div
         className="home-promo__content"
-        initial={{ opacity: 0, x: 120, scale: 0.92 }}
-        animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 120, scale: 0.92 }}
+        initial={{ opacity: 0, x: 120, scale: 0.97 }}
+        animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 120, scale: 0.97 }}
         transition={{ duration: 0.85, delay: shouldAnimate ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
       >
         <h2>اختيارات ميلانو اليومية</h2>
@@ -518,7 +584,7 @@ function SaleGrid({
                 key={product.id}
                 index={index}
                 direction="left"
-                hoverEffect={{ y: -8, scale: 1.025 }}
+                hoverEffect={SALE_CARD_HOVER}
               >
                 <ProductCard
                   product={product}
@@ -623,12 +689,7 @@ function getWhatsAppPhone(rawPhone) {
 function BeautyConsultation({ customerPhone }) {
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 })
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), ROUTE_TRANSITION_MS)
-    return () => clearTimeout(t)
-  }, [])
+  const ready = useRevealGate()
 
   const shouldAnimate = ready && isInView
 
@@ -636,8 +697,8 @@ function BeautyConsultation({ customerPhone }) {
     <motion.section
       ref={sectionRef}
       className="home-newsletter"
-      initial={{ opacity: 0, y: 55, scale: 0.94 }}
-      animate={shouldAnimate ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 55, scale: 0.94 }}
+      initial={{ opacity: 0, y: 55, scale: 0.97 }}
+      animate={shouldAnimate ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 55, scale: 0.97 }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
     >
       <div style={{ position: 'relative', zIndex: 2 }}>
