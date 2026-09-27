@@ -127,47 +127,25 @@ export async function updateOrderStatus(orderId, status) {
     }
 }
 
-export async function createStorefrontOrder({ customerId, shippingAddress, totalAmount, currency, items, paymentMethod }) {
-    // 1. Generate unique order number (e.g. MLN-100000 to MLN-999999)
-    const orderNumber = `MLN-${Math.floor(100000 + Math.random() * 900000)}`
-
-    // 2. Insert order
-    const { data: orderData, error: orderError } = await supabase
-        .from('orders')
-        .insert({
-            order_number: orderNumber,
-            customer_id: customerId || null,
-            status: 'new',
-            total_amount: totalAmount,
-            currency: currency || 'EGP',
-            shipping_address: shippingAddress,
-            payment_method: paymentMethod || 'cash',
-        })
-        .select()
-        .single()
-
-    if (orderError) {
-        throw orderError
-    }
-
-    // 3. Insert order items
-    const orderItemsPayload = items.map((item) => ({
-        order_id: orderData.id,
-        product_id: item.productId || null,
-        product_name: item.name,
+// totalAmount is accepted for call-site compatibility but intentionally
+// ignored — the server recomputes every monetary value.
+export async function createStorefrontOrder({ customerId, shippingAddress, items, paymentMethod }) {
+    // Security: order totals, unit prices and stock are recomputed server-side
+    // by place_storefront_order(). The client sends only product ids + quantities.
+    const itemsPayload = items.map((item) => ({
+        product_id: item.productId,
         quantity: item.quantity,
-        unit_price: item.unitPrice,
-        image_url: item.imageUrl || null,
-    }))
+    }));
 
-    const { error: itemsError } = await supabase
-        .from('order_items')
-        .insert(orderItemsPayload)
+    const { data: orderData, error } = await supabase.rpc('place_storefront_order', {
+        p_customer_id: customerId || null,
+        p_shipping_address: shippingAddress,
+        p_payment_method: paymentMethod || 'cash',
+        p_items: itemsPayload,
+    })
 
-    if (itemsError) {
-        // Attempt clean up of order if items fail to insert
-        await supabase.from('orders').delete().eq('id', orderData.id)
-        throw itemsError
+    if (error) {
+        throw error
     }
 
     return orderData

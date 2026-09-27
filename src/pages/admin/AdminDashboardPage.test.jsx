@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter } from 'react-router-dom'
 import AdminDashboardPage from './AdminDashboardPage.jsx'
 import { fetchCustomerById } from '../../services/customerService.js'
 
@@ -48,8 +48,22 @@ vi.mock('./dashboard/hooks/useAdminDashboardData.js', () => ({
       totalSales: 15000,
       totalOrders: 42,
       totalCustomers: 120,
+      pendingOrders: 5,
+      activeProducts: 15,
+      draftProducts: 2,
+      lowStockProducts: 3,
+      inventoryValue: 42000,
+      bestSellerName: 'سيروم الحرير',
+      bestSellerFooter: 'الأكثر مبيعاً هذا الشهر',
       avgOrderValue: 357,
-      trends: { totalSales: '+12%', totalOrders: '+5%', totalCustomers: '+8%', avgOrderValue: '+3%' },
+      // Must match trendSummary() shape: { value, direction, ... }
+      // AdminMetricsGrid reads trends.sales / .orders / .customers
+      trends: {
+        sales: { value: 12, direction: 'up', currentValue: 15000, previousValue: 13400 },
+        orders: { value: 5, direction: 'up', currentValue: 42, previousValue: 40 },
+        customers: { value: 8, direction: 'up', currentValue: 120, previousValue: 111 },
+        avgOrderValue: { value: 3, direction: 'up', currentValue: 357, previousValue: 346 },
+      },
     },
     chartData: [],
     spotlightProducts: [],
@@ -114,10 +128,16 @@ vi.mock('../../services/customerService.js', () => ({
   customerRow: vi.fn(),
 }))
 
-vi.mock('../../services/productService.js', () => ({
-  productRow: vi.fn(),
-  dashboardProductFromRow: vi.fn(),
-}))
+// Keep the real module (formatCurrency etc. are used by dashboard components)
+// and only stub the two data-access functions this test needs to control.
+vi.mock('../../services/productService.js', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    productRow: vi.fn(),
+    dashboardProductFromRow: vi.fn(),
+  }
+})
 
 describe('AdminDashboardPage - Customer Activity Entry', () => {
   beforeEach(() => {
@@ -142,7 +162,11 @@ describe('AdminDashboardPage - Customer Activity Entry', () => {
     const notifBtn = screen.getByRole('button', { name: /فتح سجل الأنشطة والإشعارات/i })
     fireEvent.click(notifBtn)
 
-    const customerActivityItem = screen.getByText('عميل جديد انضم للمتجر')
+    // AdminDashboardPage renders a static preview list that reuses the
+    // .timeline-item class but has no click handler; the real clickable entry
+    // lives inside the activity drawer. Scope the query to the drawer.
+    const drawer = document.querySelector('.drawer-header').closest('div').parentElement
+    const customerActivityItem = within(drawer).getByText('عميل جديد انضم للمتجر')
     fireEvent.click(customerActivityItem)
 
     await waitFor(() => {
@@ -166,13 +190,19 @@ describe('AdminDashboardPage - Customer Activity Entry', () => {
     const notifBtn = screen.getByRole('button', { name: /فتح سجل الأنشطة والإشعارات/i })
     fireEvent.click(notifBtn)
 
-    const customerActivityItem = screen.getByText('عميل جديد انضم للمتجر')
+    // Only the drawer's entry is clickable (see comment in the test above).
+    const drawer = document.querySelector('.drawer-header').closest('div').parentElement
+    const customerActivityItem = within(drawer).getByText('عميل جديد انضم للمتجر')
     fireEvent.click(customerActivityItem)
 
     await waitFor(() => {
+      // The fallback path: when fetchCustomerById rejects, the modal must still
+      // open using the activity payload (title + desc) rather than real data.
       expect(screen.getByText('تفاصيل بيانات العميل')).toBeInTheDocument()
-      expect(screen.getByText('عميل جديد انضم للمتجر')).toBeInTheDocument()
-      expect(screen.getByText('01099998888')).toBeInTheDocument()
+      expect(screen.getAllByText('عميل جديد انضم للمتجر').length).toBeGreaterThan(0)
+      expect(screen.getAllByText('01099998888').length).toBeGreaterThan(0)
+      // The real customer row was never returned, so its name must not appear.
+      expect(screen.queryByText('فاطمة الزهراء')).not.toBeInTheDocument()
     })
   })
 })
