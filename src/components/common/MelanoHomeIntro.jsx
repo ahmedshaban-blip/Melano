@@ -30,9 +30,15 @@ export default function MelanoHomeIntro({ onComplete }) {
                 <motion.div
                     className="melano-home-intro"
                     aria-hidden="true"
+                    /* The splash covered the whole viewport with
+                       `pointer-events: auto` for 1100ms + a 350ms exit, so any
+                       scroll or tap in the first ~1.5s was swallowed — that
+                       reads to the user as the page "lagging". It is purely
+                       decorative, so it never needs to take input. */
+                    style={{ pointerEvents: 'none' }}
                     initial={{ opacity: 1 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, pointerEvents: 'none' }}
+                    exit={{ opacity: 0 }}
                     transition={{ duration: exitDuration, ease: [0.16, 1, 0.3, 1] }}
                 >
                     <div className="melano-home-intro__mark">

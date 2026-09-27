@@ -12,7 +12,6 @@ function ProductImage({ product }) {
         width="600"
         height="800"
         loading="lazy"
-        sizes="(max-width: 767px) 45vw, (max-width: 1100px) 30vw, 260px"
       />
     </Link>
   )

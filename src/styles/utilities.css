@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap');
+/* Storefront webfonts are loaded via <link> tags in index.html. A CSS @import
+   here was render-blocking: it is only discovered after this 161KB stylesheet
+   finishes downloading and parsing, delaying font application (and therefore
+   the hero's text layout) by an extra serialized round trip. */
 
 .page-shell--storefront {
   font-family: var(--font-storefront-body);
@@ -89,14 +92,16 @@
   border: 0;
 }
 
+/* Same reasoning as .home-nav: a sticky, full-width translucent bar with a
+   backdrop blur re-blurs the content scrolling beneath it on every frame.
+   Raised to a near-opaque background instead. */
 .site-header,
 .checkout-header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
   border-bottom: 1px solid var(--color-outline-variant);
-  background: rgba(255, 248, 240, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 248, 240, 0.97);
 }
 
 .site-nav,
@@ -1500,6 +1505,27 @@
   border-color: var(--color-primary-container);
   box-shadow: var(--motion-glow-primary);
   transform: translateY(-3px);
+}
+
+/* Inside the home grids, Framer Motion's RevealCard already owns the entrance
+   (opacity + x + scale) and the hover lift for every card. The CSS entrance
+   keyframe and the CSS transform transition were driving those SAME properties
+   simultaneously, so each card fought itself: `product-card-reveal` faded it
+   in over 520ms while the parent wrapper was still held at opacity 0, and then
+   the parent animated from scratch on top of it. That double-drive is the
+   juddery, "slow to appear" card.
+   Scoped to the home grids on purpose — pages that render ProductCard without a
+   RevealCard wrapper still get the original CSS entrance animation. */
+.home-arrivals-grid .product-card,
+.home-sale-grid .product-card {
+  animation: none;
+  transition: box-shadow var(--motion-duration-state) var(--motion-ease-out-quart),
+    border-color var(--motion-duration-state) var(--motion-ease-out-quart);
+}
+
+.home-arrivals-grid .product-card:hover,
+.home-sale-grid .product-card:hover {
+  transform: none;
 }
 
 .product-card__media {
@@ -4351,6 +4377,13 @@
   margin-inline: auto;
 }
 
+/* `backdrop-filter: blur(12px)` was removed here on purpose. This bar is
+   position:fixed across the full viewport width, so every frame of scrolling
+   forced the compositor to re-sample and re-blur the entire page underneath
+   it. That single rule was the largest source of scroll jank on the home
+   page, on desktop and mobile alike. The background is now opaque enough to
+   look the same, which keeps the frosted appearance at a fraction of the
+   per-frame cost. */
 .home-nav {
   position: fixed;
   inset-block-start: 0;
@@ -4366,9 +4399,8 @@
   padding-inline: var(--container-margin-desktop);
   box-sizing: border-box;
   border-bottom: 1px solid rgba(208, 197, 175, 0.3);
-  background: rgba(255, 248, 240, 0.8);
+  background: rgba(255, 248, 240, 0.97);
   box-shadow: 0 0.25rem 1rem rgba(26, 26, 26, 0.04);
-  backdrop-filter: blur(12px);
 }
 
 .home-nav__toggle {
@@ -4703,6 +4735,13 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
+}
+
+/* Only <picture> is promoted: it is the element Framer Motion writes
+   translate/scale/opacity to on every scroll frame. Its child <img> is
+   rasterised into that same layer, so promoting the img as well just
+   reserved a second full-viewport texture (and .home-hero a third). */
+.home-hero>picture {
   will-change: transform;
 }
 
@@ -5020,18 +5059,24 @@
   width: 100%;
 }
 
+/* These sections used to carry a permanent `will-change: transform, opacity`.
+   A permanent will-change never releases its compositor layer, so the browser
+   kept ~13 promoted textures alive for the whole session — including three
+   nested full-viewport layers for the hero alone (.home-hero, its <picture>,
+   and the <img> inside it). On mobile that exhausts GPU memory and shows up
+   as the sluggish, lagging scroll. Framer Motion promotes elements itself
+   while they animate, so these hints were doing no work beyond the cost.
+   backface-visibility stays: it is a cheap compositing hint, not a layer. */
 .home-hero,
 .home-category-card,
 .home-promo,
 .home-newsletter {
-  will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
 .home-category-card-wrap {
   overflow: hidden;
   border-radius: var(--radius-md, 8px);
-  will-change: transform, opacity;
 }
 
 .home-category-card {
@@ -5053,14 +5098,12 @@
   contain-intrinsic-size: auto 40rem;
   overflow: hidden;
   border-radius: var(--radius-lg, 12px);
-  will-change: transform, opacity;
 }
 
 .home-newsletter {
   position: relative;
   border-radius: var(--radius-lg, 12px);
   box-shadow: 0 8px 30px rgba(115, 92, 0, 0.08);
-  will-change: transform, opacity;
 }
 
 

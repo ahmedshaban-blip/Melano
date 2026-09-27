@@ -30,6 +30,14 @@
   <title>melano</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Storefront families (--font-storefront-heading / --font-storefront-body).
+       Loaded as a <link> instead of a CSS @import so the browser discovers them
+       from the HTML in parallel, rather than one serialized round trip after
+       utilities.css has already downloaded and parsed. Noto Sans Arabic is
+       intentionally omitted here: the link below already provides it. -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@500;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap"
+    rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap"
     rel="stylesheet">
@@ -57,13 +65,14 @@
         .catch(markIconsReady)
     })
   </script>
-  <script type="module" crossorigin src="/assets/index-B8VD-572.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-B2PGORI9.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabaseClient-Bz1nIcX1.js">
-  <link rel="modulepreload" crossorigin href="/assets/compiler-runtime-BlfGBC63.js">
-  <link rel="modulepreload" crossorigin href="/assets/useAuthSession-C54MVza2.js">
-  <link rel="modulepreload" crossorigin href="/assets/cartService-6LlL4Acf.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-CYGbRLZy.css">
+  <script type="module" crossorigin src="/assets/index-BGIB2jFW.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Cyuzqnbw.js">
+  <link rel="modulepreload" crossorigin href="/assets/framer-motion-DM1sbbmJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-vendor-sDFqKaG3.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabaseClient-CJN85p1A.js">
+  <link rel="modulepreload" crossorigin href="/assets/useAuthSession-DvrHxgiA.js">
+  <link rel="modulepreload" crossorigin href="/assets/cartService-KCUZ4um5.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-Db1dPHCF.css">
 </head>
 
 <body>

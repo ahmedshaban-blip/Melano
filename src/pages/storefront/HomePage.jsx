@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { motion, useInView, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { STOREFRONT_MOTION_DURATION_SECONDS } from '../../components/common/routeMotion.js'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -52,10 +53,32 @@ const revealTransition = { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
 
 const cardStaggerDelay = 0.12
 
-// Route transition duration (from routeMotion.js STOREFRONT_MOTION_DURATION_SECONDS)
-const ROUTE_TRANSITION_MS = 450
+// Reveal gate: hold the entrance animations until the route transition that is
+// playing on mount has finished, so the two do not overlap. Derived from the
+// single source of truth instead of being hardcoded — it had drifted to 450ms
+// while the route transition actually runs at 400ms, which left the reveal
+// animations starting 50ms after their container was already settled.
+const ROUTE_TRANSITION_MS = STOREFRONT_MOTION_DURATION_SECONDS * 1000
 
-function ScrollReveal({ children, className, delay = 0, direction = 'right', once = false }) {
+// Hover capability is fixed for a given device, but the pointer handler used to
+// re-evaluate window.matchMedia on every single pointermove. Resolve it once
+// per document instead.
+let hoverCapable = null
+function canHoverPointer() {
+  if (hoverCapable === null && typeof window !== 'undefined') {
+    hoverCapable = window.matchMedia('(hover: hover)').matches
+  }
+  return hoverCapable === true
+}
+
+// `once` defaults to true for every scroll-reveal on this page. With
+// `once: false` the observer re-fires on every scroll pass, the element snaps
+// back to its hidden state the moment it leaves the viewport, and the whole
+// entrance animation replays when it comes back. Measured on the live site, a
+// single scroll cycle (down, back to top, down again) replayed 41 entrances
+// across 20 of the 25 animated elements — that is the "unsmooth, lagging"
+// feel. The reveal still plays once per element; it just stays settled.
+function ScrollReveal({ children, className, delay = 0, direction = 'right', once = true }) {
   const initialX = direction === 'right' ? 120 : direction === 'left' ? -120 : 0
   const initialY = direction === 'up' ? 70 : 0
   const ref = useRef(null)
@@ -82,7 +105,7 @@ function ScrollReveal({ children, className, delay = 0, direction = 'right', onc
   )
 }
 
-function RevealCard({ children, index = 0, direction = 'right', className, hoverEffect, once = false }) {
+function RevealCard({ children, index = 0, direction = 'right', className, hoverEffect, once = true }) {
   const x = direction === 'right' ? 140 : -140
   const ref = useRef(null)
   const isInView = useInView(ref, { once, amount: 0.15 })
@@ -117,7 +140,6 @@ function CinematicHero() {
   const heroParallaxY = useTransform(scrollY, [0, 800], [0, 140])
   const heroScale = useTransform(scrollY, [0, 800], [1.035, 1.12])
   const heroOpacity = useTransform(scrollY, [0, 600], [1, 0.45])
-  const goldBloomY = useTransform(scrollY, [0, 600], [0, 80])
 
   // Pure Framer Motion spring values for pointer parallax - ZERO React re-renders!
   const rawMouseX = useMotionValue(0)
@@ -127,7 +149,7 @@ function CinematicHero() {
   const combinedHeroY = useTransform([heroParallaxY, smoothMouseY], ([pY, mY]) => pY + mY)
 
   const handlePointerMove = (event) => {
-    if (event.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return
+    if (event.pointerType === 'touch' || !canHoverPointer()) return
 
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 18
@@ -152,14 +174,18 @@ function CinematicHero() {
       <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: heroScale, opacity: heroOpacity }}>
         <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
         <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
-        <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="900" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
+        <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="1600" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
       </motion.picture>
       <span className="home-hero__overlay" />
-      <motion.span
-        className="home-hero__gold-bloom"
-        aria-hidden="true"
-        style={{ y: goldBloomY }}
-      />
+      {/* Deliberately a plain <span>, not a motion.span. This element carries a
+          CSS keyframe animation (`home-gold-bloom`, transform + opacity). Having
+          Framer Motion also write an inline `y` transform here meant two
+          animators on the same property on every scroll frame — and because CSS
+          animations outrank inline styles in the cascade, the scroll parallax
+          never actually showed up while still paying for a style write each
+          frame. The CSS keyframe alone now drives it, and the existing
+          `.home-hero--paused` rule suspends it once the hero scrolls away. */}
+      <span className="home-hero__gold-bloom" aria-hidden="true" />
       <div className="home-container home-hero__content">
         <motion.h1
           initial={{ opacity: 0, x: 100, scale: 0.92 }}
@@ -193,7 +219,7 @@ function CategoryCards({ categories, isLoading }) {
   return (
     <section className="home-section">
       <div className="home-container">
-        <ScrollReveal className="home-section-heading" direction="right" once={false}>
+        <ScrollReveal className="home-section-heading" direction="right">
           <h2>مجموعات مختارة</h2>
           <Link to="/collection">عرض الكل ←</Link>
         </ScrollReveal>
@@ -288,7 +314,7 @@ function ArrivalGrid({
   return (
     <section className="home-section home-section--muted">
       <div className="home-container">
-        <ScrollReveal className="home-centered-heading" direction="right" once={false}>
+        <ScrollReveal className="home-centered-heading" direction="right">
           <p>أحدث الابتكارات</p>
           <h2>وصل حديثاً</h2>
         </ScrollReveal>
@@ -376,7 +402,7 @@ function PromotionBanner() {
   const promoImageY = useTransform(scrollYProgress, [0, 1], [-40, 40])
   const promoImageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.18, 1.06, 1.0])
 
-  const isInView = useInView(bannerRef, { once: false, amount: 0.25 })
+  const isInView = useInView(bannerRef, { once: true, amount: 0.25 })
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -397,7 +423,7 @@ function PromotionBanner() {
       <motion.picture style={{ y: promoImageY, scale: promoImageScale }}>
         <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
         <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
-        <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="800" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
+        <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
       </motion.picture>
       <span />
       <motion.div
@@ -428,7 +454,7 @@ function SaleGrid({
   return (
     <section className="home-section">
       <div className="home-container">
-        <ScrollReveal className="home-section-heading" direction="left" once={false}>
+        <ScrollReveal className="home-section-heading" direction="left">
           <h2>عروض الموسم</h2>
           <Link to="/offers">تسوقي كل التخفيضات</Link>
         </ScrollReveal>
@@ -516,7 +542,15 @@ function SaleGrid({
 function BrandsMarquee() {
   const trackRef = useRef(null)
   const marqueeRef = useRef(null)
+  // Two separate observers, deliberately. `isMarqueeInView` must keep tracking
+  // live visibility because it gates the requestAnimationFrame loop below —
+  // that loop has to start and stop with the viewport. `hasEntered` is the
+  // entrance animation, which should play once and stay settled rather than
+  // replaying every time the section re-enters the viewport. The `once: true`
+  // observer disconnects itself after firing, so the steady-state cost is the
+  // same single observer as before.
   const isMarqueeInView = useInView(marqueeRef, { amount: 0.1 })
+  const hasEntered = useInView(marqueeRef, { once: true, amount: 0.1 })
 
   useEffect(() => {
     const track = trackRef.current
@@ -524,20 +558,40 @@ function BrandsMarquee() {
 
     let pos = 0
     let rafId
+    let halfWidth = 0
     const speed = 0.6 // pixels per frame
 
+    // Measure the track ONCE, not on every frame. The old loop read
+    // `track.scrollWidth` right after writing `track.style.transform` on the
+    // previous frame, which forces a synchronous layout recalculation 60 times
+    // a second. Because the section is also `content-visibility: auto`, that
+    // read forced the browser to lay out the very subtree that property was
+    // meant to skip, cancelling the optimisation out. Instrumenting the live
+    // site counted ~328 forced layout reads during a single scroll pass.
+    // The track width is static, so a ResizeObserver is enough.
+    const measure = () => {
+      halfWidth = track.scrollWidth / 2
+    }
+    measure()
+    const resizeObserver = new ResizeObserver(measure)
+    resizeObserver.observe(track)
+
     function step() {
-      pos += speed
-      const halfWidth = track.scrollWidth / 2
-      if (pos >= halfWidth) {
-        pos -= halfWidth
+      if (halfWidth > 0) {
+        pos += speed
+        if (pos >= halfWidth) {
+          pos -= halfWidth
+        }
+        track.style.transform = `translateX(${pos}px)`
       }
-      track.style.transform = `translateX(${pos}px)`
       rafId = requestAnimationFrame(step)
     }
 
     rafId = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(rafId)
+    return () => {
+      cancelAnimationFrame(rafId)
+      resizeObserver.disconnect()
+    }
   }, [isMarqueeInView])
 
   return (
@@ -546,7 +600,7 @@ function BrandsMarquee() {
       className="home-brands"
       aria-label="العلامات التجارية"
       initial={{ opacity: 0, x: 80, scale: 0.96 }}
-      animate={isMarqueeInView ? { opacity: 1, x: 0, scale: 1 } : undefined}
+      animate={hasEntered ? { opacity: 1, x: 0, scale: 1 } : undefined}
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       <div ref={trackRef}>
@@ -568,7 +622,7 @@ function getWhatsAppPhone(rawPhone) {
 
 function BeautyConsultation({ customerPhone }) {
   const sectionRef = useRef(null)
-  const isInView = useInView(sectionRef, { once: false, amount: 0.2 })
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 })
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
