@@ -4,12 +4,15 @@ import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
 import HomePage from './HomePage.jsx'
+import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
 import {
   useRevealGate,
   forceRevealGateOpen,
   markRouteTransitionComplete,
   resetRevealGate,
   armRevealGateFallback,
+  holdRevealGate,
+  releaseRevealGate,
 } from '../../utils/revealGate.js'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
@@ -17,6 +20,22 @@ import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { activeProductRows } from '../../services/productService.js'
 import { wishlistProductIds } from '../../services/wishlistService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
+
+const { useScrollSpy } = vi.hoisted(() => ({ useScrollSpy: vi.fn() }))
+
+// Partial mock: every export stays real, but `useScroll` is spied so a test can
+// assert whether a scroll subscription was mounted at all. Its value in jsdom
+// is always 0, so the rendered transform cannot distinguish the two variants.
+vi.mock('framer-motion', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    useScroll: (...args) => {
+      useScrollSpy(...args)
+      return actual.useScroll(...args)
+    },
+  }
+})
 
 vi.mock('react-router-dom', async (importOriginal) => {
   const actual = await importOriginal()
@@ -63,6 +82,25 @@ vi.mock('../../services/wishlistService.js', () => ({
 vi.mock('../../services/cartService.js', () => ({
   fetchCustomerServicePhone: vi.fn(),
 }))
+
+/* Drives `useScrollParallaxEnabled` from explicit inputs instead of a real media
+   query, so every branch is reachable without a specific jsdom viewport. The
+   stub is installed as a side effect of the call — a wrapper component would
+   restore it before the hook's state initialiser ran. */
+const mediaState = { width: 1366, reducedMotion: false }
+
+function installMatchMedia({ width = 1366, reducedMotion = false } = {}) {
+  mediaState.width = width
+  mediaState.reducedMotion = reducedMotion
+  window.matchMedia = (query) => ({
+    matches: query.includes('max-width') ? mediaState.width <= 768 : mediaState.reducedMotion,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  })
+}
 
 const mockProducts = [
   {
@@ -221,6 +259,60 @@ describe('revealGate contract', () => {
     expect(result.current).toBe(true)
   })
 
+  it('resetRevealGate() cancels a stale fallback from the previous navigation', () => {
+    vi.useFakeTimers()
+    const { result } = renderHook(() => useRevealGate())
+
+    act(() => {
+      armRevealGateFallback(400)
+      resetRevealGate()
+      vi.advanceTimersByTime(650)
+    })
+
+    expect(result.current).toBe(false)
+  })
+
+  it('holds the gate closed while the home intro is still covering the page', () => {
+    const { result } = renderHook(() => useRevealGate())
+    expect(result.current).toBe(false)
+
+    act(() => {
+      holdRevealGate('home-intro')
+    })
+
+    // The route transition finishes long before the splash does, so without a
+    // hold the whole entrance choreography would play behind an opaque overlay
+    // and the user would arrive at an already-settled page.
+    act(() => {
+      markRouteTransitionComplete()
+    })
+    expect(result.current).toBe(false)
+
+    act(() => {
+      releaseRevealGate('home-intro')
+    })
+    expect(result.current).toBe(true)
+  })
+
+  it('ignores a hold that was never released', () => {
+    const { result } = renderHook(() => useRevealGate())
+
+    act(() => {
+      holdRevealGate('home-intro')
+    })
+    act(() => {
+      markRouteTransitionComplete()
+    })
+    expect(result.current).toBe(false)
+
+    // A leaked hold would strand the page at opacity 0 forever, so the
+    // fallback must still be able to break through it.
+    act(() => {
+      forceRevealGateOpen()
+    })
+    expect(result.current).toBe(true)
+  })
+
   it('resetRevealGate() closes it again for the next navigation', () => {
     const { result } = renderHook(() => useRevealGate())
 
@@ -245,6 +337,20 @@ describe('HomePage reveal behaviour', () => {
     )
   }
 
+  async function countObserversFor(rows) {
+    activeProductRows.mockResolvedValue(rows)
+    const { container, unmount } = renderHomePage()
+
+    await waitFor(() => {
+      expect(container.querySelectorAll('.home-arrivals-grid .product-card').length).toBeGreaterThan(0)
+    })
+
+    const count = intersectionObservers.length
+    unmount()
+    installIntersectionObserverMock()
+    return count
+  }
+
   it('renders the hero heading and the gated sections', async () => {
     const { container } = renderHomePage()
 
@@ -259,6 +365,76 @@ describe('HomePage reveal behaviour', () => {
       // so it is also in the sale grid.
       expect(screen.getAllByText('سيروم الذهب الفاخر').length).toBeGreaterThan(0)
     })
+  })
+
+  it('turns scroll-linked parallax off on compact viewports', () => {
+    installMatchMedia({ width: 390 })
+
+    const { result } = renderHook(() => useScrollParallaxEnabled())
+
+    expect(result.current).toBe(false)
+  })
+
+  it('keeps scroll-linked parallax on wide viewports', () => {
+    installMatchMedia({ width: 1366 })
+
+    const { result } = renderHook(() => useScrollParallaxEnabled())
+
+    expect(result.current).toBe(true)
+  })
+
+  it('turns scroll-linked parallax off when reduced motion is requested', () => {
+    installMatchMedia({ width: 1366, reducedMotion: true })
+
+    const { result } = renderHook(() => useScrollParallaxEnabled())
+
+    expect(result.current).toBe(false)
+  })
+
+  it('mounts no scroll subscription on compact viewports', () => {
+    installMatchMedia({ width: 390 })
+    useScrollSpy.mockClear()
+
+    renderHomePage()
+
+    // The property that matters is not what the transform contains but whether a
+    // `useScroll` subscription exists at all. That is what re-measures layout on
+    // every scroll event — the thing a zeroed output range does not avoid.
+    expect(useScrollSpy).not.toHaveBeenCalled()
+  })
+
+  it('mounts the scroll subscription on wide viewports', () => {
+    installMatchMedia({ width: 1366 })
+    useScrollSpy.mockClear()
+
+    renderHomePage()
+
+    expect(useScrollSpy).toHaveBeenCalled()
+  })
+
+  it('does not animate the full-viewport hero image opacity on scroll', () => {
+    const { container } = renderHomePage()
+    const heroPicture = container.querySelector('.home-hero > picture')
+
+    expect(heroPicture).toBeInTheDocument()
+    expect(heroPicture.style.opacity).toBe('')
+  })
+
+  it('does not spend one IntersectionObserver per product card', async () => {
+    // The property that matters is not the absolute count but whether it grows
+    // with the data. A per-card reveal made every observer fire inside the same
+    // few frames of scroll, so the entrance started as many independent
+    // animations at once and read as elements "popping in" one behind another.
+    const fewProducts = await countObserversFor(mockProducts)
+    const manyProducts = await countObserversFor([
+      ...mockProducts,
+      { id: 'prod-3', title: 'روج وردي', category: 'مكياج', brand: 'ميلانو', price: 180, original_price: 220, image_urls: ['lipstick.png'] },
+      { id: 'prod-4', title: 'عطر مساسي', category: 'عطور', brand: 'ميلانو', price: 700, original_price: 700, image_urls: ['perfume.png'] },
+      { id: 'prod-5', title: 'ماسك الشعر', category: 'العناية بالشعر', brand: 'ميلانو', price: 240, original_price: 320, image_urls: ['hair-mask.png'] },
+      { id: 'prod-6', title: 'كريم اطفال', category: 'مستلزمات الأطفال', brand: 'ميلانو', price: 150, original_price: 150, image_urls: ['kids.png'] },
+    ])
+
+    expect(manyProducts).toBe(fewProducts)
   })
 
   it('leaves gated sections hidden no matter how long the gate stays closed', async () => {

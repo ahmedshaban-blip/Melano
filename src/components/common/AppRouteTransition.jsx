@@ -16,7 +16,7 @@ export default function AppRouteTransition() {
     // and it can no longer drift away from the real transition duration.
     useEffect(() => {
         resetRevealGate()
-        armRevealGateFallback(transition.duration * 1000)
+        return armRevealGateFallback(transition.duration * 1000)
     }, [location.pathname, transition.duration])
 
     return (

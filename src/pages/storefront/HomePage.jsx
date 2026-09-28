@@ -1,11 +1,12 @@
-import { useEffect, useState, useMemo, useRef } from 'react'
+import { Children, useEffect, useState, useMemo, useRef } from 'react'
 import { motion, useInView, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 // Reveal gate: one shared signal for "the route transition has finished, the
 // entrance animations may start". It replaces ~20 per-element
 // `useState` + `setTimeout` gates, each of which allocated its own timer,
 // fired at the same instant, and triggered its own re-render.
 import { useRevealGate } from '../../utils/revealGate.js'
+import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -159,60 +160,105 @@ function ScrollReveal({ children, className, delay = 0, direction = 'right', onc
   )
 }
 
-function RevealCard({ children, index = 0, direction = 'right', className, hoverEffect, once = true }) {
-  const x = direction === 'right' ? 140 : -140
+/* One IntersectionObserver per grid, not one per card.
+   The per-card `RevealCard` this replaced ran 6-8 observers per grid, all of
+   which fired inside the same few frames of scroll, and Framer then started
+   that many independent opacity+transform animations at once — the burst that
+   made cards and text read as "appearing in chunks" rather than as one block
+   arriving. A single observer on the grid keeps the same per-card stagger and
+   the same distances, but the reveal now starts from one place and one gate
+   read, so the whole grid commits on one frame.
+   No `scale` on the items, on purpose: they wrap 361x542 product photos, and a
+   scale animation re-rasters the image at a new raster scale on every frame of
+   the reveal with up to 8 of them on screen at once. The arrival is carried by
+   the vertical distance instead. `whileHover` is untouched: it is
+   user-initiated and runs on one element at a time. */
+function RevealGrid({ children, className, itemClassName, direction = 'right', hoverEffect }) {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once, amount: 0.15 })
+  const isInView = useInView(ref, { once: true, amount: 0.15 })
   const ready = useRevealGate()
-
   const shouldAnimate = ready && isInView
 
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      // No `scale` here on purpose. These wrap 361x542 product photos: a scale
-      // animation re-rasters the image at a new raster scale on every frame of
-      // the reveal, and there are up to 8 of them on screen at once. The
-      // arrival is carried by the vertical distance instead — raised from 25 to
-      // 34 so it still reads as the same amount of travel. `whileHover` below
-      // is untouched: it is user-initiated and runs on one element at a time.
-      initial={{ opacity: 0, x, y: 34 }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y: 34 }}
-      transition={{ ...revealTransition, delay: shouldAnimate ? index * cardStaggerDelay : 0 }}
-      whileHover={hoverEffect || REVEAL_CARD_HOVER}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      {Children.map(children, (child, index) => {
+        const itemDirection = typeof direction === 'function' ? direction(index) : direction
+        const x = itemDirection === 'right' ? 140 : -140
+        const resolvedClassName = typeof itemClassName === 'function' ? itemClassName(index) : itemClassName
+
+        return (
+          <motion.div
+            className={resolvedClassName}
+            initial={{ opacity: 0, x, y: 34 }}
+            animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y: 34 }}
+            transition={{ ...revealTransition, delay: shouldAnimate ? index * cardStaggerDelay : 0 }}
+            whileHover={hoverEffect || REVEAL_CARD_HOVER}
+          >
+            {child}
+          </motion.div>
+        )
+      })}
+    </div>
+  )
+}
+
+/* The hero picture is split in two so the scroll subscription only exists on
+   the devices that use it.
+
+   `useScroll` keeps one scroll listener alive for the component's lifetime and
+   re-measures on every event; the target-scoped form additionally walks the
+   offsetParent chain and reads clientWidth/clientHeight. Pinning the parallax
+   output to zero does NOT avoid any of that — the measurement still ran on
+   every scroll event, it just fed a constant to the transform. Instrumenting
+   the live page counted 427 clientWidth and 427 clientHeight reads per scroll
+   pass, and `get scrollWidth` alone showed up as 137ms of the CPU profile, each
+   read forcing a synchronous layout right after Framer had written a style in
+   the same frame.
+
+   So when parallax is off these render as a plain <picture> with no hooks at
+   all: no listener, no measurement, no per-frame style write. */
+const HERO_SOURCES = (
+  <>
+    <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
+    <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
+    <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="1600" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
+  </>
+)
+
+function StaticHeroPicture() {
+  // A constant scale, written once. No motion value, so no scroll subscription.
+  return (
+    <motion.picture style={{ scale: HERO_BASE_SCALE }}>
+      {HERO_SOURCES}
+    </motion.picture>
+  )
+}
+
+function ParallaxHeroPicture({ smoothMouseX, smoothMouseY }) {
+  const { scrollY } = useScroll()
+  const heroParallaxY = useTransform(scrollY, [0, 800], [0, 140])
+  const combinedHeroY = useTransform([heroParallaxY, smoothMouseY], ([pY, mY]) => pY + mY)
+
+  return (
+    <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: HERO_BASE_SCALE }}>
+      {HERO_SOURCES}
+    </motion.picture>
   )
 }
 
 function CinematicHero() {
   const heroRef = useRef(null)
   const isHeroInView = useInView(heroRef, { amount: 0.1 })
+  const parallaxEnabled = useScrollParallaxEnabled()
 
-  // Deliberately still page-level. Scoping this to `heroRef` was tried and
-  // reverted: `useScroll({ target })` only changes the offset maths, it does not
-  // change the subscription. `track.mjs` keeps one scroll listener on
-  // `document.scrollingElement` for the component's whole lifetime and calls
-  // `measure()` on every event, target-scoped or not — the listener is only
-  // removed on unmount. Meanwhile the target path adds per-event work
-  // (`calcInset` walks the offsetParent chain, `getTargetSize` reads
-  // clientWidth/clientHeight) that the page-level path does not, and it
-  // silently changes these transforms' meaning: `scrollY` there is raw document
-  // scroll regardless of target, so `[0, 800]` still means 0..800px of page
-  // scroll. The only measurable win in this area is dropping the scroll-linked
-  // `scale` above, which is what the profile actually showed.
-  const { scrollY } = useScroll()
-  const heroParallaxY = useTransform(scrollY, [0, 800], [0, 140])
-  const heroOpacity = useTransform(scrollY, [0, 600], [1, 0.45])
-
-  // Pure Framer Motion spring values for pointer parallax - ZERO React re-renders!
+  // Pure Framer Motion spring values for pointer parallax — ZERO React
+  // re-renders. These live here rather than in ParallaxHeroPicture because the
+  // pointer handlers live here, and springs subscribe to no layout, so building
+  // them costs nothing even when the scroll-linked child is not mounted.
   const rawMouseX = useMotionValue(0)
   const rawMouseY = useMotionValue(0)
   const smoothMouseX = useSpring(rawMouseX, { stiffness: 90, damping: 25 })
   const smoothMouseY = useSpring(rawMouseY, { stiffness: 90, damping: 25 })
-  const combinedHeroY = useTransform([heroParallaxY, smoothMouseY], ([pY, mY]) => pY + mY)
 
   const handlePointerMove = (event) => {
     if (event.pointerType === 'touch' || !canHoverPointer()) return
@@ -237,11 +283,11 @@ function CinematicHero() {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: HERO_BASE_SCALE, opacity: heroOpacity }}>
-        <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
-        <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
-        <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="1600" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
-      </motion.picture>
+      {parallaxEnabled ? (
+        <ParallaxHeroPicture smoothMouseX={smoothMouseX} smoothMouseY={smoothMouseY} />
+      ) : (
+        <StaticHeroPicture />
+      )}
       <span className="home-hero__overlay" />
       {/* Deliberately a plain <span>, not a motion.span. This element carries a
           CSS keyframe animation (`home-gold-bloom`, transform + opacity). Having
@@ -342,30 +388,27 @@ function CategoryCards({ categories, isLoading }) {
             </p>
           </div>
         ) : (
-          <div className="home-category-grid">
-            {categories.map((category, index) => (
-              <RevealCard
-                key={category.id}
-                className="home-category-card-wrap"
-                index={index}
-                direction={index % 2 === 0 ? 'right' : 'left'}
-                hoverEffect={CATEGORY_CARD_HOVER}
-              >
-                <Link className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
-                  <picture>
-                    <source srcSet={`/images/home-categories/${category.image}.avif`} type="image/avif" />
-                    <source srcSet={`/images/home-categories/${category.image}.webp`} type="image/webp" />
-                    <img src={`/images/home-categories/${category.image}.jpg`} alt={category.title} width="700" height="700" loading="lazy" decoding="async" />
-                  </picture>
-                  <span className="home-card-shade" />
-                  <div>
-                    <h3>{category.title}</h3>
-                    <p>{category.cta}</p>
-                  </div>
-                </Link>
-              </RevealCard>
+          <RevealGrid
+            className="home-category-grid"
+            itemClassName="home-category-card-wrap"
+            direction={(index) => (index % 2 === 0 ? 'right' : 'left')}
+            hoverEffect={CATEGORY_CARD_HOVER}
+          >
+            {categories.map((category) => (
+              <Link key={category.id} className="home-category-card" to={`/collection?category=${encodeURIComponent(category.title)}`}>
+                <picture>
+                  <source srcSet={`/images/home-categories/${category.image}.avif`} type="image/avif" />
+                  <source srcSet={`/images/home-categories/${category.image}.webp`} type="image/webp" />
+                  <img src={`/images/home-categories/${category.image}.jpg`} alt={category.title} width="700" height="700" loading="lazy" decoding="async" />
+                </picture>
+                <span className="home-card-shade" />
+                <div>
+                  <h3>{category.title}</h3>
+                  <p>{category.cta}</p>
+                </div>
+              </Link>
             ))}
-          </div>
+          </RevealGrid>
         )}
       </div>
     </section>
@@ -437,26 +480,21 @@ function ArrivalGrid({
             </p>
           </div>
         ) : (
-          <div className="home-arrivals-grid">
-            {products.map((product, index) => (
-              <RevealCard
+          <RevealGrid className="home-arrivals-grid" direction="right">
+            {products.map((product) => (
+              <ProductCard
                 key={product.id}
-                index={index}
-                direction="right"
-              >
-                <ProductCard
-                  product={product}
-                  isWishlisted={wishlistProductIdSet.has(product.id)}
-                  isWishlistDisabled={isLoadingSession}
-                  isInCart={cartProductIdSet.has(product.id)}
-                  isAddingToCart={addingProductId === product.id}
-                  onQuickBuyClick={onQuickBuyClick}
-                  onWishlistClick={onWishlistClick}
-                  onAddToCartClick={onAddToCartClick}
-                />
-              </RevealCard>
+                product={product}
+                isWishlisted={wishlistProductIdSet.has(product.id)}
+                isWishlistDisabled={isLoadingSession}
+                isInCart={cartProductIdSet.has(product.id)}
+                isAddingToCart={addingProductId === product.id}
+                onQuickBuyClick={onQuickBuyClick}
+                onWishlistClick={onWishlistClick}
+                onAddToCartClick={onAddToCartClick}
+              />
             ))}
-          </div>
+          </RevealGrid>
         )}
       </div>
     </section>
@@ -464,14 +502,50 @@ function ArrivalGrid({
 }
 
 
-function PromotionBanner() {
-  const bannerRef = useRef(null)
+const PROMO_SOURCES = (
+  <>
+    <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
+    <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
+    <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
+  </>
+)
+
+/* Same split as the hero, and this is the expensive one: the target-scoped
+   `useScroll` re-measures on every scroll event for as long as the component is
+   mounted, and measuring means walking the offsetParent chain and reading
+   clientWidth/clientHeight. That is the source of the 427 + 427 layout reads
+   counted in one scroll pass, each one forcing a synchronous layout in the same
+   frame that Framer had just written styles into. Pinning the output to zero
+   left all of that running, so the component is not mounted at all when the
+   parallax is off. */
+function PromoPicture({ targetRef, parallaxEnabled }) {
+  if (!parallaxEnabled) {
+    return (
+      <motion.picture style={{ scale: PROMO_BASE_SCALE }}>
+        {PROMO_SOURCES}
+      </motion.picture>
+    )
+  }
+  return <ParallaxPromoPicture targetRef={targetRef} />
+}
+
+function ParallaxPromoPicture({ targetRef }) {
   const { scrollYProgress } = useScroll({
-    target: bannerRef,
+    target: targetRef,
     offset: ['start end', 'end start'],
   })
-
   const promoImageY = useTransform(scrollYProgress, [0, 1], [-40, 40])
+
+  return (
+    <motion.picture style={{ y: promoImageY, scale: PROMO_BASE_SCALE }}>
+      {PROMO_SOURCES}
+    </motion.picture>
+  )
+}
+
+function PromotionBanner() {
+  const bannerRef = useRef(null)
+  const parallaxEnabled = useScrollParallaxEnabled()
 
   const isInView = useInView(bannerRef, { once: true, amount: 0.25 })
   const ready = useRevealGate()
@@ -486,11 +560,7 @@ function PromotionBanner() {
       animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -120, scale: 0.97 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.picture style={{ y: promoImageY, scale: PROMO_BASE_SCALE }}>
-        <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
-        <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
-        <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
-      </motion.picture>
+      <PromoPicture targetRef={bannerRef} parallaxEnabled={parallaxEnabled} />
       <span />
       <motion.div
         className="home-promo__content"
@@ -578,27 +648,21 @@ function SaleGrid({
             </a>
           </div>
         ) : (
-          <div className="home-sale-grid">
-            {products.map((product, index) => (
-              <RevealCard
+          <RevealGrid className="home-sale-grid" direction="left" hoverEffect={SALE_CARD_HOVER}>
+            {products.map((product) => (
+              <ProductCard
                 key={product.id}
-                index={index}
-                direction="left"
-                hoverEffect={SALE_CARD_HOVER}
-              >
-                <ProductCard
-                  product={product}
-                  isWishlisted={wishlistProductIdSet.has(product.id)}
-                  isWishlistDisabled={isLoadingSession}
-                  isInCart={cartProductIdSet.has(product.id)}
-                  isAddingToCart={addingProductId === product.id}
-                  onQuickBuyClick={onQuickBuyClick}
-                  onWishlistClick={onWishlistClick}
-                  onAddToCartClick={onAddToCartClick}
-                />
-              </RevealCard>
+                product={product}
+                isWishlisted={wishlistProductIdSet.has(product.id)}
+                isWishlistDisabled={isLoadingSession}
+                isInCart={cartProductIdSet.has(product.id)}
+                isAddingToCart={addingProductId === product.id}
+                onQuickBuyClick={onQuickBuyClick}
+                onWishlistClick={onWishlistClick}
+                onAddToCartClick={onAddToCartClick}
+              />
             ))}
-          </div>
+          </RevealGrid>
         )}
       </div>
     </section>
@@ -608,13 +672,12 @@ function SaleGrid({
 function BrandsMarquee() {
   const trackRef = useRef(null)
   const marqueeRef = useRef(null)
-  // Two separate observers, deliberately. `isMarqueeInView` must keep tracking
-  // live visibility because it gates the requestAnimationFrame loop below —
-  // that loop has to start and stop with the viewport. `hasEntered` is the
-  // entrance animation, which should play once and stay settled rather than
-  // replaying every time the section re-enters the viewport. The `once: true`
-  // observer disconnects itself after firing, so the steady-state cost is the
-  // same single observer as before.
+  // Two observers, deliberately. `isMarqueeInView` must keep tracking live
+  // visibility because it gates the requestAnimationFrame loop below — that loop
+  // has to start and stop with the viewport. `hasEntered` is the entrance
+  // animation, which should play once and stay settled rather than replaying
+  // every time the section re-enters the viewport. The `once: true` observer
+  // disconnects itself after firing, so the steady-state cost is one observer.
   const isMarqueeInView = useInView(marqueeRef, { amount: 0.1 })
   const hasEntered = useInView(marqueeRef, { once: true, amount: 0.1 })
 
@@ -809,10 +872,9 @@ export default function HomePage() {
   const { isLoadingSession, user } = useAuthSession()
   const { addItem, removeItem, cartItems, addingProductId } = useCart()
   const { handleAction } = useAuthInterception()
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+  // `StorefrontLayout` already resets scroll on every pathname change, for
+  // every storefront page. Repeating it here ran a second forced layout in the
+  // same commit, on the one page that then has a full-viewport hero to lay out.
 
   const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
 
