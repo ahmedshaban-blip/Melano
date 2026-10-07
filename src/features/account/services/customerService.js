@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabaseClient.js'
+import { supabase } from '../../../lib/supabaseClient.js'
 
 const avatarClasses = [
     'bg-secondary-fixed text-on-secondary-fixed',

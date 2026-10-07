@@ -1,24 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
-import { EmptyState } from '../../components/common/EmptyState.jsx'
-import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { OrderTrackerModal } from '../../components/account/OrderTrackerModal.jsx'
-import { supabase } from '../../lib/supabaseClient.js'
+import { StorefrontLayout } from '../../storefront/index.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
+import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { OrderTrackerModal } from '../../orders/index.js'
+import { signOut } from '../../auth/index.js'
 import {
   getOrCreateCustomerProfile,
   updateCustomerProfile,
   customerFromRow,
-} from '../../services/customerService.js'
-import { formatCurrency } from '../../services/productService.js'
+} from '../services/customerService.js'
+import { formatCurrency } from '../../catalog/index.js'
 import {
   ORDER_STATUS_LABELS,
   isCancelledStatus,
   isCompletedStatus,
-} from '../../constants/orderStatus.js'
+} from '../../orders/index.js'
 
 
 const generateAddressId = () => `address-${Date.now()}`
@@ -106,7 +106,7 @@ export default function AccountPage() {
   const handleLogout = async () => {
     setErrorMessage('')
     try {
-      const { error } = await supabase.auth.signOut()
+      const { error } = await signOut()
       if (error) throw error
       navigate('/login')
     } catch (err) {
