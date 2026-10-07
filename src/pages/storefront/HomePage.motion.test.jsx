@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
 import HomePage from './HomePage.jsx'
-import { heroEntrance } from './heroEntrance.js'
+import { HERO_SLIDE_X, heroEntrance } from './heroEntrance.js'
 import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
 import {
   useRevealGate,
@@ -450,8 +450,8 @@ describe('HomePage reveal behaviour', () => {
     await waitFor(() => {
       expect(settled(body)).toBe(true)
       expect(settled(cta)).toBe(true)
-    })
-    expect(heading.style.transform).not.toMatch(/translateX\(72px\)/)
+    }, { timeout: 3000 })
+    expect(heading.style.transform).not.toMatch(/translateX\(100vw\)/)
   })
 
   it('never fades the hero heading, because it is the LCP element', () => {
@@ -483,7 +483,7 @@ describe('HomePage reveal behaviour', () => {
     const held = heroEntrance({ ready: false, reduceMotion: true })
 
     expect(held.body.animate.opacity).toBe(0)
-    expect(held.heading.animate.x).toBeGreaterThan(0)
+    expect(held.heading.animate.x).toBe(HERO_SLIDE_X)
   })
 
   it('does not animate the full-viewport hero image opacity on scroll', () => {

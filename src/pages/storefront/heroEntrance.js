@@ -18,8 +18,14 @@
  * the splash and has finished before the splash lifts — the user never sees it.
  */
 
-/** Horizontal travel, in px. The hero content enters from the inline-start side. */
-export const HERO_SLIDE_X = 72
+/** Start offset: a full viewport to the right, so the text enters from beyond the
+ *  right edge of the screen. `.home-hero` is `overflow: hidden`, so the off-screen
+ *  part is clipped and the text appears out of nowhere without needing an opacity
+ *  fade on the heading. */
+export const HERO_SLIDE_X = '100vw'
+
+/** Resting position. Same unit as the start so Framer interpolates directly. */
+export const HERO_REST_X = '0vw'
 
 /** Delay between the heading, the body and the CTA, in seconds. */
 export const HERO_STAGGER = 0.09
@@ -34,7 +40,9 @@ export const HERO_STAGGER = 0.09
 export const HERO_ENTER_DELAY = 0.15
 
 const HERO_EASE = [0.33, 1, 0.68, 1]
-const HERO_DURATION = 0.72
+// Longer than the old 0.72s: the travel is now a full viewport instead of 72px,
+// and at the old duration the text would cross the screen too fast to read as a glide.
+const HERO_DURATION = 1
 
 /**
  * @param {object} input
@@ -52,7 +60,7 @@ export function heroEntrance({ ready, reduceMotion }) {
   const stagger = reduceMotion ? 0 : HERO_STAGGER
 
   const hidden = { opacity: 0, x: HERO_SLIDE_X }
-  const shown = { opacity: 1, x: 0 }
+  const shown = { opacity: 1, x: HERO_REST_X }
 
   return {
     // The heading carries no opacity key at all, in either state. It is the
@@ -62,7 +70,7 @@ export function heroEntrance({ ready, reduceMotion }) {
     // its first painted frame.
     heading: {
       initial: { x: HERO_SLIDE_X },
-      animate: { x: ready ? 0 : HERO_SLIDE_X },
+      animate: { x: ready ? HERO_REST_X : HERO_SLIDE_X },
       transition: { duration, delay, ease: HERO_EASE },
     },
     body: {
