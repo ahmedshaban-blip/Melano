@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useCart } from '../../context/CartContext.jsx'
+import { useCart } from '../cart/index.js'
 
 export function computeCheckoutTotals({
   activeItems = [],

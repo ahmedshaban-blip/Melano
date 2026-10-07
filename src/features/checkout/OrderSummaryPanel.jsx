@@ -1,4 +1,4 @@
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../catalog/index.js'
 import { resolvePaymentMethodLabel } from './paymentUtils.js'
 
 export default function OrderSummaryPanel({

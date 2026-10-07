@@ -1,23 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useSeo } from '../../hooks/useSeo.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { supabase } from '../../lib/supabaseClient.js'
-import { productRow, productCardFromRow } from '../../services/productService.js'
-import { createStorefrontOrder } from '../../services/orderService.js'
-import { fetchPaymentSettings } from '../../services/cartService.js'
-import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
-import { useCheckoutTotals } from '../../features/checkout/useCheckoutTotals.js'
-import { useShippingAddresses, generateAddressId } from '../../features/checkout/useShippingAddresses.js'
-import OrderSummaryPanel from '../../features/checkout/OrderSummaryPanel.jsx'
-import ShippingForm from '../../features/checkout/ShippingForm.jsx'
+import { useAuthSession } from '../../auth/index.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { useCart } from '../../cart/index.js'
+import { updateCustomerShippingDetails } from '../services/shippingAddressService.js'
+import { productRow, productCardFromRow } from '../../catalog/index.js'
+import { createStorefrontOrder } from '../../orders/index.js'
+import { fetchPaymentSettings } from '../../cart/index.js'
+import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
+import { useCheckoutTotals } from '../useCheckoutTotals.js'
+import { useShippingAddresses, generateAddressId } from '../useShippingAddresses.js'
+import OrderSummaryPanel from '../OrderSummaryPanel.jsx'
+import ShippingForm from '../ShippingForm.jsx'
 import WalletProofUpload, {
   CashOnDeliveryNote,
   Icon,
   PaymentMethodSelector,
-} from '../../features/checkout/WalletProofUpload.jsx'
-import { getWhatsAppPhone } from '../../features/checkout/paymentUtils.js'
+} from '../WalletProofUpload.jsx'
+import { getWhatsAppPhone } from '../paymentUtils.js'
 
 export default function PaymentPage() {
   useSeo({
@@ -152,14 +152,7 @@ export default function PaymentPage() {
           updatedAddresses.push(newAddress)
         }
 
-        await supabase
-          .from('customers')
-          .update({
-            full_name: addressForm.name.trim(),
-            phone: addressForm.phone.trim(),
-            address: JSON.stringify(updatedAddresses)
-          })
-          .eq('id', user.id)
+        await updateCustomerShippingDetails(user.id, addressForm.name.trim(), addressForm.phone.trim(), updatedAddresses)
       } else {
         localStorage.setItem('melano_guest_address', JSON.stringify(addressForm))
       }

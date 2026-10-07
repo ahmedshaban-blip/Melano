@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../../lib/supabaseClient.js'
+import { fetchCustomerAddressRow, updateCustomerAddresses } from './services/shippingAddressService.js'
 
 export const generateAddressId = () => `address-${Date.now()}`
 
@@ -58,12 +58,7 @@ export function useShippingAddresses({ user, isLoadingSession }) {
     if (isLoadingSession) return
 
     if (user) {
-      supabase
-        .from('customers')
-        .select('full_name, phone, address')
-        .eq('id', user.id)
-        .maybeSingle()
-        .then(({ data, error }) => {
+      fetchCustomerAddressRow(user.id).then(({ data, error }) => {
           if (!error && data) {
             const rawAddress = data.address || ''
             let parsedAddresses = []
@@ -200,12 +195,7 @@ export function useShippingAddresses({ user, isLoadingSession }) {
       }
 
       if (user) {
-        await supabase
-          .from('customers')
-          .update({
-            address: JSON.stringify(updatedAddresses),
-          })
-          .eq('id', user.id)
+        await updateCustomerAddresses(user.id, JSON.stringify(updatedAddresses))
       }
 
       setAddresses(updatedAddresses)
@@ -237,12 +227,10 @@ export function useShippingAddresses({ user, isLoadingSession }) {
       }
 
       if (user) {
-        await supabase
-          .from('customers')
-          .update({
-            address: updatedAddresses.length > 0 ? JSON.stringify(updatedAddresses) : '-',
-          })
-          .eq('id', user.id)
+        await updateCustomerAddresses(
+          user.id,
+          updatedAddresses.length > 0 ? JSON.stringify(updatedAddresses) : '-',
+        )
       }
 
       setAddresses(updatedAddresses)

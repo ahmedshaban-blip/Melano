@@ -1,5 +1,5 @@
-import { fetchShippingFee, fetchCodFee } from './cartService.js'
-import { productImageUrlFallback } from './productService.js'
+import { fetchShippingFee, fetchCodFee } from '../../cart/index.js'
+import { productImageUrlFallback } from '../../catalog/index.js'
 
 export async function fetchOrderFinancialSettings() {
   try {

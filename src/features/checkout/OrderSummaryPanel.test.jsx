@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import OrderSummaryPanel from './OrderSummaryPanel.jsx'
 import '@testing-library/jest-dom'
 
-vi.mock('../../services/productService.js', () => ({
+vi.mock('../catalog/services/productService.js', () => ({
     formatCurrency: (val) => `${val} ج.م`,
     productImageUrlFallback: () => 'fallback-img.png',
     handleProductImageError: vi.fn(),
