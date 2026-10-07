@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import AppRouteTransition from '../components/common/AppRouteTransition.jsx'
-import PWAInstallBanner from '../components/common/PWAInstallBanner.jsx'
-import FloatingWhatsAppButton from '../components/common/FloatingWhatsAppButton.jsx'
-import { holdRevealGate, releaseRevealGate } from '../utils/revealGate.js'
-import { isHomeSplashActive, watchHomeSplashFade } from '../utils/homeSplash.js'
+import AppRouteTransition from '../shared/ui/AppRouteTransition.jsx'
+import PWAInstallBanner from '../shared/ui/PWAInstallBanner.jsx'
+import FloatingWhatsAppButton from '../shared/ui/FloatingWhatsAppButton.jsx'
+import { holdRevealGate, releaseRevealGate } from '../shared/utils/revealGate.js'
+import { isHomeSplashActive, watchHomeSplashFade } from '../shared/utils/homeSplash.js'
 
 const SPLASH_GATE_HOLD = 'home-splash'
 

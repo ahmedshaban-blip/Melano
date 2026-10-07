@@ -10,10 +10,10 @@ import {
   resetRevealGate,
   forceRevealGateOpen,
   markRouteTransitionComplete,
-} from '../utils/revealGate.js'
-import { HOME_SPLASH_FADE, HOME_SPLASH_ID } from '../utils/homeSplash.js'
+} from '../shared/utils/revealGate.js'
+import { HOME_SPLASH_FADE, HOME_SPLASH_ID } from '../shared/utils/homeSplash.js'
 
-vi.mock('../components/common/AppRouteTransition.jsx', () => ({
+vi.mock('../shared/ui/AppRouteTransition.jsx', () => ({
   default: function RouteOutletStub() {
     // The real component reports completion from the transition's
     // onAnimationComplete; mimic that so the hold is exercised.
@@ -24,11 +24,11 @@ vi.mock('../components/common/AppRouteTransition.jsx', () => ({
   },
 }))
 
-vi.mock('../components/common/PWAInstallBanner.jsx', () => ({
+vi.mock('../shared/ui/PWAInstallBanner.jsx', () => ({
   default: () => null,
 }))
 
-vi.mock('../components/common/FloatingWhatsAppButton.jsx', () => ({
+vi.mock('../shared/ui/FloatingWhatsAppButton.jsx', () => ({
   default: () => null,
 }))
 

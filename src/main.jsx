@@ -14,7 +14,7 @@ import './styles/material-symbols-subset.css'
 import './styles/variants.css'
 import './styles/utilities.css'
 import App from './app/App.jsx'
-import { primeActiveProducts } from './services/homePageCache.js'
+import { primeActiveProducts } from './features/storefront/index.js'
 
 /* Start the home page's product read here, in parallel with the route chunk,
    instead of after HomePage mounts. Measured on the production build, letting

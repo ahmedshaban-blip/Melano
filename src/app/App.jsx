@@ -1,6 +1,6 @@
 import { RouterProvider } from 'react-router-dom'
-import { CartProvider } from '../context/CartContext.jsx'
-import { AuthBarrierProvider } from '../context/AuthBarrierContext.jsx'
+import { CartProvider } from '../features/cart/index.js'
+import { AuthBarrierProvider } from '../features/auth/index.js'
 import { router } from './routes.jsx'
 
 function App() {

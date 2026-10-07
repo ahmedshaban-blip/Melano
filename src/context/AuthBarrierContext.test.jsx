@@ -1,26 +1,27 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { AuthBarrierProvider, useAuthInterception } from './AuthBarrierContext.jsx'
-import { useAuthSession } from '../hooks/useAuthSession.js'
-import { useCart } from './CartContext.jsx'
-import { productRow } from '../services/productService.js'
-import { addWishlistItem } from '../services/wishlistService.js'
+import { AuthBarrierProvider, useAuthInterception } from '../features/auth/index.js'
+import { useAuthSession } from '../features/auth/index.js'
+import { useCart } from '../features/cart/index.js'
+import { productRow } from '../features/catalog/index.js'
+import { addWishlistItem } from '../features/wishlist/index.js'
 import { router } from '../app/routes.jsx'
+import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
 import React from 'react'
 import '@testing-library/jest-dom'
 
 // Mock dependencies
-vi.mock('../hooks/useAuthSession.js', () => ({
+vi.mock('../features/auth/hooks/useAuthSession.js', () => ({
     useAuthSession: vi.fn(),
 }))
-vi.mock('./CartContext.jsx', () => ({
+vi.mock('../features/cart/store/CartContext.jsx', () => ({
     useCart: vi.fn(),
 }))
-vi.mock('../services/productService.js', () => ({
+vi.mock('../features/catalog/services/productService.js', () => ({
     productRow: vi.fn(),
     productCardFromRow: vi.fn((row) => ({ id: row.id, title: row.title, price: row.price })),
 }))
-vi.mock('../services/wishlistService.js', () => ({
+vi.mock('../features/wishlist/services/wishlistService.js', () => ({
     addWishlistItem: vi.fn(),
 }))
 vi.mock('../app/routes.jsx', () => ({
@@ -57,6 +58,7 @@ describe('AuthBarrierContext', () => {
 
     beforeEach(() => {
         vi.clearAllMocks()
+        registerRouterNavigation(router)
         sessionStorage.clear()
         useCart.mockReturnValue(mockCartContext)
     })

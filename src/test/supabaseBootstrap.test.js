@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { supabase } from '../lib/supabaseClient.js'
-import { productRows } from '../services/productService.js'
-import { customerRows } from '../services/customerService.js'
+import { productRows } from '../features/catalog/index.js'
+import { customerRows } from '../features/account/index.js'
 
 describe('Vitest Supabase Bootstrap', () => {
   it('defines VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in the test environment', () => {
