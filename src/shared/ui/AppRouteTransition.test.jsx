@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
 import AppRouteTransition from './AppRouteTransition.jsx'
-import { resetRevealGate, useRevealGate } from '../../utils/revealGate.js'
+import { resetRevealGate, useRevealGate } from '../utils/revealGate.js'
 
 function installMatchMedia(reducedMotion) {
   window.matchMedia = (query) => ({

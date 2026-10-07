@@ -17,7 +17,7 @@
  *      align any drift (new columns, renamed statuses).
  *
  * In JSDoc, reference these as e.g.:
- *   `@param {import('../types/database.js').CartRow} row`
+ *   `@param {import('./database.js').CartRow} row`
  * (from `src/services/`; adjust the relative path per file).
  *
  * @module types/database

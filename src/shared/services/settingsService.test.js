@@ -4,7 +4,7 @@ const query = {
   maybeSingle: vi.fn(),
 }
 
-vi.mock('../lib/supabaseClient.js', () => ({
+vi.mock('../../lib/supabaseClient.js', () => ({
   supabase: {
     from: vi.fn(() => ({
       select: vi.fn(() => ({

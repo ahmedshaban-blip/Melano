@@ -1,4 +1,4 @@
-import { productImageUrlFallback } from '../../services/productService.js'
+import { productImageFallbackUrl } from '../utils/productImageFallback.js'
 
 const FALLBACK_MARKER = 'data-melano-fallback'
 
@@ -17,7 +17,7 @@ export function OptimizedImage({
     const target = event.currentTarget
     if (target.getAttribute(FALLBACK_MARKER) === 'true') return
     target.setAttribute(FALLBACK_MARKER, 'true')
-    const fallback = productImageUrlFallback()
+    const fallback = productImageFallbackUrl
     if (target.src?.endsWith(fallback)) return
     target.src = fallback
   }
@@ -26,7 +26,7 @@ export function OptimizedImage({
     <img
       {...props}
       className={className}
-      src={src || productImageUrlFallback()}
+      src={src || productImageFallbackUrl}
       alt={alt}
       width={width}
       height={height}

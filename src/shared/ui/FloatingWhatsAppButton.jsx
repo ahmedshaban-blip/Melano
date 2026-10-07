@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'
-import { normalizeWhatsAppPhone } from '../../utils/whatsapp.js'
+import { getCustomerServiceWhatsApp } from '../services/settingsService.js'
+import { normalizeWhatsAppPhone } from '../utils/whatsapp.js'
 
 export default function FloatingWhatsAppButton() {
   const { pathname } = useLocation()

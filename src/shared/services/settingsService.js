@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabaseClient.js'
+import { supabase } from '../../lib/supabaseClient.js'
 
 const CUSTOMER_SERVICE_WHATSAPP_KEY = 'customer_service_phone'
 

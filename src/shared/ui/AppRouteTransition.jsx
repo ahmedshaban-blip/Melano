@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { getRouteTransition } from './routeMotion.js'
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
 import {
     armRevealGateFallback,
     markRouteTransitionComplete,
     resetRevealGate,
-} from '../../utils/revealGate.js'
+} from '../utils/revealGate.js'
 
 function handleRouteEnterEnd(event) {
     // CSS animation events bubble up from descendants: only the route

@@ -3,10 +3,10 @@ import { render, screen, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router-dom'
 import FloatingWhatsAppButton from './FloatingWhatsAppButton.jsx'
-import { normalizeWhatsAppPhone } from '../../utils/whatsapp.js'
-import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'
+import { normalizeWhatsAppPhone } from '../utils/whatsapp.js'
+import { getCustomerServiceWhatsApp } from '../services/settingsService.js'
 
-vi.mock('../../services/settingsService.js', () => ({
+vi.mock('../services/settingsService.js', () => ({
   getCustomerServiceWhatsApp: vi.fn(),
 }))
 
