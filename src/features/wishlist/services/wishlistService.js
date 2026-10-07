@@ -1,5 +1,5 @@
-import { supabase } from '../lib/supabaseClient.js'
-import { productCardFromRow } from './productService.js'
+import { supabase } from '../../../lib/supabaseClient.js'
+import { productCardFromRow } from '../../catalog/index.js'
 
 export async function addWishlistItem({ productId, userId }) {
     const { data: wishlistItem, error: wishlistError } = await supabase
