@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabaseClient.js'
-import { getSettingsByKeys } from './settingsService.js'
+import { getCustomerServiceWhatsApp, getSettingsByKeys } from './settingsService.js'
 
 function cartItemFromRow(row) {
     return {
@@ -203,17 +203,10 @@ export async function fetchCodFee() {
 }
 
 export async function fetchCustomerServicePhone() {
-    const { data, error } = await supabase
-        .from('settings')
-        .select('value')
-        .eq('key', 'customer_service_phone')
-        .maybeSingle()
-
-    if (error) {
-        throw error
-    }
-
-    return data?.value || '01013857887'
+    // Shares the request (and its 5-minute cache) with the floating WhatsApp
+    // button, which reads the same setting on the same page load.
+    const value = await getCustomerServiceWhatsApp()
+    return value || '01013857887'
 }
 
 export async function fetchFreeShippingThreshold() {

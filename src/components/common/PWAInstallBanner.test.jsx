@@ -5,10 +5,16 @@ import '@testing-library/jest-dom/vitest'
 import PWAInstallBanner from './PWAInstallBanner.jsx'
 
 // Kept in sync with the component on purpose: it is a real product decision
-// (the banner waits out the homepage entrance so it is not painting a fixed
-// overlay on the frames the hero animates on), not an implementation detail.
-const SHOW_DELAY_MS = 2600
+// (the banner appears only after the visitor's first interaction, so it never
+// paints a fixed overlay on the frames the first-load animation runs on), not an
+// implementation detail.
+const SHOW_DELAY_MS = 600
 const RECHECK_INSTALL_STATE_DELAY_MS = 1500
+
+function interactAndWait() {
+  window.dispatchEvent(new Event('pointerdown'))
+  vi.advanceTimersByTime(SHOW_DELAY_MS)
+}
 function renderBanner(path = '/') {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -89,9 +95,23 @@ describe('PWAInstallBanner', () => {
       const event = new Event('beforeinstallprompt')
       event.preventDefault = vi.fn()
       window.dispatchEvent(event)
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
+    expect(container.querySelector('.pwa-install-banner')).toHaveClass('pwa-visible')
+  })
+
+  it('stays hidden until the visitor first interacts, however long that takes', () => {
+    const { container } = renderBanner()
+
+    act(() => {
+      vi.advanceTimersByTime(60_000)
+    })
+    expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
+
+    act(() => {
+      interactAndWait()
+    })
     expect(container.querySelector('.pwa-install-banner')).toHaveClass('pwa-visible')
   })
 
@@ -99,7 +119,7 @@ describe('PWAInstallBanner', () => {
     renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     // Should show marketing text, not manual hint
@@ -111,7 +131,7 @@ describe('PWAInstallBanner', () => {
     renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     // Initially marketing text
@@ -135,7 +155,7 @@ describe('PWAInstallBanner', () => {
     renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     act(() => {
@@ -155,7 +175,7 @@ describe('PWAInstallBanner', () => {
     renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     act(() => {
@@ -179,7 +199,7 @@ describe('PWAInstallBanner', () => {
     const { container } = renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
@@ -194,7 +214,7 @@ describe('PWAInstallBanner', () => {
       event.prompt = vi.fn()
       event.userChoice = Promise.resolve({ outcome: 'accepted' })
       window.dispatchEvent(event)
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     act(() => {
@@ -216,7 +236,7 @@ describe('PWAInstallBanner', () => {
     const { container } = renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')
@@ -231,7 +251,7 @@ describe('PWAInstallBanner', () => {
     expect(localStorage.getItem('melano_pwa_installed')).toBe(installTime)
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     expect(screen.queryByText(/افتحي قائمة Chrome ثم اختاري تثبيت التطبيق/)).not.toBeInTheDocument()
@@ -244,7 +264,7 @@ describe('PWAInstallBanner', () => {
     renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     // Expired flag — banner should appear with marketing text
@@ -260,7 +280,7 @@ describe('PWAInstallBanner', () => {
       const event = new Event('beforeinstallprompt')
       event.preventDefault = vi.fn()
       window.dispatchEvent(event)
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     expect(localStorage.getItem('melano_pwa_installed')).toBeNull()
@@ -277,7 +297,7 @@ describe('PWAInstallBanner', () => {
 
     act(() => {
       window.dispatchEvent(event)
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     await act(async () => {
@@ -299,7 +319,7 @@ describe('PWAInstallBanner', () => {
     const { container } = renderBanner()
 
     act(() => {
-      vi.advanceTimersByTime(SHOW_DELAY_MS)
+      interactAndWait()
     })
 
     expect(container.querySelector('.pwa-install-banner')).not.toHaveClass('pwa-visible')

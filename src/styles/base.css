@@ -89,60 +89,8 @@ h3 {
   min-height: 100svh;
 }
 
-.melano-home-intro {
-  position: fixed;
-  z-index: 2000;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--space-6);
-  background: #f3d9d5;
-  color: #9b5870;
-  pointer-events: none;
-  contain: layout paint;
-  /* The hold is a CSS animation, not a setTimeout.
-     Measured: the JS timer could not fire until the main thread was free, so the
-     500ms hold rendered as 1.2-2.7s and every entrance on the page waits behind
-     it (see docs/HOME_ANIMATION_DIAGNOSIS.md). A compositor-driven animation of a
-     fixed duration is not starved by long tasks, and `animationend` reports
-     completion at a time the user actually experiences. MelanoHomeIntro listens
-     for it; the pixel result is identical. */
-  animation: melano-intro-hold 500ms linear forwards;
-}
-
-@keyframes melano-intro-hold {
-  from,
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .melano-home-intro {
-    animation-duration: 150ms;
-  }
-}
-
-.melano-home-intro__wordmark {
-  font-family: var(--font-heading);
-  font-size: clamp(3rem, 13vw, 7rem);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.melano-home-intro__mark {
-  display: grid;
-  justify-items: center;
-  gap: 1.25rem;
-}
-
-.melano-home-intro__rule {
-  width: min(14rem, 52vw);
-  height: 1px;
-  transform-origin: center;
-  background: #bc7186;
-}
+/* The home splash (.melano-home-intro) is styled inline in index.html so it can
+   paint with the first frame, before this stylesheet matters. */
 
 .floating-whatsapp-button {
   position: fixed;

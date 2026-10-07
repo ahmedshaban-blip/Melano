@@ -342,9 +342,17 @@ describe('HomePage reveal behaviour', () => {
     activeProductRows.mockResolvedValue(rows)
     const { container, unmount } = renderHomePage()
 
-    await waitFor(() => {
-      expect(container.querySelectorAll('.home-arrivals-grid .product-card').length).toBeGreaterThan(0)
+    // Below-fold sections mount SECTIONS_SETTLE_MS after the gate opens.
+    act(() => {
+      forceRevealGateOpen()
     })
+
+    await waitFor(
+      () => {
+        expect(container.querySelectorAll('.home-arrivals-grid .product-card').length).toBeGreaterThan(0)
+      },
+      { timeout: 5000 }
+    )
 
     const count = intersectionObservers.length
     unmount()
@@ -352,20 +360,34 @@ describe('HomePage reveal behaviour', () => {
     return count
   }
 
-  it('renders the hero heading and the gated sections', async () => {
+  it('renders the hero immediately and the sections after the entrance settles', async () => {
     const { container } = renderHomePage()
 
     expect(
       screen.getByRole('heading', { level: 1, name: /إعادة تعريف الأناقة/ })
     ).toBeInTheDocument()
-    expect(container.querySelector('.home-promo')).toBeInTheDocument()
-    expect(container.querySelector('.home-newsletter')).toBeInTheDocument()
+    // Deferred: skeletons reserve the space, the real sections are not mounted.
+    expect(container.querySelectorAll('.home-skeleton').length).toBeGreaterThan(0)
+    expect(container.querySelector('.home-promo .home-skeleton')).toBeInTheDocument()
+    expect(container.querySelector('.home-newsletter .home-skeleton')).toBeInTheDocument()
+    // The skeleton keeps the wrapper class, so assert on real content instead.
+    expect(container.querySelector('.home-promo__content')).not.toBeInTheDocument()
+    expect(container.querySelector('.home-arrivals-grid')).not.toBeInTheDocument()
 
-    await waitFor(() => {
-      // Rendered in both grids: prod-1 is in arrivals *and* carries a discount,
-      // so it is also in the sale grid.
-      expect(screen.getAllByText('سيروم الذهب الفاخر').length).toBeGreaterThan(0)
+    act(() => {
+      forceRevealGateOpen()
     })
+
+    await waitFor(
+      () => {
+        expect(container.querySelector('.home-promo')).toBeInTheDocument()
+        expect(container.querySelector('.home-newsletter')).toBeInTheDocument()
+        // Rendered in both grids: prod-1 is in arrivals *and* carries a discount,
+        // so it is also in the sale grid.
+        expect(screen.getAllByText('سيروم الذهب الفاخر').length).toBeGreaterThan(0)
+      },
+      { timeout: 5000 }
+    )
   })
 
   it('turns scroll-linked parallax off on compact viewports', () => {
@@ -511,32 +533,29 @@ describe('HomePage reveal behaviour', () => {
     expect(manyProducts).toBe(fewProducts)
   })
 
-  it('leaves gated sections hidden no matter how long the gate stays closed', async () => {
+  it('never mounts the deferred sections while the gate stays closed', async () => {
     const { container } = renderHomePage()
     fireAllInView()
 
-    const promo = container.querySelector('.home-promo')
-    const newsletter = container.querySelector('.home-newsletter')
-    expect(promo.style.opacity).toBe('0')
-
-    // Poll across the whole window rather than sampling once at the end. The
-    // pre-Phase-3 code ran one `setTimeout(400)` per element, so the reveal
-    // starts at ~400ms and runs ~900ms; a single sample at +1500ms only caught
-    // it about 1 run in 3, because whether Framer's rAF loop had committed a
-    // frame by then is a race. Sampling every 50ms for 2s cannot miss a 900ms
-    // animation. (Faking timers instead is not an option: replacing global
-    // rAF breaks Framer's frameloop for every later test in the file.)
+    // Poll across the whole window rather than sampling once at the end (faking
+    // timers is not an option: replacing global rAF breaks Framer's frameloop
+    // for every later test in the file). Past the settle delay, the sections
+    // must still be skeletons — the gate never opened.
     const deadline = Date.now() + 2000
-    let maxOpacity = 0
+    let sawRealSection = false
     while (Date.now() < deadline) {
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 50))
       })
-      maxOpacity = Math.max(maxOpacity, Number(promo.style.opacity) || 0)
+      sawRealSection ||= Boolean(
+        container.querySelector('.home-promo__content')
+        || container.querySelector('.home-arrivals-grid')
+        || container.querySelector('.home-newsletter h2')
+      )
     }
 
-    expect(maxOpacity).toBe(0)
-    expect(newsletter.style.opacity).toBe('0')
+    expect(sawRealSection).toBe(false)
+    expect(container.querySelectorAll('.home-skeleton').length).toBeGreaterThan(0)
   })
 
   it('reveals the hero and the gated sections once the gate opens', async () => {
@@ -544,7 +563,6 @@ describe('HomePage reveal behaviour', () => {
     fireAllInView()
 
     const heroHeading = screen.getByRole('heading', { level: 1, name: /إعادة تعريف الأناقة/ })
-    const promo = container.querySelector('.home-promo')
 
     act(() => {
       forceRevealGateOpen()
@@ -565,11 +583,21 @@ describe('HomePage reveal behaviour', () => {
     expect(heroHeading.style.opacity === '' || Number(heroHeading.style.opacity) > 0).toBe(true)
     expect(heroHeading).toBeInTheDocument()
 
-    // The promo banner *is* gate-gated, so it is the assertion that actually
-    // covers the shared-signal swap.
+    // The promo banner mounts SECTIONS_SETTLE_MS after the gate opens, with a
+    // fresh observer that never saw the earlier fireAllInView — report it again
+    // once mounted. The promo *is* gate-gated, so it is the assertion that
+    // actually covers the shared-signal swap.
     await waitFor(
       () => {
-        expect(Number(promo.style.opacity)).toBeGreaterThan(0)
+        expect(container.querySelector('.home-promo__content')).toBeInTheDocument()
+      },
+      { timeout: 4000 }
+    )
+    fireAllInView()
+
+    await waitFor(
+      () => {
+        expect(Number(container.querySelector('.home-promo').style.opacity)).toBeGreaterThan(0)
       },
       { timeout: 4000 }
     )

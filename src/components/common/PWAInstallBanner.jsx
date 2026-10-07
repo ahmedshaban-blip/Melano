@@ -3,13 +3,14 @@ import { useLocation } from 'react-router-dom'
 import '../../styles/pwa-banner.css'
 
 // Configurations for easy customization
-// The banner is a fixed overlay with an animated install button, so it used to
-// start repainting screen area 1s after load - inside the window the hero's
-// entrance is still playing and the main thread is busiest. It now waits out the
-// entrance (measured: the hero's entrance finishes ~1.7-2.1s after load) plus a
-// short settle, then appears. Nothing about the install flow changes; only when
-// it becomes visible.
-const ENTRANCE_SETTLE_MS = 2600
+// The banner is a fixed overlay with an animated install button. Shown on a
+// timer, it landed inside the home page's entrance animation on slow phones (the
+// entrance can finish well after any fixed delay). It now appears only after the
+// visitor's first interaction (scroll, tap or key), plus a short settle, so it can
+// never compete with the first-load animation. Nothing about the install flow
+// changes; only when it becomes visible.
+const AFTER_INTERACTION_DELAY_MS = 600
+const INTERACTION_EVENTS = ['scroll', 'pointerdown', 'touchstart', 'keydown']
 const DISMISS_DURATION_HOURS = 2 // Hide banner for 2 hours if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
 const INSTALLED_STATE_KEY = 'melano_pwa_installed'
@@ -81,12 +82,44 @@ export default function PWAInstallBanner() {
 
     if (isStandalone) return
 
-    // For iOS Safari: show a custom install guide because iOS does not support programmatic install prompts.
-    let iosTimer
-    let androidPromptTimer
-    let androidFallbackTimer
     let successMessageTimer
+    let showTimer
+    let hasInteracted = false
+    let isShowPending = false
 
+    const revealSoon = () => {
+      clearTimeout(showTimer)
+      showTimer = setTimeout(() => {
+        setIsVisible(true)
+      }, AFTER_INTERACTION_DELAY_MS)
+    }
+
+    // Ask for the banner: it appears after the first interaction (or soon, if
+    // the visitor has already interacted).
+    const requestShow = () => {
+      if (hasInteracted) revealSoon()
+      else isShowPending = true
+    }
+
+    const cancelShow = () => {
+      isShowPending = false
+      clearTimeout(showTimer)
+    }
+
+    const stopListeningForInteraction = () => {
+      INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, handleFirstInteraction, true))
+    }
+
+    function handleFirstInteraction() {
+      if (hasInteracted) return
+      hasInteracted = true
+      stopListeningForInteraction()
+      if (isShowPending) revealSoon()
+    }
+
+    INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, handleFirstInteraction, { capture: true, passive: true }))
+
+    // For iOS Safari: show a custom install guide because iOS does not support programmatic install prompts.
     const isInstalled = isInstalledFlagValid()
 
     if (isIOSDevice && !isInstalled) {
@@ -98,11 +131,7 @@ export default function PWAInstallBanner() {
           shouldShow = false
         }
       }
-      if (shouldShow) {
-        iosTimer = setTimeout(() => {
-          setIsVisible(true)
-        }, ENTRANCE_SETTLE_MS)
-      }
+      if (shouldShow) requestShow()
     }
 
     if (isAndroidChrome && !isInstalled) {
@@ -114,11 +143,7 @@ export default function PWAInstallBanner() {
           shouldShow = false
         }
       }
-      if (shouldShow) {
-        androidFallbackTimer = setTimeout(() => {
-          setIsVisible(true)
-        }, ENTRANCE_SETTLE_MS)
-      }
+      if (shouldShow) requestShow()
     }
 
     // For Android/Chrome and other supporting browsers
@@ -126,7 +151,7 @@ export default function PWAInstallBanner() {
       // Prevent browser's default prompt mini-infobar
       e.preventDefault()
 
-      if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
+      cancelShow()
 
       // Save the event so it can be triggered later
       localStorage.removeItem(INSTALLED_STATE_KEY)
@@ -144,11 +169,7 @@ export default function PWAInstallBanner() {
           shouldShow = false
         }
       }
-      if (shouldShow) {
-        androidPromptTimer = setTimeout(() => {
-          setIsVisible(true)
-        }, ENTRANCE_SETTLE_MS)
-      }
+      if (shouldShow) requestShow()
     }
 
     const handleAppInstalled = () => {
@@ -158,8 +179,7 @@ export default function PWAInstallBanner() {
       setDeferredPrompt(null)
       setShowManualInstallHint(false)
       setShowInstallSuccess(true)
-      if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
-      if (androidPromptTimer) clearTimeout(androidPromptTimer)
+      cancelShow()
 
       successMessageTimer = window.setTimeout(() => {
         setShowInstallSuccess(false)
@@ -171,9 +191,8 @@ export default function PWAInstallBanner() {
 
     // Cleanup listeners and timers
     return () => {
-      if (iosTimer) clearTimeout(iosTimer)
-      if (androidPromptTimer) clearTimeout(androidPromptTimer)
-      if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
+      cancelShow()
+      stopListeningForInteraction()
       if (successMessageTimer) clearTimeout(successMessageTimer)
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)

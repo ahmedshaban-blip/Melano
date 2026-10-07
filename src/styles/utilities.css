@@ -1,7 +1,6 @@
-/* Storefront webfonts are loaded via <link> tags in index.html. A CSS @import
-   here was render-blocking: it is only discovered after this 161KB stylesheet
-   finishes downloading and parsing, delaying font application (and therefore
-   the hero's text layout) by an extra serialized round trip. */
+/* Storefront webfonts are self-hosted: @font-face rules live in
+   src/styles/fonts-storefront.css (imported first by main.jsx) and the
+   first-screen files are preloaded from index.html. */
 
 .page-shell--storefront {
   font-family: var(--font-storefront-body);
@@ -4807,8 +4806,13 @@
 .home-hero__gold-bloom {
   position: absolute;
   z-index: 1;
-  inset: -30%;
-  background: radial-gradient(circle at 20% 54%, rgba(212, 175, 55, 0.22), transparent 29%);
+  /* Hero-sized, not 2.56x the viewport. The old `inset: -30%` box was a
+     full-screen-plus raster that the desktop trace charged ~2.2s of RasterTask
+     inside the entrance window. The gradient is re-expressed for the smaller box
+     (centre -30% + 20% x 160% = 2%, 54% -> 56%; radius 29% x 1.6 = 46%), so it
+     reads the same; the drift below stays within the hero's own clip. */
+  inset: 0;
+  background: radial-gradient(circle at 2% 56%, rgba(212, 175, 55, 0.22), transparent 46%);
   pointer-events: none;
   /* Held until the hero's entrance has finished. `inset: -30%` makes this box
      2.56x the viewport, and the keyframes move `scale` on a radial gradient, so
@@ -4933,6 +4937,42 @@
 
 .home-section--muted {
   background: var(--color-surface-container-low);
+}
+
+/* Placeholder shown while a below-fold section is deferred (it mounts after the
+   hero entrance settles, so the opening commit is the hero alone). The heights
+   are approximations passed inline per section; exactness does not matter for
+   CLS because the swap happens before the visitor can scroll there — nothing
+   visible moves. The sheen is transform-only, so it stays on the compositor,
+   and it lives only for the ~2s wait, then unmounts with the skeleton. */
+.home-skeleton {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(208, 197, 175, 0.2);
+  border-radius: var(--radius-lg, 12px);
+  background: linear-gradient(135deg, var(--color-surface-container-low) 0%, var(--color-surface-container) 100%);
+}
+
+.home-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(212, 175, 55, 0.16) 50%, transparent 75%);
+  transform: translateX(100%);
+  animation: home-skeleton-sheen 1.6s linear infinite;
+}
+
+@keyframes home-skeleton-sheen {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-skeleton::after {
+    animation: none;
+  }
 }
 
 .home-section-heading {

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-/* Performance budget for the homepage's first appearance (docs/HOME_ANIMATION_FIXES.md, item 11).
+/* Performance budget for the homepage's first appearance
+ * (docs/HOME_PERF_PLAN.md: LCP < 2.5s, TBT proxy Layout < 600ms on a slow phone).
  *
  * Budgets are only meaningful on a production build: the default webServer runs
  * `vite dev` (StrictMode double mounts, unbundled modules), which roughly doubles

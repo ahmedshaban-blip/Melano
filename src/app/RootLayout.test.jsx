@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, act } from '@testing-library/react'
 import { useEffect } from 'react'
 import { MemoryRouter } from 'react-router-dom'
@@ -11,6 +11,7 @@ import {
   forceRevealGateOpen,
   markRouteTransitionComplete,
 } from '../utils/revealGate.js'
+import { HOME_SPLASH_FADE, HOME_SPLASH_ID } from '../utils/homeSplash.js'
 
 vi.mock('../components/common/AppRouteTransition.jsx', () => ({
   default: function RouteOutletStub() {
@@ -23,15 +24,6 @@ vi.mock('../components/common/AppRouteTransition.jsx', () => ({
   },
 }))
 
-vi.mock('../components/common/MelanoHomeIntro.jsx', () => ({
-  default: ({ onComplete }) => (
-    <div data-testid="home-intro">
-      Home intro
-      <button type="button" onClick={onComplete}>complete intro</button>
-    </div>
-  ),
-}))
-
 vi.mock('../components/common/PWAInstallBanner.jsx', () => ({
   default: () => null,
 }))
@@ -40,12 +32,20 @@ vi.mock('../components/common/FloatingWhatsAppButton.jsx', () => ({
   default: () => null,
 }))
 
-function renderRootLayout(path = '/') {
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <RootLayout />
-    </MemoryRouter>
-  )
+/* The splash is HTML in index.html; index.html's inline script adds `is-active`
+   when it decides to show it. Recreate that state. */
+function mountSplash() {
+  const splash = document.createElement('div')
+  splash.id = HOME_SPLASH_ID
+  splash.className = 'melano-home-intro is-active'
+  document.body.prepend(splash)
+  return splash
+}
+
+function startFade(splash) {
+  const event = new Event('animationstart')
+  Object.defineProperty(event, 'animationName', { value: HOME_SPLASH_FADE })
+  splash.dispatchEvent(event)
 }
 
 function GateProbe() {
@@ -53,65 +53,82 @@ function GateProbe() {
   return <span data-testid="gate-probe">{open ? 'open' : 'closed'}</span>
 }
 
+function renderWithProbe(path = '/') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <GateProbe />
+      <RootLayout />
+    </MemoryRouter>
+  )
+}
+
 beforeEach(() => {
-  window.history.replaceState({ idx: 0 }, '', '/')
-  // The splash is shown at most once per session, and a completed intro records
-  // that in sessionStorage. Without this reset a later test would start with the
-  // splash already marked as seen.
-  window.sessionStorage.clear()
   forceRevealGateOpen()
   resetRevealGate()
 })
 
-describe('RootLayout home intro', () => {
-  it('keeps the route outlet mounted behind the decorative home intro', () => {
-    renderRootLayout('/')
+afterEach(() => {
+  document.getElementById(HOME_SPLASH_ID)?.remove()
+})
 
-    expect(screen.getByTestId('home-intro')).toBeInTheDocument()
+describe('RootLayout home splash', () => {
+  it('keeps the route outlet mounted behind the splash', () => {
+    mountSplash()
+    renderWithProbe('/')
+
     expect(screen.getByTestId('route-outlet')).toBeInTheDocument()
   })
 
-  it('holds the reveals shut until the intro finishes, then releases them', async () => {
-    render(
-      <MemoryRouter initialEntries={['/']}>
-        <GateProbe />
-        <RootLayout />
-      </MemoryRouter>
-    )
+  it('holds the reveals shut until the splash starts fading, then releases them', async () => {
+    const splash = mountSplash()
+    renderWithProbe('/')
 
     // The transition reports completion while the splash is still opaque.
     expect(screen.getByTestId('gate-probe')).toHaveTextContent('closed')
 
     await act(async () => {
-      screen.getByRole('button', { name: 'complete intro' }).click()
+      startFade(splash)
     })
 
     expect(screen.getByTestId('gate-probe')).toHaveTextContent('open')
   })
 
-  it('keeps the route outlet unreachable until the intro finishes', () => {
-    renderRootLayout('/')
+  it('keeps the route outlet unreachable until the splash starts fading', async () => {
+    const splash = mountSplash()
+    renderWithProbe('/')
 
     // The splash is pointer-events:none so scrolling still works, which means
-    // clicks would otherwise land on the page that is now behind it.
+    // clicks would otherwise land on the page that is behind it.
     expect(screen.getByTestId('route-outlet').parentElement).toHaveAttribute('inert')
 
-    act(() => {
-      screen.getByRole('button', { name: 'complete intro' }).click()
+    await act(async () => {
+      startFade(splash)
     })
 
     expect(screen.getByTestId('route-outlet').parentElement).not.toHaveAttribute('inert')
   })
 
-  it('does not hold the reveals on routes without the intro', () => {
-    render(
-      <MemoryRouter initialEntries={['/collection']}>
-        <GateProbe />
-        <RootLayout />
-      </MemoryRouter>
-    )
+  it('never strands the page if the fade event never arrives', async () => {
+    vi.useFakeTimers()
+    try {
+      mountSplash()
+      renderWithProbe('/')
+      expect(screen.getByTestId('gate-probe')).toHaveTextContent('closed')
 
-    expect(screen.queryByTestId('home-intro')).not.toBeInTheDocument()
+      await act(async () => {
+        vi.advanceTimersByTime(1600)
+      })
+
+      expect(screen.getByTestId('gate-probe')).toHaveTextContent('open')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not hold the reveals when there is no splash', () => {
+    renderWithProbe('/collection')
+
     expect(screen.getByTestId('gate-probe')).toHaveTextContent('open')
+    expect(screen.getByTestId('route-outlet').parentElement).not.toHaveAttribute('inert')
   })
 })

@@ -25,18 +25,31 @@ export async function getSettingsByKeys(keys) {
 }
 
 
-export async function getSettingValue(key) {
-  const { data, error } = await supabase
-    .from('settings')
-    .select('value')
-    .eq('key', key)
-    .maybeSingle()
+const SETTING_VALUE_TTL_MS = 5 * 60 * 1000
+const settingValueCache = new Map()
 
-  if (error) {
-    throw error
-  }
+/* Shared and de-duplicated: the home page and the floating WhatsApp button both
+   read `customer_service_phone` on the same load, which used to be two identical
+   requests landing inside the entrance animation. Concurrent callers share one
+   promise; a failed request is not cached. */
+export function getSettingValue(key) {
+  const cached = settingValueCache.get(key)
+  if (cached && cached.expiresAt > Date.now()) return cached.promise
 
-  return data?.value ?? null
+  const promise = (async () => {
+    const { data, error } = await supabase
+      .from('settings')
+      .select('value')
+      .eq('key', key)
+      .maybeSingle()
+
+    if (error) throw error
+    return data?.value ?? null
+  })()
+
+  settingValueCache.set(key, { promise, expiresAt: Date.now() + SETTING_VALUE_TTL_MS })
+  promise.catch(() => settingValueCache.delete(key))
+  return promise
 }
 
 export function getCustomerServiceWhatsApp() {

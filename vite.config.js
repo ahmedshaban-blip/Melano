@@ -21,11 +21,36 @@ function vendorChunk(id) {
   return undefined
 }
 
+// Emits a modulepreload hint for the home page chunk into index.html, so it
+// starts downloading with the entry instead of after it. Measured before: the
+// route chunk was requested ~3.3s into the load because nothing could start it
+// until the entry finished parsing; the home page is the landing page, so its
+// chunk is worth one hint. Only the file name is inlined (Vite keeps it stable
+// via its content hash), so a renamed chunk degrades to a wasted prefetch.
+function homeChunkPreload() {
+  return {
+    name: 'home-chunk-preload',
+    transformIndexHtml(html, { bundle }) {
+      if (!bundle) return html
+      const homeFile = Object.keys(bundle).find(
+        (name) => /HomePage-[\w-]+\.js$/.test(name),
+      )
+      if (!homeFile) return html
+      const tag = `<link rel="modulepreload" href="/${homeFile}">`
+      // In the build the entry script tag is hashed (`/assets/index-*.js`), so
+      // anchor on the module script tag itself, wherever it is. (In dev there
+      // is no bundle, and we already returned above.)
+      return html.replace('<script type="module"', `${tag}\n  <script type="module"`)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    babel({ presets: [reactCompilerPreset()] }),
+    homeChunkPreload(),
   ],
   build: {
     chunkSizeWarningLimit: 600,

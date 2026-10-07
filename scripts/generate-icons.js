@@ -22,7 +22,7 @@
  * exits 0 with a warning (a stale-but-valid subset is better than a broken
  * build); with no previous output it exits non-zero.
  */
-/* global process */
+/* global process, Buffer */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -151,7 +151,26 @@ async function main() {
     process.exit(1)
   }
 
-  fs.writeFileSync(OUT_CSS, header + fontFaceBlocks.join('\n\n') + '\n')
+  // Self-host the subset: download the woff2 and point the @font-face at
+  // /fonts/ so the icons come from the app's own origin (no third-party
+  // connection on the first screen) and get the same immutable caching.
+  const fontDir = path.join(ROOT, 'public', 'fonts')
+  fs.mkdirSync(fontDir, { recursive: true })
+  const localBlocks = []
+  for (const [index, block] of fontFaceBlocks.entries()) {
+    const remote = /url\(([^)]+)\)/.exec(block)?.[1]
+    if (!remote) {
+      localBlocks.push(block)
+      continue
+    }
+    const fileName = `material-symbols-subset${index ? `-${index}` : ''}.woff2`
+    const fontRes = await fetch(remote.replace(/^['"]|['"]$/g, ''))
+    if (!fontRes.ok) throw new Error(`font HTTP ${fontRes.status}`)
+    fs.writeFileSync(path.join(fontDir, fileName), Buffer.from(await fontRes.arrayBuffer()))
+    localBlocks.push(block.replace(/url\([^)]+\)/, `url('/fonts/${fileName}')`))
+  }
+
+  fs.writeFileSync(OUT_CSS, header.replace('A Google-hosted subset', 'A self-hosted subset') + localBlocks.join('\n\n') + '\n')
   fs.writeFileSync(OUT_MANIFEST, JSON.stringify({ generatedFrom: url, iconCount: names.length, iconNames: names }, null, 2) + '\n')
   console.log(`generate-icons: wrote ${path.relative(ROOT, OUT_CSS)} (${names.length} icons, ${(fontFaceBlocks.join('').length / 1024).toFixed(1)} kB of CSS)`)
 }

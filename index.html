@@ -28,70 +28,100 @@
   <meta name="apple-mobile-web-app-title" content="ميلانو" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>melano</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- The LCP element is the hero <h1>, which renders in IBM Plex Sans Arabic
-       700 (measured: the h1 computes to "IBM Plex Sans Arabic", 36px/700). A
-       browser only requests a webfont once an element that needs it is in the
-       layout, and the homepage used to mount only after the splash had finished,
-       so the face was requested at ~2.5s, long after the bundle had parsed, and
-       the heading painted TWICE (fallback face, then the real one). Preloading
-       the Arabic subsets for the two weights the hero and the first screen use
-       starts the download in the first pass, in parallel with the bundle.
-       These two URLs are the files the blocking request below actually resolves
-       to, measured with a CDP sweep of the loaded @font-face rules:
-       43.2kB at 700 (the h1) and 32.8kB at 600 (section headings).
-       If Google rotates the v15 path these preloads 404, which is inert: the
-       browser logs the failure and the @font-face still loads the font. -->
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCUXMRrKATt.woff2">
+  <!-- Fonts are self-hosted (scripts/fetch-fonts.mjs -> public/fonts/,
+       @font-face rules in src/styles/fonts-storefront.css). The Google Fonts
+       stylesheet used to be render-blocking and third-party: measured on a 4G
+       profile it took ~2.6s, and no module script could run until it arrived.
+       The storefront needs only IBM Plex Sans Arabic + Tajawal; Noto Sans Arabic,
+       Inter and Playfair Display are admin-only (src/styles/fonts-admin.css).
 
-  <!-- ONLY what the first screen needs, in ONE render-blocking request.
+       Preloads: only the faces the first screen paints - the splash wordmark
+       (IBM Plex latin 600), the hero h1 (IBM Plex arabic 700) and the hero
+       paragraph (Tajawal arabic 500). Same origin, so no extra connection. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/tajawal-500-arabic.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-arabic-600-latin.woff2">
 
-       Measured before this change (cold production load, 390x844): 17 font files,
-       1590 kB, the first at 3062ms and the last at 5025ms. Break-down, and what
-       was done about each part:
+  <!-- The home splash is plain HTML + CSS so it paints with the very first frame,
+       before any JavaScript runs. Its whole lifetime (500ms hold + 250ms fade) is
+       one opacity animation, which runs on the compositor: a busy main thread can
+       no longer stretch it (measured before: a 500ms hold rendered as ~1.5-2.8s on
+       a throttled phone). RootLayout (src/utils/homeSplash.js) holds the reveal
+       gate until the fade STARTS; the script after the element removes it once the
+       fade ends. -->
+  <style>
+    .melano-home-intro {
+      display: none;
+    }
 
-         - Material Symbols Outlined: 1111 kB, i.e. 70% of every font byte on the
-           page, because it was the entire variable font, and it landed at ~4.2s.
-           It is now a subset of exactly the 105 icons this app renders
-           (scripts/generate-icons.js -> src/styles/material-symbols-subset.css,
-           ~30 kB) imported from main.jsx instead of requested here. This is the
-           single largest font win on the page.
-         - Noto Sans Arabic was downloaded in FOUR weights (400/500/600/700)
-           because --font-storefront-body is "Tajawal, 'Noto Sans Arabic'" and
-           Tajawal was requested without its 600, so every 600-weight element fell
-           through to Noto. Tajawal now carries 400/500/700; Noto keeps its place
-           in the stack as a fallback but is no longer on any first-screen path.
-         - Playfair Display (--font-heading) and Inter (--font-body) are NOT
-           first-screen storefront fonts. base.css puts --font-heading on
-           h1/h2/h3, but every storefront heading overrides it with
-           --font-storefront-heading, and the storefront body overrides
-           --font-body. They are still needed for Latin text and by
-           src/styles/admin.css and src/pages/admin/**, so they are kept, but
-           moved OFF the critical path to the async link below.
-         - Cairo is NOT requested at all (measured: it appears only as a mid-stack
-           fallback and all of its @font-face rules stayed unloaded). The name
-           stays in the font-family stacks as a last-resort fallback. -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap"
-    rel="stylesheet" />
+    .melano-home-intro.is-active {
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 3rem;
+      background: #f3d9d5;
+      color: #9b5870;
+      pointer-events: none;
+      contain: strict;
+      animation: melano-splash-out 250ms cubic-bezier(0.16, 1, 0.3, 1) 500ms forwards;
+    }
 
-  <!-- Everything else, off the critical path.
-       media="print" + onload is the standard non-blocking pattern: the browser
-       fetches it without delaying first paint, then promotes it to an all-media
-       sheet once it loads. The noscript copy covers the no-JS case; loading it
-       twice is harmless because the response is cached. -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap"
-    rel="stylesheet"
-    media="print"
-    onload="this.media='all'" />
-  <noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap"
-      rel="stylesheet" />
-  </noscript>
+    .melano-home-intro__mark {
+      display: grid;
+      justify-items: center;
+      gap: 1.25rem;
+    }
+
+    .melano-home-intro__wordmark {
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      font-size: clamp(3rem, 13vw, 7rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: melano-splash-mark 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .melano-home-intro__rule {
+      width: min(14rem, 52vw);
+      height: 1px;
+      transform-origin: center;
+      background: #bc7186;
+      animation: melano-splash-rule 260ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+    }
+
+    @keyframes melano-splash-out {
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes melano-splash-mark {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+      }
+    }
+
+    @keyframes melano-splash-rule {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .melano-home-intro.is-active {
+        animation-duration: 100ms;
+        animation-delay: 150ms;
+      }
+
+      .melano-home-intro__wordmark,
+      .melano-home-intro__rule {
+        animation: none;
+      }
+    }
+  </style>
   <script>
     document.documentElement.classList.add('material-symbols-pending')
 
@@ -116,6 +146,35 @@
 </head>
 
 <body>
+  <div id="melano-splash" class="melano-home-intro" aria-hidden="true">
+    <div class="melano-home-intro__mark">
+      <span class="melano-home-intro__wordmark">Melano</span>
+      <span class="melano-home-intro__rule"></span>
+    </div>
+  </div>
+  <script>
+    /* Once per session, cold loads of the home page only. Decided here, before
+       first paint, so the splash is either on the very first frame or never. */
+    (function () {
+      var splash = document.getElementById('melano-splash')
+      var key = 'melano:home-intro-seen'
+      var show = location.pathname === '/'
+      try {
+        if (show && sessionStorage.getItem(key) === '1') show = false
+        if (show) sessionStorage.setItem(key, '1')
+      } catch (error) {
+        // Storage unavailable: show it; it simply may show again next load.
+      }
+      if (!show) {
+        splash.remove()
+        return
+      }
+      splash.classList.add('is-active')
+      splash.addEventListener('animationend', function (event) {
+        if (event.target === splash && event.animationName === 'melano-splash-out') splash.remove()
+      })
+    })()
+  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

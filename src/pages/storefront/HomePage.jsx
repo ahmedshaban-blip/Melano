@@ -8,6 +8,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useRevealGate } from '../../utils/revealGate.js'
 import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
+import { useDeferredSections } from '../../hooks/useDeferredSections.js'
 import { useFrameGate } from '../../hooks/useFrameGate.js'
 import { heroEntrance } from './heroEntrance.js'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
@@ -252,6 +253,18 @@ function ParallaxHeroPicture({ smoothMouseX, smoothMouseY }) {
     <motion.picture style={{ y: combinedHeroY, x: smoothMouseX, scale: HERO_BASE_SCALE }}>
       {HERO_SOURCES}
     </motion.picture>
+  )
+}
+
+/* Branded shimmer placeholder for one deferred section (see
+   useDeferredSections). `wrapperClassName` is
+   the real section's class so spacing, borders and content-visibility match;
+   `height` approximates the section to keep the pop-in small. */
+function SectionSkeleton({ wrapperClassName, height }) {
+  return (
+    <section className={wrapperClassName} aria-hidden="true">
+      <div className="home-skeleton" style={{ height }} />
+    </section>
   )
 }
 
@@ -1013,6 +1026,10 @@ export default function HomePage() {
     return { dynamicArrivals, dynamicSaleItems, dynamicCategories }
   }, [products])
 
+  // Below-fold sections wait for the entrance to settle (see
+  // useDeferredSections); skeletons reserve their space meanwhile.
+  const sectionsReady = useDeferredSections()
+
   return (
     <StorefrontLayout>
       <div className="home-page" dir="rtl">
@@ -1020,33 +1037,61 @@ export default function HomePage() {
         {homeErrorMessage ? (
           <p className="home-container text-on-surface-variant font-body-md">{homeErrorMessage}</p>
         ) : null}
-        <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
-        <ArrivalGrid
-          products={dynamicArrivals}
-          isLoading={isLoading}
-          wishlistProductIdSet={wishlistProductIdSet}
-          isLoadingSession={isLoadingSession}
-          cartProductIdSet={cartProductIdSet}
-          addingProductId={addingProductId}
-          onQuickBuyClick={handleQuickBuyClick}
-          onWishlistClick={handleWishlistClick}
-          onAddToCartClick={handleAddToCartClick}
-        />
-        <PromotionBanner />
-        <SaleGrid
-          products={dynamicSaleItems}
-          isLoading={isLoading}
-          wishlistProductIdSet={wishlistProductIdSet}
-          isLoadingSession={isLoadingSession}
-          cartProductIdSet={cartProductIdSet}
-          addingProductId={addingProductId}
-          onQuickBuyClick={handleQuickBuyClick}
-          onWishlistClick={handleWishlistClick}
-          onAddToCartClick={handleAddToCartClick}
-        />
-        <BrandsMarquee />
-        <BeautyConsultation customerPhone={customerPhone} />
-        <HomeFooter customerPhone={customerPhone} />
+        {sectionsReady ? (
+          <CategoryCards categories={dynamicCategories} isLoading={isLoading} />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-section" height="34rem" />
+        )}
+        {sectionsReady ? (
+          <ArrivalGrid
+            products={dynamicArrivals}
+            isLoading={isLoading}
+            wishlistProductIdSet={wishlistProductIdSet}
+            isLoadingSession={isLoadingSession}
+            cartProductIdSet={cartProductIdSet}
+            addingProductId={addingProductId}
+            onQuickBuyClick={handleQuickBuyClick}
+            onWishlistClick={handleWishlistClick}
+            onAddToCartClick={handleAddToCartClick}
+          />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-section home-section--muted" height="38rem" />
+        )}
+        {sectionsReady ? (
+          <PromotionBanner />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-promo" height="100%" />
+        )}
+        {sectionsReady ? (
+          <SaleGrid
+            products={dynamicSaleItems}
+            isLoading={isLoading}
+            wishlistProductIdSet={wishlistProductIdSet}
+            isLoadingSession={isLoadingSession}
+            cartProductIdSet={cartProductIdSet}
+            addingProductId={addingProductId}
+            onQuickBuyClick={handleQuickBuyClick}
+            onWishlistClick={handleWishlistClick}
+            onAddToCartClick={handleAddToCartClick}
+          />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-section" height="38rem" />
+        )}
+        {sectionsReady ? (
+          <BrandsMarquee />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-brands" height="6rem" />
+        )}
+        {sectionsReady ? (
+          <BeautyConsultation customerPhone={customerPhone} />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-newsletter" height="20rem" />
+        )}
+        {sectionsReady ? (
+          <HomeFooter customerPhone={customerPhone} />
+        ) : (
+          <SectionSkeleton wrapperClassName="home-footer" height="22rem" />
+        )}
       </div>
       {wishlistMessage && (
         <div className={`melano-toast${wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
