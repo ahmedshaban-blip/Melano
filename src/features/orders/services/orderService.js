@@ -9,8 +9,8 @@
  *
  * @module services/orderService
  */
-import { supabase } from '../lib/supabaseClient.js'
-import { formatCurrency, productImageUrlFallback } from './productService.js'
+import { supabase } from '../../../lib/supabaseClient.js'
+import { formatCurrency, productImageUrlFallback } from '../../catalog/index.js'
 import { ORDER_STATUS, ORDER_STATUS_LABELS } from '../constants/orderStatus.js'
 
 const orderStatusLabels = ORDER_STATUS_LABELS
@@ -38,7 +38,7 @@ function customerAvatarClass(index) {
 
 /**
  * Maps one joined `order_items` row to the order-details view model.
- * @param {import('../types/database.js').OrderItemRow | null} orderItem
+ * @param {import('../../../shared/types/database.js').OrderItemRow | null} orderItem
  */
 function orderItemFromRow(orderItem) {
     if (!orderItem) {
@@ -69,7 +69,7 @@ function orderItemFromRow(orderItem) {
  * Maps one joined `orders` row (with `customers` + `order_items`) to the
  * admin/customer order view model shared by the tracker, drawer and details
  * modal. Shipping fee is derived as `total - items subtotal`.
- * @param {import('../types/database.js').OrderRow | null} orderRow
+ * @param {import('../../../shared/types/database.js').OrderRow | null} orderRow
  * @param {number} [index=0] Row position, used to rotate avatar classes.
  */
 export function orderFromRow(orderRow, index = 0) {
@@ -124,7 +124,7 @@ export function orderFromRow(orderRow, index = 0) {
  * Loads orders (newest first) with customer + items joins for admin.
  * Supports optional server-side pagination; without args returns all rows.
  * @param {{ page?: number, pageSize?: number }} [args={}]
- * @returns {Promise<import('../types/database.js').OrderRow[] | { orders: import('../types/database.js').OrderRow[], total: number }>}
+ * @returns {Promise<import('../../../shared/types/database.js').OrderRow[] | { orders: import('../../../shared/types/database.js').OrderRow[], total: number }>}
  */
 export async function orderRows({ page, pageSize } = {}) {
     // Server-side pagination (mirrors searchProductsByTitle page/pageSize pattern).
@@ -164,7 +164,7 @@ export async function orderRows({ page, pageSize } = {}) {
 /**
  * Updates an order's status (admin only — enforced by RLS + app boundary).
  * @param {string} orderId
- * @param {import('../types/database.js').OrderStatus | string} status
+ * @param {import('../../../shared/types/database.js').OrderStatus | string} status
  * @returns {Promise<void>}
  */
 export async function updateOrderStatus(orderId, status) {
@@ -183,8 +183,8 @@ export async function updateOrderStatus(orderId, status) {
  * Security: only product ids + quantities are sent; unit prices, shipping,
  * COD fee and the grand total are recomputed server-side from `products`
  * and `settings`, so client-side tampering cannot change what is charged.
- * @param {import('../types/database.js').PlaceStorefrontOrderArgs} args
- * @returns {Promise<import('../types/database.js').OrderRow>} The created order row.
+ * @param {import('../../../shared/types/database.js').PlaceStorefrontOrderArgs} args
+ * @returns {Promise<import('../../../shared/types/database.js').OrderRow>} The created order row.
  */
 export async function createStorefrontOrder({ customerId, shippingAddress, items, paymentMethod }) {
     // Security: order totals, unit prices and stock are recomputed server-side

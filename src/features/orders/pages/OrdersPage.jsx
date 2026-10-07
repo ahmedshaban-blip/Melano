@@ -1,8 +1,8 @@
-import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
-import { useOrdersData } from './orders/hooks/useOrdersData.js'
-import { OrdersMetrics } from './orders/components/OrdersMetrics.jsx'
-import { OrdersTable } from './orders/components/OrdersTable.jsx'
-import { OrderDrawerModal } from './orders/components/OrderDrawerModal.jsx'
+import { AdminLayout } from '../../admin/index.js'
+import { useOrdersData } from '../hooks/useOrdersData.js'
+import { OrdersMetrics } from '../components/OrdersMetrics.jsx'
+import { OrdersTable } from '../components/OrdersTable.jsx'
+import { OrderDrawerModal } from '../components/OrderDrawerModal.jsx'
 
 export default function OrdersPage() {
   const {

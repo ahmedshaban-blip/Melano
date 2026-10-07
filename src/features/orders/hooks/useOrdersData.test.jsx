@@ -2,9 +2,9 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { useOrdersData } from './useOrdersData.js'
-import { orderRows } from '../../../../services/orderService.js'
+import { orderRows } from '../services/orderService.js'
 
-vi.mock('../../../../services/orderService.js', () => ({
+vi.mock('../services/orderService.js', () => ({
   orderRows: vi.fn(),
   orderFromRow: vi.fn((row) => ({
     id: row.order_number || row.id,

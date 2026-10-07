@@ -1,4 +1,4 @@
-import { orderStatusLabels } from '../../../../services/orderService.js'
+import { orderStatusLabels } from '../services/orderService.js'
 
 export function OrdersTable({
   isLoading,

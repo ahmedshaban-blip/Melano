@@ -5,8 +5,8 @@ import {
   orderRows,
   orderStatusLabels,
   updateOrderStatus,
-} from '../../../../services/orderService.js'
-import { formatCurrency, normalizeArabic } from '../../../../services/productService.js'
+} from '../services/orderService.js'
+import { formatCurrency, normalizeArabic } from '../../catalog/index.js'
 
 export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
   const location = useLocation()

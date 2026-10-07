@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
-import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'
-import { normalizeWhatsAppPhone } from '../../utils/whatsapp.js'
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
+import { getCustomerServiceWhatsApp } from '../../../shared/services/settingsService.js'
+import { normalizeWhatsAppPhone } from '../../../shared/utils/whatsapp.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
 import {
   ORDER_STATUS,
   ORDER_STATUS_LABELS,
   isCancelledStatus,
   isCompletedStatus,
-} from '../../constants/orderStatus.js'
-import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../services/orderFinancialsService.js'
+} from '../constants/orderStatus.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../checkout/index.js'
 
 const TRACKING_STEPS = [
   { key: ORDER_STATUS.NEW, label: 'تم الاستلام', icon: 'receipt_long' },

@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import OrdersPage from './OrdersPage.jsx'
-import { orderRows, updateOrderStatus } from '../../services/orderService.js'
+import { orderRows, updateOrderStatus } from '../services/orderService.js'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
 // Mock orderService
-vi.mock('../../services/orderService.js', () => ({
+vi.mock('../services/orderService.js', () => ({
     orderRows: vi.fn(),
     updateOrderStatus: vi.fn(),
     orderStatusLabels: {
@@ -42,7 +42,7 @@ vi.mock('../../services/orderService.js', () => ({
 }))
 
 // Mock AdminLayout to render children
-vi.mock('../../components/layout/AdminLayout.jsx', () => ({
+vi.mock('../../admin/components/AdminLayout.jsx', () => ({
     AdminLayout: ({ children }) => <div data-testid="admin-layout">{children}</div>,
 }))
 

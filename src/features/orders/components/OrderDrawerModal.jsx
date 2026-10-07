@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { orderStatusLabels } from '../../../../services/orderService.js'
-import { getWhatsAppUrl } from '../../../../utils/whatsappTemplates.js'
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
-import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../../../services/orderFinancialsService.js'
+import { orderStatusLabels } from '../services/orderService.js'
+import { getWhatsAppUrl } from '../../../shared/utils/whatsappTemplates.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../checkout/index.js'
 
 function statusBadgeClass(status) {
   if (status === 'delivered') return 'badge-available'
