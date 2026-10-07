@@ -45,7 +45,7 @@ export default function FloatingWhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="تواصل عبر واتساب"
     >
-      <img src="/whatsapp.png" alt="" aria-hidden="true" />
+      <img src="/whatsapp.png" alt="تواصل عبر واتساب" />
     </a>
   )
 }

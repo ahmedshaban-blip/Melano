@@ -1,5 +1,3 @@
-import { trendLabel } from '../../../services/dashboardService.js'
-
 export const defaultMetrics = {
   totalSales: 0,
   totalOrders: 0,
@@ -45,15 +43,4 @@ export function formatPreciseArabicDate(dateInput) {
   } catch {
     return String(dateInput)
   }
-}
-
-export function TrendIndicator({ trend }) {
-  const icon = trend.direction === 'down' ? 'arrow_downward' : trend.direction === 'up' ? 'arrow_upward' : 'remove'
-  const color = trend.direction === 'down' ? 'var(--color-error)' : undefined
-
-  return (
-    <span className="trend-indicator" style={color ? { color } : undefined}>
-      {trendLabel(trend)} <span className="material-symbols-outlined text-[16px] mr-1">{icon}</span>
-    </span>
-  )
 }

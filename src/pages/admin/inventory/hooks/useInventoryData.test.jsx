@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import { useInventoryData } from './useInventoryData.js'
-import { productRows, inventoryProductFromRow } from '../../../../services/productService.js'
+import { productRows } from '../../../../services/productService.js'
 
 vi.mock('../../../../services/productService.js', () => ({
   productRows: vi.fn(),

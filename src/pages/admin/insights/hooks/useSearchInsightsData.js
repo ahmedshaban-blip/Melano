@@ -69,6 +69,9 @@ export function useSearchInsightsData() {
 
   useEffect(() => {
     if (activeTab !== 'requests') return undefined
+    // جلب أولي من نظام خارجي (Supabase) + اشتراك realtime — external sync.
+    // setState داخل callback الاشتراك مشروع؛ السطر التالي للجلب الأولي فقط.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadRequests()
     const channel = subscribeToAvailabilityRequests(loadRequests)
     return () => { supabase.removeChannel(channel) }

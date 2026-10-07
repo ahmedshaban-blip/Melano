@@ -3,7 +3,6 @@ import { renderHook, waitFor } from '@testing-library/react'
 import { useAdminDashboardData } from './useAdminDashboardData.js'
 import { dashboardOverview } from '../../../../services/dashboardService.js'
 import { supabase } from '../../../../lib/supabaseClient.js'
-import { fetchNewAvailabilityRequestCount, subscribeToAvailabilityRequests } from '../../../../services/productAvailabilityService.js'
 
 vi.mock('../../../../services/dashboardService.js', () => ({
   dashboardOverview: vi.fn(),

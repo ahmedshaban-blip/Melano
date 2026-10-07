@@ -1,7 +1,20 @@
-import { useState, useEffect, useRef } from 'react'
+/* eslint-disable react-refresh/only-export-components -- provider + context hook live together by design */
+import { createContext, useContext, useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabaseClient.js'
+import { fetchNotifications, markAsRead as persistMarkAsRead, markAllAsRead as persistMarkAllAsRead } from '../services/notificationService.js'
 import notificationSound from '../assets/mixkit-long-pop-2358.wav'
-import { AdminRealtimeContext } from './adminRealtimeContext.js'
+
+export const AdminRealtimeContext = createContext(null)
+
+export function useAdminRealtime() {
+  const context = useContext(AdminRealtimeContext)
+
+  if (!context) {
+    throw new Error('useAdminRealtime must be used within an AdminRealtimeProvider')
+  }
+
+  return context
+}
 
 function formatPreciseArabicDate(dateInput) {
   if (!dateInput) return 'الآن'
@@ -85,12 +98,7 @@ export function AdminRealtimeProvider({ children }) {
     )
 
     try {
-      const { error } = await supabase
-        .from('notifications')
-        .update({ is_read: true })
-        .eq('activity_id', id)
-
-      if (error) throw error
+      await persistMarkAsRead(id)
     } catch (err) {
       console.error('Failed to mark notification as read in database:', err)
     }
@@ -105,12 +113,7 @@ export function AdminRealtimeProvider({ children }) {
     )
 
     try {
-      const { error } = await supabase
-        .from('notifications')
-        .update({ is_read: true })
-        .in('activity_id', ids)
-
-      if (error) throw error
+      await persistMarkAllAsRead(ids)
     } catch (err) {
       console.error('Failed to mark all notifications as read in database:', err)
     }
@@ -153,8 +156,9 @@ export function AdminRealtimeProvider({ children }) {
         // Remove interaction listeners once unlocked
         window.removeEventListener('click', handleFirstInteraction)
         window.removeEventListener('keydown', handleFirstInteraction)
-      } catch (err) {
-        console.log('Autoplay unlock deferred:', err)
+      } catch {
+        // Autoplay is blocked until the user interacts; the click/keydown
+        // listener above retries the unlock on first interaction.
       }
     }
 
@@ -192,13 +196,7 @@ export function AdminRealtimeProvider({ children }) {
 
     async function loadInitialNotifications() {
       try {
-        const { data, error } = await supabase
-          .from('notifications')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .limit(80)
-
-        if (error) throw error
+        const data = await fetchNotifications({ limit: 80 })
         if (data) {
           setRealtimeNotifications(data.map(mapDbNotificationToActivity))
         }

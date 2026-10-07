@@ -28,6 +28,10 @@ export default function OrdersPage() {
     statusChanged,
     handleExport,
     rowClicked,
+    page,
+    setPage,
+    pageSize,
+    hasMore,
   } = useOrdersData()
 
   return (
@@ -85,6 +89,10 @@ export default function OrdersPage() {
         setStatusFilter={setStatusFilter}
         statusChanged={statusChanged}
         onRowClicked={rowClicked}
+        page={page}
+        pageSize={pageSize}
+        hasMore={hasMore}
+        onPageChange={setPage}
       />
 
       <OrderDrawerModal

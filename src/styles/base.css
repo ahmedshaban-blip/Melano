@@ -33,6 +33,15 @@ html.material-symbols-pending .material-symbols-outlined {
   visibility: hidden;
 }
 
+/* Icon glyphs render through ligatures: any casing or spacing transform breaks
+ * them and the raw name shows as text instead (e.g. section rules like
+ * `.payment-wallet-box span` uppercase labels, and `.payment-confirm` adds
+ * uppercase + letter-spacing). The doubled class outranks those label rules. */
+.material-symbols-outlined.material-symbols-outlined {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
 .material-symbols-outlined[aria-hidden="true"],
 [aria-hidden="true"] {
   user-select: none;
@@ -87,6 +96,33 @@ h3 {
 
 .app-route-transition {
   min-height: 100svh;
+  /* Pure-CSS replacement for the old Framer `motion.main` route entrance:
+     fade + small vertical slide on mount, driven by the per-route duration
+     and distance set as CSS variables by `AppRouteTransition`. The easing
+     mirrors the old curve (`ease: [0.16, 1, 0.3, 1]` in `routeMotion.js`).
+     Fill is `backwards` (not `both`) on purpose: a persisted `to` keyframe
+     with `transform: translateY(0)` would make this element a containing
+     block for every `position: fixed` descendant (admin sidebar, mobile
+     header, modal backdrops) and they would scroll with the page instead of
+     sticking to the viewport. Keeping this in CSS (instead of a JS animation
+     library) keeps the `framer-motion` chunk out of the eager entry bundle —
+     it loads with the lazy HomePage chunk only. `prefers-reduced-motion` is
+     covered twice: the hook behind `AppRouteTransition` shortens the duration
+     and zeroes the distance, and the global reduced-motion rule below
+     collapses the duration anyway. */
+  animation: app-route-enter var(--app-route-duration, 400ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes app-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--app-route-distance, 18px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* The home splash (.melano-home-intro) is styled inline in index.html so it can

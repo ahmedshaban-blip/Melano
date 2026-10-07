@@ -12,7 +12,7 @@ export function buildAuthRedirectDestination(returnTo, phone, defaultPath = '/ac
   const isValidReturnTo = Boolean(returnTo && typeof returnTo === 'string' && returnTo.startsWith('/') && !returnTo.startsWith('//'))
   const userIsAdmin = Boolean(isAdmin || defaultPath.startsWith('/admin'))
 
-  let basePath = defaultPath
+  let basePath
   if (userIsAdmin) {
     basePath = (isValidReturnTo && returnTo.startsWith('/admin')) ? returnTo : (defaultPath.startsWith('/admin') ? defaultPath : '/admin')
   } else {

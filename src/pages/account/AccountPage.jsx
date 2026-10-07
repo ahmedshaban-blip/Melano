@@ -13,8 +13,12 @@ import {
   updateCustomerProfile,
   customerFromRow,
 } from '../../services/customerService.js'
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
-import { orderStatusLabels } from '../../services/orderService.js'
+import { formatCurrency } from '../../services/productService.js'
+import {
+  ORDER_STATUS_LABELS,
+  isCancelledStatus,
+  isCompletedStatus,
+} from '../../constants/orderStatus.js'
 
 
 const generateAddressId = () => `address-${Date.now()}`
@@ -551,14 +555,14 @@ export default function AccountPage() {
                             <td className="order-date">{new Date(order.placed_at || order.created_at).toLocaleDateString('ar-EG')}</td>
                             <td>
                               <span
-                                className={`order-status-badge ${order.status === 'delivered' || order.status === 'completed' || order.status === 'تم التوصيل'
+                                className={`order-status-badge ${isCompletedStatus(order.status)
                                   ? 'order-status-badge--success'
-                                  : order.status === 'cancelled' || order.status === 'ملغي'
+                                  : isCancelledStatus(order.status)
                                     ? 'order-status-badge--danger'
                                     : 'order-status-badge--pending'
                                   }`}
                               >
-                                {orderStatusLabels[order.status] || order.status}
+                                {ORDER_STATUS_LABELS[order.status] || order.status}
                               </span>
                             </td>
                             <td className="order-total text-left">{formatCurrency(Number(order.total_amount))}</td>
@@ -814,83 +818,3 @@ export default function AccountPage() {
   )
 }
 
-function OrderDetailsModal({ order, onClose }) {
-  const statusLabel = orderStatusLabels[order.status] || order.status
-  const isCompleted = order.status === 'delivered' || order.status === 'completed'
-  const isCancelled = order.status === 'cancelled'
-
-  // Calculate subtotal and shipping dynamically based on order items
-  const subtotal = order.order_items
-    ? order.order_items.reduce((sum, item) => sum + Number(item.unit_price) * item.quantity, 0)
-    : Number(order.total_amount)
-
-  const shippingFee = Number(order.total_amount) - subtotal
-
-  return (
-    <div className="order-details-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
-      <div className="order-details-modal__backdrop" onClick={onClose} />
-      <section className="order-details-modal__panel">
-        <header className="order-details-modal__header">
-          <h2 id="order-modal-title">تفاصيل الطلب #{order.order_number || order.id.slice(0, 8)}</h2>
-          <button className="order-details-modal__close" type="button" aria-label="إغلاق" onClick={onClose}>×</button>
-        </header>
-
-        <div className="order-details-modal__body" dir="rtl">
-          <div className="order-details-info-grid">
-            <div className="order-info-block">
-              <span>حالة الطلب</span>
-              <p>
-                <span className={`order-status-badge ${isCompleted ? 'order-status-badge--success' : isCancelled ? 'order-status-badge--danger' : 'order-status-badge--pending'}`}>
-                  {statusLabel}
-                </span>
-              </p>
-            </div>
-            <div className="order-info-block">
-              <span>تاريخ الطلب</span>
-              <p>{new Date(order.placed_at || order.created_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-            </div>
-            <div className="order-info-block order-info-block--wide">
-              <span>عنوان الشحن</span>
-              <p style={{ whiteSpace: 'pre-line' }}>{order.shipping_address || 'غير محدد'}</p>
-            </div>
-          </div>
-
-          <h3 className="order-details-subtitle">المنتجات</h3>
-          <div className="order-details-items">
-            {order.order_items && order.order_items.length > 0 ? (
-              order.order_items.map((item) => (
-                <article key={item.id} className="order-details-item">
-                  <img src={item.image_url || productImageUrlFallback()} onError={handleProductImageError} alt={item.product_name} />
-                  <div className="order-details-item__info">
-                    <h4>{item.product_name}</h4>
-                    <p>{item.quantity} × {formatCurrency(Number(item.unit_price))}</p>
-                  </div>
-                  <div className="order-details-item__total">
-                    {formatCurrency(Number(item.unit_price) * item.quantity)}
-                  </div>
-                </article>
-              ))
-            ) : (
-              <p style={{ color: 'var(--color-on-surface-variant)', fontSize: 'var(--font-size-body-md)' }}>لا توجد تفاصيل منتجات لهذا الطلب.</p>
-            )}
-          </div>
-
-          <div className="order-details-summary">
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-1)' }}>
-              <span>المجموع الفرعي</span>
-              <span>{formatCurrency(subtotal > 0 ? subtotal : Number(order.total_amount))}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'var(--space-1)' }}>
-              <span>الشحن</span>
-              <span>{formatCurrency(shippingFee)}</span>
-            </div>
-            <div className="order-details-summary__grand" style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid var(--color-outline-variant)', paddingTop: 'var(--space-2)', marginTop: 'var(--space-1)' }}>
-              <span>الإجمالي</span>
-              <span>{formatCurrency(Number(order.total_amount))}</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
-}

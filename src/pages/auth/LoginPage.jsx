@@ -5,6 +5,7 @@ import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
+import { firstValidationError, validateLoginFields } from '../../utils/authValidation.js'
 import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
@@ -88,6 +89,13 @@ export default function LoginPage() {
     const formFields = new FormData(event.currentTarget)
     const email = formFields.get('email')
     const password = formFields.get('password')
+
+    const clientError = firstValidationError(validateLoginFields({ email, password }))
+    if (clientError) {
+      setAuthErrorMessage(clientError)
+      setIsSubmitting(false)
+      return
+    }
 
     try {
       const signedInUser = await signInWithEmailPassword({ email, password })

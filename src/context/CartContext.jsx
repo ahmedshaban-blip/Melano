@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useAuthSession } from '../hooks/useAuthSession.js'
 import {
     addCartItem,
@@ -80,7 +80,7 @@ export function CartProvider({ children }) {
         }
     }, [])
 
-    const addItem = async (product, quantity = 1) => {
+    const addItem = useCallback(async (product, quantity = 1) => {
         if (!user) {
             setCartError('يرجى تسجيل الدخول لإضافة منتجات إلى حقيبة التسوق.')
             return
@@ -104,9 +104,9 @@ export function CartProvider({ children }) {
         } finally {
             setAddingProductId(null)
         }
-    }
+    }, [user])
 
-    const removeItem = async (itemId) => {
+    const removeItem = useCallback(async (itemId) => {
         setCartError('')
         try {
             await removeCartItem(itemId)
@@ -120,9 +120,9 @@ export function CartProvider({ children }) {
             next.delete(itemId)
             return next
         })
-    }
+    }, [])
 
-    const updateQuantity = async (itemId, quantity) => {
+    const updateQuantity = useCallback(async (itemId, quantity) => {
         const item = cartItems.find((entry) => entry.id === itemId)
         if (!item) return
 
@@ -149,9 +149,9 @@ export function CartProvider({ children }) {
         } catch (err) {
             setCartError(err.message || 'تعذر تحديث كمية المنتج.')
         }
-    }
+    }, [cartItems, removeItem])
 
-    const toggleSelection = async (itemId) => {
+    const toggleSelection = useCallback(async (itemId) => {
         const item = cartItems.find((entry) => entry.id === itemId)
         if (!item) return
 
@@ -171,27 +171,27 @@ export function CartProvider({ children }) {
         } catch (err) {
             setCartError(err.message || 'تعذر تحديث حالة التحديد.')
         }
-    }
+    }, [cartItems, selectedIds])
 
-    const selectAll = async () => {
+    const selectAll = useCallback(async () => {
         setSelectedIds(new Set(cartItems.map((item) => item.id)))
         try {
             await Promise.all(cartItems.map((item) => setCartItemSelection(item.id, true)))
         } catch (err) {
             setCartError(err.message || 'تعذر تحديد جميع المنتجات.')
         }
-    }
+    }, [cartItems])
 
-    const clearSelection = async () => {
+    const clearSelection = useCallback(async () => {
         setSelectedIds(new Set())
         try {
             await Promise.all(cartItems.map((item) => setCartItemSelection(item.id, false)))
         } catch (err) {
             setCartError(err.message || 'تعذر إلغاء تحديد المنتجات.')
         }
-    }
+    }, [cartItems])
 
-    const clearAll = async () => {
+    const clearAll = useCallback(async () => {
         if (!user) return
         setCartError('')
         try {
@@ -201,7 +201,7 @@ export function CartProvider({ children }) {
         } catch (err) {
             setCartError(err.message || 'تعذر تفريغ حقيبة التسوق.')
         }
-    }
+    }, [user])
 
     const selectedItems = useMemo(
         () => cartItems.filter((item) => selectedIds.has(item.id)),
@@ -224,7 +224,7 @@ export function CartProvider({ children }) {
         [cartItems],
     )
 
-    const value = {
+    const value = useMemo(() => ({
         cartItems,
         cartCount,
         selectedIds,
@@ -243,7 +243,26 @@ export function CartProvider({ children }) {
         selectAll,
         clearSelection,
         clearAll,
-    }
+    }), [
+        cartItems,
+        cartCount,
+        selectedIds,
+        selectedItems,
+        isLoadingCart,
+        cartError,
+        finalShippingFee,
+        shippingFee,
+        freeShippingThreshold,
+        freeShippingActive,
+        addingProductId,
+        addItem,
+        removeItem,
+        updateQuantity,
+        toggleSelection,
+        selectAll,
+        clearSelection,
+        clearAll,
+    ])
 
     return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

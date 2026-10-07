@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { AdminLayout } from '../../components/layout/AdminLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
-import { useAdminRealtime } from '../../context/adminRealtimeContext.js'
-import { formatArabicDate } from './dashboard/constants.jsx'
+import { useAdminRealtime } from '../../context/AdminRealtimeContext.jsx'
+import { formatArabicDate } from './dashboard/constants.js'
 
 import { useAdminDashboardData } from './dashboard/hooks/useAdminDashboardData.js'
 import { useAdminActivityOrderModal } from './dashboard/hooks/useAdminActivityOrderModal.js'

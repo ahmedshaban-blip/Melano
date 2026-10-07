@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { supabase } from '../../lib/supabaseClient.js'
+import { searchCatalog, SEARCH_DEBOUNCE_MS } from '../../services/searchService.js'
 import { normalizeArabic } from '../../services/productService.js'
 
 const STATIC_NAVIGATION = [
@@ -56,52 +56,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
       )
 
       try {
-        // Search Products
-        let products = []
-        try {
-          const { data } = await supabase
-            .from('products')
-            .select('id, title, brand, price')
-            .or(`title.ilike.%${trimmed}%,brand.ilike.%${trimmed}%,category.ilike.%${trimmed}%`)
-            .limit(4)
-          products = data || []
-        } catch (pErr) {
-          console.error('Error searching products in palette:', pErr)
-        }
-
-        // Search Orders (by order_number or shipping_address, ignoring # and prefix)
-        let orders = []
-        try {
-          const cleanTerm = trimmed.replace(/^[#\s]+/, '').trim()
-          const rawNumTerm = cleanTerm.replace(/^[A-Za-z]+-?/, '').trim()
-          
-          let orConditions = `order_number.ilike.%${cleanTerm}%,shipping_address.ilike.%${cleanTerm}%`
-          if (rawNumTerm && rawNumTerm !== cleanTerm) {
-            orConditions += `,order_number.ilike.%${rawNumTerm}%`
-          }
-
-          const { data } = await supabase
-            .from('orders')
-            .select('id, order_number, shipping_address, total_amount, status, customers(full_name, phone)')
-            .or(orConditions)
-            .limit(4)
-          orders = data || []
-        } catch (oErr) {
-          console.error('Error searching orders in palette:', oErr)
-        }
-
-        // Search Customers (from customers table)
-        let clients = []
-        try {
-          const { data } = await supabase
-            .from('customers')
-            .select('id, full_name, phone, email')
-            .or(`full_name.ilike.%${trimmed}%,phone.ilike.%${trimmed}%,email.ilike.%${trimmed}%`)
-            .limit(4)
-          clients = data || []
-        } catch (cErr) {
-          console.error('Error searching customers in palette:', cErr)
-        }
+        const { products, orders, customers: clients } = await searchCatalog(trimmed, { limit: 4 })
 
         if (!isMounted) return
 
@@ -146,7 +101,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
       }
     }
 
-    const timer = setTimeout(executeSearch, 150)
+    const timer = setTimeout(executeSearch, SEARCH_DEBOUNCE_MS)
     return () => {
       isMounted = false
       clearTimeout(timer)

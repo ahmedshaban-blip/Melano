@@ -68,6 +68,6 @@ export default defineConfig({
       VITE_SUPABASE_URL: 'https://mock-project.supabase.co',
       VITE_SUPABASE_PUBLISHABLE_KEY: 'mock-publishable-key-12345',
     },
-    exclude: ['node_modules', 'e2e/**'],
+    exclude: ['node_modules', 'e2e/**', '.kilo/**', 'perf-lab/**', 'testsprite_tests/**'],
   },
 })

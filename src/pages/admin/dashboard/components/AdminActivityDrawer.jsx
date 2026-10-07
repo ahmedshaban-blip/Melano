@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useReducer } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   getNotificationPermissionStatus,
@@ -16,15 +16,15 @@ export function AdminActivityDrawer({
   onActivityClick,
 }) {
   const navigate = useNavigate()
-  const [permissionStatus, setPermissionStatus] = useState(getNotificationPermissionStatus())
-
-  useEffect(() => {
-    setPermissionStatus(getNotificationPermissionStatus())
-  }, [isOpen])
+  // قراءة sync رخيصة أثناء الـ render مباشرة: أي تغيير في isOpen يعيد الـ render أصلًا،
+  // فلا حاجة لـ state/effect للمزامنة — الحالة الجديدة تُقرأ طازجة في كل render.
+  // Re-render trigger only for the post-request update below.
+  const [, forcePermissionRefresh] = useReducer((value) => value + 1, 0)
+  const permissionStatus = getNotificationPermissionStatus()
 
   const handleEnableNotifications = async () => {
-    const status = await requestBrowserNotificationPermission()
-    setPermissionStatus(status)
+    await requestBrowserNotificationPermission()
+    forcePermissionRefresh()
   }
 
   const filteredActivities = allActivities.filter(event => {

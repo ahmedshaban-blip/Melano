@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabaseClient.js'
 import { AdminNotificationBell } from '../admin/AdminNotificationBell.jsx'
 import { AdminCommandPalette } from '../admin/AdminCommandPalette.jsx'
 import { RestockModal } from '../../pages/admin/dashboard/components/RestockModal.jsx'
+import { restockProduct as applyRestockToInventory } from '../../services/inventoryService.js'
 import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../services/productService.js'
 import '../../styles/fonts-admin.css'
 import '../../styles/admin.css'
@@ -53,13 +54,7 @@ export function AdminLayout({ children, title }) {
     setIsUpdatingStock(true)
     setStockError('')
     try {
-      const newQty = Number(restockProduct.quantity || 0) + Number(restockAmount || 0)
-      const { error } = await supabase
-        .from('products')
-        .update({ quantity: newQty })
-        .eq('id', restockProduct.id)
-
-      if (error) throw error
+      await applyRestockToInventory(restockProduct.id, restockProduct.quantity, restockAmount)
       setRestockProduct(null)
       window.location.reload()
     } catch (err) {
@@ -194,26 +189,31 @@ export function AdminLayout({ children, title }) {
           <div
             className="user-profile"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            title={`${displayName} — ${displayEmail}`}
             style={{
               cursor: 'pointer',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              gap: '12px',
-              padding: '8px 12px',
-              borderRadius: 'var(--radius-md)',
-              transition: 'background-color 150ms ease',
-              backgroundColor: isMenuOpen ? 'rgba(255, 255, 255, 0.05)' : 'transparent'
+              textAlign: 'center',
+              gap: '10px',
+              padding: '18px 12px 14px',
+              borderRadius: 'var(--radius-lg)',
+              border: '1px solid rgba(255, 255, 255, 0.09)',
+              background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02))',
+              transition: 'background-color 150ms ease, border-color 150ms ease',
+              backgroundColor: isMenuOpen ? 'rgba(255, 255, 255, 0.07)' : undefined
             }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)'}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.07)'}
             onMouseLeave={(e) => {
               if (!isMenuOpen) {
-                e.currentTarget.style.backgroundColor = 'transparent'
+                e.currentTarget.style.backgroundColor = ''
               }
             }}
           >
             <div className="profile-avatar" style={{
-              width: '42px',
-              height: '42px',
+              width: '56px',
+              height: '56px',
               borderRadius: '50%',
               background: 'linear-gradient(135deg, #E7B7D5 0%, #d279af 100%)',
               color: '#ffffff',
@@ -221,30 +221,33 @@ export function AdminLayout({ children, title }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: '700',
-              fontSize: '18px',
+              fontSize: '22px',
               boxShadow: 'inset 0 1px 3px rgba(255,255,255,0.3), 0 4px 10px rgba(0,0,0,0.3)',
               border: '1px solid rgba(255,255,255,0.2)',
               flexShrink: 0
             }}>
               {avatarLetter}
             </div>
-            <div className="profile-details" style={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <p className="profile-name" style={{
+            <div className="profile-details" style={{ width: '100%', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <p className="profile-name" title={displayName} style={{
                 margin: 0,
-                fontWeight: '600',
+                fontWeight: '700',
                 color: 'var(--admin-color-inverse-on-surface)',
-                fontSize: '14px',
-                lineHeight: '1.3',
-                whiteSpace: 'nowrap',
+                fontSize: '15px',
+                lineHeight: '1.6',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
-                textOverflow: 'ellipsis'
+                overflowWrap: 'anywhere'
               }}>
                 {displayName}
               </p>
-              <p className="profile-email" style={{
+              <p className="profile-email" title={displayEmail} style={{
                 margin: 0,
-                fontSize: '11px',
-                color: 'rgba(248, 240, 242, 0.45)',
+                fontSize: '11.5px',
+                direction: 'ltr',
+                color: 'rgba(248, 240, 242, 0.55)',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap'

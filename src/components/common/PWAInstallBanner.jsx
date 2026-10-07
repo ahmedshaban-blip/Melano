@@ -214,7 +214,6 @@ export default function PWAInstallBanner() {
       // Wait for the user to respond to the prompt
       const { outcome } = await deferredPrompt.userChoice
       if (outcome === 'accepted') {
-        console.log('User accepted the PWA install prompt')
         setIsVisible(false)
 
         window.setTimeout(() => {
@@ -227,7 +226,6 @@ export default function PWAInstallBanner() {
           setIsVisible(true)
         }, RECHECK_INSTALL_STATE_DELAY_MS)
       } else {
-        console.log('User dismissed the PWA install prompt')
         setShowManualInstallHint(true)
         setIsVisible(true)
       }

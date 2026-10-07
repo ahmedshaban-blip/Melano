@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { OrderTrackerModal } from './OrderTrackerModal.jsx'
 import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'

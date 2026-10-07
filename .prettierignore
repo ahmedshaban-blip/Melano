@@ -1,0 +1,7 @@
+dist
+coverage
+test-results
+Design
+public/sw.js
+*.min.js
+*.min.css

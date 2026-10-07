@@ -7,10 +7,11 @@ export function CollectionToolbar({
   onViewModeChange,
   activeFiltersCount,
   onFilterToggle,
+  breadcrumbs,
 }) {
   return (
     <div className="collection-toolbar">
-      <CollectionBreadcrumbs />
+      {breadcrumbs || <CollectionBreadcrumbs />}
       <div className="collection-toolbar__controls">
         <button
           type="button"

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 export function QuickDiscountModal({
   isOpen,
@@ -10,17 +10,21 @@ export function QuickDiscountModal({
   const [mode, setMode] = useState('percent') // 'percent' | 'direct'
   const [percent, setPercent] = useState(15)
 
-  // Direct prices state
-  const [originalPriceInput, setOriginalPriceInput] = useState('')
-  const [sellingPriceInput, setSellingPriceInput] = useState('')
-
-  useEffect(() => {
-    if (product) {
-      const baseOriginal = product.originalPrice || product.priceRaw || 0
-      setOriginalPriceInput(String(baseOriginal))
-      setSellingPriceInput(String(product.priceRaw || 0))
-    }
-  }, [product])
+  // Direct prices state — resynced from props during render (React-approved
+  // "adjust state during render" pattern instead of set-state-in-effect),
+  // so switching products always starts from the new product's prices.
+  const [prevProduct, setPrevProduct] = useState(product)
+  const [originalPriceInput, setOriginalPriceInput] = useState(() =>
+    product ? String(product.originalPrice || product.priceRaw || 0) : ''
+  )
+  const [sellingPriceInput, setSellingPriceInput] = useState(() =>
+    product ? String(product.priceRaw || 0) : ''
+  )
+  if (product !== prevProduct) {
+    setPrevProduct(product)
+    setOriginalPriceInput(product ? String(product.originalPrice || product.priceRaw || 0) : '')
+    setSellingPriceInput(product ? String(product.priceRaw || 0) : '')
+  }
 
   if (!isOpen || !product) return null
 

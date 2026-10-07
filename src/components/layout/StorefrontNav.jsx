@@ -27,7 +27,7 @@ function SearchAutocomplete({ instanceKey, isVisible, value, onChange, onFocus, 
         {isLoading ? <div className="home-search__status" role="status">جاري البحث...</div> : null}
         {error ? <div className="home-search__status" role="alert">{error}</div> : null}
         {!isLoading && !error ? <div id={listboxId} role="listbox" aria-label="اقتراحات البحث">
-          {suggestions.products.length > 0 ? <section className="home-search__group"><h3>منتجات</h3><ul className="home-search__results">{suggestions.products.map((product) => <li key={product.id} className="home-search__result-item"><button className="home-search__result" type="button" onClick={() => onSelectProduct(product.id)}><img src={product.image_urls?.[0] || productImageUrlFallback()} onError={handleProductImageError} alt="" /><span className="home-search__result-copy"><span className="home-search__result-title">{product.title}</span><small>{product.brand}</small></span></button></li>)}</ul></section> : null}
+          {suggestions.products.length > 0 ? <section className="home-search__group"><h3>منتجات</h3><ul className="home-search__results">{suggestions.products.map((product) => <li key={product.id} className="home-search__result-item"><button className="home-search__result" type="button" onClick={() => onSelectProduct(product.id)}><img src={product.image_urls?.[0] || productImageUrlFallback()} onError={handleProductImageError} alt={product.title} /><span className="home-search__result-copy"><span className="home-search__result-title">{product.title}</span><small>{product.brand}</small></span></button></li>)}</ul></section> : null}
           {suggestions.brands.length > 0 ? <SuggestionGroup title="علامات تجارية" icon="sell" values={suggestions.brands} onSelect={(brand) => onSelectFilter('brand', brand)} /> : null}
           {suggestions.categories.length > 0 ? <SuggestionGroup title="فئات" icon="category" values={suggestions.categories} onSelect={(category) => onSelectFilter('category', category)} /> : null}
           {suggestions.products.length === 0 && suggestions.brands.length === 0 && suggestions.categories.length === 0 ? <div className="home-search__status">لا توجد اقتراحات، جرّبي عرض كل النتائج.</div> : null}
@@ -100,7 +100,7 @@ export function StorefrontNav() {
 
   return <nav ref={navRef} className={`home-nav ${isMobileMenuOpen ? 'home-nav--open' : ''}`} aria-label="التنقل الرئيسي">
     <button className="home-nav__toggle" type="button" onClick={() => setIsMobileMenuOpen((open) => !open)} aria-label="قائمة التنقل" aria-expanded={isMobileMenuOpen}><span className="material-symbols-outlined">{isMobileMenuOpen ? 'close' : 'menu'}</span></button>
-    <Link className="home-logo" to="/" onClick={() => setIsMobileMenuOpen(false)}><img className="home-logo__mark" src="/favicon.png" alt="" />MELANO</Link>
+    <Link className="home-logo" to="/" onClick={() => setIsMobileMenuOpen(false)}><img className="home-logo__mark" src="/favicon.png" alt="MELANO" />MELANO</Link>
     <div className={`home-nav__links ${isMobileMenuOpen ? 'home-nav__links--open' : ''}`}>
       <SearchAutocomplete instanceKey="mobile" isVisible={activeSearchSurface === 'mobile' && isMobileMenuOpen} onFocus={() => setActiveSearchSurface('mobile')} {...searchProps} />
       {primaryNavLinks.map((navLink) => <NavLink className={navLinkClass} end={navLink.end} key={navLink.label} to={navLink.href} onClick={() => setIsMobileMenuOpen(false)}>{navLink.label}</NavLink>)}

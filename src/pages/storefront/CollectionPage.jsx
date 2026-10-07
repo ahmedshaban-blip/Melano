@@ -11,6 +11,7 @@ import { CollectionSidebar } from './collection/components/CollectionSidebar.jsx
 import { CollectionSkeleton } from './collection/components/CollectionSkeleton.jsx'
 import { CollectionEmptyState } from './collection/components/CollectionEmptyState.jsx'
 import { InfiniteScrollPagination } from './collection/components/InfiniteScrollPagination.jsx'
+import { Toast } from '../../components/common/Toast.jsx'
 export { LoginRequiredWindow } from './collection/components/LoginRequiredWindow.jsx'
 
 export default function CollectionPage() {
@@ -40,6 +41,7 @@ export default function CollectionPage() {
     isLoading,
     errorMessage,
     wishlistMessage,
+    wishlistToastType,
     wishlistProductIdSet,
     cartProductIdSet,
     addingProductId,
@@ -133,14 +135,7 @@ export default function CollectionPage() {
               </div>
             </div>
 
-            {wishlistMessage && (
-              <div className={`melano-toast${wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
-                <span className="material-symbols-outlined melano-toast__icon">
-                  {wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? 'error' : 'check_circle'}
-                </span>
-                <span className="melano-toast__text">{wishlistMessage}</span>
-              </div>
-            )}
+            <Toast type={wishlistToastType} message={wishlistMessage} />
 
             {isLoading ? <CollectionSkeleton viewMode={viewMode} /> : null}
 

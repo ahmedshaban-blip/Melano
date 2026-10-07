@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { formatCurrency } from '../../../../services/productService.js'
-import { TrendIndicator } from '../constants.jsx'
+import { TrendIndicator } from './TrendIndicator.jsx'
 
 export function AdminMetricsGrid({ metrics, isLoading, newAvailabilityRequests }) {
   return (

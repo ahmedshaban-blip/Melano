@@ -1,15 +1,17 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../components/common/EmptyState.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { SectionHeader } from '../../components/common/SectionHeader.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
+import { useCartMembership } from '../../hooks/useCartMembership.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { removeWishlistItem, wishlistProducts } from '../../services/wishlistService.js'
+import { Toast } from '../../components/common/Toast.jsx'
 
 export default function WishlistPage() {
   useSeo({
@@ -20,9 +22,14 @@ export default function WishlistPage() {
   const [wishlistItems, setWishlistItems] = useState([])
   const [isLoadingWishlist, setIsLoadingWishlist] = useState(true)
   const [wishlistErrorMessage, setWishlistErrorMessage] = useState('')
+  const [wishlistToastType, setWishlistToastType] = useState('success')
+  const notifyWishlist = (message, type = 'success') => {
+    setWishlistToastType(type)
+    setWishlistErrorMessage(message)
+  }
   const { isLoadingSession, user } = useAuthSession()
   const { addItem, cartItems, addingProductId } = useCart()
-  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
+  const cartProductIdSet = useCartMembership(cartItems)
 
   const { handleAction } = useAuthInterception()
 
@@ -35,7 +42,7 @@ export default function WishlistPage() {
   const handleAddToCartClick = (product) => {
     handleAction('ADD_TO_CART', product, () => {
       addItem(product)
-      setWishlistErrorMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+      notifyWishlist('تمت إضافة المنتج إلى حقيبة التسوق.', 'success')
     })
   }
 
@@ -48,7 +55,7 @@ export default function WishlistPage() {
     } catch {
       // Rollback on failure
       setWishlistItems((prev) => [product, ...prev])
-      setWishlistErrorMessage('تعذر حذف المنتج من المفضلة.')
+      notifyWishlist('تعذر حذف المنتج من المفضلة.', 'error')
     }
   }
 
@@ -74,7 +81,7 @@ export default function WishlistPage() {
         }
       } catch (wishlistLoadError) {
         if (isMounted) {
-          setWishlistErrorMessage(wishlistLoadError.message || 'تعذر تحميل قائمة المفضلة.')
+          notifyWishlist(wishlistLoadError.message || 'تعذر تحميل قائمة المفضلة.', 'error')
         }
       } finally {
         if (isMounted) {
@@ -106,14 +113,7 @@ export default function WishlistPage() {
         {isLoadingSession || isLoadingWishlist ? (
           <MelanoLoader message="جاري تحميل قائمة المفضلة..." minHeight="32vh" />
         ) : null}
-        {wishlistErrorMessage && (
-          <div className={`melano-toast${wishlistErrorMessage.includes('تعذر') || wishlistErrorMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
-            <span className="material-symbols-outlined melano-toast__icon">
-              {wishlistErrorMessage.includes('تعذر') || wishlistErrorMessage.includes('خطأ') ? 'error' : 'check_circle'}
-            </span>
-            <span className="melano-toast__text">{wishlistErrorMessage}</span>
-          </div>
-        )}
+        <Toast type={wishlistToastType} message={wishlistErrorMessage} />
         {!isLoadingSession && !user ? (
           <EmptyState
             icon="♡"

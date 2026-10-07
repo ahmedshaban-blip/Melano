@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AdminRoute } from '../components/auth/AdminRoute.jsx'
+import { ErrorBoundary } from '../components/common/ErrorBoundary.jsx'
 import RootLayout from './RootLayout.jsx'
 
 const lazyRoute = (importPage) => async () => ({
@@ -8,7 +9,11 @@ const lazyRoute = (importPage) => async () => ({
 
 export const router = createBrowserRouter([
   {
-    element: <RootLayout />,
+    element: (
+      <ErrorBoundary>
+        <RootLayout />
+      </ErrorBoundary>
+    ),
     children: [
       { path: '/', lazy: lazyRoute(() => import('../pages/storefront/HomePage.jsx')) },
       { path: '/collection', lazy: lazyRoute(() => import('../pages/storefront/CollectionPage.jsx')) },

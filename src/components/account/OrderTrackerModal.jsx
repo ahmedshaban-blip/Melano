@@ -2,26 +2,31 @@ import { useEffect, useState } from 'react'
 import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'
 import { normalizeWhatsAppPhone } from '../../utils/whatsapp.js'
 import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
-import { orderStatusLabels } from '../../services/orderService.js'
+import {
+  ORDER_STATUS,
+  ORDER_STATUS_LABELS,
+  isCancelledStatus,
+  isCompletedStatus,
+} from '../../constants/orderStatus.js'
 import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../services/orderFinancialsService.js'
 
 const TRACKING_STEPS = [
-  { key: 'new', label: 'تم الاستلام', icon: 'receipt_long' },
-  { key: 'processing', label: 'قيد التجهيز', icon: 'inventory_2' },
-  { key: 'shipped', label: 'مع المندوب', icon: 'local_shipping' },
-  { key: 'delivered', label: 'تم التوصيل', icon: 'verified' },
+  { key: ORDER_STATUS.NEW, label: 'تم الاستلام', icon: 'receipt_long' },
+  { key: ORDER_STATUS.PROCESSING, label: 'قيد التجهيز', icon: 'inventory_2' },
+  { key: ORDER_STATUS.SHIPPED, label: 'مع المندوب', icon: 'local_shipping' },
+  { key: ORDER_STATUS.DELIVERED, label: 'تم التوصيل', icon: 'verified' },
 ]
 
 function getStepIndex(status) {
   switch (status) {
-    case 'new':
+    case ORDER_STATUS.NEW:
       return 0
-    case 'processing':
+    case ORDER_STATUS.PROCESSING:
       return 1
-    case 'shipped':
+    case ORDER_STATUS.SHIPPED:
       return 2
-    case 'delivered':
-    case 'completed':
+    case ORDER_STATUS.DELIVERED:
+    case ORDER_STATUS.COMPLETED:
     case 'تم التوصيل':
       return 3
     default:
@@ -34,8 +39,8 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
   const [isReordering, setIsReordering] = useState(false)
   const [financialSettings, setFinancialSettings] = useState({ shippingFee: 50, codFee: 15 })
 
-  const isCancelled = order.status === 'cancelled' || order.status === 'ملغي'
-  const isCompleted = order.status === 'delivered' || order.status === 'completed' || order.status === 'تم التوصيل'
+  const isCancelled = isCancelledStatus(order.status)
+  const isCompleted = isCompletedStatus(order.status)
   const currentStepIndex = getStepIndex(order.status)
   const orderNumber = order.order_number || order.id?.slice(0, 8) || 'غير محدد'
 
@@ -260,7 +265,7 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
                   fontWeight: '600',
                 }}
               >
-                <img src="/whatsapp.png" alt="" style={{ width: '20px', height: '20px' }} />
+                <img src="/whatsapp.png" alt="واتساب" style={{ width: '20px', height: '20px' }} />
                 <span>تحتاج مساعدة؟ تواصل معنا</span>
               </a>
             )}
@@ -280,7 +285,7 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
                       : 'order-status-badge--pending'
                   }`}
                 >
-                  {orderStatusLabels[order.status] || order.status}
+                  {ORDER_STATUS_LABELS[order.status] || order.status}
                 </span>
               </p>
             </div>

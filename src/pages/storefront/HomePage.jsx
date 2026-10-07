@@ -17,10 +17,12 @@ import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
+import { useCartMembership } from '../../hooks/useCartMembership.js'
 import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import { productCardFromRow } from '../../services/productService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
+import { Toast } from '../../components/common/Toast.jsx'
 import {
   fetchActiveProducts,
   readPrimedProducts,
@@ -849,6 +851,11 @@ export default function HomePage() {
   const [customerPhone, setCustomerPhone] = useState('01013857887')
   const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
   const [wishlistMessage, setWishlistMessage] = useState('')
+  const [wishlistToastType, setWishlistToastType] = useState('success')
+  const notifyWishlist = (message, type = 'success') => {
+    setWishlistToastType(type)
+    setWishlistMessage(message)
+  }
 
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
@@ -858,7 +865,7 @@ export default function HomePage() {
   // every storefront page. Repeating it here ran a second forced layout in the
   // same commit, on the one page that then has a full-viewport hero to lay out.
 
-  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
+  const cartProductIdSet = useCartMembership(cartItems)
 
   useEffect(() => {
     let isMounted = true
@@ -938,19 +945,19 @@ export default function HomePage() {
             next.delete(product.id)
             return next
           })
-          setWishlistMessage('تم حذف المنتج من المفضلة.')
+          notifyWishlist('تم حذف المنتج من المفضلة.', 'success')
         } catch (err) {
           console.error(err)
-          setWishlistMessage('تعذر إزالة المنتج من المفضلة.')
+          notifyWishlist('تعذر إزالة المنتج من المفضلة.', 'error')
         }
       } else {
         try {
           await addWishlistItem({ productId: product.id, userId: user.id })
           setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
-          setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
+          notifyWishlist('تمت إضافة المنتج إلى المفضلة.', 'success')
         } catch (err) {
           console.error(err)
-          setWishlistMessage('تعذر إضافة المنتج إلى المفضلة.')
+          notifyWishlist('تعذر إضافة المنتج إلى المفضلة.', 'error')
         }
       }
     })
@@ -969,18 +976,18 @@ export default function HomePage() {
       if (existingItem) {
         try {
           await removeItem(existingItem.id)
-          setWishlistMessage('تمت إزالة المنتج من حقيبة التسوق.')
+          notifyWishlist('تمت إزالة المنتج من حقيبة التسوق.', 'success')
         } catch (err) {
           console.error(err)
-          setWishlistMessage('تعذر إزالة المنتج من حقيبة التسوق.')
+          notifyWishlist('تعذر إزالة المنتج من حقيبة التسوق.', 'error')
         }
       } else {
         try {
           await addItem(product)
-          setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+          notifyWishlist('تمت إضافة المنتج إلى حقيبة التسوق.', 'success')
         } catch (err) {
           console.error(err)
-          setWishlistMessage('تعذر إضافة المنتج إلى حقيبة التسوق.')
+          notifyWishlist('تعذر إضافة المنتج إلى حقيبة التسوق.', 'error')
         }
       }
     })
@@ -1093,14 +1100,7 @@ export default function HomePage() {
           <SectionSkeleton wrapperClassName="home-footer" height="22rem" />
         )}
       </div>
-      {wishlistMessage && (
-        <div className={`melano-toast${wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? ' melano-toast--error' : ''}`} role="alert">
-          <span className="material-symbols-outlined melano-toast__icon">
-            {wishlistMessage.includes('تعذر') || wishlistMessage.includes('خطأ') ? 'error' : 'check_circle'}
-          </span>
-          <span className="melano-toast__text">{wishlistMessage}</span>
-        </div>
-      )}
+      <Toast type={wishlistToastType} message={wishlistMessage} />
     </StorefrontLayout>
   )
 }

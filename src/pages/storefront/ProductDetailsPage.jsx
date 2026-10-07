@@ -8,6 +8,7 @@ import { ProductCard } from '../../components/product/ProductCard.jsx'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
 import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useCart } from '../../context/CartContext.jsx'
+import { useCartMembership } from '../../hooks/useCartMembership.js'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
 import {
@@ -47,7 +48,7 @@ export default function ProductDetailsPage() {
   })
 
   // Derived Values
-  const cartProductIdSet = useMemo(() => new Set(cartItems.map((item) => item.product.id)), [cartItems])
+  const cartProductIdSet = useCartMembership(cartItems)
 
   const images = useMemo(() => {
     if (product?.image_urls && product.image_urls.length > 0) {

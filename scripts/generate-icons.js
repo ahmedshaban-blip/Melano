@@ -22,7 +22,6 @@
  * exits 0 with a warning (a stale-but-valid subset is better than a broken
  * build); with no previous output it exits non-zero.
  */
-/* global process, Buffer */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,6 +37,9 @@ const OUT_MANIFEST = path.join(SRC, 'styles', 'material-symbols-subset.json')
  * InventoryTable.jsx:101,111,126 -> the reset/reapply/delete spinners
  * CartPage.jsx:9                 -> the accepted payment methods
  * ConfirmModal.jsx:87            -> the `icon` prop, defaulting to help_outline
+ * TrendIndicator.jsx:4           -> nested ternary in plain JS (`direction`
+ *                                maps to arrow_upward/arrow_downward); the
+ *                                scanner only reads JSX-adjacent text.
  */
 const EXTRA_NAMES = [
   'hourglass_empty', // InventoryTable spinners
@@ -46,6 +48,8 @@ const EXTRA_NAMES = [
   'account_balance_wallet', // CartPage payment methods
   'contactless', // CartPage payment methods
   'help_outline', // ConfirmModal default icon
+  'arrow_upward', // TrendIndicator up trend
+  'arrow_downward', // TrendIndicator down trend
 ]
 
 function walk(dir, out = []) {
@@ -57,7 +61,18 @@ function walk(dir, out = []) {
   return out
 }
 
-/** Every icon name the source can render. */
+/** Every icon name the source can render.
+ *
+ * The scan anchors at each `material-symbols-outlined` / `<Icon` usage and
+ * reads a window after it, because names frequently arrive in forms a
+ * same-line regex cannot see:
+ * - element text on a following line (`<span ...>\n  name\n</span>`),
+ * - inside a JSX expression (`<Icon>{c ? 'a' : 'b'}</Icon>`, ternaries),
+ * - unquoted (`<Icon>lock</Icon>`).
+ * Quoted tokens are only read from single-brace `{...}` groups after
+ * stripping `style={{...}}` objects, so e.g. `display: 'block'` is never
+ * mistaken for an icon (Google rejects unknown icon_names with HTTP 400).
+ */
 export function collectIconNames() {
   const found = new Map() // name -> first file:line that uses it
   const remember = (name, where) => {
@@ -67,30 +82,38 @@ export function collectIconNames() {
 
   for (const file of walk(SRC)) {
     const rel = path.relative(ROOT, file)
-    const lines = fs.readFileSync(file, 'utf8').split('\n')
+    const text = fs.readFileSync(file, 'utf8')
 
-    lines.forEach((line, index) => {
+    for (const lineMatch of text.split('\n').entries()) {
+      const [index, line] = lineMatch
       const where = `${rel}:${index + 1}`
 
-      // `icon: 'name'`, `icon={'name'}`
-      for (const m of line.matchAll(/\bicon\s*[:=]\s*\{?\s*'([a-z][a-z0-9_]*)\{?\}?'?/g)) {
+      // `icon: 'name'`, `icon={'name'}`, `icon="name"` props anywhere.
+      for (const m of line.matchAll(/\bicon\s*[:=]\s*\{?\s*['"]([a-z][a-z0-9_]*)['"]\}?/g)) {
         remember(m[1], where)
       }
+    }
 
-      if (!line.includes('material-symbols-outlined')) return
+    for (const m of text.matchAll(/material-symbols-outlined|<Icon(?=[\s>])/g)) {
+      const line = text.slice(0, m.index).split('\n').length
+      const where = `${rel}:${line}`
+      const window = text.slice(m.index, m.index + 800)
 
-      // Same line:  <span className="material-symbols-outlined">name</span>
-      // or          className="material-symbols-outlined name"
-      const inline = /material-symbols-outlined[^>]*>\s*([a-z][a-z0-9_]*)\s*</.exec(line)
-      if (inline) return remember(inline[1], where)
-      const token = /material-symbols-outlined\s+([a-z][a-z0-9_]*)/.exec(line)
-      if (token) return remember(token[1], where)
+      // Bare element text: `>name<` (span may carry style/aria attrs).
+      const bare = />\s*([a-z][a-z0-9_]*)\s*</.exec(window)
+      if (bare) remember(bare[1], where)
 
-      // The name is usually on the following line, or inside an expression.
-      const ahead = lines.slice(index, index + 3).join(' ')
-      const later = /material-symbols-outlined[^>]*>\s*([a-z][a-z0-9_]*)\s*</.exec(ahead)
-      if (later) remember(later[1], where)
-    })
+      // Quoted names inside single-brace JSX expressions.
+      const noStyle = window.replace(/\{\{[\s\S]*?\}\}/g, '')
+      const expr = />\s*\{([^{}]*)\}/.exec(noStyle)
+      if (expr) {
+        for (const q of expr[1].matchAll(/['"]([a-z][a-z0-9_]*)['"]/g)) remember(q[1], where)
+      }
+
+      // `className="material-symbols-outlined name"` token form.
+      const token = /material-symbols-outlined\s+([a-z][a-z0-9_]*)/.exec(window.slice(0, 120))
+      if (token) remember(token[1], where)
+    }
   }
 
   for (const name of EXTRA_NAMES) remember(name, 'scripts/generate-icons.js (EXTRA_NAMES)')
@@ -175,4 +198,8 @@ async function main() {
   console.log(`generate-icons: wrote ${path.relative(ROOT, OUT_CSS)} (${names.length} icons, ${(fontFaceBlocks.join('').length / 1024).toFixed(1)} kB of CSS)`)
 }
 
-main()
+const isMainModule = process.argv[1]
+  && import.meta.url === (await import('node:url')).pathToFileURL(process.argv[1]).href
+// Importing this module (e.g. from the regression test) must never trigger a
+// fetch + rewrite; generation only runs as `node scripts/generate-icons.js`.
+if (isMainModule) await main()

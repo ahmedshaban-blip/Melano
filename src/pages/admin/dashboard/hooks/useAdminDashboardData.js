@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { dashboardOverview, exportDashboardToExcel } from '../../../../services/dashboardService.js'
 import { supabase } from '../../../../lib/supabaseClient.js'
 import { fetchNewAvailabilityRequestCount, subscribeToAvailabilityRequests } from '../../../../services/productAvailabilityService.js'
-import { defaultMetrics } from '../constants.jsx'
+import { defaultMetrics } from '../constants.js'
 
 const SETTINGS_KEYS = [
   'shipping_fee',
@@ -54,6 +54,9 @@ export function useAdminDashboardData() {
 
   const [refreshKey, setRefreshKey] = useState(0)
   const [newAvailabilityRequests, setNewAvailabilityRequests] = useState(0)
+  const [allActivities, setAllActivities] = useState([])
+  const [activitiesPage, setActivitiesPage] = useState(0)
+  const [activitiesPageSize, setActivitiesPageSize] = useState(20)
 
   const [prevFilterParams, setPrevFilterParams] = useState({
     timePeriod,
@@ -94,6 +97,8 @@ export function useAdminDashboardData() {
         setMetrics(overview.metrics)
         setChartData(overview.chartData || [])
         setSpotlightProducts(overview.spotlightProducts)
+        setAllActivities(overview.allActivities || [])
+        setActivitiesPage(0)
 
         const settingsMap = new Map((settingsResult.data || []).map((row) => [row.key, row.value]))
 
@@ -304,6 +309,11 @@ export function useAdminDashboardData() {
     }
   }
 
+  // Client-side activities pagination (same page/pageSize + hasMore pattern as searchProductsByTitle)
+  const activitiesFrom = activitiesPage * activitiesPageSize
+  const activities = allActivities.slice(activitiesFrom, activitiesFrom + activitiesPageSize)
+  const activitiesHasMore = allActivities.length > activitiesFrom + activitiesPageSize
+
   return {
     timePeriod,
     setTimePeriod,
@@ -318,6 +328,14 @@ export function useAdminDashboardData() {
     metrics,
     chartData,
     spotlightProducts,
+    activities,
+    allActivities,
+    activitiesPage,
+    setActivitiesPage,
+    activitiesPageSize,
+    setActivitiesPageSize,
+    activitiesHasMore,
+    activitiesTotalCount: allActivities.length,
     isLoading,
     dashboardError,
     shippingFeeInput,

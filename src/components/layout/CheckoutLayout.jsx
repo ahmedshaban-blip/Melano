@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { OrderSummary } from '../checkout/OrderSummary.jsx'
 
 export function CheckoutLayout({ children, step }) {
   return (
@@ -12,7 +11,6 @@ export function CheckoutLayout({ children, step }) {
       </header>
       <main className="checkout-grid app-container">
         <section>{children}</section>
-        <OrderSummary />
       </main>
     </div>
   )

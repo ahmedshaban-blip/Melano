@@ -8,7 +8,7 @@ import {
 } from '../../../../services/orderService.js'
 import { formatCurrency, normalizeArabic } from '../../../../services/productService.js'
 
-export function useOrdersData() {
+export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [orders, setOrders] = useState([])
@@ -20,6 +20,10 @@ export function useOrdersData() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [isExporting, setIsExporting] = useState(false)
+  const [page, setPage] = useState(0)
+  const [pageSize, setPageSize] = useState(initialPageSize)
+  const [totalCount, setTotalCount] = useState(0)
+  const [hasMore, setHasMore] = useState(false)
 
   const handleSetStatusFilter = (nextStatus) => {
     const targetStatus = nextStatus === statusFilter ? 'all' : (nextStatus || 'all')
@@ -33,7 +37,6 @@ export function useOrdersData() {
     setSearchParams(nextParams, { replace: true })
   }
 
-  const totalOrders = orders.length
   const newOrders = orders.filter((order) => order.status === 'new').length
   const processingOrders = orders.filter((order) => order.status === 'processing').length
   const shippedOrders = orders.filter((order) => order.status === 'shipped').length
@@ -85,17 +88,21 @@ export function useOrdersData() {
     return true
   })
 
-  // Load all orders on mount
+  // Load orders with server-side pagination
   useEffect(() => {
     let isMounted = true
 
     async function loadOrders() {
+      setIsLoading(true)
       try {
-        const supabaseOrders = await orderRows()
-        if (isMounted) {
-          const mapped = supabaseOrders.map(orderFromRow)
-          setOrders(mapped)
-        }
+        const result = await orderRows({ page, pageSize })
+        if (!isMounted) return
+        // Backward compatible: paginated shape { rows, totalCount, hasMore } or legacy array
+        const rows = Array.isArray(result) ? result : (result.rows || [])
+        const mapped = rows.map(orderFromRow)
+        setOrders(mapped)
+        setTotalCount(Array.isArray(result) ? mapped.length : (result.totalCount ?? mapped.length))
+        setHasMore(Array.isArray(result) ? false : Boolean(result.hasMore))
       } catch (ordersLoadError) {
         if (isMounted) {
           setErrorMessage(ordersLoadError.message || 'تعذر تحميل الطلبات من قاعدة البيانات.')
@@ -112,7 +119,7 @@ export function useOrdersData() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [page, pageSize])
 
   // React to URL query params changes (e.g. from Command Palette or direct links)
   useEffect(() => {
@@ -126,6 +133,8 @@ export function useOrdersData() {
           (targetOrderNum && (o.id === targetOrderNum || o.id.includes(targetOrderNum)))
       )
       if (found) {
+        // مزامنة مع نظام خارجي (URL deep-link عبر ?orderId=) — external sync, not render-derived state.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSelectedOrder(found)
         setIsDrawerOpen(true)
       }
@@ -287,7 +296,13 @@ export function useOrdersData() {
     isLoading,
     errorMessage,
     isExporting,
-    totalOrders,
+    totalOrders: totalCount || orders.length,
+    page,
+    setPage,
+    pageSize,
+    setPageSize,
+    totalCount,
+    hasMore,
     newOrders,
     processingOrders,
     pendingOrders,

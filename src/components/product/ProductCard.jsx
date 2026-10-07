@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { OptimizedImage } from '../common/OptimizedImage.jsx'
 import { formatCurrency } from '../../services/productService.js'
@@ -17,7 +18,7 @@ function ProductImage({ product }) {
   )
 }
 
-export function ProductCard({
+export const ProductCard = memo(function ProductCard({
   product,
   isWishlisted = false,
   isWishlistDisabled = false,
@@ -217,4 +218,4 @@ export function ProductCard({
       )}
     </article>
   )
-}
+})

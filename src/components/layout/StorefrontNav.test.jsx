@@ -66,19 +66,19 @@ describe('StorefrontNav', () => {
     })
 
 
-    it('renders a decorative favicon mark inside the home logo link', () => {
+    it('renders the branded logo mark inside the home logo link', () => {
         render(
             <MemoryRouter>
                 <StorefrontNav />
             </MemoryRouter>
         )
 
-        const homeLogo = screen.getByRole('link', { name: 'MELANO' })
+        const homeLogo = screen.getByRole('link', { name: /MELANO/ })
         const logoMark = homeLogo.querySelector('.home-logo__mark')
 
         expect(homeLogo).toHaveAttribute('href', '/')
         expect(logoMark).toHaveAttribute('src', '/favicon.png')
-        expect(logoMark).toHaveAttribute('alt', '')
+        expect(logoMark).toHaveAttribute('alt', 'MELANO')
     })
 
     it('debounces the first query and renders matching results', async () => {

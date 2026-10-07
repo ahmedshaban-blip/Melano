@@ -238,3 +238,16 @@
 | 11 | **اختبار tautological** | `analyticsService.test.js:53` | 🟡 منخفضة — الفلترة تتم قبل الكود تحت الاختبار، فالن_assert يثبت الـ mock |
 | 12 | **`OrderDetailsModal` معرّف وغير مستخدم** | `AccountPage.jsx:817-895` (79 سطر) | ⚪ ميت مؤكد |
 
+---
+
+## تحديث Phase 3 — Types & Tooling (2026-10-07): RPC `place_storefront_order` أصبح آمنًا
+
+القسم #1 (الأخطر) في هذا التقرير — "إجماليات الطلبات يتحكم فيها العميل" (`PaymentPage.jsx:511,541` → `orderService.js:141`) — **تم إغلاقه**:
+
+- `supabase/migrations/20260927150100_place_storefront_order_secure_rpc.sql`: دالة `public.place_storefront_order` بـ `SECURITY DEFINER` تعيد حساب كل الأسعار من جدول `products` (فقط `status = 'نشط'`) والرسوم من جدول `settings` (`shipping_fee` / `cod_fee` / `free_shipping_threshold` / `free_shipping_active`)، وترفض `CUSTOMER_MISMATCH` و`INVALID_PAYMENT_METHOD` و`EMPTY_ORDER` و`INVALID_ITEM` و`PRODUCT_UNAVAILABLE`. تم اختبارها بـ smoke test داخل `BEGIN/ROLLBACK` على الإنتاج (هجوم `unit_price=1` تم حظره، والخادم فرض السعر الحقيقي).
+- `supabase/migrations/20260927150000_fix_payment_method_and_secure_storefront_orders.sql`: إصلاحات مرافقة لعمود الدفع وتأمين الطلبات.
+- `src/services/orderService.js → createStorefrontOrder`: العميل يرسل فقط `product_id + quantity` عبر `supabase.rpc('place_storefront_order', …)` — لا `total_amount` ولا `unit_price` من المتصفح إطلاقًا.
+- التنفيذ ممنوح لدور `authenticated` فقط (`revoke … from public, anon`)، و`search_path = public` مثبّت ضد hijacking.
+
+البنود المتبقية من التقرير التي لم تُغلق بعد: إثبات RLS لكل جدول عبر ملفات `.sql` ملتزم بها (البند #2)، توحيد `OffersPage`/`CollectionPage` (البند #3)، ملخص الطلب الوهمي في `/checkout/shipping` (البند #4).
+

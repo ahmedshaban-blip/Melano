@@ -1,7 +1,23 @@
 /* Admin Dashboard Specific Styles
    Aligned with "Modern Italian Opulence" Brand System
    Uses native CSS with nesting support
-*/
+
+   FILE MAP — src/styles/admin.css (~3,060 lines, admin shell only).
+   Storefront must never import this file (it is loaded by AdminLayout.jsx
+   so its Playfair Display / Inter faces in fonts-admin.css stay out of the
+   storefront bundle). Shared tokens live in src/styles/tokens.css; shared
+   Button/Modal/Badge variants live in src/styles/variants.css.
+   Sections in this file (in order):
+   - :root admin palette + .admin-layout-root shell + fonts mapping
+   - scrollbar styling, sidebar, main content area
+   - dashboard metric cards, charts/feeds layout, activity timeline
+   - spotlight inventory, global search input, search insights
+   - availability modal + requests table, inventory data table, status pills
+   - slide-out add-product drawer + form styling, add-product page layout
+   - order status dropdown, detailed order drawer layouts
+   - floating toast notification, responsive overrides (end of file)
+   When adding styles: check tokens.css / variants.css first, keep new admin
+   rules in the matching section above. */
 
 :root {
   --admin-color-inverse-surface: #2b1724;
@@ -64,13 +80,18 @@
   border-radius: 10px;
 }
 
-/* Sidebar Styling */
+/* Sidebar Styling: fixed to the viewport while the content scrolls.
+   (Do NOT convert this to `sticky`: `.admin-layout-root` below uses
+   `overflow-x: hidden`, which makes it a scroll container that disables
+   sticky. Do NOT put a persisting `transform`/`filter` on any ancestor
+   either — see the `.app-route-transition` fill-mode note in base.css.) */
 .admin-sidebar {
   position: fixed;
   right: 0;
   top: 0;
   height: 100vh;
   width: 256px;
+  flex-shrink: 0;
   background-color: var(--admin-color-inverse-surface);
   border-left: 1px solid var(--color-outline);
   display: flex;

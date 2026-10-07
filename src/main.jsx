@@ -11,6 +11,7 @@ import './styles/base.css'
    same render-blocking CSS round trip the inline ready-check in index.html
    expects. Re-run the script after adding an icon name anywhere in src/. */
 import './styles/material-symbols-subset.css'
+import './styles/variants.css'
 import './styles/utilities.css'
 import App from './app/App.jsx'
 import { primeActiveProducts } from './services/homePageCache.js'
@@ -33,9 +34,6 @@ createRoot(document.getElementById('root')).render(
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
-      .then((reg) => {
-        console.log('PWA Service Worker registered successfully:', reg.scope)
-      })
       .catch((err) => {
         console.error('PWA Service Worker registration failed:', err)
       })

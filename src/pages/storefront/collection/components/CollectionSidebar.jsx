@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ALL_CATEGORIES, CATEGORY_LABELS, BRANDS_VISIBLE_LIMIT } from '../constants.js'
 
 export function CollectionSidebar({
+  categories = ALL_CATEGORIES,
   selectedCategories,
   onCategoryToggle,
   allBrands,
@@ -27,10 +28,11 @@ export function CollectionSidebar({
         </button>
       </div>
       <div className="filter-drawer-content">
+        {categories.length > 0 ? (
         <section className="collection-filter-group">
           <h2>الفئة</h2>
           <ul className="collection-filter-list">
-            {ALL_CATEGORIES.map((catName) => (
+            {categories.map((catName) => (
               <li key={catName}>
                 <label className="collection-filter-option">
                   <input
@@ -44,6 +46,7 @@ export function CollectionSidebar({
             ))}
           </ul>
         </section>
+        ) : null}
         {allBrands.length > 0 ? (
           <section className="collection-filter-group">
             <h2>العلامة التجارية</h2>

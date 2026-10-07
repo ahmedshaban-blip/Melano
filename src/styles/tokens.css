@@ -72,4 +72,33 @@
   --motion-glow-primary: 0 0.75rem 1.75rem rgba(var(--color-primary-rgb), 0.16);
   --z-header: 20;
   --z-overlay: 40;
+
+  /* Phase 3 extended scale — additive only, no existing token changed. */
+  /* Brand metallics (Modern Italian Opulence) for accents and badges. */
+  --color-gold: #d4af37;
+  --color-gold-deep: #735c00;
+  --color-gold-soft: rgba(212, 175, 55, 0.15);
+  /* Status colors shared by storefront + admin (single source). */
+  --color-success: #1e7e34;
+  --color-success-container: #dff0e2;
+  --color-warning: #9a6b00;
+  --color-warning-container: #ffefc2;
+  --color-danger: #ba1a1a;
+  --color-danger-container: #ffdad6;
+  /* Extended spacing on the 8px (0.5rem) baseline. */
+  --space-half: 0.25rem;
+  --space-5: 2.5rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  /* Breakpoints (reference only — not usable inside @media). */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  /* Elevation + layering above the base header/overlay. */
+  --shadow-raised: 0 0.5rem 1.5rem rgba(26, 26, 26, 0.1);
+  --shadow-overlay: 0 1.5rem 4rem rgba(31, 27, 19, 0.2);
+  --z-dropdown: 30;
+  --z-modal: 50;
+  --z-toast: 60;
 }

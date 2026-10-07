@@ -28,6 +28,10 @@ export default function ClientsPage() {
     handleAddSubmit,
     openDetails,
     formatSpent,
+    page,
+    setPage,
+    pageSize,
+    hasMore,
   } = useClientsData()
 
   return (
@@ -78,6 +82,10 @@ export default function ClientsPage() {
         formatSpent={formatSpent}
         onOpenDetails={openDetails}
         onDeleteClient={handleDeleteClient}
+        page={page}
+        pageSize={pageSize}
+        hasMore={hasMore}
+        onPageChange={setPage}
       />
 
       <AddClientModal

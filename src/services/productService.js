@@ -1,8 +1,25 @@
+/**
+ * Product data-access layer + pure view-model mappers.
+ *
+ * Reads hit the `products` table (admin lists use `select('*')`, storefront
+ * search uses a narrow active-only projection with request de-duplication).
+ * Image uploads go to the `product-images` storage bucket. Pure mappers
+ * (`productCardFromRow`, `inventoryProductFromRow`, …) take a row and return
+ * a render-ready view model. Row shapes: `src/types/database.d.ts`.
+ *
+ * @module services/productService
+ */
 import { supabase } from '../lib/supabaseClient.js'
 
 const productImagesBucket = 'product-images'
 const fallbackProductImageUrl = '/images/product-unavailable.jpeg'
 
+/**
+ * `<img onError>` handler that swaps a broken image for the bundled
+ * unavailable-product placeholder (once per element).
+ * @param {import('react').SyntheticEvent<HTMLImageElement>} event
+ * @returns {void}
+ */
 export function handleProductImageError(event) {
     const fallback = fallbackProductImageUrl
     const target = event?.currentTarget
@@ -99,10 +116,18 @@ async function currentUserId() {
     return sessionUser.user?.id ?? null
 }
 
+/**
+ * @returns {string} Public URL of the unavailable-product placeholder.
+ */
 export function productImageUrlFallback() {
     return fallbackProductImageUrl
 }
 
+/**
+ * Formats an EGP amount in the `ar-EG` locale.
+ * @param {number} amount
+ * @returns {string}
+ */
 export function formatCurrency(amount) {
     return new Intl.NumberFormat('ar-EG', {
         style: 'currency',
@@ -112,6 +137,10 @@ export function formatCurrency(amount) {
     }).format(amount)
 }
 
+/**
+ * Maps a product row to the storefront card view model.
+ * @param {import('../types/database.js').ProductRow} productRow
+ */
 export function productCardFromRow(productRow) {
     const price = Number(productRow.price)
     const originalPrice = productRow.original_price ? Number(productRow.original_price) : null
@@ -131,6 +160,11 @@ export function productCardFromRow(productRow) {
     }
 }
 
+/**
+ * Strips Arabic diacritics and normalizes alef/hamza variants for search.
+ * @param {string} text
+ * @returns {string}
+ */
 export function normalizeArabic(text) {
     if (!text) return ''
     return text
@@ -147,6 +181,12 @@ function matchSearchField(value, normalizedQuery) {
     return normalizedValue.includes(normalizedQuery)
 }
 
+/**
+ * Ranks products for a search term: in-stock first, then title > brand/
+ * category > description matches, alphabetical within a rank.
+ * @param {import('../types/database.js').ProductRow[]} products
+ * @param {string} searchTerm
+ */
 export function rankProductSearchResults(products, searchTerm) {
     const normalizedQuery = normalizeArabic(searchTerm)
 
@@ -178,6 +218,13 @@ export function rankProductSearchResults(products, searchTerm) {
         ))
 }
 
+/**
+ * Builds nav autocomplete suggestions (products + distinct brands/categories).
+ * @param {import('../types/database.js').ProductRow[]} products
+ * @param {string} searchTerm
+ * @param {number} [limit=5]
+ * @returns {{ products: import('../types/database.js').ProductRow[], brands: string[], categories: string[] }}
+ */
 export function searchSuggestionsFromProducts(products, searchTerm, limit = 5) {
     const results = rankProductSearchResults(products, searchTerm)
     const normalizedQuery = normalizeArabic(searchTerm)
@@ -194,6 +241,11 @@ export function searchSuggestionsFromProducts(products, searchTerm, limit = 5) {
     }
 }
 
+/**
+ * Searches active products by term (empty term returns `[]`).
+ * @param {string} searchTerm
+ * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ */
 export async function searchProducts(searchTerm) {
     const trimmed = searchTerm.trim()
     if (!trimmed) return []
@@ -202,6 +254,11 @@ export async function searchProducts(searchTerm) {
     return rankProductSearchResults(products, trimmed)
 }
 
+/**
+ * Paged variant of `searchProducts`.
+ * @param {string} searchTerm
+ * @param {{ page?: number, pageSize?: number }} [args={}]
+ */
 export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 10 } = {}) {
     const products = await searchProducts(searchTerm)
     const from = page * pageSize
@@ -213,6 +270,10 @@ export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 1
     }
 }
 
+/**
+ * Maps a product row to the admin inventory-table view model.
+ * @param {import('../types/database.js').ProductRow} productRow
+ */
 export function inventoryProductFromRow(productRow) {
     const originalPrice = productRow.original_price ? Number(productRow.original_price) : null
     const previousDiscountPrice = productRow.previous_discounted_price ? Number(productRow.previous_discounted_price) : null
@@ -241,6 +302,10 @@ export function inventoryProductFromRow(productRow) {
     }
 }
 
+/**
+ * Maps a product row to the admin product-form initial values.
+ * @param {import('../types/database.js').ProductRow} productRow
+ */
 export function productFormFromRow(productRow) {
     return {
         title: productRow.title || '',
@@ -256,6 +321,10 @@ export function productFormFromRow(productRow) {
     }
 }
 
+/**
+ * Maps a product row to the admin dashboard spotlight view model.
+ * @param {import('../types/database.js').ProductRow} productRow
+ */
 export function dashboardProductFromRow(productRow) {
     const status = productStatus(productRow)
 
@@ -271,6 +340,11 @@ export function dashboardProductFromRow(productRow) {
     }
 }
 
+/**
+ * Uploads an image to the `product-images` bucket and returns its public URL.
+ * @param {File} imageFile
+ * @returns {Promise<string>}
+ */
 export async function uploadedProductImageUrl(imageFile) {
     const fileExtension = imageFile.name.split('.').pop()
     const imagePath = `${crypto.randomUUID()}.${fileExtension}`
@@ -293,6 +367,12 @@ export async function uploadedProductImageUrl(imageFile) {
     return publicImage.publicUrl
 }
 
+/**
+ * Creates a product (admin). Retries without `min_stock_level` for schemas
+ * that predate that column.
+ * @param {object} productForm Validated admin product form.
+ * @returns {Promise<import('../types/database.js').ProductRow>}
+ */
 export async function createProduct(productForm) {
     const createdByUserId = await currentUserId()
     const payload = productInsertPayload(productForm, createdByUserId)
@@ -321,6 +401,11 @@ export async function createProduct(productForm) {
     return createdProduct
 }
 
+/**
+ * Loads a single product row by id.
+ * @param {string} productId
+ * @returns {Promise<import('../types/database.js').ProductRow>}
+ */
 export async function productRow(productId) {
     const { data: product, error: productError } = await supabase
         .from('products')
@@ -335,6 +420,12 @@ export async function productRow(productId) {
     return product
 }
 
+/**
+ * Updates a product (admin), with the same `min_stock_level` retry as create.
+ * @param {string} productId
+ * @param {object} productForm Validated admin product form.
+ * @returns {Promise<import('../types/database.js').ProductRow>}
+ */
 export async function updateProduct(productId, productForm) {
     const payload = productPayload(productForm)
 
@@ -364,6 +455,10 @@ export async function updateProduct(productId, productForm) {
     return updatedProduct
 }
 
+/**
+ * Loads all product rows, newest first (admin inventory).
+ * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ */
 export async function productRows() {
     const { data: productList, error: listError } = await supabase
         .from('products')
@@ -379,6 +474,11 @@ export async function productRows() {
 
 let inFlightActiveProductRows = null
 
+/**
+ * Loads active products on a narrow projection for the storefront.
+ * Concurrent callers share one in-flight request (StrictMode-safe).
+ * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ */
 export async function activeProductRows() {
     // De-duplicated: concurrent callers (StrictMode double-mount, priming +
     // page load) share one request instead of firing the same query twice.
@@ -405,6 +505,10 @@ export async function activeProductRows() {
     }
 }
 
+/**
+ * Loads the 3 lowest-stock active products for the dashboard spotlight.
+ * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ */
 export async function dashboardProductRows() {
     const { data: spotlightProducts, error: listError } = await supabase
         .from('products')
@@ -421,6 +525,11 @@ export async function dashboardProductRows() {
     return spotlightProducts
 }
 
+/**
+ * Deletes a product (admin).
+ * @param {string} productId
+ * @returns {Promise<void>}
+ */
 export async function deleteProduct(productId) {
     const { error: deleteError } = await supabase
         .from('products')
@@ -432,6 +541,13 @@ export async function deleteProduct(productId) {
     }
 }
 
+/**
+ * Removes a discount: price returns to the original, the discounted price is
+ * stashed in `previous_discounted_price` for one-click reapply.
+ * @param {string} productId
+ * @param {number | string} originalPrice
+ * @param {number | string} currentDiscountPrice
+ */
 export async function resetProductDiscount(productId, originalPrice, currentDiscountPrice) {
     let numericPrice = typeof originalPrice === 'number' ? originalPrice : Number(originalPrice)
     let currentPriceVal = typeof currentDiscountPrice === 'number' ? currentDiscountPrice : Number(currentDiscountPrice)
@@ -482,6 +598,12 @@ export async function resetProductDiscount(productId, originalPrice, currentDisc
     return updatedProduct
 }
 
+/**
+ * Reapplies a previously reset discount from `previous_discounted_price`.
+ * @param {string} productId
+ * @param {number | string} previousDiscountPrice
+ * @param {number | string} currentPrice
+ */
 export async function reapplyProductDiscount(productId, previousDiscountPrice, currentPrice) {
     let targetPrice = typeof previousDiscountPrice === 'number' ? previousDiscountPrice : Number(previousDiscountPrice)
     let baselinePrice = typeof currentPrice === 'number' ? currentPrice : Number(currentPrice)
@@ -532,6 +654,12 @@ export async function reapplyProductDiscount(productId, previousDiscountPrice, c
     return updatedProduct
 }
 
+/**
+ * Applies a percentage discount across products (original preserved for undo).
+ * @param {string[]} productIds
+ * @param {number} percentage
+ * @returns {Promise<void>}
+ */
 export async function applyBulkDiscount(productIds, percentage) {
     if (!productIds || productIds.length === 0) return
 
@@ -568,6 +696,11 @@ export async function applyBulkDiscount(productIds, percentage) {
     }
 }
 
+/**
+ * Clears discounts set by `applyBulkDiscount` (price returns to original).
+ * @param {string[]} productIds
+ * @returns {Promise<void>}
+ */
 export async function clearBulkDiscounts(productIds) {
     if (!productIds || productIds.length === 0) return
 
@@ -597,6 +730,13 @@ export async function clearBulkDiscounts(productIds) {
     }
 }
 
+/**
+ * Sets a single product's discount price, keeping `original_price` only when
+ * it is genuinely above the new price.
+ * @param {string} productId
+ * @param {number | string} newPrice
+ * @param {number | string | null} originalPrice
+ */
 export async function updateProductDiscount(productId, newPrice, originalPrice) {
     const priceVal = Number(newPrice)
     const origPriceVal = originalPrice ? Number(originalPrice) : null

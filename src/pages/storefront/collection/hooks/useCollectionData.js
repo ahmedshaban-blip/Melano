@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthSession } from '../../../../hooks/useAuthSession.js'
 import { useCart } from '../../../../context/CartContext.jsx'
+import { useCartMembership } from '../../../../hooks/useCartMembership.js'
 import { useAuthInterception } from '../../../../context/AuthBarrierContext.jsx'
 import { activeProductRows } from '../../../../services/productService.js'
 import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../../../services/wishlistService.js'
@@ -22,12 +23,14 @@ export function useCollectionData() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [wishlistMessage, setWishlistMessage] = useState('')
+  const [wishlistToastType, setWishlistToastType] = useState('success')
+  const notifyWishlist = (message, type = 'success') => {
+    setWishlistToastType(type)
+    setWishlistMessage(message)
+  }
   const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
 
-  const cartProductIdSet = useMemo(
-    () => new Set(cartItems.map((item) => item.product.id)),
-    [cartItems]
-  )
+  const cartProductIdSet = useCartMembership(cartItems)
 
   useEffect(() => {
     let isMounted = true
@@ -72,7 +75,7 @@ export function useCollectionData() {
         }
       } catch (wishlistLoadError) {
         if (isMounted) {
-          setWishlistMessage(wishlistLoadError.message || 'تعذر تحميل قائمة المفضلة.')
+          notifyWishlist(wishlistLoadError.message || 'تعذر تحميل قائمة المفضلة.', 'error')
         }
       }
     }
@@ -105,17 +108,17 @@ export function useCollectionData() {
             next.delete(product.id)
             return next
           })
-          setWishlistMessage('تم حذف المنتج من المفضلة.')
+          notifyWishlist('تم حذف المنتج من المفضلة.', 'success')
         } catch (wishlistError) {
-          setWishlistMessage(wishlistError.message || 'تعذر حذف المنتج من المفضلة.')
+          notifyWishlist(wishlistError.message || 'تعذر حذف المنتج من المفضلة.', 'error')
         }
       } else {
         try {
           await addWishlistItem({ productId: product.id, userId: user.id })
           setWishlistProductIdSet((currentIds) => new Set(currentIds).add(product.id))
-          setWishlistMessage('تمت إضافة المنتج إلى المفضلة.')
+          notifyWishlist('تمت إضافة المنتج إلى المفضلة.', 'success')
         } catch (wishlistError) {
-          setWishlistMessage(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.')
+          notifyWishlist(wishlistError.message || 'تعذر إضافة المنتج إلى المفضلة.', 'error')
         }
       }
     })
@@ -133,16 +136,16 @@ export function useCollectionData() {
       if (existingItem) {
         try {
           await removeItem(existingItem.id)
-          setWishlistMessage('تمت إزالة المنتج من حقيبة التسوق.')
+          notifyWishlist('تمت إزالة المنتج من حقيبة التسوق.', 'success')
         } catch (err) {
-          setWishlistMessage(err.message || 'تعذر إزالة المنتج من حقيبة التسوق.')
+          notifyWishlist(err.message || 'تعذر إزالة المنتج من حقيبة التسوق.', 'error')
         }
       } else {
         try {
           await addItem(product)
-          setWishlistMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
+          notifyWishlist('تمت إضافة المنتج إلى حقيبة التسوق.', 'success')
         } catch (err) {
-          setWishlistMessage(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
+          notifyWishlist(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.', 'error')
         }
       }
     })
@@ -154,6 +157,7 @@ export function useCollectionData() {
     isLoading,
     errorMessage,
     wishlistMessage,
+    wishlistToastType,
     wishlistProductIdSet,
     cartProductIdSet,
     addingProductId,

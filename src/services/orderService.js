@@ -1,13 +1,19 @@
+/**
+ * Order data-access layer.
+ *
+ * Reads go through `orders` (+ `customers`, `order_items` joins) and are
+ * mapped to view models by `orderFromRow`. Writes for storefront checkout go
+ * exclusively through the `place_storefront_order` RPC, which recomputes all
+ * prices server-side — the client never sends totals. Row shapes are
+ * documented in `src/types/database.d.ts`.
+ *
+ * @module services/orderService
+ */
 import { supabase } from '../lib/supabaseClient.js'
 import { formatCurrency, productImageUrlFallback } from './productService.js'
+import { ORDER_STATUS, ORDER_STATUS_LABELS } from '../constants/orderStatus.js'
 
-const orderStatusLabels = {
-    new: 'جديد',
-    processing: 'قيد التنفيذ',
-    shipped: 'تم الشحن',
-    delivered: 'تم التوصيل',
-    cancelled: 'ملغي',
-}
+const orderStatusLabels = ORDER_STATUS_LABELS
 
 function arabicDate(dateValue) {
     return new Intl.DateTimeFormat('ar-EG', {
@@ -30,6 +36,10 @@ function customerAvatarClass(index) {
     return avatarClasses[index % avatarClasses.length]
 }
 
+/**
+ * Maps one joined `order_items` row to the order-details view model.
+ * @param {import('../types/database.js').OrderItemRow | null} orderItem
+ */
 function orderItemFromRow(orderItem) {
     if (!orderItem) {
         return {
@@ -55,6 +65,13 @@ function orderItemFromRow(orderItem) {
     }
 }
 
+/**
+ * Maps one joined `orders` row (with `customers` + `order_items`) to the
+ * admin/customer order view model shared by the tracker, drawer and details
+ * modal. Shipping fee is derived as `total - items subtotal`.
+ * @param {import('../types/database.js').OrderRow | null} orderRow
+ * @param {number} [index=0] Row position, used to rotate avatar classes.
+ */
 export function orderFromRow(orderRow, index = 0) {
     if (!orderRow) {
         return {
@@ -68,7 +85,7 @@ export function orderFromRow(orderRow, index = 0) {
             totalRaw: 0,
             subtotal: formatCurrency(0),
             shippingFee: 'مجاني',
-            status: 'new',
+            status: ORDER_STATUS.NEW,
             phone: '',
             address: '',
             items: [],
@@ -96,14 +113,42 @@ export function orderFromRow(orderRow, index = 0) {
         totalRaw: totalAmount,
         subtotal: formatCurrency(itemsSubtotal),
         shippingFee: shippingFeeVal > 0 ? formatCurrency(shippingFeeVal) : 'مجاني',
-        status: orderRow.status || 'new',
+        status: orderRow.status || ORDER_STATUS.NEW,
         phone: customer.phone || '',
         address: orderRow.shipping_address || '',
         items: orderItems.map(orderItemFromRow),
     }
 }
 
-export async function orderRows() {
+/**
+ * Loads orders (newest first) with customer + items joins for admin.
+ * Supports optional server-side pagination; without args returns all rows.
+ * @param {{ page?: number, pageSize?: number }} [args={}]
+ * @returns {Promise<import('../types/database.js').OrderRow[] | { orders: import('../types/database.js').OrderRow[], total: number }>}
+ */
+export async function orderRows({ page, pageSize } = {}) {
+    // Server-side pagination (mirrors searchProductsByTitle page/pageSize pattern).
+    if (Number.isInteger(page) && Number.isInteger(pageSize) && pageSize > 0) {
+        const from = page * pageSize
+        const to = from + pageSize - 1
+        const { data: orders, error: orderError, count } = await supabase
+            .from('orders')
+            .select('*, customers(*), order_items(*)', { count: 'exact' })
+            .order('created_at', { ascending: false })
+            .range(from, to)
+
+        if (orderError) {
+            throw orderError
+        }
+
+        const totalCount = count ?? (orders || []).length
+        return {
+            rows: orders || [],
+            totalCount,
+            hasMore: from + (orders || []).length < totalCount,
+        }
+    }
+
     const { data: orders, error: orderError } = await supabase
         .from('orders')
         .select('*, customers(*), order_items(*)')
@@ -116,6 +161,12 @@ export async function orderRows() {
     return orders
 }
 
+/**
+ * Updates an order's status (admin only — enforced by RLS + app boundary).
+ * @param {string} orderId
+ * @param {import('../types/database.js').OrderStatus | string} status
+ * @returns {Promise<void>}
+ */
 export async function updateOrderStatus(orderId, status) {
     const { error: statusError } = await supabase
         .from('orders')
@@ -127,8 +178,14 @@ export async function updateOrderStatus(orderId, status) {
     }
 }
 
-// totalAmount is accepted for call-site compatibility but intentionally
-// ignored — the server recomputes every monetary value.
+/**
+ * Creates a storefront order via the `place_storefront_order` RPC.
+ * Security: only product ids + quantities are sent; unit prices, shipping,
+ * COD fee and the grand total are recomputed server-side from `products`
+ * and `settings`, so client-side tampering cannot change what is charged.
+ * @param {import('../types/database.js').PlaceStorefrontOrderArgs} args
+ * @returns {Promise<import('../types/database.js').OrderRow>} The created order row.
+ */
 export async function createStorefrontOrder({ customerId, shippingAddress, items, paymentMethod }) {
     // Security: order totals, unit prices and stock are recomputed server-side
     // by place_storefront_order(). The client sends only product ids + quantities.

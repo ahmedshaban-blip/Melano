@@ -40,7 +40,7 @@ self.addEventListener('fetch', (e) => {
   let url;
   try {
     url = new URL(request.url);
-  } catch (err) {
+  } catch {
     return;
   }
   if (url.origin !== self.location.origin) return;

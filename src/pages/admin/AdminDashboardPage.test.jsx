@@ -9,7 +9,7 @@ vi.mock('../../hooks/useSeo.js', () => ({
   useSeo: vi.fn(),
 }))
 
-vi.mock('../../context/adminRealtimeContext.js', () => ({
+vi.mock('../../context/AdminRealtimeContext.jsx', () => ({
   useAdminRealtime: vi.fn(() => ({
     realtimeNotifications: [
       {

@@ -8,7 +8,13 @@ export function OrdersTable({
   setStatusFilter,
   statusChanged,
   onRowClicked,
+  page = 0,
+  pageSize = 20,
+  hasMore = false,
+  onPageChange,
 }) {
+  const from = totalOrders === 0 ? 0 : page * pageSize + 1
+  const to = page * pageSize + filteredOrders.length
   return (
     <section className="table-controls-wrapper">
       <div className="controls-bar" style={{ backgroundColor: 'var(--color-surface-container-lowest)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -104,11 +110,11 @@ export function OrdersTable({
       </div>
 
       <div className="pagination-bar">
-        <p className="pagination-info">عرض 1 إلى {filteredOrders.length} من {totalOrders} طلباً</p>
+        <p className="pagination-info">عرض {from} إلى {to} من {totalOrders} طلباً</p>
         <div className="pagination-controls">
-          <button className="page-btn" disabled>السابق</button>
-          <button className="page-btn active-page">1</button>
-          <button className="page-btn" disabled>التالي</button>
+          <button className="page-btn" disabled={page === 0} onClick={() => onPageChange && onPageChange(page - 1)}>السابق</button>
+          <button className="page-btn active-page">{page + 1}</button>
+          <button className="page-btn" disabled={!hasMore} onClick={() => onPageChange && onPageChange(page + 1)}>التالي</button>
         </div>
       </div>
     </section>
