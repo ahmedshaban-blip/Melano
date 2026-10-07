@@ -8,12 +8,12 @@
  *
  * @module services/cartService
  */
-import { supabase } from '../lib/supabaseClient.js'
-import { getCustomerServiceWhatsApp, getSettingsByKeys } from './settingsService.js'
-import { productImageUrlFallback } from './productService.js'
+import { supabase } from '../../../lib/supabaseClient.js'
+import { getCustomerServiceWhatsApp, getSettingsByKeys } from '../../../shared/services/settingsService.js'
+import { productImageUrlFallback } from '../../catalog/index.js'
 
 /**
- * @param {import('../types/database.js').CartRow} row
+ * @param {import('../../../shared/types/database.js').CartRow} row
  * @returns {{ id: string, productId: string, quantity: number, selected: boolean, product: object | null }}
  */
 function cartItemFromRow(row) {

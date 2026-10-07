@@ -2,17 +2,17 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import CartPage from './CartPage.jsx'
-import { useCart } from '../../context/CartContext.jsx'
+import { useCart } from '../store/CartContext.jsx'
 import '@testing-library/jest-dom'
 
 // Mock useCart hook
-vi.mock('../../context/CartContext.jsx', () => ({
+vi.mock('../store/CartContext.jsx', () => ({
   useCart: vi.fn(),
   CartProvider: ({ children }) => children,
 }))
 
 // Mock StorefrontLayout to avoid nav/cart context dependencies
-vi.mock('../../components/layout/StorefrontLayout.jsx', () => ({
+vi.mock('../../storefront/components/StorefrontLayout.jsx', () => ({
   StorefrontLayout: ({ children }) => <div data-testid="layout">{children}</div>,
 }))
 

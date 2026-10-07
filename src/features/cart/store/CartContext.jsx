@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { useAuthSession } from '../hooks/useAuthSession.js'
+import { useAuthSession } from '../../auth/hooks/index.js'
 import {
     addCartItem,
     clearCart,

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
-import { QuantityStepper } from '../../components/common/FormFields.jsx'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
+import { QuantityStepper } from '../../../shared/ui/FormFields.jsx'
+import { StorefrontLayout } from '../../storefront/index.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { useCart } from '../store/CartContext.jsx'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
 
 const taxAmount = 0
 const paymentMethods = ['credit_card', 'account_balance_wallet', 'contactless']
