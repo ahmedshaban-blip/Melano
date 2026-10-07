@@ -9,10 +9,11 @@
  *
  * @module services/productService
  */
-import { supabase } from '../lib/supabaseClient.js'
+import { supabase } from '../../../lib/supabaseClient.js'
+import { productImageFallbackUrl } from '../../../shared/utils/productImageFallback.js'
 
 const productImagesBucket = 'product-images'
-const fallbackProductImageUrl = '/images/product-unavailable.jpeg'
+const fallbackProductImageUrl = productImageFallbackUrl
 
 /**
  * `<img onError>` handler that swaps a broken image for the bundled
@@ -139,7 +140,7 @@ export function formatCurrency(amount) {
 
 /**
  * Maps a product row to the storefront card view model.
- * @param {import('../types/database.js').ProductRow} productRow
+ * @param {import('../../../shared/types/database.js').ProductRow} productRow
  */
 export function productCardFromRow(productRow) {
     const price = Number(productRow.price)
@@ -184,7 +185,7 @@ function matchSearchField(value, normalizedQuery) {
 /**
  * Ranks products for a search term: in-stock first, then title > brand/
  * category > description matches, alphabetical within a rank.
- * @param {import('../types/database.js').ProductRow[]} products
+ * @param {import('../../../shared/types/database.js').ProductRow[]} products
  * @param {string} searchTerm
  */
 export function rankProductSearchResults(products, searchTerm) {
@@ -220,10 +221,10 @@ export function rankProductSearchResults(products, searchTerm) {
 
 /**
  * Builds nav autocomplete suggestions (products + distinct brands/categories).
- * @param {import('../types/database.js').ProductRow[]} products
+ * @param {import('../../../shared/types/database.js').ProductRow[]} products
  * @param {string} searchTerm
  * @param {number} [limit=5]
- * @returns {{ products: import('../types/database.js').ProductRow[], brands: string[], categories: string[] }}
+ * @returns {{ products: import('../../../shared/types/database.js').ProductRow[], brands: string[], categories: string[] }}
  */
 export function searchSuggestionsFromProducts(products, searchTerm, limit = 5) {
     const results = rankProductSearchResults(products, searchTerm)
@@ -244,7 +245,7 @@ export function searchSuggestionsFromProducts(products, searchTerm, limit = 5) {
 /**
  * Searches active products by term (empty term returns `[]`).
  * @param {string} searchTerm
- * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow[]>}
  */
 export async function searchProducts(searchTerm) {
     const trimmed = searchTerm.trim()
@@ -272,7 +273,7 @@ export async function searchProductsByTitle(searchTerm, { page = 0, pageSize = 1
 
 /**
  * Maps a product row to the admin inventory-table view model.
- * @param {import('../types/database.js').ProductRow} productRow
+ * @param {import('../../../shared/types/database.js').ProductRow} productRow
  */
 export function inventoryProductFromRow(productRow) {
     const originalPrice = productRow.original_price ? Number(productRow.original_price) : null
@@ -304,7 +305,7 @@ export function inventoryProductFromRow(productRow) {
 
 /**
  * Maps a product row to the admin product-form initial values.
- * @param {import('../types/database.js').ProductRow} productRow
+ * @param {import('../../../shared/types/database.js').ProductRow} productRow
  */
 export function productFormFromRow(productRow) {
     return {
@@ -323,7 +324,7 @@ export function productFormFromRow(productRow) {
 
 /**
  * Maps a product row to the admin dashboard spotlight view model.
- * @param {import('../types/database.js').ProductRow} productRow
+ * @param {import('../../../shared/types/database.js').ProductRow} productRow
  */
 export function dashboardProductFromRow(productRow) {
     const status = productStatus(productRow)
@@ -371,7 +372,7 @@ export async function uploadedProductImageUrl(imageFile) {
  * Creates a product (admin). Retries without `min_stock_level` for schemas
  * that predate that column.
  * @param {object} productForm Validated admin product form.
- * @returns {Promise<import('../types/database.js').ProductRow>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow>}
  */
 export async function createProduct(productForm) {
     const createdByUserId = await currentUserId()
@@ -404,7 +405,7 @@ export async function createProduct(productForm) {
 /**
  * Loads a single product row by id.
  * @param {string} productId
- * @returns {Promise<import('../types/database.js').ProductRow>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow>}
  */
 export async function productRow(productId) {
     const { data: product, error: productError } = await supabase
@@ -424,7 +425,7 @@ export async function productRow(productId) {
  * Updates a product (admin), with the same `min_stock_level` retry as create.
  * @param {string} productId
  * @param {object} productForm Validated admin product form.
- * @returns {Promise<import('../types/database.js').ProductRow>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow>}
  */
 export async function updateProduct(productId, productForm) {
     const payload = productPayload(productForm)
@@ -457,7 +458,7 @@ export async function updateProduct(productId, productForm) {
 
 /**
  * Loads all product rows, newest first (admin inventory).
- * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow[]>}
  */
 export async function productRows() {
     const { data: productList, error: listError } = await supabase
@@ -477,7 +478,7 @@ let inFlightActiveProductRows = null
 /**
  * Loads active products on a narrow projection for the storefront.
  * Concurrent callers share one in-flight request (StrictMode-safe).
- * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow[]>}
  */
 export async function activeProductRows() {
     // De-duplicated: concurrent callers (StrictMode double-mount, priming +
@@ -507,7 +508,7 @@ export async function activeProductRows() {
 
 /**
  * Loads the 3 lowest-stock active products for the dashboard spotlight.
- * @returns {Promise<import('../types/database.js').ProductRow[]>}
+ * @returns {Promise<import('../../../shared/types/database.js').ProductRow[]>}
  */
 export async function dashboardProductRows() {
     const { data: spotlightProducts, error: listError } = await supabase

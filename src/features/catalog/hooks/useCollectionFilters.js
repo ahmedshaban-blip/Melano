@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { useSeo } from '../../../../hooks/useSeo.js'
-import { PRODUCTS_PER_PAGE } from '../constants.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { PRODUCTS_PER_PAGE } from '../constants/constants.js'
 
 export function useCollectionFilters(products, searchParams, setSearchParams) {
   // Calculate dynamic maxLimit from actual products in database

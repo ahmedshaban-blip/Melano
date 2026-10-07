@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ALL_CATEGORIES, CATEGORY_LABELS, BRANDS_VISIBLE_LIMIT } from '../constants.js'
+import { ALL_CATEGORIES, CATEGORY_LABELS, BRANDS_VISIBLE_LIMIT } from '../constants/constants.js'
 
 export function CollectionSidebar({
   categories = ALL_CATEGORIES,

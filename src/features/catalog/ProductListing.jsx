@@ -1,10 +1,10 @@
-import { ProductCard } from '../../components/product/ProductCard.jsx'
-import { Toast } from '../../components/common/Toast.jsx'
-import { CollectionToolbar } from '../../pages/storefront/collection/components/CollectionToolbar.jsx'
-import { CollectionSidebar } from '../../pages/storefront/collection/components/CollectionSidebar.jsx'
-import { CollectionSkeleton } from '../../pages/storefront/collection/components/CollectionSkeleton.jsx'
-import { CollectionEmptyState } from '../../pages/storefront/collection/components/CollectionEmptyState.jsx'
-import { InfiniteScrollPagination } from '../../pages/storefront/collection/components/InfiniteScrollPagination.jsx'
+import { ProductCard } from './components/ProductCard.jsx'
+import { Toast } from '../../shared/ui/Toast.jsx'
+import { CollectionToolbar } from './components/CollectionToolbar.jsx'
+import { CollectionSidebar } from './components/CollectionSidebar.jsx'
+import { CollectionSkeleton } from './components/CollectionSkeleton.jsx'
+import { CollectionEmptyState } from './components/CollectionEmptyState.jsx'
+import { InfiniteScrollPagination } from './components/InfiniteScrollPagination.jsx'
 
 export function ProductListing({
   breadcrumbs,

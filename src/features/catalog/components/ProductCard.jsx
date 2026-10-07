@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { OptimizedImage } from '../common/OptimizedImage.jsx'
-import { formatCurrency } from '../../services/productService.js'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
+import { formatCurrency } from '../services/productService.js'
 
 function ProductImage({ product }) {
   return (

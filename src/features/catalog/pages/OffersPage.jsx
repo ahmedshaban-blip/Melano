@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
-import { productCardFromRow } from '../../services/productService.js'
-import { useCollectionData } from './collection/hooks/useCollectionData.js'
-import { ALL_CATEGORIES } from './collection/constants.js'
-import { useProductListing } from '../../features/catalog/useProductListing.js'
-import { ProductListing } from '../../features/catalog/ProductListing.jsx'
+import { StorefrontLayout } from '../../storefront/index.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { productCardFromRow } from '../services/productService.js'
+import { useCollectionData } from '../hooks/useCollectionData.js'
+import { ALL_CATEGORIES } from '../constants/constants.js'
+import { useProductListing } from '../useProductListing.js'
+import { ProductListing } from '../ProductListing.jsx'
 
 function OffersBreadcrumbs() {
   return (

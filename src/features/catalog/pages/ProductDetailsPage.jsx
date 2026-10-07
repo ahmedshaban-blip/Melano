@@ -1,23 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
-import '../../styles/product-details.css'
+import '../../../styles/product-details.css'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { OptimizedImage } from '../../components/common/OptimizedImage.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
-import { ProductCard } from '../../components/product/ProductCard.jsx'
-import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
-import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
-import { useCart } from '../../context/CartContext.jsx'
-import { useCartMembership } from '../../hooks/useCartMembership.js'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
+import { StorefrontLayout } from '../../storefront/index.js'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { ProductCard } from '../components/ProductCard.jsx'
+import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
+import { useAuthInterception } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { useCartMembership } from '../../cart/index.js'
+import { useAuthSession } from '../../auth/index.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../wishlist/index.js'
 import {
   activeProductRows,
   formatCurrency,
   productCardFromRow,
   productImageUrlFallback,
   productRow,
-} from '../../services/productService.js'
+} from '../services/productService.js'
 
 export default function ProductDetailsPage() {
   const { productId } = useParams()

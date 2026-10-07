@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
+import { StorefrontLayout } from '../../storefront/index.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
 
 const brands = [
     {

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { PRODUCTS_PER_PAGE } from '../../pages/storefront/collection/constants.js'
+import { PRODUCTS_PER_PAGE } from './constants/constants.js'
 
 export function useProductListing(products, searchParams, setSearchParams) {
   const maxLimit = useMemo(() => {

@@ -2,15 +2,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import ProductDetailsPage from './ProductDetailsPage.jsx'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
-import { productRow, activeProductRows } from '../../services/productService.js'
-import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { useAuthInterception } from '../../auth/index.js'
+import { productRow, activeProductRows } from '../services/productService.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../wishlist/index.js'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
-vi.mock('../../components/product/ProductCard.jsx', () => ({
+vi.mock('../components/ProductCard.jsx', () => ({
   ProductCard: ({ product }) => React.createElement('article', { 'data-testid': 'related-product-card' }, product.title),
 }))
 
@@ -26,19 +26,19 @@ vi.mock('react-router-dom', async (importOriginal) => {
 })
 
 // Mock context/hooks/services
-vi.mock('../../hooks/useAuthSession.js', () => ({
+vi.mock('../../auth/hooks/useAuthSession.js', () => ({
   useAuthSession: vi.fn(),
 }))
 
-vi.mock('../../context/CartContext.jsx', () => ({
+vi.mock('../../cart/store/CartContext.jsx', () => ({
   useCart: vi.fn(),
 }))
 
-vi.mock('../../context/AuthBarrierContext.jsx', () => ({
+vi.mock('../../auth/store/AuthBarrierContext.jsx', () => ({
   useAuthInterception: vi.fn(),
 }))
 
-vi.mock('../../services/productService.js', () => ({
+vi.mock('../services/productService.js', () => ({
   productRow: vi.fn(),
   activeProductRows: vi.fn(),
   formatCurrency: (val) => `${val} EGP`,
@@ -52,7 +52,7 @@ vi.mock('../../services/productService.js', () => ({
   }),
 }))
 
-vi.mock('../../services/wishlistService.js', () => ({
+vi.mock('../../wishlist/services/wishlistService.js', () => ({
   addWishlistItem: vi.fn(),
   removeWishlistItem: vi.fn(),
   wishlistProductIds: vi.fn(),

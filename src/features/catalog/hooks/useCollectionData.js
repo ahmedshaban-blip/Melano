@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuthSession } from '../../../../hooks/useAuthSession.js'
-import { useCart } from '../../../../context/CartContext.jsx'
-import { useCartMembership } from '../../../../hooks/useCartMembership.js'
-import { useAuthInterception } from '../../../../context/AuthBarrierContext.jsx'
-import { activeProductRows } from '../../../../services/productService.js'
-import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../../../services/wishlistService.js'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { useCartMembership } from '../../cart/index.js'
+import { useAuthInterception } from '../../auth/index.js'
+import { activeProductRows } from '../services/productService.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../wishlist/index.js'
 
 export function useCollectionData() {
   const navigate = useNavigate()
