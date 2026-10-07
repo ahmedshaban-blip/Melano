@@ -13,12 +13,17 @@
   }
 }
 
-@keyframes roseGlow {
+/* roseGlow is gone: it animated box-shadow, which the compositor cannot do, so
+   every frame was a repaint. rosePulse keeps the same 3s rhythm using transform
+   and opacity only. */
+@keyframes rosePulse {
   0%, 100% {
-    box-shadow: 0 4px 12px rgba(210, 121, 175, 0.3), 0 0 0px rgba(210, 121, 175, 0);
+    transform: scale(1);
+    opacity: 1;
   }
   50% {
-    box-shadow: 0 4px 20px rgba(210, 121, 175, 0.55), 0 0 10px rgba(210, 121, 175, 0.25);
+    transform: scale(1.03);
+    opacity: 0.94;
   }
 }
 
@@ -41,6 +46,8 @@
    the per-frame cost. */
 .pwa-install-banner {
   position: fixed;
+  /* A fixed overlay must not be able to invalidate the document under it. */
+  contain: layout paint style;
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translate(-50%, 140%);
@@ -87,11 +94,15 @@
   padding: 2px;
   border-radius: 14px; /* iOS-like squircle */
   background: linear-gradient(135deg, #7c5d6e 0%, #d279af 30%, #E7B7D5 50%, #d279af 70%, #7c5d6e 100%);
-  background-size: 200% 200%;
-  animation: metallicShimmer 6s infinite linear;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
   overflow: hidden;
+  /* `animation: metallicShimmer` (animating background-position) used to live
+     here. background-position is a PAINT property, so this position:fixed bar
+     repainted a slab of the viewport on every frame it was on screen - measured
+     277-410ms of Paint over 377-455 paint events attributed to the banner alone,
+     landing inside the hero's entrance window. The gradient is static now; at a
+     3.5rem square behind an opaque logo the shimmer was barely legible. */
 }
 
 .pwa-install-banner .pwa-logo {
@@ -149,7 +160,10 @@
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(210, 121, 175, 0.3);
   transition: transform 0.2s ease, filter 0.2s ease;
-  animation: roseGlow 3s infinite ease-in-out;
+  /* `animation: roseGlow` animated box-shadow - also a paint property, also
+     infinite, also on screen during the entrance. The pulse is now carried by
+     transform + opacity, which stay on the compositor. */
+  animation: rosePulse 3s infinite ease-in-out;
   white-space: nowrap;
 }
 

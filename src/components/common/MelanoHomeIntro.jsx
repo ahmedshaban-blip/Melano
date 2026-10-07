@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 /* Measured on the live site (mobile, 4x CPU throttle) the previous
    1100ms + 350ms was the single largest term in LCP. The chain, to the
@@ -20,20 +20,38 @@ import { useEffect, useState } from 'react'
 const INTRO_VISIBLE_MS = 500
 const REDUCED_MOTION_VISIBLE_MS = 150
 
-export default function MelanoHomeIntro({ onComplete }) {
+export default function MelanoHomeIntro({ onComplete, onExitStart }) {
     const [isVisible, setIsVisible] = useState(true)
     const reduceMotion = useReducedMotion()
 
+    const hide = useCallback(() => setIsVisible(false), [])
+
+    // Only the splash's own CSS hold ends it, not an animation bubbling up from a child.
+    const handleAnimationEnd = useCallback((event) => {
+        if (event.target === event.currentTarget) hide()
+    }, [hide])
+
+    /* The hold itself is a CSS animation on `.melano-home-intro` (base.css), so its
+       duration cannot be stretched by a busy main thread. Measured before this: a
+       500ms setTimeout rendered as a 1.2-2.7s hold, and every entrance on the page
+       waits behind it. The CSS animation now drives the hold and `onAnimationEnd`
+       below ends it; the timer is kept only as a safety net (environments where
+       CSS animations never run, e.g. animations disabled). */
     useEffect(() => {
-        const hideTimer = window.setTimeout(
-            () => setIsVisible(false),
-            reduceMotion ? REDUCED_MOTION_VISIBLE_MS : INTRO_VISIBLE_MS,
-        )
+        const hideTimer = window.setTimeout(hide, reduceMotion ? REDUCED_MOTION_VISIBLE_MS : INTRO_VISIBLE_MS)
 
         return () => {
             window.clearTimeout(hideTimer)
         }
-    }, [reduceMotion])
+    }, [reduceMotion, hide])
+
+    /* The exit starts the moment `isVisible` flips. AnimatePresence has no
+       exit-start callback, so it is reported from here: the reveal gate opens on
+       the first frame of the fade and the hero's entrance plays THROUGH it instead
+       of starting on a screen that is still fully covered. */
+    useEffect(() => {
+        if (!isVisible) onExitStart?.()
+    }, [isVisible, onExitStart])
 
     // The wordmark's own entrance is trimmed to match the shorter splash:
     // 0.55s + 0.3s delay used to outlast a 500ms hold, which meant the logo
@@ -44,11 +62,16 @@ export default function MelanoHomeIntro({ onComplete }) {
         : { opacity: 1, scale: 1, y: 0 }
 
     return (
-        <AnimatePresence onExitComplete={onComplete}>
+        <AnimatePresence
+            /* onExitComplete marks the intro done for RootLayout's own bookkeeping;
+               the gate itself was already released when the exit started. */
+            onExitComplete={onComplete}
+        >
             {isVisible ? (
                 <motion.div
                     className="melano-home-intro"
                     aria-hidden="true"
+                    onAnimationEnd={handleAnimationEnd}
                     /* The splash covered the whole viewport with
                        `pointer-events: auto` for 1100ms + a 350ms exit, so any
                        scroll or tap in the first ~1.5s was swallowed — that

@@ -3,8 +3,14 @@ import { useLocation } from 'react-router-dom'
 import '../../styles/pwa-banner.css'
 
 // Configurations for easy customization
-const SHOW_DELAY_MS = 1000 // 1 second delay before showing the banner
-const DISMISS_DURATION_HOURS = 2 // Hide banner for 168 hours (7 days) if dismissed
+// The banner is a fixed overlay with an animated install button, so it used to
+// start repainting screen area 1s after load - inside the window the hero's
+// entrance is still playing and the main thread is busiest. It now waits out the
+// entrance (measured: the hero's entrance finishes ~1.7-2.1s after load) plus a
+// short settle, then appears. Nothing about the install flow changes; only when
+// it becomes visible.
+const ENTRANCE_SETTLE_MS = 2600
+const DISMISS_DURATION_HOURS = 2 // Hide banner for 2 hours if dismissed
 const DISMISS_TIME_KEY = 'melano_pwa_dismissed_time'
 const INSTALLED_STATE_KEY = 'melano_pwa_installed'
 const INSTALLED_EXPIRY_DAYS = 30 // Re-show banner after 30 days in case the app was uninstalled
@@ -79,7 +85,6 @@ export default function PWAInstallBanner() {
     let iosTimer
     let androidPromptTimer
     let androidFallbackTimer
-    let installStateRecheckTimer
     let successMessageTimer
 
     const isInstalled = isInstalledFlagValid()
@@ -96,7 +101,7 @@ export default function PWAInstallBanner() {
       if (shouldShow) {
         iosTimer = setTimeout(() => {
           setIsVisible(true)
-        }, SHOW_DELAY_MS)
+        }, ENTRANCE_SETTLE_MS)
       }
     }
 
@@ -112,7 +117,7 @@ export default function PWAInstallBanner() {
       if (shouldShow) {
         androidFallbackTimer = setTimeout(() => {
           setIsVisible(true)
-        }, SHOW_DELAY_MS)
+        }, ENTRANCE_SETTLE_MS)
       }
     }
 
@@ -122,7 +127,6 @@ export default function PWAInstallBanner() {
       e.preventDefault()
 
       if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
-      if (installStateRecheckTimer) clearTimeout(installStateRecheckTimer)
 
       // Save the event so it can be triggered later
       localStorage.removeItem(INSTALLED_STATE_KEY)
@@ -143,7 +147,7 @@ export default function PWAInstallBanner() {
       if (shouldShow) {
         androidPromptTimer = setTimeout(() => {
           setIsVisible(true)
-        }, SHOW_DELAY_MS)
+        }, ENTRANCE_SETTLE_MS)
       }
     }
 
@@ -156,7 +160,6 @@ export default function PWAInstallBanner() {
       setShowInstallSuccess(true)
       if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
       if (androidPromptTimer) clearTimeout(androidPromptTimer)
-      if (installStateRecheckTimer) clearTimeout(installStateRecheckTimer)
 
       successMessageTimer = window.setTimeout(() => {
         setShowInstallSuccess(false)
@@ -171,7 +174,6 @@ export default function PWAInstallBanner() {
       if (iosTimer) clearTimeout(iosTimer)
       if (androidPromptTimer) clearTimeout(androidPromptTimer)
       if (androidFallbackTimer) clearTimeout(androidFallbackTimer)
-      if (installStateRecheckTimer) clearTimeout(installStateRecheckTimer)
       if (successMessageTimer) clearTimeout(successMessageTimer)
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)

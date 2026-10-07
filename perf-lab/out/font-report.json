@@ -1,0 +1,670 @@
+{
+  "totalBytes": 523220,
+  "byFamily": {
+    "s": {
+      "files": 16,
+      "bytes": 489984,
+      "urls": [
+        "Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2",
+        "Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCUXMRrKATt.woff2",
+        "Iurf6YBj_oCad4k1l4qkHrFpiZtK6Gw.woff2",
+        "Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMRrKATtYV0.woff2",
+        "Iurf6YBj_oCad4k1l8KiHrRpiZtK6GwN9w.woff2",
+        "Iura6YBj_oCad4k1nzSBC5xLhLFw4Q.woff2",
+        "Iura6YBj_oCad4k1nzGBC5xLhLE.woff2",
+        "Iurf6YBj_oCad4k1l8KiHrFpiZtK6Gw.woff2",
+        "Iurf6YBj_oCad4k1l4qkHrRpiZtK6GwN9w.woff2",
+        "nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2",
+        "nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj5bv4rqxzLIhjE.woff2",
+        "UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        "nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj5Jv4rqxzLIhjE.woff2",
+        "Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CUXMRrKATt.woff2",
+        "Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMRrKATtYV0.woff2",
+        "nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj4wv4rqxzLIhjE.woff2"
+      ]
+    },
+    "l": {
+      "files": 1,
+      "bytes": 33236,
+      "urls": [
+        "font?kit=kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1USv9luNuRfgt12Loe1Fsdk28Plhwl8XLbTSMqwM1FlGtPTQoEtyPMF7wysHOiAd6CYqfNfGkqtDKAOpzqG6t3GIdPe3-7GwhV0pwkSqs42wtXVrU0l9tkYNScQpX41Md3GOcZLs5Ko_DbcgMoFI54Mr8ZO0SOdiL1TMpGzY2FNH2pMRAjFGJhp_JssDnQo&skey=b8dc2088854b122f&v=v375"
+      ]
+    }
+  },
+  "rel": [
+    {
+      "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMR5Kw.woff2",
+      "size": 44280,
+      "status": 200,
+      "timing": 1791356077232,
+      "atMs": 3247
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCUXMRrKATt.woff2",
+      "size": 14208,
+      "status": 200,
+      "timing": 1791356077368,
+      "atMs": 3383
+    },
+    {
+      "url": "https://fonts.gstatic.com/l/font?kit=kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1USv9luNuRfgt12Loe1Fsdk28Plhwl8XLbTSMqwM1FlGtPTQoEtyPMF7wysHOiAd6CYqfNfGkqtDKAOpzqG6t3GIdPe3-7GwhV0pwkSqs42wtXVrU0l9tkYNScQpX41Md3GOcZLs5Ko_DbcgMoFI54Mr8ZO0SOdiL1TMpGzY2FNH2pMRAjFGJhp_JssDnQo&skey=b8dc2088854b122f&v=v375",
+      "size": 33236,
+      "status": 200,
+      "timing": 1791356077382,
+      "atMs": 3397
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrFpiZtK6Gw.woff2",
+      "size": 9988,
+      "status": 200,
+      "timing": 1791356078034,
+      "atMs": 4049
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YOG-eCRXMRrKATtYV0.woff2",
+      "size": 33628,
+      "status": 200,
+      "timing": 1791356078053,
+      "atMs": 4068
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l8KiHrRpiZtK6GwN9w.woff2",
+      "size": 8868,
+      "status": 200,
+      "timing": 1791356078053,
+      "atMs": 4068
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzSBC5xLhLFw4Q.woff2",
+      "size": 8916,
+      "status": 200,
+      "timing": 1791356078053,
+      "atMs": 4068
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzGBC5xLhLE.woff2",
+      "size": 10228,
+      "status": 200,
+      "timing": 1791356078059,
+      "atMs": 4074
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l8KiHrFpiZtK6Gw.woff2",
+      "size": 9868,
+      "status": 200,
+      "timing": 1791356078059,
+      "atMs": 4074
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiZtK6GwN9w.woff2",
+      "size": 9040,
+      "status": 200,
+      "timing": 1791356078088,
+      "atMs": 4103
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2",
+      "size": 38460,
+      "status": 200,
+      "timing": 1791356078151,
+      "atMs": 4166
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj5bv4rqxzLIhjE.woff2",
+      "size": 14524,
+      "status": 200,
+      "timing": 1791356078316,
+      "atMs": 4331
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "size": 48432,
+      "status": 200,
+      "timing": 1791356078327,
+      "atMs": 4342
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj5Jv4rqxzLIhjE.woff2",
+      "size": 22716,
+      "status": 200,
+      "timing": 1791356078429,
+      "atMs": 4444
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPO_-CUXMRrKATt.woff2",
+      "size": 14792,
+      "status": 200,
+      "timing": 1791356078845,
+      "atMs": 4860
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/ibmplexsansarabic/v15/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YPi-OCRXMRrKATtYV0.woff2",
+      "size": 35884,
+      "status": 200,
+      "timing": 1791356078924,
+      "atMs": 4939
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj4wv4rqxzLIhjE.woff2",
+      "size": 166152,
+      "status": 200,
+      "timing": 1791356079163,
+      "atMs": 5178
+    }
+  ],
+  "css": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap",
+      "bytes": 10534
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap",
+      "bytes": 34690
+    }
+  ],
+  "loaded": {
+    "faces": [
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Tajawal",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Tajawal",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Tajawal",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Tajawal",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Tajawal",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Tajawal",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Inter",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Noto Sans Arabic",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "600",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "600",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "700",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Playfair Display",
+        "weight": "700",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Material Symbols Outlined",
+        "weight": "300 400",
+        "style": "normal",
+        "status": "loaded"
+      }
+    ],
+    "usage": {
+      "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif": {
+        "count": 38,
+        "sample": "menuMELANOsearchالرئيسيةالمنتج",
+        "tag": "DIV"
+      },
+      "Tajawal, \"Noto Sans Arabic\", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif": {
+        "count": 319,
+        "sample": "menuMELANOsearchالرئيسيةالمنتج",
+        "tag": "DIV"
+      },
+      "\"Material Symbols Outlined\"": {
+        "count": 8,
+        "sample": "menu",
+        "tag": "SPAN"
+      },
+      "\"IBM Plex Sans Arabic\", Cairo, \"Noto Sans Arabic\", sans-serif": {
+        "count": 34,
+        "sample": "إعادة تعريف الأناقة الحياة الح",
+        "tag": "H1"
+      },
+      "\"Playfair Display\", Georgia, serif": {
+        "count": 27,
+        "sample": "شيجلام",
+        "tag": "SPAN"
+      }
+    }
+  }
+}

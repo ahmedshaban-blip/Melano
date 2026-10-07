@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
 import HomePage from './HomePage.jsx'
+import { heroEntrance } from './heroEntrance.js'
 import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
 import {
   useRevealGate,
@@ -410,6 +411,79 @@ describe('HomePage reveal behaviour', () => {
     renderHomePage()
 
     expect(useScrollSpy).toHaveBeenCalled()
+  })
+
+  it('holds the hero entrance shut while the reveal gate is closed', () => {
+    installMatchMedia({ width: 1366 })
+    const { container } = renderHomePage()
+    forceRevealGateOpen()
+    resetRevealGate()
+
+    const heading = container.querySelector('.home-hero__content h1')
+    const body = container.querySelector('.home-hero__content p')
+
+    // Gated, not ungated: the intro covers the page while this is held, and an
+    // ungated entrance plays out behind it and is gone before the splash lifts.
+    expect(heading.style.transform).not.toMatch(/translateX\(0px\)/)
+    expect(body.style.opacity).toBe('0')
+  })
+
+  it('plays the hero entrance once the reveal gate opens', async () => {
+    installMatchMedia({ width: 1366 })
+    const { container } = renderHomePage()
+    forceRevealGateOpen()
+    resetRevealGate()
+
+    const heading = container.querySelector('.home-hero__content h1')
+    const body = container.querySelector('.home-hero__content p')
+    const cta = container.querySelector('.home-hero__cta')
+
+    await act(async () => {
+      markRouteTransitionComplete()
+    })
+
+    // Framer writes the settled value only once the animation has actually run,
+    // so this waits for the end of the transition rather than the frame that
+    // started it. Compared numerically: the last sampled frame of a tween lands
+    // within a hair of the target rather than exactly on it.
+    const settled = (el) => Number.parseFloat(el.style.opacity) > 0.99
+    await waitFor(() => {
+      expect(settled(body)).toBe(true)
+      expect(settled(cta)).toBe(true)
+    })
+    expect(heading.style.transform).not.toMatch(/translateX\(72px\)/)
+  })
+
+  it('never fades the hero heading, because it is the LCP element', () => {
+    // A text node only counts as painted once it paints, so an `opacity: 0`
+    // start delays LCP by the whole animation — that cost 650ms when the block
+    // faded in together. The heading translates; only the body and the CTA fade.
+    const { heading, body, cta } = heroEntrance({ ready: false, reduceMotion: false })
+
+    expect(heading.initial).not.toHaveProperty('opacity')
+    expect(heading.animate).not.toHaveProperty('opacity')
+    expect(body.initial.opacity).toBe(0)
+    expect(cta.initial.opacity).toBe(0)
+  })
+
+  it('drops the hero entrance delay to zero when reduced motion is requested', () => {
+    const normal = heroEntrance({ ready: true, reduceMotion: false })
+    const reduced = heroEntrance({ ready: true, reduceMotion: true })
+
+    expect(normal.body.transition.duration).toBeGreaterThan(0)
+    expect(reduced.body.transition.duration).toBe(0)
+    expect(reduced.cta.transition.delay).toBe(0)
+    // The stagger is part of the choreography, so it goes too.
+    expect(reduced.body.transition.delay).toBe(reduced.cta.transition.delay)
+  })
+
+  it('still keeps the hero entrance gated under reduced motion', () => {
+    // Reduced motion changes the duration, not the ordering: the content must
+    // not appear behind the splash just because it is no longer animating.
+    const held = heroEntrance({ ready: false, reduceMotion: true })
+
+    expect(held.body.animate.opacity).toBe(0)
+    expect(held.heading.animate.x).toBeGreaterThan(0)
   })
 
   it('does not animate the full-viewport hero image opacity on scroll', () => {

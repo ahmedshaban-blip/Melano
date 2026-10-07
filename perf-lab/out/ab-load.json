@@ -1,0 +1,1054 @@
+{
+  "baseline#1": {
+    "variant": "baseline",
+    "rep": 1,
+    "dclMs": 769,
+    "splashHeldMs": 3533,
+    "h1AtMs": 1090,
+    "entranceEndMs": 4652,
+    "freezeBeforeEntranceMs": 2443,
+    "frames": {
+      "n": 390,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1166.6,
+      "over33": 19,
+      "over50": 11,
+      "over100": 6,
+      "over500": 1
+    },
+    "entranceWindow": {
+      "n": 106,
+      "p95": 50.1,
+      "worst": 450.1,
+      "over50": 6
+    },
+    "main": {
+      "taskMs": 6412.8,
+      "scriptMs": 1120.7,
+      "styleMs": 708.7,
+      "layoutMs": 1769.6,
+      "recalcStyleCount": 372,
+      "layoutCount": 18,
+      "nodes": 781
+    },
+    "heroWrites": 125,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2377,
+    "slowFrames": [
+      [
+        381,
+        379.3
+      ],
+      [
+        714,
+        300
+      ],
+      [
+        2231,
+        1166.6
+      ],
+      [
+        2481,
+        250
+      ],
+      [
+        2881,
+        400
+      ],
+      [
+        2998,
+        66.6
+      ],
+      [
+        3448,
+        450.1
+      ],
+      [
+        3514,
+        66.6
+      ],
+      [
+        3681,
+        66.6
+      ],
+      [
+        3731,
+        50.1
+      ],
+      [
+        4281,
+        50.1
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 14
+    }
+  },
+  "no-pwa-banner#1": {
+    "variant": "no-pwa-banner",
+    "rep": 1,
+    "dclMs": 738,
+    "splashHeldMs": 414,
+    "h1AtMs": 1270,
+    "entranceEndMs": 5077,
+    "freezeBeforeEntranceMs": -856,
+    "frames": {
+      "n": 375,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1249.9,
+      "over33": 16,
+      "over50": 12,
+      "over100": 6,
+      "over500": 2
+    },
+    "entranceWindow": {
+      "n": 145,
+      "p95": 83.3,
+      "worst": 1249.9,
+      "over50": 12
+    },
+    "main": {
+      "taskMs": 6326,
+      "scriptMs": 1423.4,
+      "styleMs": 608.3,
+      "layoutMs": 1828.2,
+      "recalcStyleCount": 349,
+      "layoutCount": 21,
+      "nodes": 783
+    },
+    "heroWrites": 131,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2635,
+    "slowFrames": [
+      [
+        372,
+        371.2
+      ],
+      [
+        689,
+        266.7
+      ],
+      [
+        789,
+        99.9
+      ],
+      [
+        839,
+        50.1
+      ],
+      [
+        2489,
+        1249.9
+      ],
+      [
+        2755,
+        266.7
+      ],
+      [
+        3139,
+        383.4
+      ],
+      [
+        3205,
+        66.6
+      ],
+      [
+        3272,
+        66.7
+      ],
+      [
+        3872,
+        600
+      ],
+      [
+        3955,
+        83.3
+      ],
+      [
+        4055,
+        66.7
+      ]
+    ],
+    "passes": {
+      "labStyles": 1,
+      "bannerDisplay": "none",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 14
+    }
+  },
+  "block-supabase#1": {
+    "variant": "block-supabase",
+    "rep": 1,
+    "dclMs": 879,
+    "splashHeldMs": 414,
+    "h1AtMs": 1337,
+    "entranceEndMs": 4684,
+    "freezeBeforeEntranceMs": -923,
+    "frames": {
+      "n": 423,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1283.3,
+      "over33": 11,
+      "over50": 6,
+      "over100": 5,
+      "over500": 1
+    },
+    "entranceWindow": {
+      "n": 161,
+      "p95": 33.3,
+      "worst": 1283.3,
+      "over50": 6
+    },
+    "main": {
+      "taskMs": 6167.7,
+      "scriptMs": 1239.9,
+      "styleMs": 717,
+      "layoutMs": 1557.6,
+      "recalcStyleCount": 399,
+      "layoutCount": 12,
+      "nodes": 400
+    },
+    "heroWrites": 132,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2739,
+    "slowFrames": [
+      [
+        363,
+        362.1
+      ],
+      [
+        830,
+        416.7
+      ],
+      [
+        897,
+        66.7
+      ],
+      [
+        2563,
+        1283.3
+      ],
+      [
+        2863,
+        299.9
+      ],
+      [
+        3246,
+        383.3
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 0,
+      "images": 5,
+      "loadedImages": 5
+    }
+  },
+  "block-images#1": {
+    "variant": "block-images",
+    "rep": 1,
+    "dclMs": 847,
+    "splashHeldMs": 4395,
+    "h1AtMs": 1466,
+    "entranceEndMs": 5517,
+    "freezeBeforeEntranceMs": 2929,
+    "frames": {
+      "n": 356,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1299.9,
+      "over33": 13,
+      "over50": 8,
+      "over100": 5,
+      "over500": 4
+    },
+    "entranceWindow": {
+      "n": 111,
+      "p95": 33.3,
+      "worst": 666.7,
+      "over50": 3
+    },
+    "main": {
+      "taskMs": 6930.5,
+      "scriptMs": 1576.3,
+      "styleMs": 756.5,
+      "layoutMs": 1949.7,
+      "recalcStyleCount": 329,
+      "layoutCount": 21,
+      "nodes": 823
+    },
+    "heroWrites": 130,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2857,
+    "slowFrames": [
+      [
+        911,
+        909.8
+      ],
+      [
+        2727,
+        1299.9
+      ],
+      [
+        3011,
+        283.4
+      ],
+      [
+        3544,
+        533.3
+      ],
+      [
+        3627,
+        83.3
+      ],
+      [
+        4294,
+        666.7
+      ],
+      [
+        4361,
+        66.6
+      ],
+      [
+        4494,
+        66.6
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 6
+    }
+  },
+  "baseline#2": {
+    "variant": "baseline",
+    "rep": 2,
+    "dclMs": 785,
+    "splashHeldMs": 425,
+    "h1AtMs": 1385,
+    "entranceEndMs": 5148,
+    "freezeBeforeEntranceMs": -960,
+    "frames": {
+      "n": 378,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1116.7,
+      "over33": 14,
+      "over50": 11,
+      "over100": 7,
+      "over500": 2
+    },
+    "entranceWindow": {
+      "n": 149,
+      "p95": 83.4,
+      "worst": 1116.7,
+      "over50": 11
+    },
+    "main": {
+      "taskMs": 6645.1,
+      "scriptMs": 1610.6,
+      "styleMs": 715.2,
+      "layoutMs": 1649,
+      "recalcStyleCount": 353,
+      "layoutCount": 24,
+      "nodes": 781
+    },
+    "heroWrites": 134,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2601,
+    "slowFrames": [
+      [
+        393,
+        391.7
+      ],
+      [
+        743,
+        316.6
+      ],
+      [
+        876,
+        133.3
+      ],
+      [
+        2443,
+        1116.7
+      ],
+      [
+        2709,
+        266.6
+      ],
+      [
+        3126,
+        416.6
+      ],
+      [
+        3259,
+        83.4
+      ],
+      [
+        3909,
+        633.3
+      ],
+      [
+        3993,
+        83.4
+      ],
+      [
+        4059,
+        66.6
+      ],
+      [
+        4126,
+        66.7
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 14
+    }
+  },
+  "no-pwa-banner#2": {
+    "variant": "no-pwa-banner",
+    "rep": 2,
+    "dclMs": 742,
+    "splashHeldMs": 417,
+    "h1AtMs": 1180,
+    "entranceEndMs": 4511,
+    "freezeBeforeEntranceMs": -763,
+    "frames": {
+      "n": 400,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1033.2,
+      "over33": 17,
+      "over50": 12,
+      "over100": 7,
+      "over500": 1
+    },
+    "entranceWindow": {
+      "n": 135,
+      "p95": 116.7,
+      "worst": 1033.2,
+      "over50": 12
+    },
+    "main": {
+      "taskMs": 5779.5,
+      "scriptMs": 1285.9,
+      "styleMs": 620.1,
+      "layoutMs": 1532.3,
+      "recalcStyleCount": 380,
+      "layoutCount": 20,
+      "nodes": 783
+    },
+    "heroWrites": 125,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2294,
+    "slowFrames": [
+      [
+        373,
+        372.5
+      ],
+      [
+        707,
+        283.4
+      ],
+      [
+        807,
+        100
+      ],
+      [
+        2157,
+        1033.2
+      ],
+      [
+        2390,
+        233.3
+      ],
+      [
+        2640,
+        250
+      ],
+      [
+        2757,
+        116.7
+      ],
+      [
+        2840,
+        83.3
+      ],
+      [
+        3307,
+        450
+      ],
+      [
+        3373,
+        66.6
+      ],
+      [
+        3440,
+        66.7
+      ],
+      [
+        3740,
+        100
+      ]
+    ],
+    "passes": {
+      "labStyles": 1,
+      "bannerDisplay": "none",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 14
+    }
+  },
+  "block-supabase#2": {
+    "variant": "block-supabase",
+    "rep": 2,
+    "dclMs": 814,
+    "splashHeldMs": 417,
+    "h1AtMs": 1304,
+    "entranceEndMs": 4719,
+    "freezeBeforeEntranceMs": -887,
+    "frames": {
+      "n": 418,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1166.7,
+      "over33": 16,
+      "over50": 8,
+      "over100": 7,
+      "over500": 1
+    },
+    "entranceWindow": {
+      "n": 161,
+      "p95": 50,
+      "worst": 1166.7,
+      "over50": 8
+    },
+    "main": {
+      "taskMs": 6543.3,
+      "scriptMs": 1223.7,
+      "styleMs": 777,
+      "layoutMs": 1530.7,
+      "recalcStyleCount": 395,
+      "layoutCount": 12,
+      "nodes": 400
+    },
+    "heroWrites": 134,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2602,
+    "slowFrames": [
+      [
+        361,
+        359.9
+      ],
+      [
+        777,
+        349.9
+      ],
+      [
+        878,
+        100.1
+      ],
+      [
+        2444,
+        1166.7
+      ],
+      [
+        2711,
+        266.7
+      ],
+      [
+        2994,
+        283.2
+      ],
+      [
+        3211,
+        216.7
+      ],
+      [
+        3277,
+        66.6
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 0,
+      "images": 5,
+      "loadedImages": 5
+    }
+  },
+  "block-images#2": {
+    "variant": "block-images",
+    "rep": 2,
+    "dclMs": 812,
+    "splashHeldMs": 415,
+    "h1AtMs": 1226,
+    "entranceEndMs": 4853,
+    "freezeBeforeEntranceMs": -811,
+    "frames": {
+      "n": 389,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1116.7,
+      "over33": 15,
+      "over50": 11,
+      "over100": 7,
+      "over500": 2
+    },
+    "entranceWindow": {
+      "n": 140,
+      "p95": 150,
+      "worst": 1116.7,
+      "over50": 11
+    },
+    "main": {
+      "taskMs": 6724.3,
+      "scriptMs": 1357,
+      "styleMs": 757.8,
+      "layoutMs": 1708.2,
+      "recalcStyleCount": 369,
+      "layoutCount": 22,
+      "nodes": 823
+    },
+    "heroWrites": 134,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2428,
+    "slowFrames": [
+      [
+        363,
+        361.6
+      ],
+      [
+        763,
+        350
+      ],
+      [
+        863,
+        100
+      ],
+      [
+        2313,
+        1116.7
+      ],
+      [
+        2529,
+        216.6
+      ],
+      [
+        2896,
+        366.6
+      ],
+      [
+        3046,
+        150
+      ],
+      [
+        3112,
+        66.7
+      ],
+      [
+        3629,
+        516.6
+      ],
+      [
+        3762,
+        83.4
+      ],
+      [
+        3846,
+        83.3
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 6
+    }
+  },
+  "baseline#3": {
+    "variant": "baseline",
+    "rep": 3,
+    "dclMs": 764,
+    "splashHeldMs": 423,
+    "h1AtMs": 1117,
+    "entranceEndMs": 4712,
+    "freezeBeforeEntranceMs": -694,
+    "frames": {
+      "n": 395,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1283.3,
+      "over33": 15,
+      "over50": 9,
+      "over100": 6,
+      "over500": 1
+    },
+    "entranceWindow": {
+      "n": 140,
+      "p95": 100,
+      "worst": 1283.3,
+      "over50": 9
+    },
+    "main": {
+      "taskMs": 6613.1,
+      "scriptMs": 1223.6,
+      "styleMs": 720,
+      "layoutMs": 1710.3,
+      "recalcStyleCount": 377,
+      "layoutCount": 18,
+      "nodes": 781
+    },
+    "heroWrites": 135,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2551,
+    "slowFrames": [
+      [
+        358,
+        357.1
+      ],
+      [
+        725,
+        299.9
+      ],
+      [
+        825,
+        100
+      ],
+      [
+        2375,
+        1283.3
+      ],
+      [
+        2641,
+        266.6
+      ],
+      [
+        2991,
+        316.6
+      ],
+      [
+        3475,
+        383.3
+      ],
+      [
+        3558,
+        83.4
+      ],
+      [
+        3675,
+        66.7
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 14
+    }
+  },
+  "no-pwa-banner#3": {
+    "variant": "no-pwa-banner",
+    "rep": 3,
+    "dclMs": 574,
+    "splashHeldMs": 3316,
+    "h1AtMs": 973,
+    "entranceEndMs": 4414,
+    "freezeBeforeEntranceMs": 2343,
+    "frames": {
+      "n": 394,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 983.2,
+      "over33": 12,
+      "over50": 9,
+      "over100": 6,
+      "over500": 2
+    },
+    "entranceWindow": {
+      "n": 109,
+      "p95": 50,
+      "worst": 433.4,
+      "over50": 5
+    },
+    "main": {
+      "taskMs": 5690.3,
+      "scriptMs": 1155.5,
+      "styleMs": 550.9,
+      "layoutMs": 1614.7,
+      "recalcStyleCount": 377,
+      "layoutCount": 16,
+      "nodes": 783
+    },
+    "heroWrites": 133,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2059,
+    "slowFrames": [
+      [
+        628,
+        626.8
+      ],
+      [
+        1928,
+        983.2
+      ],
+      [
+        2194,
+        266.8
+      ],
+      [
+        2611,
+        416.5
+      ],
+      [
+        2778,
+        116.7
+      ],
+      [
+        3228,
+        433.4
+      ],
+      [
+        3294,
+        66.7
+      ],
+      [
+        3411,
+        66.7
+      ],
+      [
+        3478,
+        66.6
+      ]
+    ],
+    "passes": {
+      "labStyles": 1,
+      "bannerDisplay": "none",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 14
+    }
+  },
+  "block-supabase#3": {
+    "variant": "block-supabase",
+    "rep": 3,
+    "dclMs": 844,
+    "splashHeldMs": 3762,
+    "h1AtMs": 1500,
+    "entranceEndMs": 4885,
+    "freezeBeforeEntranceMs": 2262,
+    "frames": {
+      "n": 409,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1266.6,
+      "over33": 18,
+      "over50": 8,
+      "over100": 6,
+      "over500": 1
+    },
+    "entranceWindow": {
+      "n": 126,
+      "p95": 33.3,
+      "worst": 366.7,
+      "over50": 2
+    },
+    "main": {
+      "taskMs": 6733.6,
+      "scriptMs": 1308,
+      "styleMs": 761.6,
+      "layoutMs": 1573.3,
+      "recalcStyleCount": 379,
+      "layoutCount": 12,
+      "nodes": 400
+    },
+    "heroWrites": 132,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2876,
+    "slowFrames": [
+      [
+        362,
+        360.6
+      ],
+      [
+        428,
+        66.6
+      ],
+      [
+        795,
+        366.7
+      ],
+      [
+        912,
+        116.7
+      ],
+      [
+        2712,
+        1266.6
+      ],
+      [
+        3028,
+        316.6
+      ],
+      [
+        3395,
+        366.7
+      ],
+      [
+        3512,
+        66.6
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 0,
+      "images": 5,
+      "loadedImages": 5
+    }
+  },
+  "block-images#3": {
+    "variant": "block-images",
+    "rep": 3,
+    "dclMs": 836,
+    "splashHeldMs": 432,
+    "h1AtMs": 1352,
+    "entranceEndMs": 5251,
+    "freezeBeforeEntranceMs": -920,
+    "frames": {
+      "n": 370,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 1350,
+      "over33": 16,
+      "over50": 14,
+      "over100": 7,
+      "over500": 2
+    },
+    "entranceWindow": {
+      "n": 144,
+      "p95": 100,
+      "worst": 1350,
+      "over50": 14
+    },
+    "main": {
+      "taskMs": 7011.1,
+      "scriptMs": 1476.8,
+      "styleMs": 679.4,
+      "layoutMs": 1921,
+      "recalcStyleCount": 345,
+      "layoutCount": 19,
+      "nodes": 823
+    },
+    "heroWrites": 135,
+    "waapiStarts": 5,
+    "firstRevealWrite": 2790,
+    "slowFrames": [
+      [
+        364,
+        362.3
+      ],
+      [
+        414,
+        50.1
+      ],
+      [
+        781,
+        350
+      ],
+      [
+        881,
+        100
+      ],
+      [
+        2664,
+        1350
+      ],
+      [
+        2814,
+        150
+      ],
+      [
+        2981,
+        166.7
+      ],
+      [
+        3214,
+        233.3
+      ],
+      [
+        3281,
+        66.6
+      ],
+      [
+        3964,
+        666.7
+      ],
+      [
+        4047,
+        83.3
+      ],
+      [
+        4147,
+        100
+      ],
+      [
+        4231,
+        83.3
+      ],
+      [
+        4297,
+        66.7
+      ]
+    ],
+    "passes": {
+      "labStyles": 0,
+      "bannerDisplay": "block",
+      "bannerVisibleClass": true,
+      "bloom": "home-gold-bloom",
+      "products": 8,
+      "images": 20,
+      "loadedImages": 6
+    }
+  }
+}

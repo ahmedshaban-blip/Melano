@@ -1,0 +1,470 @@
+{
+  "baseline#1": {
+    "variant": "baseline",
+    "rep": 1,
+    "url": "/",
+    "css": "",
+    "scrollMs": 4826,
+    "frames": {
+      "n": 258,
+      "fps": 53.4,
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 83.3,
+      "worst": 100,
+      "over33": 20,
+      "over50": 4,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3284.4,
+      "scriptMs": 437.8,
+      "styleMs": 558.5,
+      "layoutMs": 225.1,
+      "recalcStyleCount": 258,
+      "layoutCount": 33,
+      "scriptPct": 13.3,
+      "layoutPct": 6.9,
+      "stylePct": 17
+    },
+    "writes": 972,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 0,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "will-change-transform#1": {
+    "variant": "will-change-transform",
+    "rep": 1,
+    "url": "/",
+    "css": "main div[style*=\"opacity\"],main section[style*=\"opacity\"]{will-change:transform;transform:translateZ(0)}",
+    "scrollMs": 4734,
+    "frames": {
+      "n": 268,
+      "fps": 56.4,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 33.4,
+      "worst": 83.4,
+      "over33": 14,
+      "over50": 1,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3291.2,
+      "scriptMs": 442.1,
+      "styleMs": 720.2,
+      "layoutMs": 123.1,
+      "recalcStyleCount": 269,
+      "layoutCount": 21,
+      "scriptPct": 13.4,
+      "layoutPct": 3.7,
+      "stylePct": 21.9
+    },
+    "writes": 1111,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "transform"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "contain-paint#1": {
+    "variant": "contain-paint",
+    "rep": 1,
+    "url": "/",
+    "css": "main div[style*=\"opacity\"],main section[style*=\"opacity\"]{contain:paint}",
+    "scrollMs": 4886,
+    "frames": {
+      "n": 258,
+      "fps": 52.7,
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 66.7,
+      "worst": 116.7,
+      "over33": 22,
+      "over50": 4,
+      "over100": 1
+    },
+    "main": {
+      "taskMs": 3454.7,
+      "scriptMs": 431.1,
+      "styleMs": 669,
+      "layoutMs": 186.7,
+      "recalcStyleCount": 259,
+      "layoutCount": 33,
+      "scriptPct": 12.5,
+      "layoutPct": 5.4,
+      "stylePct": 19.4
+    },
+    "writes": 999,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "no-text-shadow#1": {
+    "variant": "no-text-shadow",
+    "rep": 1,
+    "url": "/",
+    "css": ".home-hero__content h1,.home-section-heading h2,.home-centered-heading h2,.home-hero__content p,.home-hero__eyebrow,.home-hero__cta{text-shadow:none !important}",
+    "scrollMs": 4773,
+    "frames": {
+      "n": 261,
+      "fps": 54.6,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 66.6,
+      "worst": 100,
+      "over33": 18,
+      "over50": 3,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3085.4,
+      "scriptMs": 406.3,
+      "styleMs": 515.3,
+      "layoutMs": 155.6,
+      "recalcStyleCount": 261,
+      "layoutCount": 33,
+      "scriptPct": 13.2,
+      "layoutPct": 5,
+      "stylePct": 16.7
+    },
+    "writes": 1059,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "baseline#2": {
+    "variant": "baseline",
+    "rep": 2,
+    "url": "/",
+    "css": "",
+    "scrollMs": 4686,
+    "frames": {
+      "n": 263,
+      "fps": 55.8,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 33.4,
+      "worst": 83.4,
+      "over33": 14,
+      "over50": 2,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3131,
+      "scriptMs": 483.9,
+      "styleMs": 570.3,
+      "layoutMs": 135,
+      "recalcStyleCount": 261,
+      "layoutCount": 32,
+      "scriptPct": 15.5,
+      "layoutPct": 4.3,
+      "stylePct": 18.2
+    },
+    "writes": 1079,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 0,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "will-change-transform#2": {
+    "variant": "will-change-transform",
+    "rep": 2,
+    "url": "/",
+    "css": "main div[style*=\"opacity\"],main section[style*=\"opacity\"]{will-change:transform;transform:translateZ(0)}",
+    "scrollMs": 4649,
+    "frames": {
+      "n": 263,
+      "fps": 56.4,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 33.4,
+      "worst": 100,
+      "over33": 11,
+      "over50": 2,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3054.6,
+      "scriptMs": 495.1,
+      "styleMs": 631.4,
+      "layoutMs": 132.5,
+      "recalcStyleCount": 262,
+      "layoutCount": 20,
+      "scriptPct": 16.2,
+      "layoutPct": 4.3,
+      "stylePct": 20.7
+    },
+    "writes": 1095,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "transform"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "contain-paint#2": {
+    "variant": "contain-paint",
+    "rep": 2,
+    "url": "/",
+    "css": "main div[style*=\"opacity\"],main section[style*=\"opacity\"]{contain:paint}",
+    "scrollMs": 4724,
+    "frames": {
+      "n": 261,
+      "fps": 55.1,
+      "p50": 16.7,
+      "p95": 33.2,
+      "p99": 33.4,
+      "worst": 100,
+      "over33": 15,
+      "over50": 2,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3206.5,
+      "scriptMs": 453,
+      "styleMs": 640.4,
+      "layoutMs": 137.2,
+      "recalcStyleCount": 262,
+      "layoutCount": 32,
+      "scriptPct": 14.1,
+      "layoutPct": 4.3,
+      "stylePct": 20
+    },
+    "writes": 1037,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "no-text-shadow#2": {
+    "variant": "no-text-shadow",
+    "rep": 2,
+    "url": "/",
+    "css": ".home-hero__content h1,.home-section-heading h2,.home-centered-heading h2,.home-hero__content p,.home-hero__eyebrow,.home-hero__cta{text-shadow:none !important}",
+    "scrollMs": 4835,
+    "frames": {
+      "n": 256,
+      "fps": 52.8,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 66.6,
+      "worst": 100,
+      "over33": 25,
+      "over50": 3,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3462.9,
+      "scriptMs": 497.7,
+      "styleMs": 573.1,
+      "layoutMs": 123.6,
+      "recalcStyleCount": 255,
+      "layoutCount": 32,
+      "scriptPct": 14.4,
+      "layoutPct": 3.6,
+      "stylePct": 16.5
+    },
+    "writes": 934,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "baseline#3": {
+    "variant": "baseline",
+    "rep": 3,
+    "url": "/",
+    "css": "",
+    "scrollMs": 4778,
+    "frames": {
+      "n": 265,
+      "fps": 55.4,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 49.9,
+      "worst": 83.4,
+      "over33": 15,
+      "over50": 2,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3218,
+      "scriptMs": 505.7,
+      "styleMs": 581,
+      "layoutMs": 144.4,
+      "recalcStyleCount": 266,
+      "layoutCount": 33,
+      "scriptPct": 15.7,
+      "layoutPct": 4.5,
+      "stylePct": 18.1
+    },
+    "writes": 1055,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 0,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "will-change-transform#3": {
+    "variant": "will-change-transform",
+    "rep": 3,
+    "url": "/",
+    "css": "main div[style*=\"opacity\"],main section[style*=\"opacity\"]{will-change:transform;transform:translateZ(0)}",
+    "scrollMs": 4849,
+    "frames": {
+      "n": 261,
+      "fps": 53.6,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 66.6,
+      "worst": 133.4,
+      "over33": 20,
+      "over50": 3,
+      "over100": 1
+    },
+    "main": {
+      "taskMs": 3305.8,
+      "scriptMs": 455.4,
+      "styleMs": 649.3,
+      "layoutMs": 141,
+      "recalcStyleCount": 260,
+      "layoutCount": 21,
+      "scriptPct": 13.8,
+      "layoutPct": 4.3,
+      "stylePct": 19.6
+    },
+    "writes": 962,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "transform"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "contain-paint#3": {
+    "variant": "contain-paint",
+    "rep": 3,
+    "url": "/",
+    "css": "main div[style*=\"opacity\"],main section[style*=\"opacity\"]{contain:paint}",
+    "scrollMs": 4704,
+    "frames": {
+      "n": 264,
+      "fps": 55.8,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 33.5,
+      "worst": 100,
+      "over33": 13,
+      "over50": 2,
+      "over100": 0
+    },
+    "main": {
+      "taskMs": 3145,
+      "scriptMs": 509.8,
+      "styleMs": 633.7,
+      "layoutMs": 121.3,
+      "recalcStyleCount": 264,
+      "layoutCount": 31,
+      "scriptPct": 16.2,
+      "layoutPct": 3.9,
+      "stylePct": 20.1
+    },
+    "writes": 1058,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  },
+  "no-text-shadow#3": {
+    "variant": "no-text-shadow",
+    "rep": 3,
+    "url": "/",
+    "css": ".home-hero__content h1,.home-section-heading h2,.home-centered-heading h2,.home-hero__content p,.home-hero__eyebrow,.home-hero__cta{text-shadow:none !important}",
+    "scrollMs": 4991,
+    "frames": {
+      "n": 261,
+      "fps": 52,
+      "p50": 16.7,
+      "p95": 33.3,
+      "p99": 50.1,
+      "worst": 116.6,
+      "over33": 24,
+      "over50": 3,
+      "over100": 2
+    },
+    "main": {
+      "taskMs": 3659.3,
+      "scriptMs": 525.5,
+      "styleMs": 606.5,
+      "layoutMs": 174.3,
+      "recalcStyleCount": 261,
+      "layoutCount": 33,
+      "scriptPct": 14.4,
+      "layoutPct": 4.8,
+      "stylePct": 16.6
+    },
+    "writes": 910,
+    "waapiStarts": 24,
+    "view": {
+      "labStyles": 1,
+      "reveals": 22,
+      "wc": "auto"
+    },
+    "layerInfo": {
+      "totalLayers": 0
+    }
+  }
+}

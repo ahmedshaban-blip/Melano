@@ -1,0 +1,558 @@
+{
+  "home": {
+    "label": "prod-home",
+    "url": "/",
+    "throttle": 4,
+    "total": {
+      "taskMs": 8935.6,
+      "scriptMs": 1207.4,
+      "layoutMs": 1712.5,
+      "styleMs": 838.3,
+      "nodes": 789
+    },
+    "phases": [
+      {
+        "t": 5862,
+        "dTask": 2488.8,
+        "dScript": 494.3,
+        "dLayout": 629.1,
+        "dStyle": 130.7,
+        "nodes": 789
+      },
+      {
+        "t": 2399,
+        "dTask": 1319.1,
+        "dScript": 142.1,
+        "dLayout": 1083.4,
+        "dStyle": 53.6,
+        "nodes": 402
+      },
+      {
+        "t": 8716,
+        "dTask": 354.2,
+        "dScript": 0.8,
+        "dLayout": 0,
+        "dStyle": 42.1,
+        "nodes": 789
+      },
+      {
+        "t": 12153,
+        "dTask": 305,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 38.5,
+        "nodes": 789
+      },
+      {
+        "t": 1078,
+        "dTask": 211.5,
+        "dScript": 181.8,
+        "dLayout": 0,
+        "dStyle": 0,
+        "nodes": 267
+      },
+      {
+        "t": 652,
+        "dTask": 207.1,
+        "dScript": 179.5,
+        "dLayout": 0,
+        "dStyle": 6.3,
+        "nodes": 102
+      },
+      {
+        "t": 861,
+        "dTask": 204.2,
+        "dScript": 167.8,
+        "dLayout": 0,
+        "dStyle": 0,
+        "nodes": 107
+      },
+      {
+        "t": 16662,
+        "dTask": 139.5,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16.4,
+        "nodes": 789
+      },
+      {
+        "t": 16449,
+        "dTask": 127,
+        "dScript": 0.4,
+        "dLayout": 0,
+        "dStyle": 16.1,
+        "nodes": 789
+      },
+      {
+        "t": 14953,
+        "dTask": 123.6,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 15.2,
+        "nodes": 789
+      },
+      {
+        "t": 12369,
+        "dTask": 123,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 19.7,
+        "nodes": 789
+      },
+      {
+        "t": 6508,
+        "dTask": 122,
+        "dScript": 0.4,
+        "dLayout": 0,
+        "dStyle": 20,
+        "nodes": 789
+      },
+      {
+        "t": 15376,
+        "dTask": 119.6,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 18,
+        "nodes": 789
+      },
+      {
+        "t": 14733,
+        "dTask": 116.9,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 15.5,
+        "nodes": 789
+      },
+      {
+        "t": 16015,
+        "dTask": 115.3,
+        "dScript": 0.8,
+        "dLayout": 0,
+        "dStyle": 19.6,
+        "nodes": 789
+      },
+      {
+        "t": 16230,
+        "dTask": 115,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 14.9,
+        "nodes": 789
+      },
+      {
+        "t": 13224,
+        "dTask": 114.7,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16,
+        "nodes": 789
+      },
+      {
+        "t": 15800,
+        "dTask": 113.6,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 17.2,
+        "nodes": 789
+      },
+      {
+        "t": 14083,
+        "dTask": 112.1,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16.6,
+        "nodes": 789
+      },
+      {
+        "t": 13013,
+        "dTask": 110.7,
+        "dScript": 0.6,
+        "dLayout": 0,
+        "dStyle": 15.7,
+        "nodes": 789
+      },
+      {
+        "t": 9799,
+        "dTask": 110.4,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 18.8,
+        "nodes": 789
+      },
+      {
+        "t": 15167,
+        "dTask": 106.6,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16.2,
+        "nodes": 789
+      },
+      {
+        "t": 13868,
+        "dTask": 104.3,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 15.4,
+        "nodes": 789
+      },
+      {
+        "t": 6726,
+        "dTask": 100.4,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16.5,
+        "nodes": 789
+      },
+      {
+        "t": 7152,
+        "dTask": 98.1,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 18,
+        "nodes": 789
+      },
+      {
+        "t": 15589,
+        "dTask": 97.9,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 14.7,
+        "nodes": 789
+      },
+      {
+        "t": 6077,
+        "dTask": 97.1,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 14.9,
+        "nodes": 789
+      },
+      {
+        "t": 9361,
+        "dTask": 96.4,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16,
+        "nodes": 789
+      },
+      {
+        "t": 12585,
+        "dTask": 95.9,
+        "dScript": 0.2,
+        "dLayout": 0,
+        "dStyle": 14.4,
+        "nodes": 789
+      },
+      {
+        "t": 14298,
+        "dTask": 95.5,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 12.6,
+        "nodes": 789
+      },
+      {
+        "t": 10650,
+        "dTask": 94.7,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 15.7,
+        "nodes": 789
+      },
+      {
+        "t": 9148,
+        "dTask": 94.5,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 16.9,
+        "nodes": 789
+      },
+      {
+        "t": 12797,
+        "dTask": 93.4,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 15.6,
+        "nodes": 789
+      },
+      {
+        "t": 13445,
+        "dTask": 91.8,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 15.8,
+        "nodes": 789
+      },
+      {
+        "t": 6294,
+        "dTask": 89.6,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 14.9,
+        "nodes": 789
+      },
+      {
+        "t": 6935,
+        "dTask": 89.5,
+        "dScript": 0.2,
+        "dLayout": 0,
+        "dStyle": 16.1,
+        "nodes": 789
+      },
+      {
+        "t": 10219,
+        "dTask": 89.5,
+        "dScript": 0.6,
+        "dLayout": 0,
+        "dStyle": 12.4,
+        "nodes": 789
+      },
+      {
+        "t": 13652,
+        "dTask": 88.5,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 12.8,
+        "nodes": 789
+      },
+      {
+        "t": 14514,
+        "dTask": 86.7,
+        "dScript": 0.3,
+        "dLayout": 0,
+        "dStyle": 14.5,
+        "nodes": 789
+      },
+      {
+        "t": 10003,
+        "dTask": 85.1,
+        "dScript": 0.6,
+        "dLayout": 0,
+        "dStyle": 14.3,
+        "nodes": 789
+      },
+      {
+        "t": 9583,
+        "dTask": 77.2,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 12.9,
+        "nodes": 789
+      },
+      {
+        "t": 8932,
+        "dTask": 76.3,
+        "dScript": 0,
+        "dLayout": 0,
+        "dStyle": 14.5,
+        "nodes": 789
+      },
+      {
+        "t": 444,
+        "dTask": 71.2,
+        "dScript": 36.4,
+        "dLayout": 0,
+        "dStyle": 0,
+        "nodes": 95
+      },
+      {
+        "t": 10434,
+        "dTask": 67.3,
+        "dScript": 0.6,
+        "dLayout": 0,
+        "dStyle": 12.3,
+        "nodes": 789
+      }
+    ],
+    "profile": [
+      {
+        "fn": "(idle)  :0",
+        "ms": 7726.5
+      },
+      {
+        "fn": "(program)  :0",
+        "ms": 7633.1
+      },
+      {
+        "fn": "U  index-BJL9H_UQ.js:2",
+        "ms": 131.3
+      },
+      {
+        "fn": "So  react-vendor-C-lnhHGE.js:8",
+        "ms": 62.1
+      },
+      {
+        "fn": "(anon)  framer-motion-ffEem2Lq.js:1",
+        "ms": 42.5
+      },
+      {
+        "fn": "Rc  react-vendor-C-lnhHGE.js:8",
+        "ms": 27.8
+      },
+      {
+        "fn": "appendChild  :0",
+        "ms": 22.1
+      },
+      {
+        "fn": "(anon)  framer-motion-ffEem2Lq.js:9",
+        "ms": 20.7
+      },
+      {
+        "fn": "collectRoots  :11",
+        "ms": 19.5
+      },
+      {
+        "fn": "(anon)  react-vendor-C-lnhHGE.js:8",
+        "ms": 18.2
+      },
+      {
+        "fn": "(anon)  :77",
+        "ms": 18
+      },
+      {
+        "fn": "Pd  react-vendor-C-lnhHGE.js:9",
+        "ms": 17.5
+      },
+      {
+        "fn": "$  react-vendor-C-lnhHGE.js:9",
+        "ms": 17
+      },
+      {
+        "fn": "Vc  react-vendor-C-lnhHGE.js:8",
+        "ms": 15.8
+      },
+      {
+        "fn": "(anon)  react-vendor-C-lnhHGE.js:12",
+        "ms": 15.5
+      },
+      {
+        "fn": "Ot  react-vendor-C-lnhHGE.js:8",
+        "ms": 15.4
+      },
+      {
+        "fn": "s  framer-motion-ffEem2Lq.js:1",
+        "ms": 14.7
+      },
+      {
+        "fn": "(anon)  react-vendor-C-lnhHGE.js:9",
+        "ms": 12.6
+      },
+      {
+        "fn": "qt  react-vendor-C-lnhHGE.js:8",
+        "ms": 11
+      },
+      {
+        "fn": "(anon)  :1",
+        "ms": 10.9
+      },
+      {
+        "fn": "Fu  react-vendor-C-lnhHGE.js:8",
+        "ms": 10.7
+      },
+      {
+        "fn": "(anon)  react-vendor-C-lnhHGE.js:1",
+        "ms": 10.5
+      },
+      {
+        "fn": "Mc  react-vendor-C-lnhHGE.js:8",
+        "ms": 10.1
+      },
+      {
+        "fn": "fetch  :0",
+        "ms": 9.6
+      },
+      {
+        "fn": "(anon)  supabaseClient-DNBpSpXq.js:1",
+        "ms": 9.3
+      },
+      {
+        "fn": "(garbage collector)  :0",
+        "ms": 9.2
+      },
+      {
+        "fn": "Qa  framer-motion-ffEem2Lq.js:1",
+        "ms": 9.1
+      },
+      {
+        "fn": "zr  react-vendor-C-lnhHGE.js:12",
+        "ms": 8.5
+      },
+      {
+        "fn": "kt  react-vendor-C-lnhHGE.js:8",
+        "ms": 8.3
+      },
+      {
+        "fn": "s  framer-motion-ffEem2Lq.js:9",
+        "ms": 7.8
+      },
+      {
+        "fn": "De  react-vendor-C-lnhHGE.js:9",
+        "ms": 7.6
+      },
+      {
+        "fn": "onKeyframesResolved  framer-motion-ffEem2Lq.js:1",
+        "ms": 7.1
+      },
+      {
+        "fn": "(anon)  index-BJL9H_UQ.js:2",
+        "ms": 7.1
+      },
+      {
+        "fn": "O  react-vendor-C-lnhHGE.js:1",
+        "ms": 7.1
+      },
+      {
+        "fn": "createElement  :0",
+        "ms": 6.7
+      },
+      {
+        "fn": "Wr  framer-motion-ffEem2Lq.js:1",
+        "ms": 6.3
+      },
+      {
+        "fn": "e.unstable_now  react-vendor-C-lnhHGE.js:1",
+        "ms": 6.3
+      },
+      {
+        "fn": "_l  react-vendor-C-lnhHGE.js:8",
+        "ms": 6.2
+      },
+      {
+        "fn": "Ti  react-vendor-C-lnhHGE.js:12",
+        "ms": 6.1
+      },
+      {
+        "fn": "Gt  react-vendor-C-lnhHGE.js:8",
+        "ms": 6.1
+      },
+      {
+        "fn": "h  framer-motion-ffEem2Lq.js:1",
+        "ms": 5.9
+      },
+      {
+        "fn": "queueMicrotask  :0",
+        "ms": 5.9
+      },
+      {
+        "fn": "Xc  framer-motion-ffEem2Lq.js:9",
+        "ms": 5.9
+      },
+      {
+        "fn": "mount  framer-motion-ffEem2Lq.js:1",
+        "ms": 5.6
+      },
+      {
+        "fn": "(anon)  rolldown-runtime-Cyuzqnbw.js:1",
+        "ms": 5.4
+      }
+    ],
+    "finalState": {
+      "splashPresent": false,
+      "h1": true,
+      "products": 8,
+      "images": 20,
+      "imagesLoaded": 14,
+      "docs": 468
+    }
+  }
+}

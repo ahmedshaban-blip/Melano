@@ -7,6 +7,9 @@ import { Link, useNavigate } from 'react-router-dom'
 // fired at the same instant, and triggered its own re-render.
 import { useRevealGate } from '../../utils/revealGate.js'
 import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
+import { useFrameGate } from '../../hooks/useFrameGate.js'
+import { heroEntrance } from './heroEntrance.js'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { ProductCard } from '../../components/product/ProductCard.jsx'
@@ -14,13 +17,14 @@ import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
-import {
-  activeProductRows,
-  productCardFromRow,
-} from '../../services/productService.js'
+import { productCardFromRow } from '../../services/productService.js'
 import { fetchCustomerServicePhone } from '../../services/cartService.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
-import { staleWhileRevalidate } from '../../services/homePageCache.js'
+import {
+  fetchActiveProducts,
+  readPrimedProducts,
+  staleWhileRevalidate,
+} from '../../services/homePageCache.js'
 
 
 const categoryImageMap = {
@@ -84,11 +88,16 @@ const revealTransition = { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
    front-loads into a pop with this curve) and no scale. `easeOutCubic` ramps
    in gradually instead of snapping, which is what makes the travel read as
    coming in from the side. */
-const HERO_SLIDE_X = 72
-const HERO_STAGGER = 0.09
-const heroSlide = { duration: 0.72, ease: [0.33, 1, 0.68, 1] }
 
 const cardStaggerDelay = 0.12
+
+/* Ceiling on the per-item reveal stagger.
+   Measured: 8-9 distinct elements began their reveal inside a single 200ms bucket,
+   and the last card of a large grid started up to index*0.12s after the grid came
+   into view - long enough to read as a second, unrelated animation rather than one
+   block arriving. Past the sixth item the stagger is no longer legible anyway, so
+   it flattens. */
+const cardStaggerCap = 6
 
 // Hover capability is fixed for a given device, but the pointer handler used to
 // re-evaluate window.matchMedia on every single pointermove. Resolve it once
@@ -145,7 +154,7 @@ function ScrollReveal({ children, className, delay = 0, direction = 'right', onc
   const isInView = useInView(ref, { once, amount: 0.25 })
   const ready = useRevealGate()
 
-  const shouldAnimate = ready && isInView
+  const shouldAnimate = useFrameGate(ready && isInView)
 
   return (
     <motion.div
@@ -177,7 +186,7 @@ function RevealGrid({ children, className, itemClassName, direction = 'right', h
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.15 })
   const ready = useRevealGate()
-  const shouldAnimate = ready && isInView
+  const shouldAnimate = useFrameGate(ready && isInView)
 
   return (
     <div ref={ref} className={className}>
@@ -191,7 +200,7 @@ function RevealGrid({ children, className, itemClassName, direction = 'right', h
             className={resolvedClassName}
             initial={{ opacity: 0, x, y: 34 }}
             animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y: 34 }}
-            transition={{ ...revealTransition, delay: shouldAnimate ? index * cardStaggerDelay : 0 }}
+            transition={{ ...revealTransition, delay: shouldAnimate ? Math.min(index, cardStaggerCap) * cardStaggerDelay : 0 }}
             whileHover={hoverEffect || REVEAL_CARD_HOVER}
           >
             {child}
@@ -221,7 +230,7 @@ const HERO_SOURCES = (
   <>
     <source srcSet="/images/hero_pink_cosmetics.avif" type="image/avif" />
     <source srcSet="/images/hero_pink_cosmetics.webp" type="image/webp" />
-    <img src="/images/hero_pink_cosmetics.png" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="1600" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
+    <img src="/images/hero_pink_cosmetics.webp" alt="خلفية مستحضرات تجميل فاخرة" width="1600" height="1600" loading="eager" fetchPriority="high" decoding="async" sizes="100vw" />
   </>
 )
 
@@ -250,6 +259,12 @@ function CinematicHero() {
   const heroRef = useRef(null)
   const isHeroInView = useInView(heroRef, { amount: 0.1 })
   const parallaxEnabled = useScrollParallaxEnabled()
+  const reduceMotion = usePrefersReducedMotion()
+  // Gated like every other reveal on this page. The splash is opaque and the
+  // outlet is mounted behind it, so an ungated entrance plays out while nobody
+  // can see it and finishes before the splash lifts.
+  const ready = useRevealGate()
+  const entrance = heroEntrance({ ready, reduceMotion })
 
   // Pure Framer Motion spring values for pointer parallax — ZERO React
   // re-renders. These live here rather than in ParallaxHeroPicture because the
@@ -279,7 +294,7 @@ function CinematicHero() {
   return (
     <header
       ref={heroRef}
-      className={`home-hero${isHeroInView ? '' : ' home-hero--paused'}`}
+      className={`home-hero${isHeroInView ? '' : ' home-hero--paused'}${ready ? ' home-hero--entered' : ''}`}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
@@ -300,32 +315,18 @@ function CinematicHero() {
       <span className="home-hero__gold-bloom" aria-hidden="true" />
       <div className="home-container home-hero__content">
         {/* The h1 is the LCP element, and a text node is only reported as
-            painted once it paints — so unlike the paragraph and the CTA it
-            must never start at `opacity: 0` (that cost 650ms of LCP when the
-            whole block faded in together; see the comment on `heroSlide`).
-            It is still translated, not faded, so it is visible from its first
-            frame while arriving from the side. */}
-        <motion.h1
-          initial={{ x: HERO_SLIDE_X }}
-          animate={{ x: 0 }}
-          transition={heroSlide}
-        >
+            painted once it paints — so unlike the body and the CTA it never
+            carries an `opacity` key at all. `heroEntrance()` builds all three
+            so the ordering and the stagger cannot drift apart, and so the rule
+            is assertable. */}
+        <motion.h1 {...entrance.heading}>
           إعادة تعريف الأناقة <br />
           <span>الحياة الحلوة.</span>
         </motion.h1>
-        <motion.p
-          initial={{ x: HERO_SLIDE_X }}
-          animate={{ x: 0 }}
-          transition={{ ...heroSlide, delay: HERO_STAGGER }}
-        >
+        <motion.p {...entrance.body}>
           اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. اختبري مزيجاً من الفن التقليدي والابتكار التجميلي الحديث.
         </motion.p>
-        <motion.div
-          className="home-hero__cta"
-          initial={{ x: HERO_SLIDE_X }}
-          animate={{ x: 0 }}
-          transition={{ ...heroSlide, delay: HERO_STAGGER * 2 }}
-        >
+        <motion.div className="home-hero__cta" {...entrance.cta}>
           <Link to="/collection">تسوقي المجموعة</Link>
         </motion.div>
       </div>
@@ -506,7 +507,7 @@ const PROMO_SOURCES = (
   <>
     <source srcSet="/images/promo_pink_skincare.avif" type="image/avif" />
     <source srcSet="/images/promo_pink_skincare.webp" type="image/webp" />
-    <img src="/images/promo_pink_skincare.png" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
+    <img src="/images/promo_pink_skincare.webp" alt="إطلالة جمالية فاخرة بروتين مكياج وعناية متكامل" width="1200" height="1200" loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 1200px" />
   </>
 )
 
@@ -670,7 +671,6 @@ function SaleGrid({
 }
 
 function BrandsMarquee() {
-  const trackRef = useRef(null)
   const marqueeRef = useRef(null)
   // Two observers, deliberately. `isMarqueeInView` must keep tracking live
   // visibility because it gates the requestAnimationFrame loop below — that loop
@@ -681,58 +681,23 @@ function BrandsMarquee() {
   const isMarqueeInView = useInView(marqueeRef, { amount: 0.1 })
   const hasEntered = useInView(marqueeRef, { once: true, amount: 0.1 })
 
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track || !isMarqueeInView) return
-
-    let pos = 0
-    let rafId
-    let halfWidth = 0
-    const speed = 0.6 // pixels per frame
-
-    // Measure the track ONCE, not on every frame. The old loop read
-    // `track.scrollWidth` right after writing `track.style.transform` on the
-    // previous frame, which forces a synchronous layout recalculation 60 times
-    // a second. Because the section is also `content-visibility: auto`, that
-    // read forced the browser to lay out the very subtree that property was
-    // meant to skip, cancelling the optimisation out. Instrumenting the live
-    // site counted ~328 forced layout reads during a single scroll pass.
-    // The track width is static, so a ResizeObserver is enough.
-    const measure = () => {
-      halfWidth = track.scrollWidth / 2
-    }
-    measure()
-    const resizeObserver = new ResizeObserver(measure)
-    resizeObserver.observe(track)
-
-    function step() {
-      if (halfWidth > 0) {
-        pos += speed
-        if (pos >= halfWidth) {
-          pos -= halfWidth
-        }
-        track.style.transform = `translateX(${pos}px)`
-      }
-      rafId = requestAnimationFrame(step)
-    }
-
-    rafId = requestAnimationFrame(step)
-    return () => {
-      cancelAnimationFrame(rafId)
-      resizeObserver.disconnect()
-    }
-  }, [isMarqueeInView])
+  /* The marquee is a CSS keyframe animation now, driven by a class this
+     component toggles from visibility. The old loop wrote
+     `track.style.transform` on every frame (33 inline writes per scroll pass in
+     the trace) and relied on a permanent `will-change: transform` layer - the
+     only one left on the page, against this stylesheet's own rule at the hero
+     picture. A translate keyframe is composited without either. */
 
   return (
     <motion.section
       ref={marqueeRef}
-      className="home-brands"
+      className={`home-brands${isMarqueeInView ? ' home-brands--in-view' : ''}`}
       aria-label="العلامات التجارية"
       initial={{ opacity: 0, x: 80, scale: 0.96 }}
       animate={hasEntered ? { opacity: 1, x: 0, scale: 1 } : undefined}
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div ref={trackRef}>
+      <div>
         {[...brandNames, ...brandNames].map((brandName, index) => (
           <span key={`${brandName}-${index}`}>{brandName}</span>
         ))}
@@ -861,7 +826,11 @@ export default function HomePage() {
     canonicalUrl: 'https://melano.store/',
   })
 
-  const [products, setProducts] = useState([])
+  /* Seeded from the request main.jsx already started, so when the response is
+     cached or fast the grids are correct on the first render instead of arriving
+     as a state update mid-entrance (measured: removing that update moved the worst
+     frame of the load by 570ms). */
+  const [products, setProducts] = useState(() => readPrimedProducts() ?? [])
   const [isLoading, setIsLoading] = useState(true)
   const [homeErrorMessage, setHomeErrorMessage] = useState('')
   const [customerPhone, setCustomerPhone] = useState('01013857887')
@@ -892,12 +861,9 @@ export default function HomePage() {
 
     staleWhileRevalidate({
       key: 'melano:home:active-products',
-      fetcher: activeProductRows,
+      fetcher: fetchActiveProducts,
       onUpdate: (activeProducts) => {
-        if (isMounted) {
-          setProducts(activeProducts)
-          setIsLoading(false)
-        }
+        if (isMounted) setProducts(activeProducts)
       },
     })
       .catch((err) => {
@@ -1007,38 +973,45 @@ export default function HomePage() {
     })
   }
 
-  // Process arrivals (newest 4 products)
-  const dynamicArrivals = products.slice(0, 4).map(productCardFromRow)
+  /* Derived from `products` alone, so this recomputes when the product rows
+     change and never when cart, wishlist or hover state does. It used to run on
+     every render: `productCardFromRow` formats currency per card, and the
+     measured profile had formatCurrency at 155ms of self time in one load. */
+  const { dynamicArrivals, dynamicSaleItems, dynamicCategories } = useMemo(() => {
+    // Process arrivals (newest 4 products)
+    const dynamicArrivals = products.slice(0, 4).map(productCardFromRow)
 
-  // Process sale items (products with original_price > price, max 4)
-  const dynamicSaleItems = products
-    .filter((p) => p.original_price && Number(p.original_price) > Number(p.price))
-    .slice(0, 4)
-    .map(productCardFromRow)
+    // Process sale items (products with original_price > price, max 4)
+    const dynamicSaleItems = products
+      .filter((p) => p.original_price && Number(p.original_price) > Number(p.price))
+      .slice(0, 4)
+      .map(productCardFromRow)
 
-  // Extract unique categories from products
-  const uniqueCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
+    // Extract unique categories from products
+    const uniqueCategories = [...new Set(products.map((p) => p.category))].filter(Boolean)
 
-  const dynamicCategories = uniqueCategories.map((catName) => {
-    const image = categoryImageMap[catName] || 'skincare'
-    let cta = 'اكتشفي المجموعة'
-    if (catName.includes('بشرة') || catName.includes('البشرة')) {
-      cta = 'اكتشفي الروتين'
-    } else if (catName.includes('مكياج') || catName.includes('المكياج')) {
-      cta = 'اكتشفي الفن'
-    } else if (catName.includes('عطور') || catName.includes('العطور')) {
-      cta = 'استشعري الأناقة'
-    } else if (catName.includes('شعر') || catName.includes('الشعر')) {
-      cta = 'تألقي بجمال شعرك'
-    }
+    const dynamicCategories = uniqueCategories.map((catName) => {
+      const image = categoryImageMap[catName] || 'skincare'
+      let cta = 'اكتشفي المجموعة'
+      if (catName.includes('بشرة') || catName.includes('البشرة')) {
+        cta = 'اكتشفي الروتين'
+      } else if (catName.includes('مكياج') || catName.includes('المكياج')) {
+        cta = 'اكتشفي الفن'
+      } else if (catName.includes('عطور') || catName.includes('العطور')) {
+        cta = 'استشعري الأناقة'
+      } else if (catName.includes('شعر') || catName.includes('الشعر')) {
+        cta = 'تألقي بجمال شعرك'
+      }
 
-    return {
-      id: catName,
-      title: catName,
-      cta,
-      image,
-    }
-  })
+      return {
+        id: catName,
+        title: catName,
+        cta,
+        image,
+      }
+    })
+    return { dynamicArrivals, dynamicSaleItems, dynamicCategories }
+  }, [products])
 
   return (
     <StorefrontLayout>

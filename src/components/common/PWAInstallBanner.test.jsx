@@ -4,7 +4,10 @@ import { Link, MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom/vitest'
 import PWAInstallBanner from './PWAInstallBanner.jsx'
 
-const SHOW_DELAY_MS = 1000
+// Kept in sync with the component on purpose: it is a real product decision
+// (the banner waits out the homepage entrance so it is not painting a fixed
+// overlay on the frames the hero animates on), not an implementation detail.
+const SHOW_DELAY_MS = 2600
 const RECHECK_INSTALL_STATE_DELAY_MS = 1500
 function renderBanner(path = '/') {
   return render(

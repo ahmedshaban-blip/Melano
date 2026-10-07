@@ -1,0 +1,154 @@
+{
+  "baseline": {
+    "splashHold": {
+      "n": 4,
+      "min": 1061,
+      "p50": 1163,
+      "max": 1356
+    },
+    "splashFirstSeen": {
+      "n": 4,
+      "min": 2055,
+      "p50": 2765,
+      "max": 4208
+    },
+    "splashGone": {
+      "n": 4,
+      "min": 3116,
+      "p50": 3928,
+      "max": 5319
+    },
+    "h1FirstSeen": {
+      "n": 4,
+      "min": 2055,
+      "p50": 2765,
+      "max": 4208
+    },
+    "worstFrame": {
+      "n": 4,
+      "min": 1000,
+      "p50": 1450,
+      "max": 2649.8
+    },
+    "samples": [
+      1111,
+      1061,
+      1356,
+      1163
+    ]
+  },
+  "no-fonts": {
+    "splashHold": {
+      "n": 4,
+      "min": 1002,
+      "p50": 1114,
+      "max": 1420
+    },
+    "splashFirstSeen": {
+      "n": 4,
+      "min": 1507,
+      "p50": 1718,
+      "max": 1773
+    },
+    "splashGone": {
+      "n": 4,
+      "min": 2543,
+      "p50": 2739,
+      "max": 3193
+    },
+    "h1FirstSeen": {
+      "n": 4,
+      "min": 1507,
+      "p50": 1718,
+      "max": 1773
+    },
+    "worstFrame": {
+      "n": 4,
+      "min": 733.3,
+      "p50": 833.3,
+      "max": 833.3
+    },
+    "samples": [
+      1114,
+      1002,
+      1420,
+      1036
+    ]
+  },
+  "no-supabase": {
+    "splashHold": {
+      "n": 4,
+      "min": 982,
+      "p50": 1103,
+      "max": 2010
+    },
+    "splashFirstSeen": {
+      "n": 4,
+      "min": 1083,
+      "p50": 2479,
+      "max": 2629
+    },
+    "splashGone": {
+      "n": 4,
+      "min": 2994,
+      "p50": 3461,
+      "max": 3689
+    },
+    "h1FirstSeen": {
+      "n": 4,
+      "min": 1083,
+      "p50": 2479,
+      "max": 2629
+    },
+    "worstFrame": {
+      "n": 4,
+      "min": 899.9,
+      "p50": 1200,
+      "max": 1233.2
+    },
+    "samples": [
+      1103,
+      2010,
+      1060,
+      982
+    ]
+  },
+  "no-banner": {
+    "splashHold": {
+      "n": 4,
+      "min": 1371,
+      "p50": 2227,
+      "max": 2333
+    },
+    "splashFirstSeen": {
+      "n": 4,
+      "min": 1134,
+      "p50": 1814,
+      "max": 1918
+    },
+    "splashGone": {
+      "n": 4,
+      "min": 3185,
+      "p50": 3361,
+      "max": 3660
+    },
+    "h1FirstSeen": {
+      "n": 4,
+      "min": 1134,
+      "p50": 1814,
+      "max": 1918
+    },
+    "worstFrame": {
+      "n": 4,
+      "min": 866.6,
+      "p50": 950,
+      "max": 1033.3
+    },
+    "samples": [
+      2333,
+      2227,
+      1371,
+      1423
+    ]
+  }
+}

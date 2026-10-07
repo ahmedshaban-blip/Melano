@@ -1,0 +1,580 @@
+{
+  "label": "prod-scroll",
+  "throttle": 4,
+  "base": "http://127.0.0.1:4174",
+  "duringLoad": {
+    "reads": 2,
+    "writes": 143,
+    "animates": 5
+  },
+  "scrollMs": 4675,
+  "splashGone": 2940,
+  "observers": 11,
+  "readsDuringScroll": 5,
+  "writesDuringScroll": 1006,
+  "animatesDuringScroll": 24,
+  "readsByKind": [
+    {
+      "key": "scrollWidth",
+      "count": 4,
+      "first": 9171,
+      "last": 10497,
+      "sample": {
+        "t": 9171,
+        "kind": "scrollWidth",
+        "el": "div",
+        "stack": "record (<anonymous>:22:66) <- HTMLDivElement.get [as scrollWidth] (<anonymous>:31:17) <- o (HomePage-KrYwnTHQ.js:1:18851) <- l (HomePage-KrYwnTHQ.js:1:18866) <- Vc (react-vendor-C-lnhHGE.js:8:91784)"
+      }
+    },
+    {
+      "key": "scrollHeight",
+      "count": 1,
+      "first": 7685,
+      "last": 7685,
+      "sample": {
+        "t": 7685,
+        "kind": "scrollHeight",
+        "el": "html.material-symbols-ready",
+        "stack": "record (<anonymous>:22:66) <- HTMLHtmlElement.get [as scrollHeight] (<anonymous>:31:17) <- eval (eval at evaluate (:303:30), <anonymous>:1:32) <- UtilityScript.evaluate (<anonymous>:305:16) <- UtilityScript.<anonymous> (<anonymous>:1:44)"
+      }
+    }
+  ],
+  "readsByElement": [
+    {
+      "key": "scrollWidth  div",
+      "count": 4,
+      "first": 9171,
+      "last": 10497,
+      "sample": {
+        "t": 9171,
+        "kind": "scrollWidth",
+        "el": "div",
+        "stack": "record (<anonymous>:22:66) <- HTMLDivElement.get [as scrollWidth] (<anonymous>:31:17) <- o (HomePage-KrYwnTHQ.js:1:18851) <- l (HomePage-KrYwnTHQ.js:1:18866) <- Vc (react-vendor-C-lnhHGE.js:8:91784)"
+      }
+    },
+    {
+      "key": "scrollHeight  html.material-symbols-ready",
+      "count": 1,
+      "first": 7685,
+      "last": 7685,
+      "sample": {
+        "t": 7685,
+        "kind": "scrollHeight",
+        "el": "html.material-symbols-ready",
+        "stack": "record (<anonymous>:22:66) <- HTMLHtmlElement.get [as scrollHeight] (<anonymous>:31:17) <- eval (eval at evaluate (:303:30), <anonymous>:1:32) <- UtilityScript.evaluate (<anonymous>:305:16) <- UtilityScript.<anonymous> (<anonymous>:1:44)"
+      }
+    }
+  ],
+  "readsByStack": [
+    {
+      "count": 2,
+      "first": 9171,
+      "last": 10483
+    },
+    {
+      "count": 2,
+      "first": 9185,
+      "last": 10497
+    },
+    {
+      "count": 1,
+      "first": 7685,
+      "last": 7685
+    }
+  ],
+  "readsPerFrame": [
+    {
+      "at": 1036,
+      "ms": 999.9,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 1920,
+      "ms": 883.2,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 2870,
+      "ms": 466.6,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 2270,
+      "ms": 216.7,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 2053,
+      "ms": 133.4,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 2403,
+      "ms": 133.3,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 8486,
+      "ms": 100,
+      "reads": 0,
+      "writes": 6
+    },
+    {
+      "at": 8903,
+      "ms": 100,
+      "reads": 0,
+      "writes": 10
+    },
+    {
+      "at": 8086,
+      "ms": 50.1,
+      "reads": 0,
+      "writes": 3
+    },
+    {
+      "at": 2920,
+      "ms": 50,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 2953,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 8353,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 5
+    },
+    {
+      "at": 8753,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 10
+    },
+    {
+      "at": 8803,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 9
+    },
+    {
+      "at": 8936,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 13
+    },
+    {
+      "at": 9119,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 12
+    },
+    {
+      "at": 9186,
+      "ms": 33.4,
+      "reads": 2,
+      "writes": 26
+    },
+    {
+      "at": 9303,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 19
+    },
+    {
+      "at": 9386,
+      "ms": 33.4,
+      "reads": 0,
+      "writes": 18
+    },
+    {
+      "at": 3053,
+      "ms": 33.3,
+      "reads": 0,
+      "writes": 0
+    },
+    {
+      "at": 8569,
+      "ms": 33.3,
+      "reads": 0,
+      "writes": 9
+    },
+    {
+      "at": 8986,
+      "ms": 33.3,
+      "reads": 0,
+      "writes": 12
+    },
+    {
+      "at": 9036,
+      "ms": 33.3,
+      "reads": 0,
+      "writes": 13
+    },
+    {
+      "at": 9069,
+      "ms": 33.3,
+      "reads": 0,
+      "writes": 12
+    },
+    {
+      "at": 9219,
+      "ms": 33.3,
+      "reads": 0,
+      "writes": 14
+    }
+  ],
+  "writeByElement": [
+    {
+      "el": "div",
+      "count": 370,
+      "first": 8558,
+      "last": 10721
+    },
+    {
+      "el": "div.home-category-card-wrap",
+      "count": 221,
+      "first": 7913,
+      "last": 9371
+    },
+    {
+      "el": "div.home-section-heading",
+      "count": 88,
+      "first": 7810,
+      "last": 9826
+    },
+    {
+      "el": "section.home-newsletter",
+      "count": 51,
+      "first": 9317,
+      "last": 10157
+    },
+    {
+      "el": "section.home-brands",
+      "count": 42,
+      "first": 9176,
+      "last": 9943
+    },
+    {
+      "el": "p",
+      "count": 41,
+      "first": 9511,
+      "last": 10157
+    },
+    {
+      "el": "div.home-promo__content",
+      "count": 40,
+      "first": 8924,
+      "last": 9728
+    },
+    {
+      "el": "h2",
+      "count": 40,
+      "first": 9417,
+      "last": 10059
+    },
+    {
+      "el": "section.home-promo",
+      "count": 38,
+      "first": 8730,
+      "last": 9630
+    },
+    {
+      "el": "a",
+      "count": 38,
+      "first": 9615,
+      "last": 10211
+    },
+    {
+      "el": "div.home-centered-heading",
+      "count": 37,
+      "first": 8502,
+      "last": 9372
+    }
+  ],
+  "animatesByElement": [
+    {
+      "key": "div  [\"opacity\"]",
+      "count": 8,
+      "first": 8555,
+      "last": 8996
+    },
+    {
+      "key": "div.home-category-card-wrap  [\"opacity\"]",
+      "count": 6,
+      "first": 7907,
+      "last": 7911
+    },
+    {
+      "key": "div.home-section-heading  [\"opacity\"]",
+      "count": 2,
+      "first": 7806,
+      "last": 8970
+    },
+    {
+      "key": "div.home-centered-heading  [\"opacity\"]",
+      "count": 1,
+      "first": 8501,
+      "last": 8501
+    },
+    {
+      "key": "div.home-promo__content  [\"opacity\"]",
+      "count": 1,
+      "first": 8723,
+      "last": 8723
+    },
+    {
+      "key": "section.home-promo  [\"opacity\"]",
+      "count": 1,
+      "first": 8724,
+      "last": 8724
+    },
+    {
+      "key": "section.home-brands  [\"opacity\"]",
+      "count": 1,
+      "first": 9174,
+      "last": 9174
+    },
+    {
+      "key": "h2  [\"opacity\"]",
+      "count": 1,
+      "first": 9309,
+      "last": 9309
+    },
+    {
+      "key": "p  [\"opacity\"]",
+      "count": 1,
+      "first": 9311,
+      "last": 9311
+    },
+    {
+      "key": "a  [\"opacity\"]",
+      "count": 1,
+      "first": 9311,
+      "last": 9311
+    },
+    {
+      "key": "section.home-newsletter  [\"opacity\"]",
+      "count": 1,
+      "first": 9312,
+      "last": 9312
+    }
+  ],
+  "animatesByProp": [
+    {
+      "key": "opacity",
+      "count": 24,
+      "first": 7806,
+      "last": 9312,
+      "sample": {
+        "t": 7806,
+        "el": "div.home-section-heading",
+        "props": [
+          "opacity"
+        ],
+        "dur": "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+      }
+    }
+  ],
+  "animatesTimeline": [
+    [
+      7806,
+      "div.home-section-heading",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      7907,
+      "div.home-category-card-wrap",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      7909,
+      "div.home-category-card-wrap",
+      "opacity",
+      "{\"delay\":120,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      7910,
+      "div.home-category-card-wrap",
+      "opacity",
+      "{\"delay\":240,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      7911,
+      "div.home-category-card-wrap",
+      "opacity",
+      "{\"delay\":360,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      7911,
+      "div.home-category-card-wrap",
+      "opacity",
+      "{\"delay\":480,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      7911,
+      "div.home-category-card-wrap",
+      "opacity",
+      "{\"delay\":600,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8501,
+      "div.home-centered-heading",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8555,
+      "div",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8556,
+      "div",
+      "opacity",
+      "{\"delay\":120,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8556,
+      "div",
+      "opacity",
+      "{\"delay\":240,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8557,
+      "div",
+      "opacity",
+      "{\"delay\":360,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8723,
+      "div.home-promo__content",
+      "opacity",
+      "{\"delay\":150,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8724,
+      "section.home-promo",
+      "opacity",
+      "{\"delay\":0,\"duration\":900,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8970,
+      "div.home-section-heading",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8995,
+      "div",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8995,
+      "div",
+      "opacity",
+      "{\"delay\":120,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8996,
+      "div",
+      "opacity",
+      "{\"delay\":240,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      8996,
+      "div",
+      "opacity",
+      "{\"delay\":360,\"duration\":850,\"easing\":\"cubic-bezier(0.22, 1, 0.36, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      9174,
+      "section.home-brands",
+      "opacity",
+      "{\"delay\":0,\"duration\":750,\"easing\":\"cubic-bezier(0.16, 1, 0.3, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      9309,
+      "h2",
+      "opacity",
+      "{\"delay\":100,\"duration\":650,\"easing\":\"cubic-bezier(0.16, 1, 0.3, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      9311,
+      "p",
+      "opacity",
+      "{\"delay\":200,\"duration\":650,\"easing\":\"cubic-bezier(0.16, 1, 0.3, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      9311,
+      "a",
+      "opacity",
+      "{\"delay\":300,\"duration\":600,\"easing\":\"ease-out\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ],
+    [
+      9312,
+      "section.home-newsletter",
+      "opacity",
+      "{\"delay\":0,\"duration\":850,\"easing\":\"cubic-bezier(0.16, 1, 0.3, 1)\",\"fill\":\"both\",\"iterations\":1,\"direction\":\"normal\"}"
+    ]
+  ],
+  "animatesTotal": 24,
+  "frames": {
+    "n": 544,
+    "over33": 27,
+    "over50": 9,
+    "worst": 999.9,
+    "slow": [
+      [
+        1036,
+        999.9
+      ],
+      [
+        1920,
+        883.2
+      ],
+      [
+        2053,
+        133.4
+      ],
+      [
+        2270,
+        216.7
+      ],
+      [
+        2403,
+        133.3
+      ],
+      [
+        2870,
+        466.6
+      ],
+      [
+        8086,
+        50.1
+      ],
+      [
+        8486,
+        100
+      ],
+      [
+        8903,
+        100
+      ]
+    ]
+  }
+}

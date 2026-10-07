@@ -7,20 +7,41 @@ import FloatingWhatsAppButton from '../components/common/FloatingWhatsAppButton.
 import { holdRevealGate, releaseRevealGate } from '../utils/revealGate.js'
 
 const INTRO_GATE_HOLD = 'home-intro'
+const HOME_INTRO_SEEN_KEY = 'melano:home-intro-seen'
 
 export default function RootLayout() {
   const { key, pathname } = useLocation()
   const navigationType = useNavigationType()
   const [isInitialHistoryEntry] = useState(() => window.history.state?.idx === 0)
   const [completedHomeIntroKey, setCompletedHomeIntroKey] = useState(null)
-  const shouldStartHomeIntro = pathname === '/' && (isInitialHistoryEntry || navigationType !== 'POP')
+
+  /* Once per session, not once per navigation.
+     The splash is a deliberate wait, and it gates every entrance on the homepage,
+     so replaying it on every return to `/` inside one visit is pure delay. It is
+     read lazily so nothing touches storage during module evaluation. */
+  const [hasSeenHomeIntro] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(HOME_INTRO_SEEN_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+
+  const shouldStartHomeIntro = !hasSeenHomeIntro && pathname === '/' && (isInitialHistoryEntry || navigationType !== 'POP')
   const isHomeIntroActive = shouldStartHomeIntro && completedHomeIntroKey !== key
 
   const completeHomeIntro = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(HOME_INTRO_SEEN_KEY, '1')
+    } catch {
+      // Private mode or storage disabled: the splash may simply show again.
+    }
     setCompletedHomeIntroKey((completedKey) => (
       completedKey === key ? completedKey : key
     ))
   }, [key])
+
+  const releaseIntroHold = useCallback(() => releaseRevealGate(INTRO_GATE_HOLD), [])
 
   /* The route outlet renders behind the splash instead of replacing it, so the
      page — fonts, images, queries, layout — warms up during the ~750ms the
@@ -48,7 +69,14 @@ export default function RootLayout() {
         <AppRouteTransition />
       </div>
       {isHomeIntroActive ? (
-        <MelanoHomeIntro key={key} onComplete={completeHomeIntro} />
+        <MelanoHomeIntro
+          key={key}
+          /* The hold is released when the splash STARTS to fade, not when the fade
+             ends: otherwise the entrance begins on a fully covered screen and its
+             first ~250ms plays behind the overlay. */
+          onExitStart={releaseIntroHold}
+          onComplete={completeHomeIntro}
+        />
       ) : null}
       <PWAInstallBanner />
       <FloatingWhatsAppButton />

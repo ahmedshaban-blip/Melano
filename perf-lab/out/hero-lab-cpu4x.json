@@ -1,0 +1,1549 @@
+{
+  "summary": {
+    "h1": {
+      "authoredMs": 720,
+      "actualMsMedian": 717,
+      "actualMsAll": [
+        717,
+        718,
+        716
+      ],
+      "effectiveFpsMedian": 57.2,
+      "inflation": 1
+    },
+    "p": {
+      "authoredMs": 720,
+      "actualMsMedian": 718,
+      "actualMsAll": [
+        718,
+        704,
+        733
+      ],
+      "effectiveFpsMedian": 59.9,
+      "inflation": 1
+    },
+    "cta": {
+      "authoredMs": 720,
+      "actualMsMedian": 717,
+      "actualMsAll": [
+        732,
+        715,
+        717
+      ],
+      "effectiveFpsMedian": 60.1,
+      "inflation": 1
+    },
+    "splashGoneAt": {
+      "median": 3084,
+      "all": [
+        3084,
+        3131,
+        3023
+      ]
+    },
+    "heroPresentAt": {
+      "median": 990,
+      "all": [
+        2755,
+        990,
+        913
+      ]
+    },
+    "longTaskMsInEntranceWindow": {
+      "median": 50,
+      "all": [
+        0,
+        53,
+        50
+      ]
+    }
+  },
+  "runs": {
+    "1": {
+      "rep": 1,
+      "throttle": 4,
+      "heroPresentAt": 2755,
+      "splashGoneAt": 3084,
+      "splashTimeline": [
+        [
+          1900,
+          1,
+          "opacity: 0; transform: translateY(9.2684"
+        ],
+        [
+          3297,
+          0,
+          "transform: translateX(67.8124px);"
+        ]
+      ],
+      "heroSlide": {
+        "intro": {
+          "writes": 5,
+          "startMs": 1900,
+          "endMs": 3034,
+          "durationMs": 1134,
+          "framesDuringSlide": 5,
+          "effectiveFps": 4.4,
+          "worstFrameDuringSlide": 933.3,
+          "maxTravelPx": null,
+          "inflationFactor": 1.58,
+          "timeline": [
+            [
+              1900.2,
+              "opacity: 0; transform: translateY(5.46319px) scale(0.986342)"
+            ],
+            [
+              2008.1,
+              "opacity: 1; transform: translateY(5.46319px) scale(0.986342)"
+            ],
+            [
+              2010.4,
+              "opacity: 1; transform: none;"
+            ],
+            [
+              2010.8,
+              "transform: none;"
+            ],
+            [
+              3034.3,
+              "pointer-events: none; opacity: 0;"
+            ]
+          ]
+        },
+        "h1": {
+          "writes": 42,
+          "startMs": 3297,
+          "endMs": 4014,
+          "durationMs": 717,
+          "framesDuringSlide": 41,
+          "effectiveFps": 57.2,
+          "worstFrameDuringSlide": 50,
+          "maxTravelPx": 67.8,
+          "inflationFactor": 1,
+          "timeline": [
+            [
+              3297,
+              "transform: translateX(67.8124px);"
+            ],
+            [
+              3321.3,
+              "transform: translateX(61.4364px);"
+            ],
+            [
+              3364,
+              "transform: translateX(50.2399px);"
+            ],
+            [
+              3381.8,
+              "transform: translateX(46.3615px);"
+            ],
+            [
+              3401.7,
+              "transform: translateX(42.243px);"
+            ],
+            [
+              3414.3,
+              "transform: translateX(39.4254px);"
+            ],
+            [
+              3430.8,
+              "transform: translateX(36.2665px);"
+            ],
+            [
+              3448.2,
+              "transform: translateX(33.218px);"
+            ],
+            [
+              3463.8,
+              "transform: translateX(30.4047px);"
+            ],
+            [
+              3479.4,
+              "transform: translateX(27.8107px);"
+            ],
+            [
+              3498.8,
+              "transform: translateX(25.1065px);"
+            ],
+            [
+              3514.6,
+              "transform: translateX(22.6811px);"
+            ],
+            [
+              3532.6,
+              "transform: translateX(20.3262px);"
+            ],
+            [
+              3548.5,
+              "transform: translateX(18.3514px);"
+            ],
+            [
+              3565,
+              "transform: translateX(16.5088px);"
+            ],
+            [
+              3585.1,
+              "transform: translateX(14.2857px);"
+            ],
+            [
+              3601.8,
+              "transform: translateX(12.7312px);"
+            ],
+            [
+              3613.7,
+              "transform: translateX(11.6346px);"
+            ],
+            [
+              3631.6,
+              "transform: translateX(10.2251px);"
+            ],
+            [
+              3646.7,
+              "transform: translateX(8.90803px);"
+            ],
+            [
+              3664.7,
+              "transform: translateX(7.70924px);"
+            ],
+            [
+              3681.5,
+              "transform: translateX(6.62313px);"
+            ],
+            [
+              3699.4,
+              "transform: translateX(5.64415px);"
+            ],
+            [
+              3717.2,
+              "transform: translateX(4.73229px);"
+            ],
+            [
+              3730.6,
+              "transform: translateX(4.07792px);"
+            ],
+            [
+              3749,
+              "transform: translateX(3.33496px);"
+            ],
+            [
+              3764.1,
+              "transform: translateX(2.75952px);"
+            ],
+            [
+              3782,
+              "transform: translateX(2.2544px);"
+            ],
+            [
+              3799.1,
+              "transform: translateX(1.75229px);"
+            ],
+            [
+              3812.9,
+              "transform: translateX(1.42133px);"
+            ]
+          ]
+        },
+        "p": {
+          "writes": 45,
+          "startMs": 3382,
+          "endMs": 4100,
+          "durationMs": 718,
+          "framesDuringSlide": 43,
+          "effectiveFps": 59.9,
+          "worstFrameDuringSlide": 16.8,
+          "maxTravelPx": 69.7,
+          "inflationFactor": 1,
+          "timeline": [
+            [
+              3382.2,
+              "opacity: 0; transform: translateX(69.6529px);"
+            ],
+            [
+              3401.9,
+              "opacity: 0; transform: translateX(64.1316px);"
+            ],
+            [
+              3414.3,
+              "opacity: 0; transform: translateX(60.3048px);"
+            ],
+            [
+              3431.1,
+              "opacity: 0; transform: translateX(56.0959px);"
+            ],
+            [
+              3449,
+              "opacity: 0; transform: translateX(51.9177px);"
+            ],
+            [
+              3463.8,
+              "opacity: 0; transform: translateX(48.194px);"
+            ],
+            [
+              3479.4,
+              "opacity: 0; transform: translateX(44.5761px);"
+            ],
+            [
+              3499.2,
+              "opacity: 0; transform: translateX(40.7819px);"
+            ],
+            [
+              3515.2,
+              "opacity: 0; transform: translateX(37.4135px);"
+            ],
+            [
+              3532.8,
+              "opacity: 0; transform: translateX(34.1075px);"
+            ],
+            [
+              3548.8,
+              "opacity: 0; transform: translateX(31.3039px);"
+            ],
+            [
+              3565.6,
+              "opacity: 0; transform: translateX(28.6012px);"
+            ],
+            [
+              3586,
+              "opacity: 0; transform: translateX(25.3687px);"
+            ],
+            [
+              3601.9,
+              "opacity: 0; transform: translateX(23.1234px);"
+            ],
+            [
+              3613.9,
+              "opacity: 0; transform: translateX(21.4821px);"
+            ],
+            [
+              3632.3,
+              "opacity: 0; transform: translateX(19.3px);"
+            ],
+            [
+              3646.7,
+              "opacity: 0; transform: translateX(17.2709px);"
+            ],
+            [
+              3665.1,
+              "opacity: 0; transform: translateX(15.427px);"
+            ],
+            [
+              3681.8,
+              "opacity: 0; transform: translateX(13.6844px);"
+            ],
+            [
+              3700.1,
+              "opacity: 0; transform: translateX(12.0782px);"
+            ],
+            [
+              3717.4,
+              "opacity: 0; transform: translateX(10.5441px);"
+            ],
+            [
+              3730.6,
+              "opacity: 0; transform: translateX(9.44211px);"
+            ],
+            [
+              3749.4,
+              "opacity: 0; transform: translateX(8.12064px);"
+            ],
+            [
+              3764.6,
+              "opacity: 0; transform: translateX(7.06234px);"
+            ],
+            [
+              3782.6,
+              "opacity: 0; transform: translateX(6.10023px);"
+            ],
+            [
+              3799.3,
+              "opacity: 0; transform: translateX(5.12033px);"
+            ],
+            [
+              3813.2,
+              "opacity: 0; transform: translateX(4.44624px);"
+            ],
+            [
+              3833.1,
+              "opacity: 0; transform: translateX(3.61448px);"
+            ],
+            [
+              3850.7,
+              "opacity: 0; transform: translateX(2.9684px);"
+            ],
+            [
+              3866.7,
+              "opacity: 0; transform: translateX(2.43725px);"
+            ]
+          ]
+        },
+        "cta": {
+          "writes": 46,
+          "startMs": 3464,
+          "endMs": 4196,
+          "durationMs": 732,
+          "framesDuringSlide": 44,
+          "effectiveFps": 60.1,
+          "worstFrameDuringSlide": 16.8,
+          "maxTravelPx": 71.9,
+          "inflationFactor": 1.02,
+          "timeline": [
+            [
+              3464,
+              "opacity: 0; transform: translateX(71.9473px);"
+            ],
+            [
+              3480,
+              "opacity: 0; transform: translateX(67.307px);"
+            ],
+            [
+              3499.4,
+              "opacity: 0; transform: translateX(62.1986px);"
+            ],
+            [
+              3515.5,
+              "opacity: 0; transform: translateX(57.7187px);"
+            ],
+            [
+              3533,
+              "opacity: 0; transform: translateX(53.1141px);"
+            ],
+            [
+              3549.1,
+              "opacity: 0; transform: translateX(49.3327px);"
+            ],
+            [
+              3565.7,
+              "opacity: 0; transform: translateX(45.6573px);"
+            ],
+            [
+              3586.5,
+              "opacity: 0; transform: translateX(41.2166px);"
+            ],
+            [
+              3602.1,
+              "opacity: 0; transform: translateX(38.0303px);"
+            ],
+            [
+              3614.1,
+              "opacity: 0; transform: translateX(35.735px);"
+            ],
+            [
+              3632.7,
+              "opacity: 0; transform: translateX(32.6545px);"
+            ],
+            [
+              3646.9,
+              "opacity: 0; transform: translateX(29.7563px);"
+            ],
+            [
+              3665.3,
+              "opacity: 0; transform: translateX(27.0349px);"
+            ],
+            [
+              3682.1,
+              "opacity: 0; transform: translateX(24.5361px);"
+            ],
+            [
+              3700.5,
+              "opacity: 0; transform: translateX(22.1482px);"
+            ],
+            [
+              3717.7,
+              "opacity: 0; transform: translateX(19.7864px);"
+            ],
+            [
+              3731.4,
+              "opacity: 0; transform: translateX(18.0982px);"
+            ],
+            [
+              3750.1,
+              "opacity: 0; transform: translateX(16.078px);"
+            ],
+            [
+              3764.8,
+              "opacity: 0; transform: translateX(14.3936px);"
+            ],
+            [
+              3783.2,
+              "opacity: 0; transform: translateX(12.8311px);"
+            ],
+            [
+              3799.5,
+              "opacity: 0; transform: translateX(11.202px);"
+            ],
+            [
+              3813.3,
+              "opacity: 0; transform: translateX(10.0538px);"
+            ],
+            [
+              3833.3,
+              "opacity: 0; transform: translateX(8.62306px);"
+            ],
+            [
+              3851.3,
+              "opacity: 0; transform: translateX(7.45059px);"
+            ],
+            [
+              3867.1,
+              "opacity: 0; transform: translateX(6.45268px);"
+            ],
+            [
+              3881.9,
+              "opacity: 0; transform: translateX(5.49101px);"
+            ],
+            [
+              3896.4,
+              "opacity: 0; transform: translateX(4.68094px);"
+            ],
+            [
+              3915.4,
+              "opacity: 0; transform: translateX(3.9092px);"
+            ],
+            [
+              3933.4,
+              "opacity: 0; transform: translateX(3.18756px);"
+            ],
+            [
+              3948.4,
+              "opacity: 0; transform: translateX(2.68821px);"
+            ]
+          ]
+        }
+      },
+      "framesInWindow": {
+        "n": 62,
+        "from": 2797,
+        "to": 4196,
+        "worst": 483.3,
+        "over50": 3,
+        "over100": 1
+      },
+      "longTasksInWindow": [],
+      "totalLongTaskMsInWindow": 0,
+      "longTasksTotal": 8,
+      "longTaskMsTotal": 2081,
+      "finalComputed": {
+        "h1": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "p": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "cta": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "threads": {
+          "node": 468
+        },
+        "gate": "1"
+      },
+      "writesByKind": {
+        "intro": 5,
+        "h1": 42,
+        "p": 45,
+        "cta": 46
+      }
+    },
+    "2": {
+      "rep": 2,
+      "throttle": 4,
+      "heroPresentAt": 990,
+      "splashGoneAt": 3131,
+      "splashTimeline": [
+        [
+          2003,
+          1,
+          "opacity: 0; transform: translateY(18px);"
+        ],
+        [
+          3341,
+          0,
+          "transform: translateX(70.7939px);"
+        ]
+      ],
+      "heroSlide": {
+        "intro": {
+          "writes": 6,
+          "startMs": 2205,
+          "endMs": 3088,
+          "durationMs": 883,
+          "framesDuringSlide": 4,
+          "effectiveFps": 4.5,
+          "worstFrameDuringSlide": 450,
+          "maxTravelPx": null,
+          "inflationFactor": 1.23,
+          "timeline": [
+            [
+              2204.9,
+              "opacity: 0; transform: translateY(0.0676525px) scale(0.99983"
+            ],
+            [
+              2205.1,
+              "transform: scaleX(0.847782);"
+            ],
+            [
+              2521.6,
+              "opacity: 1; transform: translateY(0.0676525px) scale(0.99983"
+            ],
+            [
+              2525,
+              "opacity: 1; transform: none;"
+            ],
+            [
+              2525.2,
+              "transform: none;"
+            ],
+            [
+              3087.5,
+              "pointer-events: none; opacity: 0;"
+            ]
+          ]
+        },
+        "h1": {
+          "writes": 40,
+          "startMs": 3341,
+          "endMs": 4059,
+          "durationMs": 718,
+          "framesDuringSlide": 39,
+          "effectiveFps": 54.3,
+          "worstFrameDuringSlide": 49.9,
+          "maxTravelPx": 70.8,
+          "inflationFactor": 1,
+          "timeline": [
+            [
+              3341,
+              "transform: translateX(70.7939px);"
+            ],
+            [
+              3377.5,
+              "transform: translateX(60.8689px);"
+            ],
+            [
+              3393.6,
+              "transform: translateX(56.3642px);"
+            ],
+            [
+              3408.3,
+              "transform: translateX(52.6847px);"
+            ],
+            [
+              3423.6,
+              "transform: translateX(49.0872px);"
+            ],
+            [
+              3452.5,
+              "transform: translateX(42.6881px);"
+            ],
+            [
+              3511.8,
+              "transform: translateX(31.7906px);"
+            ],
+            [
+              3524.9,
+              "transform: translateX(29.2906px);"
+            ],
+            [
+              3545.3,
+              "transform: translateX(26.4356px);"
+            ],
+            [
+              3559.4,
+              "transform: translateX(24.0759px);"
+            ],
+            [
+              3576,
+              "transform: translateX(21.7184px);"
+            ],
+            [
+              3594.3,
+              "transform: translateX(19.4319px);"
+            ],
+            [
+              3607,
+              "transform: translateX(17.7642px);"
+            ],
+            [
+              3625.9,
+              "transform: translateX(15.9618px);"
+            ],
+            [
+              3642.6,
+              "transform: translateX(13.9652px);"
+            ],
+            [
+              3656.4,
+              "transform: translateX(12.6318px);"
+            ],
+            [
+              3676.1,
+              "transform: translateX(10.9597px);"
+            ],
+            [
+              3690.7,
+              "transform: translateX(9.74474px);"
+            ],
+            [
+              3708.3,
+              "transform: translateX(8.39448px);"
+            ],
+            [
+              3726.5,
+              "transform: translateX(7.24332px);"
+            ],
+            [
+              3744.8,
+              "transform: translateX(6.22312px);"
+            ],
+            [
+              3765,
+              "transform: translateX(5.06621px);"
+            ],
+            [
+              3776.7,
+              "transform: translateX(4.44624px);"
+            ],
+            [
+              3792.4,
+              "transform: translateX(3.7452px);"
+            ],
+            [
+              3808.2,
+              "transform: translateX(3.14812px);"
+            ],
+            [
+              3825.3,
+              "transform: translateX(2.59505px);"
+            ],
+            [
+              3842.5,
+              "transform: translateX(2.0219px);"
+            ],
+            [
+              3856.7,
+              "transform: translateX(1.65665px);"
+            ],
+            [
+              3877.1,
+              "transform: translateX(1.23731px);"
+            ],
+            [
+              3890.5,
+              "transform: translateX(0.959203px);"
+            ]
+          ]
+        },
+        "p": {
+          "writes": 42,
+          "startMs": 3453,
+          "endMs": 4157,
+          "durationMs": 704,
+          "framesDuringSlide": 40,
+          "effectiveFps": 56.8,
+          "worstFrameDuringSlide": 49.9,
+          "maxTravelPx": 64.7,
+          "inflationFactor": 0.98,
+          "timeline": [
+            [
+              3452.9,
+              "opacity: 0; transform: translateX(64.7192px);"
+            ],
+            [
+              3512.2,
+              "opacity: 0; transform: translateX(49.9914px);"
+            ],
+            [
+              3524.9,
+              "opacity: 0; transform: translateX(46.5979px);"
+            ],
+            [
+              3545.5,
+              "opacity: 0; transform: translateX(42.6881px);"
+            ],
+            [
+              3559.7,
+              "opacity: 0; transform: translateX(39.4254px);"
+            ],
+            [
+              3576.3,
+              "opacity: 0; transform: translateX(36.1331px);"
+            ],
+            [
+              3594.5,
+              "opacity: 0; transform: translateX(32.8416px);"
+            ],
+            [
+              3607.2,
+              "opacity: 0; transform: translateX(30.4047px);"
+            ],
+            [
+              3626.3,
+              "opacity: 0; transform: translateX(27.8107px);"
+            ],
+            [
+              3643,
+              "opacity: 0; transform: translateX(24.9501px);"
+            ],
+            [
+              3656.8,
+              "opacity: 0; transform: translateX(22.9753px);"
+            ],
+            [
+              3676.5,
+              "opacity: 0; transform: translateX(20.4171px);"
+            ],
+            [
+              3690.9,
+              "opacity: 0; transform: translateX(18.5642px);"
+            ],
+            [
+              3708.3,
+              "opacity: 0; transform: translateX(16.5088px);"
+            ],
+            [
+              3726.9,
+              "opacity: 0; transform: translateX(14.684px);"
+            ],
+            [
+              3745.4,
+              "opacity: 0; transform: translateX(12.9989px);"
+            ],
+            [
+              3765.3,
+              "opacity: 0; transform: translateX(11.1107px);"
+            ],
+            [
+              3776.9,
+              "opacity: 0; transform: translateX(10.0538px);"
+            ],
+            [
+              3792.6,
+              "opacity: 0; transform: translateX(8.8297px);"
+            ],
+            [
+              3808.6,
+              "opacity: 0; transform: translateX(7.7808px);"
+            ],
+            [
+              3825.5,
+              "opacity: 0; transform: translateX(6.75292px);"
+            ],
+            [
+              3842.7,
+              "opacity: 0; transform: translateX(5.64415px);"
+            ],
+            [
+              3856.9,
+              "opacity: 0; transform: translateX(4.92376px);"
+            ],
+            [
+              3877.6,
+              "opacity: 0; transform: translateX(4.03143px);"
+            ],
+            [
+              3890.7,
+              "opacity: 0; transform: translateX(3.41724px);"
+            ],
+            [
+              3911.7,
+              "opacity: 0; transform: translateX(2.72371px);"
+            ],
+            [
+              3925.5,
+              "opacity: 0; transform: translateX(2.2544px);"
+            ],
+            [
+              3940.8,
+              "opacity: 0; transform: translateX(1.80597px);"
+            ],
+            [
+              3959.8,
+              "opacity: 0; transform: translateX(1.40598px);"
+            ],
+            [
+              3977.3,
+              "opacity: 0; transform: translateX(1.0446px);"
+            ]
+          ]
+        },
+        "cta": {
+          "writes": 45,
+          "startMs": 3525,
+          "endMs": 4240,
+          "durationMs": 715,
+          "framesDuringSlide": 43,
+          "effectiveFps": 60.1,
+          "worstFrameDuringSlide": 16.8,
+          "maxTravelPx": 69.9,
+          "inflationFactor": 0.99,
+          "timeline": [
+            [
+              3525.1,
+              "opacity: 0; transform: translateX(69.8595px);"
+            ],
+            [
+              3545.8,
+              "opacity: 0; transform: translateX(64.7192px);"
+            ],
+            [
+              3559.7,
+              "opacity: 0; transform: translateX(60.3048px);"
+            ],
+            [
+              3576.5,
+              "opacity: 0; transform: translateX(55.9175px);"
+            ],
+            [
+              3594.7,
+              "opacity: 0; transform: translateX(51.4105px);"
+            ],
+            [
+              3607.2,
+              "opacity: 0; transform: translateX(48.194px);"
+            ],
+            [
+              3626.5,
+              "opacity: 0; transform: translateX(44.5761px);"
+            ],
+            [
+              3643.2,
+              "opacity: 0; transform: translateX(40.6377px);"
+            ],
+            [
+              3656.9,
+              "opacity: 0; transform: translateX(37.824px);"
+            ],
+            [
+              3676.5,
+              "opacity: 0; transform: translateX(34.2358px);"
+            ],
+            [
+              3691.1,
+              "opacity: 0; transform: translateX(31.6075px);"
+            ],
+            [
+              3708.4,
+              "opacity: 0; transform: translateX(28.6012px);"
+            ],
+            [
+              3727.1,
+              "opacity: 0; transform: translateX(26.0053px);"
+            ],
+            [
+              3745.6,
+              "opacity: 0; transform: translateX(23.5213px);"
+            ],
+            [
+              3765.7,
+              "opacity: 0; transform: translateX(20.6914px);"
+            ],
+            [
+              3776.9,
+              "opacity: 0; transform: translateX(19.0816px);"
+            ],
+            [
+              3792.6,
+              "opacity: 0; transform: translateX(17.1896px);"
+            ],
+            [
+              3808.8,
+              "opacity: 0; transform: translateX(15.5406px);"
+            ],
+            [
+              3825.8,
+              "opacity: 0; transform: translateX(13.8946px);"
+            ],
+            [
+              3842.9,
+              "opacity: 0; transform: translateX(12.0782px);"
+            ],
+            [
+              3857.1,
+              "opacity: 0; transform: translateX(10.8698px);"
+            ],
+            [
+              3878.1,
+              "opacity: 0; transform: translateX(9.36067px);"
+            ],
+            [
+              3890.9,
+              "opacity: 0; transform: translateX(8.26926px);"
+            ],
+            [
+              3911.8,
+              "opacity: 0; transform: translateX(6.99526px);"
+            ],
+            [
+              3925.7,
+              "opacity: 0; transform: translateX(6.10023px);"
+            ],
+            [
+              3940.8,
+              "opacity: 0; transform: translateX(5.22972px);"
+            ],
+            [
+              3959.8,
+              "opacity: 0; transform: translateX(4.39699px);"
+            ],
+            [
+              3977.5,
+              "opacity: 0; transform: translateX(3.61448px);"
+            ],
+            [
+              3994.8,
+              "opacity: 0; transform: translateX(3.00632px);"
+            ],
+            [
+              4015.2,
+              "opacity: 0; transform: translateX(2.27542px);"
+            ]
+          ]
+        }
+      },
+      "framesInWindow": {
+        "n": 61,
+        "from": 2841,
+        "to": 4240,
+        "worst": 450,
+        "over50": 3,
+        "over100": 1
+      },
+      "longTasksInWindow": [
+        {
+          "t": 3479,
+          "ms": 53
+        }
+      ],
+      "totalLongTaskMsInWindow": 53,
+      "longTasksTotal": 9,
+      "longTaskMsTotal": 2207,
+      "finalComputed": {
+        "h1": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "p": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "cta": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "threads": {
+          "node": 468
+        },
+        "gate": "1"
+      },
+      "writesByKind": {
+        "intro": 6,
+        "h1": 40,
+        "p": 42,
+        "cta": 45
+      }
+    },
+    "3": {
+      "rep": 3,
+      "throttle": 4,
+      "heroPresentAt": 913,
+      "splashGoneAt": 3023,
+      "splashTimeline": [
+        [
+          1952,
+          1,
+          "opacity: 0; transform: translateY(18px);"
+        ],
+        [
+          3244,
+          0,
+          "transform: translateX(68.4223px);"
+        ]
+      ],
+      "heroSlide": {
+        "intro": {
+          "writes": 7,
+          "startMs": 2103,
+          "endMs": 2984,
+          "durationMs": 881,
+          "framesDuringSlide": 5,
+          "effectiveFps": 5.7,
+          "worstFrameDuringSlide": 400,
+          "maxTravelPx": null,
+          "inflationFactor": 1.22,
+          "timeline": [
+            [
+              2102.9,
+              "opacity: 0; transform: translateY(0.253975px) scale(0.999365"
+            ],
+            [
+              2103.1,
+              "transform: scaleX(0.435588);"
+            ],
+            [
+              2287,
+              "opacity: 1; transform: translateY(0.253975px) scale(0.999365"
+            ],
+            [
+              2289.5,
+              "opacity: 1; transform: none;"
+            ],
+            [
+              2289.7,
+              "transform: scaleX(0.999257);"
+            ],
+            [
+              2473.6,
+              "transform: none;"
+            ],
+            [
+              2984.3,
+              "pointer-events: none; opacity: 0;"
+            ]
+          ]
+        },
+        "h1": {
+          "writes": 44,
+          "startMs": 3244,
+          "endMs": 3960,
+          "durationMs": 716,
+          "framesDuringSlide": 43,
+          "effectiveFps": 60.1,
+          "worstFrameDuringSlide": 16.8,
+          "maxTravelPx": 68.4,
+          "inflationFactor": 0.99,
+          "timeline": [
+            [
+              3243.9,
+              "transform: translateX(68.4223px);"
+            ],
+            [
+              3257.2,
+              "transform: translateX(64.4249px);"
+            ],
+            [
+              3277.7,
+              "transform: translateX(59.0023px);"
+            ],
+            [
+              3292.9,
+              "transform: translateX(54.8549px);"
+            ],
+            [
+              3312,
+              "transform: translateX(50.2399px);"
+            ],
+            [
+              3324.3,
+              "transform: translateX(47.232px);"
+            ],
+            [
+              3342.4,
+              "transform: translateX(43.5121px);"
+            ],
+            [
+              3356.7,
+              "transform: translateX(40.4219px);"
+            ],
+            [
+              3376.6,
+              "transform: translateX(36.6686px);"
+            ],
+            [
+              3391.4,
+              "transform: translateX(33.9155px);"
+            ],
+            [
+              3410.6,
+              "transform: translateX(30.7623px);"
+            ],
+            [
+              3426.5,
+              "transform: translateX(28.1477px);"
+            ],
+            [
+              3446.8,
+              "transform: translateX(25.1065px);"
+            ],
+            [
+              3467.7,
+              "transform: translateX(22.1482px);"
+            ],
+            [
+              3485.9,
+              "transform: translateX(19.5643px);"
+            ],
+            [
+              3494.1,
+              "transform: translateX(18.6927px);"
+            ],
+            [
+              3509.1,
+              "transform: translateX(16.8269px);"
+            ],
+            [
+              3524.5,
+              "transform: translateX(15.0896px);"
+            ],
+            [
+              3544.4,
+              "transform: translateX(13.4074px);"
+            ],
+            [
+              3560,
+              "transform: translateX(11.7287px);"
+            ],
+            [
+              3576.5,
+              "transform: translateX(10.3693px);"
+            ],
+            [
+              3592.1,
+              "transform: translateX(9.19921px);"
+            ],
+            [
+              3607.7,
+              "transform: translateX(7.97381px);"
+            ],
+            [
+              3626.6,
+              "transform: translateX(6.81845px);"
+            ],
+            [
+              3643.6,
+              "transform: translateX(5.8198px);"
+            ],
+            [
+              3658.7,
+              "transform: translateX(4.97686px);"
+            ],
+            [
+              3676.6,
+              "transform: translateX(4.17196px);"
+            ],
+            [
+              3692.1,
+              "transform: translateX(3.50087px);"
+            ],
+            [
+              3709.3,
+              "transform: translateX(2.85655px);"
+            ],
+            [
+              3725.1,
+              "transform: translateX(2.3072px);"
+            ]
+          ]
+        },
+        "p": {
+          "writes": 45,
+          "startMs": 3325,
+          "endMs": 4058,
+          "durationMs": 733,
+          "framesDuringSlide": 44,
+          "effectiveFps": 60,
+          "worstFrameDuringSlide": 16.8,
+          "maxTravelPx": 70.8,
+          "inflationFactor": 1.02,
+          "timeline": [
+            [
+              3325.2,
+              "opacity: 0; transform: translateX(70.7939px);"
+            ],
+            [
+              3342.9,
+              "opacity: 0; transform: translateX(65.8058px);"
+            ],
+            [
+              3357,
+              "opacity: 0; transform: translateX(61.6264px);"
+            ],
+            [
+              3376.9,
+              "opacity: 0; transform: translateX(56.6334px);"
+            ],
+            [
+              3391.6,
+              "opacity: 0; transform: translateX(52.8562px);"
+            ],
+            [
+              3411.1,
+              "opacity: 0; transform: translateX(48.5987px);"
+            ],
+            [
+              3427.1,
+              "opacity: 0; transform: translateX(45.0374px);"
+            ],
+            [
+              3447,
+              "opacity: 0; transform: translateX(40.7819px);"
+            ],
+            [
+              3467.8,
+              "opacity: 0; transform: translateX(36.6686px);"
+            ],
+            [
+              3486.1,
+              "opacity: 0; transform: translateX(33.0295px);"
+            ],
+            [
+              3494.3,
+              "opacity: 0; transform: translateX(31.7906px);"
+            ],
+            [
+              3509.5,
+              "opacity: 0; transform: translateX(29.1173px);"
+            ],
+            [
+              3524.5,
+              "opacity: 0; transform: translateX(26.5981px);"
+            ],
+            [
+              3545,
+              "opacity: 0; transform: translateX(24.0759px);"
+            ],
+            [
+              3560.3,
+              "opacity: 0; transform: translateX(21.6237px);"
+            ],
+            [
+              3577.1,
+              "opacity: 0; transform: translateX(19.5643px);"
+            ],
+            [
+              3592.5,
+              "opacity: 0; transform: translateX(17.7642px);"
+            ],
+            [
+              3607.9,
+              "opacity: 0; transform: translateX(15.8462px);"
+            ],
+            [
+              3626.8,
+              "opacity: 0; transform: translateX(13.9652px);"
+            ],
+            [
+              3644,
+              "opacity: 0; transform: translateX(12.3692px);"
+            ],
+            [
+              3658.9,
+              "opacity: 0; transform: translateX(10.9597px);"
+            ],
+            [
+              3677,
+              "opacity: 0; transform: translateX(9.57888px);"
+            ],
+            [
+              3692.3,
+              "opacity: 0; transform: translateX(8.39448px);"
+            ],
+            [
+              3709.7,
+              "opacity: 0; transform: translateX(7.24332px);"
+            ],
+            [
+              3725.1,
+              "opacity: 0; transform: translateX(6.22312px);"
+            ],
+            [
+              3741.2,
+              "opacity: 0; transform: translateX(5.32207px);"
+            ],
+            [
+              3760.3,
+              "opacity: 0; transform: translateX(4.44624px);"
+            ],
+            [
+              3775.9,
+              "opacity: 0; transform: translateX(3.7452px);"
+            ],
+            [
+              3793.8,
+              "opacity: 0; transform: translateX(3.07023px);"
+            ],
+            [
+              3809.7,
+              "opacity: 0; transform: translateX(2.52661px);"
+            ]
+          ]
+        },
+        "cta": {
+          "writes": 45,
+          "startMs": 3427,
+          "endMs": 4144,
+          "durationMs": 717,
+          "framesDuringSlide": 43,
+          "effectiveFps": 60,
+          "worstFrameDuringSlide": 16.8,
+          "maxTravelPx": 67.8,
+          "inflationFactor": 1,
+          "timeline": [
+            [
+              3427.1,
+              "opacity: 0; transform: translateX(67.8124px);"
+            ],
+            [
+              3447.2,
+              "opacity: 0; transform: translateX(62.1986px);"
+            ],
+            [
+              3468.1,
+              "opacity: 0; transform: translateX(56.6334px);"
+            ],
+            [
+              3486.1,
+              "opacity: 0; transform: translateX(51.6637px);"
+            ],
+            [
+              3494.8,
+              "opacity: 0; transform: translateX(49.9914px);"
+            ],
+            [
+              3510,
+              "opacity: 0; transform: translateX(46.3615px);"
+            ],
+            [
+              3524.7,
+              "opacity: 0; transform: translateX(42.9118px);"
+            ],
+            [
+              3545.3,
+              "opacity: 0; transform: translateX(39.4254px);"
+            ],
+            [
+              3560.4,
+              "opacity: 0; transform: translateX(35.9337px);"
+            ],
+            [
+              3577.3,
+              "opacity: 0; transform: translateX(33.0295px);"
+            ],
+            [
+              3592.5,
+              "opacity: 0; transform: translateX(30.4047px);"
+            ],
+            [
+              3608.1,
+              "opacity: 0; transform: translateX(27.699px);"
+            ],
+            [
+              3626.8,
+              "opacity: 0; transform: translateX(24.9501px);"
+            ],
+            [
+              3644.3,
+              "opacity: 0; transform: translateX(22.5349px);"
+            ],
+            [
+              3658.9,
+              "opacity: 0; transform: translateX(20.4171px);"
+            ],
+            [
+              3677,
+              "opacity: 0; transform: translateX(18.3514px);"
+            ],
+            [
+              3692.5,
+              "opacity: 0; transform: translateX(16.5088px);"
+            ],
+            [
+              3709.9,
+              "opacity: 0; transform: translateX(14.684px);"
+            ],
+            [
+              3725.4,
+              "opacity: 0; transform: translateX(12.9989px);"
+            ],
+            [
+              3741.2,
+              "opacity: 0; transform: translateX(11.5721px);"
+            ],
+            [
+              3760.5,
+              "opacity: 0; transform: translateX(10.0538px);"
+            ],
+            [
+              3776.1,
+              "opacity: 0; transform: translateX(8.8297px);"
+            ],
+            [
+              3793.9,
+              "opacity: 0; transform: translateX(7.63811px);"
+            ],
+            [
+              3809.8,
+              "opacity: 0; transform: translateX(6.62313px);"
+            ],
+            [
+              3826.7,
+              "opacity: 0; transform: translateX(5.64415px);"
+            ],
+            [
+              3842.5,
+              "opacity: 0; transform: translateX(4.87104px);"
+            ],
+            [
+              3860.1,
+              "opacity: 0; transform: translateX(4.03143px);"
+            ],
+            [
+              3876.3,
+              "opacity: 0; transform: translateX(3.33496px);"
+            ],
+            [
+              3893.1,
+              "opacity: 0; transform: translateX(2.75952px);"
+            ],
+            [
+              3909.5,
+              "opacity: 0; transform: translateX(2.22312px);"
+            ]
+          ]
+        }
+      },
+      "framesInWindow": {
+        "n": 63,
+        "from": 2744,
+        "to": 4144,
+        "worst": 400,
+        "over50": 3,
+        "over100": 1
+      },
+      "longTasksInWindow": [
+        {
+          "t": 3110,
+          "ms": 50
+        }
+      ],
+      "totalLongTaskMsInWindow": 50,
+      "longTasksTotal": 9,
+      "longTaskMsTotal": 2158,
+      "finalComputed": {
+        "h1": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "p": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "cta": {
+          "transform": "none",
+          "opacity": "1"
+        },
+        "threads": {
+          "node": 468
+        },
+        "gate": "1"
+      },
+      "writesByKind": {
+        "intro": 7,
+        "h1": 44,
+        "p": 45,
+        "cta": 45
+      }
+    }
+  }
+}

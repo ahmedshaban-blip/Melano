@@ -1,0 +1,8041 @@
+{
+  "baseline#1": {
+    "variant": "baseline",
+    "dclMs": 702,
+    "splashGoneMs": 3083,
+    "load": {
+      "window": "goto -> domcontentloaded + 6500ms",
+      "all": {
+        "n": 252,
+        "fps": 35.1,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 483.3,
+        "worst": 1064.9,
+        "over50": 7,
+        "over100": 5
+      },
+      "entrance": {
+        "n": 129,
+        "fps": 46.9,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 66.7,
+        "worst": 483.3,
+        "over50": 2,
+        "over100": 1
+      },
+      "styleWrites": 142,
+      "classWrites": 4,
+      "writesPerSecond": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          114
+        ],
+        [
+          4,
+          22
+        ]
+      ],
+      "topWriters": [
+        [
+          "p",
+          46
+        ],
+        [
+          "div.home-hero__cta",
+          45
+        ],
+        [
+          "h1",
+          44
+        ],
+        [
+          "main.app-route-transition",
+          3
+        ],
+        [
+          "span.melano-home-intro__wordmark",
+          2
+        ],
+        [
+          "span.melano-home-intro__rule",
+          1
+        ],
+        [
+          "div.melano-home-intro",
+          1
+        ]
+      ],
+      "longTasks": 8,
+      "longTaskMs": 2127,
+      "worstLongTasks": [
+        {
+          "t": 1110,
+          "ms": 920
+        },
+        {
+          "t": 413,
+          "ms": 289
+        },
+        {
+          "t": 2531,
+          "ms": 260
+        },
+        {
+          "t": 2795,
+          "ms": 218
+        },
+        {
+          "t": 2311,
+          "ms": 180
+        },
+        {
+          "t": 2175,
+          "ms": 103
+        }
+      ],
+      "loaf": [
+        {
+          "t": 0,
+          "ms": 2015,
+          "blocking": 1158,
+          "renderMs": 905,
+          "styleLayoutMs": 86,
+          "scripts": [
+            {
+              "ms": 261,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4174/assets/index-BJL9H_UQ.js",
+              "file": "index-BJL9H_UQ.js"
+            },
+            {
+              "ms": 24,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "file": ""
+            },
+            {
+              "ms": 65,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 2531,
+          "ms": 461,
+          "blocking": 407,
+          "renderMs": 196,
+          "styleLayoutMs": 196,
+          "scripts": [
+            {
+              "ms": 261,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 2279,
+          "ms": 218,
+          "blocking": 135,
+          "renderMs": 4,
+          "styleLayoutMs": 3,
+          "scripts": [
+            {
+              "ms": 9,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onload",
+              "file": "index-BJL9H_UQ.js"
+            }
+          ]
+        },
+        {
+          "t": 2132,
+          "ms": 141,
+          "blocking": 69,
+          "renderMs": 98,
+          "styleLayoutMs": 96,
+          "scripts": []
+        },
+        {
+          "t": 2031,
+          "ms": 97,
+          "blocking": 41,
+          "renderMs": 88,
+          "styleLayoutMs": 75,
+          "scripts": [
+            {
+              "ms": 7,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 3014,
+          "ms": 51,
+          "blocking": 0,
+          "renderMs": 15,
+          "styleLayoutMs": 6,
+          "scripts": []
+        }
+      ],
+      "maxAnimations": 8,
+      "maxRevealAnims": 2,
+      "animSamples": [
+        [
+          1101,
+          3,
+          0
+        ],
+        [
+          2018,
+          3,
+          0
+        ],
+        [
+          2118,
+          3,
+          0
+        ],
+        [
+          2268,
+          3,
+          0
+        ],
+        [
+          2501,
+          8,
+          0
+        ],
+        [
+          3001,
+          7,
+          0
+        ],
+        [
+          3068,
+          6,
+          0
+        ],
+        [
+          3134,
+          8,
+          2
+        ],
+        [
+          3201,
+          8,
+          2
+        ],
+        [
+          3251,
+          8,
+          2
+        ],
+        [
+          3301,
+          8,
+          2
+        ],
+        [
+          3351,
+          8,
+          2
+        ],
+        [
+          3401,
+          8,
+          2
+        ],
+        [
+          3451,
+          8,
+          2
+        ],
+        [
+          3518,
+          8,
+          2
+        ],
+        [
+          3568,
+          8,
+          2
+        ],
+        [
+          3618,
+          8,
+          2
+        ],
+        [
+          3668,
+          8,
+          2
+        ],
+        [
+          3718,
+          8,
+          2
+        ],
+        [
+          3784,
+          8,
+          2
+        ],
+        [
+          3834,
+          8,
+          2
+        ],
+        [
+          3884,
+          8,
+          2
+        ],
+        [
+          3934,
+          8,
+          2
+        ],
+        [
+          4001,
+          7,
+          2
+        ],
+        [
+          4068,
+          7,
+          2
+        ],
+        [
+          4118,
+          6,
+          1
+        ],
+        [
+          4168,
+          6,
+          1
+        ],
+        [
+          4234,
+          5,
+          0
+        ],
+        [
+          4284,
+          5,
+          0
+        ],
+        [
+          4334,
+          5,
+          0
+        ],
+        [
+          4384,
+          5,
+          0
+        ],
+        [
+          4451,
+          5,
+          0
+        ],
+        [
+          4501,
+          5,
+          0
+        ],
+        [
+          4551,
+          5,
+          0
+        ],
+        [
+          4601,
+          5,
+          0
+        ],
+        [
+          4668,
+          5,
+          0
+        ],
+        [
+          4718,
+          5,
+          0
+        ],
+        [
+          4784,
+          5,
+          0
+        ],
+        [
+          4834,
+          5,
+          0
+        ],
+        [
+          4884,
+          5,
+          0
+        ],
+        [
+          4934,
+          5,
+          0
+        ],
+        [
+          5001,
+          5,
+          0
+        ],
+        [
+          5051,
+          5,
+          0
+        ],
+        [
+          5101,
+          5,
+          0
+        ],
+        [
+          5168,
+          5,
+          0
+        ],
+        [
+          5218,
+          5,
+          0
+        ],
+        [
+          5268,
+          5,
+          0
+        ],
+        [
+          5318,
+          5,
+          0
+        ],
+        [
+          5368,
+          5,
+          0
+        ],
+        [
+          5418,
+          5,
+          0
+        ],
+        [
+          5468,
+          5,
+          0
+        ],
+        [
+          5518,
+          5,
+          0
+        ],
+        [
+          5568,
+          5,
+          0
+        ],
+        [
+          5618,
+          5,
+          0
+        ],
+        [
+          5668,
+          5,
+          0
+        ],
+        [
+          5718,
+          5,
+          0
+        ],
+        [
+          5768,
+          5,
+          0
+        ],
+        [
+          5818,
+          5,
+          0
+        ],
+        [
+          5868,
+          5,
+          0
+        ],
+        [
+          5918,
+          5,
+          0
+        ],
+        [
+          5968,
+          5,
+          0
+        ],
+        [
+          6018,
+          5,
+          0
+        ],
+        [
+          6068,
+          5,
+          0
+        ],
+        [
+          6118,
+          5,
+          0
+        ],
+        [
+          6168,
+          5,
+          0
+        ],
+        [
+          6218,
+          5,
+          0
+        ],
+        [
+          6284,
+          5,
+          0
+        ],
+        [
+          6334,
+          5,
+          0
+        ],
+        [
+          6401,
+          5,
+          0
+        ],
+        [
+          6451,
+          5,
+          0
+        ],
+        [
+          6501,
+          5,
+          0
+        ],
+        [
+          6551,
+          5,
+          0
+        ],
+        [
+          6601,
+          5,
+          0
+        ],
+        [
+          6651,
+          5,
+          0
+        ],
+        [
+          6701,
+          5,
+          0
+        ],
+        [
+          6751,
+          5,
+          0
+        ],
+        [
+          6801,
+          5,
+          0
+        ],
+        [
+          6868,
+          5,
+          0
+        ],
+        [
+          6918,
+          5,
+          0
+        ],
+        [
+          6968,
+          5,
+          0
+        ],
+        [
+          7034,
+          5,
+          0
+        ],
+        [
+          7084,
+          5,
+          0
+        ],
+        [
+          7134,
+          5,
+          0
+        ],
+        [
+          7184,
+          5,
+          0
+        ]
+      ],
+      "slowFrames": [
+        [
+          1101,
+          1064.9
+        ],
+        [
+          2018,
+          916.6
+        ],
+        [
+          2118,
+          100
+        ],
+        [
+          2268,
+          150
+        ],
+        [
+          2501,
+          233.4
+        ],
+        [
+          3001,
+          483.3
+        ],
+        [
+          3068,
+          66.7
+        ]
+      ],
+      "revealWrites": [
+        [
+          1929,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(18px); pointer-events: auto;"
+        ],
+        [
+          2043,
+          "main.app-route-transition",
+          "opacity: 1; transform: translateY(18px); pointer-events: auto;"
+        ],
+        [
+          2044,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: translateY(12px) scale(0.97);"
+        ],
+        [
+          2051,
+          "main.app-route-transition",
+          "opacity: 1; transform: none; pointer-events: auto;"
+        ],
+        [
+          2051,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          3051,
+          "div.melano-home-intro",
+          "pointer-events: none; opacity: 0;"
+        ],
+        [
+          3372,
+          "p",
+          "opacity: 0; transform: translateX(71.7366px);"
+        ],
+        [
+          3388,
+          "p",
+          "opacity: 0; transform: translateX(66.7038px);"
+        ],
+        [
+          3407,
+          "p",
+          "opacity: 0; transform: translateX(61.1522px);"
+        ],
+        [
+          3420,
+          "p",
+          "opacity: 0; transform: translateX(57.7187px);"
+        ],
+        [
+          3438,
+          "p",
+          "opacity: 0; transform: translateX(53.1141px);"
+        ],
+        [
+          3458,
+          "p",
+          "opacity: 0; transform: translateX(48.5987px);"
+        ],
+        [
+          3471,
+          "p",
+          "opacity: 0; transform: translateX(45.6573px);"
+        ],
+        [
+          3471,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(68.7286px);"
+        ],
+        [
+          3491,
+          "p",
+          "opacity: 0; transform: translateX(41.8745px);"
+        ],
+        [
+          3491,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(63.5475px);"
+        ],
+        [
+          3503,
+          "p",
+          "opacity: 0; transform: translateX(38.7935px);"
+        ],
+        [
+          3504,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(59.5582px);"
+        ],
+        [
+          3525,
+          "p",
+          "opacity: 0; transform: translateX(34.6228px);"
+        ],
+        [
+          3525,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(53.8929px);"
+        ],
+        [
+          3541,
+          "p",
+          "opacity: 0; transform: translateX(31.7906px);"
+        ],
+        [
+          3541,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(49.9914px);"
+        ],
+        [
+          3554,
+          "p",
+          "opacity: 0; transform: translateX(29.4647px);"
+        ],
+        [
+          3554,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(46.835px);"
+        ],
+        [
+          3575,
+          "p",
+          "opacity: 0; transform: translateX(26.1661px);"
+        ],
+        [
+          3575,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(42.243px);"
+        ],
+        [
+          3593,
+          "p",
+          "opacity: 0; transform: translateX(23.6717px);"
+        ],
+        [
+          3593,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(38.7935px);"
+        ],
+        [
+          3604,
+          "p",
+          "opacity: 0; transform: translateX(22.1482px);"
+        ],
+        [
+          3604,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(36.6686px);"
+        ],
+        [
+          3628,
+          "p",
+          "opacity: 0; transform: translateX(19.0816px);"
+        ],
+        [
+          3628,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(32.2824px);"
+        ],
+        [
+          3638,
+          "p",
+          "opacity: 0; transform: translateX(17.9724px);"
+        ],
+        [
+          3638,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(30.7623px);"
+        ],
+        [
+          3654,
+          "p",
+          "opacity: 0; transform: translateX(16.078px);"
+        ],
+        [
+          3654,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(27.9789px);"
+        ],
+        [
+          3671,
+          "p",
+          "opacity: 0; transform: translateX(14.3936px);"
+        ],
+        [
+          3671,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(25.5269px);"
+        ],
+        [
+          3687,
+          "p",
+          "opacity: 0; transform: translateX(12.8311px);"
+        ],
+        [
+          3687,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(23.2224px);"
+        ],
+        [
+          3705,
+          "p",
+          "opacity: 0; transform: translateX(11.3861px);"
+        ],
+        [
+          3705,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(21.0611px);"
+        ],
+        [
+          3723,
+          "p",
+          "opacity: 0; transform: translateX(9.74474px);"
+        ],
+        [
+          3723,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(18.5642px);"
+        ],
+        [
+          3738,
+          "p",
+          "opacity: 0; transform: translateX(8.62306px);"
+        ],
+        [
+          3738,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(16.8269px);"
+        ],
+        [
+          3755,
+          "p",
+          "opacity: 0; transform: translateX(7.52055px);"
+        ],
+        [
+          3755,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(15.0896px);"
+        ],
+        [
+          3772,
+          "p",
+          "opacity: 0; transform: translateX(6.32678px);"
+        ],
+        [
+          3772,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(13.2021px);"
+        ],
+        [
+          3793,
+          "p",
+          "opacity: 0; transform: translateX(5.22972px);"
+        ],
+        [
+          3793,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(11.3861px);"
+        ],
+        [
+          3805,
+          "p",
+          "opacity: 0; transform: translateX(4.68094px);"
+        ],
+        [
+          3805,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(10.4565px);"
+        ],
+        [
+          3822,
+          "p",
+          "opacity: 0; transform: translateX(3.86401px);"
+        ],
+        [
+          3823,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(9.03961px);"
+        ],
+        [
+          3839,
+          "p",
+          "opacity: 0; transform: translateX(3.14812px);"
+        ],
+        [
+          3839,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(7.7808px);"
+        ],
+        [
+          3855,
+          "p",
+          "opacity: 0; transform: translateX(2.62973px);"
+        ],
+        [
+          3855,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.81845px);"
+        ],
+        [
+          3871,
+          "p",
+          "opacity: 0; transform: translateX(2.10086px);"
+        ],
+        [
+          3872,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(5.8198px);"
+        ],
+        [
+          3889,
+          "p",
+          "opacity: 0; transform: translateX(1.65665px);"
+        ],
+        [
+          3889,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.92376px);"
+        ],
+        [
+          3905,
+          "p",
+          "opacity: 0; transform: translateX(1.31619px);"
+        ],
+        [
+          3905,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.21952px);"
+        ],
+        [
+          3921,
+          "p",
+          "opacity: 0; transform: translateX(0.977094px);"
+        ],
+        [
+          3921,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.45889px);"
+        ],
+        [
+          3942,
+          "p",
+          "opacity: 0; transform: translateX(0.682826px);"
+        ],
+        [
+          3942,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.75952px);"
+        ],
+        [
+          3955,
+          "p",
+          "opacity: 0; transform: translateX(0.510713px);"
+        ],
+        [
+          3955,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.3072px);"
+        ],
+        [
+          3972,
+          "p",
+          "opacity: 0; transform: translateX(0.351728px);"
+        ],
+        [
+          3972,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.86074px);"
+        ],
+        [
+          3988,
+          "p",
+          "opacity: 0; transform: translateX(0.222934px);"
+        ],
+        [
+          3989,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.44457px);"
+        ],
+        [
+          4010,
+          "p",
+          "opacity: 0; transform: translateX(0.112288px);"
+        ],
+        [
+          4010,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.02589px);"
+        ],
+        [
+          4023,
+          "p",
+          "opacity: 0; transform: translateX(0.063596px);"
+        ],
+        [
+          4023,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.797379px);"
+        ],
+        [
+          4038,
+          "p",
+          "opacity: 0; transform: translateX(0.0303157px);"
+        ],
+        [
+          4038,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.59261px);"
+        ],
+        [
+          4055,
+          "p",
+          "opacity: 0; transform: translateX(0.0092931px);"
+        ],
+        [
+          4056,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.405915px);"
+        ],
+        [
+          4075,
+          "p",
+          "opacity: 0; transform: translateX(0.000599px);"
+        ],
+        [
+          4075,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.236649px);"
+        ],
+        [
+          4088,
+          "p",
+          "opacity: 0; transform: translateX(1.30967e-07px);"
+        ],
+        [
+          4088,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.158648px);"
+        ],
+        [
+          4106,
+          "p",
+          "opacity: 1; transform: translateX(1.30967e-07px);"
+        ],
+        [
+          4107,
+          "p",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          4107,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0793001px);"
+        ],
+        [
+          4122,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.03939px);"
+        ],
+        [
+          4138,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0157885px);"
+        ],
+        [
+          4153,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0037525px);"
+        ],
+        [
+          4171,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0001087px);"
+        ],
+        [
+          4187,
+          "div.home-hero__cta",
+          "opacity: 1; transform: translateX(0.0001087px);"
+        ],
+        [
+          4189,
+          "div.home-hero__cta",
+          "opacity: 1; transform: none;"
+        ]
+      ],
+      "observerOk": {
+        "longtask": true,
+        "loaf": true,
+        "style": true
+      },
+      "errors": [],
+      "metrics": {
+        "TaskDuration": 4892.6,
+        "ScriptDuration": 1166.6,
+        "LayoutDuration": 1339.3,
+        "RecalcStyleDuration": 515.9,
+        "LayoutCount": 14,
+        "RecalcStyleCount": 275,
+        "Nodes": 781
+      }
+    },
+    "scroll": {
+      "durationMs": 4650,
+      "frames": {
+        "n": 253,
+        "fps": 54.2,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 50.1,
+        "worst": 83.3,
+        "over50": 3,
+        "over100": 0
+      },
+      "styleWrites": 982,
+      "topWriters": [
+        [
+          "div",
+          357
+        ],
+        [
+          "div.home-category-card-wrap",
+          221
+        ],
+        [
+          "div.home-section-heading",
+          90
+        ],
+        [
+          "section.home-newsletter",
+          49
+        ],
+        [
+          "section.home-brands",
+          41
+        ],
+        [
+          "div.home-promo__content",
+          40
+        ],
+        [
+          "p",
+          39
+        ],
+        [
+          "section.home-promo",
+          38
+        ],
+        [
+          "h2",
+          38
+        ],
+        [
+          "a",
+          37
+        ],
+        [
+          "div.home-centered-heading",
+          32
+        ]
+      ],
+      "longTasks": 1,
+      "longTaskMs": 89,
+      "worstLongTasks": [
+        {
+          "t": 8427,
+          "ms": 89
+        }
+      ],
+      "maxAnimations": 22,
+      "slowFrames": [
+        [
+          8284,
+          83.3
+        ],
+        [
+          8501,
+          83.3
+        ]
+      ],
+      "metrics": {
+        "TaskDuration": 3204.2,
+        "ScriptDuration": 658.5,
+        "LayoutDuration": 128.1,
+        "RecalcStyleDuration": 584.8,
+        "LayoutCount": 32,
+        "RecalcStyleCount": 298,
+        "Nodes": 24
+      }
+    },
+    "verify": {
+      "labStyles": 0,
+      "bloom": "home-gold-bloom",
+      "bloomDisplay": "block",
+      "h1Shadow": "rgba(210, 121, 175, 0.14) 0px 14px 40px",
+      "heroPicture": "block",
+      "promoCV": "auto",
+      "marqueeWC": "transform"
+    }
+  },
+  "no-gold-bloom#1": {
+    "variant": "no-gold-bloom",
+    "dclMs": 1730,
+    "splashGoneMs": 1459,
+    "load": {
+      "window": "goto -> domcontentloaded + 6500ms",
+      "all": {
+        "n": 278,
+        "fps": 33.8,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 350,
+        "worst": 1385.4,
+        "over50": 9,
+        "over100": 7
+      },
+      "entrance": {
+        "n": 27,
+        "fps": 7.6,
+        "p50": 16.7,
+        "p95": 833.3,
+        "p99": 1385.4,
+        "worst": 1385.4,
+        "over50": 8,
+        "over100": 6
+      },
+      "styleWrites": 147,
+      "classWrites": 4,
+      "writesPerSecond": [
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          122
+        ],
+        [
+          5,
+          13
+        ]
+      ],
+      "topWriters": [
+        [
+          "h1",
+          45
+        ],
+        [
+          "p",
+          45
+        ],
+        [
+          "div.home-hero__cta",
+          45
+        ],
+        [
+          "main.app-route-transition",
+          5
+        ],
+        [
+          "span.melano-home-intro__wordmark",
+          4
+        ],
+        [
+          "span.melano-home-intro__rule",
+          2
+        ],
+        [
+          "div.melano-home-intro",
+          1
+        ]
+      ],
+      "longTasks": 8,
+      "longTaskMs": 1935,
+      "worstLongTasks": [
+        {
+          "t": 2110,
+          "ms": 811
+        },
+        {
+          "t": 1465,
+          "ms": 264
+        },
+        {
+          "t": 3772,
+          "ms": 186
+        },
+        {
+          "t": 3590,
+          "ms": 182
+        },
+        {
+          "t": 3156,
+          "ms": 168
+        },
+        {
+          "t": 3352,
+          "ms": 143
+        }
+      ],
+      "loaf": [
+        {
+          "t": 0,
+          "ms": 1449,
+          "blocking": 0,
+          "renderMs": 23,
+          "styleLayoutMs": 3,
+          "scripts": [
+            {
+              "ms": 18,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 2075,
+          "ms": 839,
+          "blocking": 789,
+          "renderMs": 804,
+          "styleLayoutMs": 804,
+          "scripts": [
+            {
+              "ms": 34,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 3589,
+          "ms": 348,
+          "blocking": 297,
+          "renderMs": 165,
+          "styleLayoutMs": 164,
+          "scripts": [
+            {
+              "ms": 182,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 1463,
+          "ms": 268,
+          "blocking": 215,
+          "renderMs": 1,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 259,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4174/assets/index-BJL9H_UQ.js",
+              "file": "index-BJL9H_UQ.js"
+            }
+          ]
+        },
+        {
+          "t": 3086,
+          "ms": 233,
+          "blocking": 144,
+          "renderMs": 162,
+          "styleLayoutMs": 154,
+          "scripts": [
+            {
+              "ms": 8,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 3325,
+          "ms": 167,
+          "blocking": 93,
+          "renderMs": 139,
+          "styleLayoutMs": 132,
+          "scripts": []
+        },
+        {
+          "t": 2921,
+          "ms": 158,
+          "blocking": 92,
+          "renderMs": 109,
+          "styleLayoutMs": 73,
+          "scripts": [
+            {
+              "ms": 33,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 31,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 1732,
+          "ms": 89,
+          "blocking": 16,
+          "renderMs": 1,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 64,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        }
+      ],
+      "maxAnimations": 10,
+      "maxRevealAnims": 2,
+      "animSamples": [
+        [
+          1416,
+          0,
+          0
+        ],
+        [
+          1466,
+          0,
+          0
+        ],
+        [
+          1716,
+          0,
+          0
+        ],
+        [
+          1816,
+          0,
+          0
+        ],
+        [
+          1866,
+          0,
+          0
+        ],
+        [
+          1916,
+          0,
+          0
+        ],
+        [
+          1966,
+          0,
+          0
+        ],
+        [
+          2016,
+          0,
+          0
+        ],
+        [
+          2066,
+          0,
+          0
+        ],
+        [
+          2916,
+          3,
+          0
+        ],
+        [
+          3083,
+          5,
+          2
+        ],
+        [
+          3316,
+          4,
+          1
+        ],
+        [
+          3482,
+          3,
+          0
+        ],
+        [
+          3566,
+          3,
+          0
+        ],
+        [
+          3932,
+          3,
+          0
+        ],
+        [
+          3982,
+          8,
+          0
+        ],
+        [
+          4032,
+          8,
+          0
+        ],
+        [
+          4082,
+          10,
+          2
+        ],
+        [
+          4149,
+          10,
+          2
+        ],
+        [
+          4199,
+          10,
+          2
+        ],
+        [
+          4249,
+          9,
+          2
+        ],
+        [
+          4299,
+          9,
+          2
+        ],
+        [
+          4349,
+          9,
+          2
+        ],
+        [
+          4399,
+          9,
+          2
+        ],
+        [
+          4449,
+          9,
+          2
+        ],
+        [
+          4499,
+          8,
+          2
+        ],
+        [
+          4549,
+          8,
+          2
+        ],
+        [
+          4599,
+          7,
+          2
+        ],
+        [
+          4649,
+          7,
+          2
+        ],
+        [
+          4699,
+          7,
+          2
+        ],
+        [
+          4766,
+          7,
+          2
+        ],
+        [
+          4816,
+          7,
+          2
+        ],
+        [
+          4866,
+          6,
+          2
+        ],
+        [
+          4916,
+          6,
+          2
+        ],
+        [
+          4966,
+          6,
+          2
+        ],
+        [
+          5016,
+          6,
+          2
+        ],
+        [
+          5066,
+          5,
+          1
+        ],
+        [
+          5116,
+          5,
+          1
+        ],
+        [
+          5166,
+          4,
+          0
+        ],
+        [
+          5216,
+          4,
+          0
+        ],
+        [
+          5266,
+          4,
+          0
+        ],
+        [
+          5316,
+          4,
+          0
+        ],
+        [
+          5366,
+          4,
+          0
+        ],
+        [
+          5432,
+          4,
+          0
+        ],
+        [
+          5482,
+          4,
+          0
+        ],
+        [
+          5532,
+          4,
+          0
+        ],
+        [
+          5582,
+          4,
+          0
+        ],
+        [
+          5632,
+          4,
+          0
+        ],
+        [
+          5699,
+          4,
+          0
+        ],
+        [
+          5749,
+          4,
+          0
+        ],
+        [
+          5816,
+          4,
+          0
+        ],
+        [
+          5866,
+          4,
+          0
+        ],
+        [
+          5916,
+          4,
+          0
+        ],
+        [
+          5982,
+          4,
+          0
+        ],
+        [
+          6032,
+          4,
+          0
+        ],
+        [
+          6082,
+          4,
+          0
+        ],
+        [
+          6132,
+          4,
+          0
+        ],
+        [
+          6199,
+          4,
+          0
+        ],
+        [
+          6249,
+          4,
+          0
+        ],
+        [
+          6299,
+          4,
+          0
+        ],
+        [
+          6349,
+          4,
+          0
+        ],
+        [
+          6399,
+          4,
+          0
+        ],
+        [
+          6466,
+          4,
+          0
+        ],
+        [
+          6516,
+          4,
+          0
+        ],
+        [
+          6566,
+          4,
+          0
+        ],
+        [
+          6616,
+          4,
+          0
+        ],
+        [
+          6682,
+          4,
+          0
+        ],
+        [
+          6732,
+          4,
+          0
+        ],
+        [
+          6782,
+          4,
+          0
+        ],
+        [
+          6832,
+          4,
+          0
+        ],
+        [
+          6882,
+          4,
+          0
+        ],
+        [
+          6932,
+          4,
+          0
+        ],
+        [
+          6982,
+          4,
+          0
+        ],
+        [
+          7032,
+          4,
+          0
+        ],
+        [
+          7082,
+          4,
+          0
+        ],
+        [
+          7132,
+          4,
+          0
+        ],
+        [
+          7182,
+          4,
+          0
+        ],
+        [
+          7249,
+          4,
+          0
+        ],
+        [
+          7299,
+          4,
+          0
+        ],
+        [
+          7366,
+          4,
+          0
+        ],
+        [
+          7416,
+          4,
+          0
+        ],
+        [
+          7482,
+          4,
+          0
+        ],
+        [
+          7549,
+          4,
+          0
+        ],
+        [
+          7599,
+          4,
+          0
+        ],
+        [
+          7649,
+          4,
+          0
+        ],
+        [
+          7699,
+          4,
+          0
+        ],
+        [
+          7749,
+          4,
+          0
+        ],
+        [
+          7799,
+          4,
+          0
+        ],
+        [
+          7849,
+          4,
+          0
+        ],
+        [
+          7899,
+          4,
+          0
+        ],
+        [
+          7949,
+          4,
+          0
+        ],
+        [
+          7999,
+          4,
+          0
+        ],
+        [
+          8049,
+          4,
+          0
+        ],
+        [
+          8099,
+          4,
+          0
+        ],
+        [
+          8149,
+          4,
+          0
+        ],
+        [
+          8199,
+          4,
+          0
+        ],
+        [
+          8249,
+          4,
+          0
+        ]
+      ],
+      "slowFrames": [
+        [
+          1416,
+          1385.4
+        ],
+        [
+          1716,
+          250
+        ],
+        [
+          1816,
+          100
+        ],
+        [
+          2916,
+          833.3
+        ],
+        [
+          3083,
+          166.7
+        ],
+        [
+          3316,
+          233.2
+        ],
+        [
+          3482,
+          166.7
+        ],
+        [
+          3566,
+          83.3
+        ],
+        [
+          3932,
+          350
+        ]
+      ],
+      "revealWrites": [
+        [
+          3005,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(9.26841px); pointer-events: auto;"
+        ],
+        [
+          3006,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(9.26841px); pointer-events: auto;"
+        ],
+        [
+          3006,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(5.46319px) scale(0.986342);"
+        ],
+        [
+          3164,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(0.302356px); pointer-events: auto;"
+        ],
+        [
+          3164,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(0.078793px) scale(0.999803);"
+        ],
+        [
+          3355,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: translateY(0.078793px) scale(0.999803);"
+        ],
+        [
+          3359,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          3359,
+          "main.app-route-transition",
+          "opacity: 0; transform: none; pointer-events: auto;"
+        ],
+        [
+          3560,
+          "main.app-route-transition",
+          "opacity: 1; transform: none; pointer-events: auto;"
+        ],
+        [
+          3986,
+          "div.melano-home-intro",
+          "pointer-events: none; opacity: 0;"
+        ],
+        [
+          4321,
+          "p",
+          "opacity: 0; transform: translateX(69.3439px);"
+        ],
+        [
+          4341,
+          "p",
+          "opacity: 0; transform: translateX(63.3536px);"
+        ],
+        [
+          4358,
+          "p",
+          "opacity: 0; transform: translateX(58.4499px);"
+        ],
+        [
+          4372,
+          "p",
+          "opacity: 0; transform: translateX(54.8549px);"
+        ],
+        [
+          4387,
+          "p",
+          "opacity: 0; transform: translateX(51.2422px);"
+        ],
+        [
+          4406,
+          "p",
+          "opacity: 0; transform: translateX(47.232px);"
+        ],
+        [
+          4406,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(70.7939px);"
+        ],
+        [
+          4420,
+          "p",
+          "opacity: 0; transform: translateX(43.7387px);"
+        ],
+        [
+          4421,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(66.1042px);"
+        ],
+        [
+          4437,
+          "p",
+          "opacity: 0; transform: translateX(40.4219px);"
+        ],
+        [
+          4437,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(61.6264px);"
+        ],
+        [
+          4454,
+          "p",
+          "opacity: 0; transform: translateX(36.6686px);"
+        ],
+        [
+          4454,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(56.6334px);"
+        ],
+        [
+          4470,
+          "p",
+          "opacity: 0; transform: translateX(34.1075px);"
+        ],
+        [
+          4470,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(53.1141px);"
+        ],
+        [
+          4487,
+          "p",
+          "opacity: 0; transform: translateX(30.9421px);"
+        ],
+        [
+          4487,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(48.8425px);"
+        ],
+        [
+          4506,
+          "p",
+          "opacity: 0; transform: translateX(27.699px);"
+        ],
+        [
+          4506,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(44.3467px);"
+        ],
+        [
+          4520,
+          "p",
+          "opacity: 0; transform: translateX(25.8452px);"
+        ],
+        [
+          4521,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(41.8745px);"
+        ],
+        [
+          4535,
+          "p",
+          "opacity: 0; transform: translateX(23.5213px);"
+        ],
+        [
+          4535,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(38.5843px);"
+        ],
+        [
+          4555,
+          "p",
+          "opacity: 0; transform: translateX(20.6914px);"
+        ],
+        [
+          4555,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(34.6228px);"
+        ],
+        [
+          4569,
+          "p",
+          "opacity: 0; transform: translateX(18.9514px);"
+        ],
+        [
+          4570,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(32.1589px);"
+        ],
+        [
+          4587,
+          "p",
+          "opacity: 0; transform: translateX(16.9472px);"
+        ],
+        [
+          4588,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(29.2906px);"
+        ],
+        [
+          4606,
+          "p",
+          "opacity: 0; transform: translateX(14.9043px);"
+        ],
+        [
+          4606,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(26.2737px);"
+        ],
+        [
+          4621,
+          "p",
+          "opacity: 0; transform: translateX(13.4763px);"
+        ],
+        [
+          4621,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(24.2287px);"
+        ],
+        [
+          4637,
+          "p",
+          "opacity: 0; transform: translateX(11.9185px);"
+        ],
+        [
+          4637,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(21.8611px);"
+        ],
+        [
+          4655,
+          "p",
+          "opacity: 0; transform: translateX(10.3693px);"
+        ],
+        [
+          4655,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(19.5643px);"
+        ],
+        [
+          4670,
+          "p",
+          "opacity: 0; transform: translateX(9.19921px);"
+        ],
+        [
+          4670,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(17.7642px);"
+        ],
+        [
+          4689,
+          "p",
+          "opacity: 0; transform: translateX(7.97381px);"
+        ],
+        [
+          4689,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(15.8462px);"
+        ],
+        [
+          4706,
+          "p",
+          "opacity: 0; transform: translateX(6.75292px);"
+        ],
+        [
+          4706,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(13.8946px);"
+        ],
+        [
+          4719,
+          "p",
+          "opacity: 0; transform: translateX(5.91895px);"
+        ],
+        [
+          4719,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(12.5329px);"
+        ],
+        [
+          4734,
+          "p",
+          "opacity: 0; transform: translateX(5.12033px);"
+        ],
+        [
+          4734,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(11.202px);"
+        ],
+        [
+          4754,
+          "p",
+          "opacity: 0; transform: translateX(4.25143px);"
+        ],
+        [
+          4754,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(9.74474px);"
+        ],
+        [
+          4774,
+          "p",
+          "opacity: 0; transform: translateX(3.37594px);"
+        ],
+        [
+          4774,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(8.19472px);"
+        ],
+        [
+          4788,
+          "p",
+          "opacity: 0; transform: translateX(2.9308px);"
+        ],
+        [
+          4788,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(7.38106px);"
+        ],
+        [
+          4805,
+          "p",
+          "opacity: 0; transform: translateX(2.3072px);"
+        ],
+        [
+          4805,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.22312px);"
+        ],
+        [
+          4822,
+          "p",
+          "opacity: 0; transform: translateX(1.86074px);"
+        ],
+        [
+          4822,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(5.32207px);"
+        ],
+        [
+          4837,
+          "p",
+          "opacity: 0; transform: translateX(1.46806px);"
+        ],
+        [
+          4837,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.52914px);"
+        ],
+        [
+          4853,
+          "p",
+          "opacity: 0; transform: translateX(1.14156px);"
+        ],
+        [
+          4853,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.81917px);"
+        ],
+        [
+          4872,
+          "p",
+          "opacity: 0; transform: translateX(0.797379px);"
+        ],
+        [
+          4872,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.04456px);"
+        ],
+        [
+          4885,
+          "p",
+          "opacity: 0; transform: translateX(0.618783px);"
+        ],
+        [
+          4885,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.59505px);"
+        ],
+        [
+          4902,
+          "p",
+          "opacity: 0; transform: translateX(0.436731px);"
+        ],
+        [
+          4902,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.10086px);"
+        ],
+        [
+          4920,
+          "p",
+          "opacity: 0; transform: translateX(0.270814px);"
+        ],
+        [
+          4920,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.60598px);"
+        ],
+        [
+          4936,
+          "p",
+          "opacity: 0; transform: translateX(0.169606px);"
+        ],
+        [
+          4936,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.2585px);"
+        ],
+        [
+          4956,
+          "p",
+          "opacity: 0; transform: translateX(0.0898604px);"
+        ],
+        [
+          4956,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.924078px);"
+        ],
+        [
+          4974,
+          "p",
+          "opacity: 0; transform: translateX(0.0373112px);"
+        ],
+        [
+          4974,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.645716px);"
+        ],
+        [
+          4985,
+          "p",
+          "opacity: 0; transform: translateX(0.0182033px);"
+        ],
+        [
+          4985,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.499121px);"
+        ],
+        [
+          5004,
+          "p",
+          "opacity: 0; transform: translateX(0.0042115px);"
+        ],
+        [
+          5004,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.333822px);"
+        ],
+        [
+          5024,
+          "p",
+          "opacity: 0; transform: translateX(7.22e-05px);"
+        ],
+        [
+          5024,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.190986px);"
+        ],
+        [
+          5036,
+          "p",
+          "opacity: 1; transform: translateX(7.22e-05px);"
+        ],
+        [
+          5038,
+          "p",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          5038,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.116597px);"
+        ],
+        [
+          5054,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0607275px);"
+        ],
+        [
+          5069,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0268979px);"
+        ],
+        [
+          5086,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0092931px);"
+        ],
+        [
+          5102,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0010794px);"
+        ],
+        [
+          5122,
+          "div.home-hero__cta",
+          "opacity: 0; transform: none;"
+        ],
+        [
+          5136,
+          "div.home-hero__cta",
+          "opacity: 1; transform: none;"
+        ]
+      ],
+      "observerOk": {
+        "longtask": true,
+        "loaf": true,
+        "style": true
+      },
+      "errors": [],
+      "metrics": {
+        "TaskDuration": 4569.5,
+        "ScriptDuration": 1106.6,
+        "LayoutDuration": 1302.7,
+        "RecalcStyleDuration": 492.8,
+        "LayoutCount": 24,
+        "RecalcStyleCount": 285,
+        "Nodes": 783
+      }
+    },
+    "scroll": {
+      "durationMs": 4631,
+      "frames": {
+        "n": 255,
+        "fps": 54.8,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.5,
+        "worst": 116.7,
+        "over50": 2,
+        "over100": 1
+      },
+      "styleWrites": 1045,
+      "topWriters": [
+        [
+          "div",
+          385
+        ],
+        [
+          "div.home-category-card-wrap",
+          232
+        ],
+        [
+          "div.home-section-heading",
+          91
+        ],
+        [
+          "section.home-newsletter",
+          52
+        ],
+        [
+          "section.home-brands",
+          45
+        ],
+        [
+          "div.home-promo__content",
+          42
+        ],
+        [
+          "section.home-promo",
+          41
+        ],
+        [
+          "h2",
+          41
+        ],
+        [
+          "p",
+          41
+        ],
+        [
+          "a",
+          38
+        ],
+        [
+          "div.home-centered-heading",
+          37
+        ]
+      ],
+      "longTasks": 2,
+      "longTaskMs": 166,
+      "worstLongTasks": [
+        {
+          "t": 9453,
+          "ms": 115
+        },
+        {
+          "t": 8683,
+          "ms": 51
+        }
+      ],
+      "maxAnimations": 22,
+      "slowFrames": [
+        [
+          9066,
+          66.7
+        ],
+        [
+          9566,
+          116.7
+        ]
+      ],
+      "metrics": {
+        "TaskDuration": 3150.6,
+        "ScriptDuration": 610.5,
+        "LayoutDuration": 166.4,
+        "RecalcStyleDuration": 568,
+        "LayoutCount": 33,
+        "RecalcStyleCount": 302,
+        "Nodes": 24
+      }
+    },
+    "verify": {
+      "labStyles": 1,
+      "bloom": "none",
+      "bloomDisplay": "none",
+      "h1Shadow": "rgba(210, 121, 175, 0.14) 0px 14px 40px",
+      "heroPicture": "block",
+      "promoCV": "auto",
+      "marqueeWC": "transform"
+    }
+  },
+  "no-text-shadow#1": {
+    "variant": "no-text-shadow",
+    "dclMs": 610,
+    "splashGoneMs": 2960,
+    "load": {
+      "window": "goto -> domcontentloaded + 6500ms",
+      "all": {
+        "n": 269,
+        "fps": 38,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 400,
+        "worst": 850,
+        "over50": 10,
+        "over100": 5
+      },
+      "entrance": {
+        "n": 126,
+        "fps": 47.3,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 66.7,
+        "worst": 400,
+        "over50": 4,
+        "over100": 1
+      },
+      "styleWrites": 147,
+      "classWrites": 4,
+      "writesPerSecond": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          127
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "topWriters": [
+        [
+          "h1",
+          45
+        ],
+        [
+          "p",
+          45
+        ],
+        [
+          "div.home-hero__cta",
+          45
+        ],
+        [
+          "main.app-route-transition",
+          5
+        ],
+        [
+          "span.melano-home-intro__wordmark",
+          4
+        ],
+        [
+          "span.melano-home-intro__rule",
+          2
+        ],
+        [
+          "div.melano-home-intro",
+          1
+        ]
+      ],
+      "longTasks": 7,
+      "longTaskMs": 1940,
+      "worstLongTasks": [
+        {
+          "t": 999,
+          "ms": 847
+        },
+        {
+          "t": 326,
+          "ms": 284
+        },
+        {
+          "t": 2676,
+          "ms": 219
+        },
+        {
+          "t": 2107,
+          "ms": 216
+        },
+        {
+          "t": 2490,
+          "ms": 185
+        },
+        {
+          "t": 1899,
+          "ms": 132
+        }
+      ],
+      "loaf": [
+        {
+          "t": 967,
+          "ms": 871,
+          "blocking": 820,
+          "renderMs": 839,
+          "styleLayoutMs": 839,
+          "scripts": [
+            {
+              "ms": 30,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 0,
+          "ms": 690,
+          "blocking": 244,
+          "renderMs": 3,
+          "styleLayoutMs": 1,
+          "scripts": [
+            {
+              "ms": 258,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4174/assets/index-BJL9H_UQ.js",
+              "file": "index-BJL9H_UQ.js"
+            },
+            {
+              "ms": 19,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "file": ""
+            },
+            {
+              "ms": 57,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 2490,
+          "ms": 379,
+          "blocking": 328,
+          "renderMs": 193,
+          "styleLayoutMs": 192,
+          "scripts": [
+            {
+              "ms": 185,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 2031,
+          "ms": 287,
+          "blocking": 188,
+          "renderMs": 211,
+          "styleLayoutMs": 202,
+          "scripts": [
+            {
+              "ms": 6,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 1851,
+          "ms": 171,
+          "blocking": 110,
+          "renderMs": 123,
+          "styleLayoutMs": 94,
+          "scripts": [
+            {
+              "ms": 37,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 26,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 2391,
+          "ms": 71,
+          "blocking": 0,
+          "renderMs": 4,
+          "styleLayoutMs": 3,
+          "scripts": [
+            {
+              "ms": 21,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 7,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onload",
+              "file": "index-BJL9H_UQ.js"
+            }
+          ]
+        },
+        {
+          "t": 2324,
+          "ms": 62,
+          "blocking": 0,
+          "renderMs": 38,
+          "styleLayoutMs": 30,
+          "scripts": []
+        },
+        {
+          "t": 3007,
+          "ms": 58,
+          "blocking": 0,
+          "renderMs": 27,
+          "styleLayoutMs": 23,
+          "scripts": [
+            {
+              "ms": 21,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        }
+      ],
+      "maxAnimations": 11,
+      "maxRevealAnims": 2,
+      "animSamples": [
+        [
+          678,
+          0,
+          0
+        ],
+        [
+          745,
+          0,
+          0
+        ],
+        [
+          795,
+          0,
+          0
+        ],
+        [
+          861,
+          0,
+          0
+        ],
+        [
+          911,
+          0,
+          0
+        ],
+        [
+          961,
+          0,
+          0
+        ],
+        [
+          1828,
+          3,
+          0
+        ],
+        [
+          2028,
+          5,
+          2
+        ],
+        [
+          2311,
+          3,
+          0
+        ],
+        [
+          2378,
+          4,
+          0
+        ],
+        [
+          2461,
+          4,
+          0
+        ],
+        [
+          2878,
+          4,
+          0
+        ],
+        [
+          2928,
+          9,
+          0
+        ],
+        [
+          2995,
+          9,
+          0
+        ],
+        [
+          3061,
+          11,
+          2
+        ],
+        [
+          3145,
+          11,
+          2
+        ],
+        [
+          3195,
+          10,
+          2
+        ],
+        [
+          3261,
+          10,
+          2
+        ],
+        [
+          3311,
+          10,
+          2
+        ],
+        [
+          3361,
+          10,
+          2
+        ],
+        [
+          3411,
+          9,
+          2
+        ],
+        [
+          3461,
+          9,
+          2
+        ],
+        [
+          3511,
+          8,
+          2
+        ],
+        [
+          3561,
+          8,
+          2
+        ],
+        [
+          3611,
+          8,
+          2
+        ],
+        [
+          3661,
+          8,
+          2
+        ],
+        [
+          3728,
+          8,
+          2
+        ],
+        [
+          3778,
+          7,
+          2
+        ],
+        [
+          3828,
+          7,
+          2
+        ],
+        [
+          3878,
+          7,
+          2
+        ],
+        [
+          3928,
+          7,
+          2
+        ],
+        [
+          3995,
+          6,
+          1
+        ],
+        [
+          4061,
+          6,
+          1
+        ],
+        [
+          4111,
+          5,
+          0
+        ],
+        [
+          4161,
+          5,
+          0
+        ],
+        [
+          4211,
+          5,
+          0
+        ],
+        [
+          4261,
+          5,
+          0
+        ],
+        [
+          4328,
+          5,
+          0
+        ],
+        [
+          4395,
+          5,
+          0
+        ],
+        [
+          4445,
+          5,
+          0
+        ],
+        [
+          4495,
+          5,
+          0
+        ],
+        [
+          4545,
+          5,
+          0
+        ],
+        [
+          4595,
+          5,
+          0
+        ],
+        [
+          4661,
+          5,
+          0
+        ],
+        [
+          4711,
+          5,
+          0
+        ],
+        [
+          4778,
+          5,
+          0
+        ],
+        [
+          4828,
+          5,
+          0
+        ],
+        [
+          4878,
+          5,
+          0
+        ],
+        [
+          4928,
+          5,
+          0
+        ],
+        [
+          4978,
+          5,
+          0
+        ],
+        [
+          5028,
+          5,
+          0
+        ],
+        [
+          5078,
+          5,
+          0
+        ],
+        [
+          5128,
+          5,
+          0
+        ],
+        [
+          5178,
+          5,
+          0
+        ],
+        [
+          5228,
+          5,
+          0
+        ],
+        [
+          5295,
+          5,
+          0
+        ],
+        [
+          5361,
+          5,
+          0
+        ],
+        [
+          5411,
+          5,
+          0
+        ],
+        [
+          5478,
+          5,
+          0
+        ],
+        [
+          5528,
+          5,
+          0
+        ],
+        [
+          5595,
+          5,
+          0
+        ],
+        [
+          5645,
+          5,
+          0
+        ],
+        [
+          5695,
+          5,
+          0
+        ],
+        [
+          5761,
+          5,
+          0
+        ],
+        [
+          5811,
+          5,
+          0
+        ],
+        [
+          5861,
+          5,
+          0
+        ],
+        [
+          5911,
+          5,
+          0
+        ],
+        [
+          5961,
+          5,
+          0
+        ],
+        [
+          6011,
+          5,
+          0
+        ],
+        [
+          6061,
+          5,
+          0
+        ],
+        [
+          6111,
+          5,
+          0
+        ],
+        [
+          6161,
+          5,
+          0
+        ],
+        [
+          6211,
+          5,
+          0
+        ],
+        [
+          6261,
+          5,
+          0
+        ],
+        [
+          6311,
+          5,
+          0
+        ],
+        [
+          6361,
+          5,
+          0
+        ],
+        [
+          6411,
+          5,
+          0
+        ],
+        [
+          6478,
+          5,
+          0
+        ],
+        [
+          6528,
+          5,
+          0
+        ],
+        [
+          6595,
+          5,
+          0
+        ],
+        [
+          6645,
+          5,
+          0
+        ],
+        [
+          6695,
+          5,
+          0
+        ],
+        [
+          6745,
+          5,
+          0
+        ],
+        [
+          6795,
+          5,
+          0
+        ],
+        [
+          6845,
+          5,
+          0
+        ],
+        [
+          6895,
+          5,
+          0
+        ],
+        [
+          6945,
+          5,
+          0
+        ],
+        [
+          6995,
+          5,
+          0
+        ],
+        [
+          7061,
+          5,
+          0
+        ],
+        [
+          7111,
+          5,
+          0
+        ]
+      ],
+      "slowFrames": [
+        [
+          678,
+          643.5
+        ],
+        [
+          1828,
+          850
+        ],
+        [
+          2028,
+          199.9
+        ],
+        [
+          2311,
+          283.3
+        ],
+        [
+          2378,
+          66.7
+        ],
+        [
+          2461,
+          83.3
+        ],
+        [
+          2878,
+          400
+        ],
+        [
+          2995,
+          66.7
+        ],
+        [
+          3061,
+          66.6
+        ],
+        [
+          3145,
+          66.6
+        ]
+      ],
+      "revealWrites": [
+        [
+          1924,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(9.26841px); pointer-events: auto;"
+        ],
+        [
+          1924,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(9.26841px); pointer-events: auto;"
+        ],
+        [
+          1925,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(5.46319px) scale(0.986342);"
+        ],
+        [
+          2115,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(0.175476px); pointer-events: auto;"
+        ],
+        [
+          2116,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(0.0349598px) scale(0.999913);"
+        ],
+        [
+          2350,
+          "main.app-route-transition",
+          "opacity: 1; transform: translateY(0.175476px); pointer-events: auto;"
+        ],
+        [
+          2350,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: translateY(0.0349598px) scale(0.999913);"
+        ],
+        [
+          2355,
+          "main.app-route-transition",
+          "opacity: 1; transform: none; pointer-events: auto;"
+        ],
+        [
+          2355,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          2930,
+          "div.melano-home-intro",
+          "pointer-events: none; opacity: 0;"
+        ],
+        [
+          3282,
+          "p",
+          "opacity: 0; transform: translateX(69.0358px);"
+        ],
+        [
+          3298,
+          "p",
+          "opacity: 0; transform: translateX(64.4249px);"
+        ],
+        [
+          3315,
+          "p",
+          "opacity: 0; transform: translateX(59.5582px);"
+        ],
+        [
+          3333,
+          "p",
+          "opacity: 0; transform: translateX(55.3845px);"
+        ],
+        [
+          3348,
+          "p",
+          "opacity: 0; transform: translateX(51.4105px);"
+        ],
+        [
+          3366,
+          "p",
+          "opacity: 0; transform: translateX(47.232px);"
+        ],
+        [
+          3366,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(70.7939px);"
+        ],
+        [
+          3383,
+          "p",
+          "opacity: 0; transform: translateX(43.5121px);"
+        ],
+        [
+          3383,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(65.8058px);"
+        ],
+        [
+          3398,
+          "p",
+          "opacity: 0; transform: translateX(40.207px);"
+        ],
+        [
+          3398,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(61.4364px);"
+        ],
+        [
+          3415,
+          "p",
+          "opacity: 0; transform: translateX(37.0736px);"
+        ],
+        [
+          3415,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(57.1743px);"
+        ],
+        [
+          3429,
+          "p",
+          "opacity: 0; transform: translateX(34.2358px);"
+        ],
+        [
+          3429,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(53.3729px);"
+        ],
+        [
+          3448,
+          "p",
+          "opacity: 0; transform: translateX(31.1226px);"
+        ],
+        [
+          3448,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(49.0872px);"
+        ],
+        [
+          3469,
+          "p",
+          "opacity: 0; transform: translateX(27.699px);"
+        ],
+        [
+          3470,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(44.3467px);"
+        ],
+        [
+          3482,
+          "p",
+          "opacity: 0; transform: translateX(25.5269px);"
+        ],
+        [
+          3482,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(41.4352px);"
+        ],
+        [
+          3497,
+          "p",
+          "opacity: 0; transform: translateX(23.5213px);"
+        ],
+        [
+          3497,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(38.5843px);"
+        ],
+        [
+          3521,
+          "p",
+          "opacity: 0; transform: translateX(20.4171px);"
+        ],
+        [
+          3521,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(34.2358px);"
+        ],
+        [
+          3534,
+          "p",
+          "opacity: 0; transform: translateX(18.9514px);"
+        ],
+        [
+          3534,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(32.1589px);"
+        ],
+        [
+          3555,
+          "p",
+          "opacity: 0; transform: translateX(16.2729px);"
+        ],
+        [
+          3556,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(28.3172px);"
+        ],
+        [
+          3569,
+          "p",
+          "opacity: 0; transform: translateX(14.7939px);"
+        ],
+        [
+          3569,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(26.1661px);"
+        ],
+        [
+          3581,
+          "p",
+          "opacity: 0; transform: translateX(13.5801px);"
+        ],
+        [
+          3581,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(24.3821px);"
+        ],
+        [
+          3598,
+          "p",
+          "opacity: 0; transform: translateX(12.0141px);"
+        ],
+        [
+          3598,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(22.0043px);"
+        ],
+        [
+          3617,
+          "p",
+          "opacity: 0; transform: translateX(10.2826px);"
+        ],
+        [
+          3617,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(19.4319px);"
+        ],
+        [
+          3631,
+          "p",
+          "opacity: 0; transform: translateX(9.2797px);"
+        ],
+        [
+          3632,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(17.8473px);"
+        ],
+        [
+          3648,
+          "p",
+          "opacity: 0; transform: translateX(8.047px);"
+        ],
+        [
+          3648,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(15.9618px);"
+        ],
+        [
+          3668,
+          "p",
+          "opacity: 0; transform: translateX(6.75292px);"
+        ],
+        [
+          3668,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(13.8946px);"
+        ],
+        [
+          3683,
+          "p",
+          "opacity: 0; transform: translateX(5.91895px);"
+        ],
+        [
+          3683,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(12.5329px);"
+        ],
+        [
+          3699,
+          "p",
+          "opacity: 0; transform: translateX(5.03035px);"
+        ],
+        [
+          3699,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(11.0502px);"
+        ],
+        [
+          3715,
+          "p",
+          "opacity: 0; transform: translateX(4.25143px);"
+        ],
+        [
+          3715,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(9.74474px);"
+        ],
+        [
+          3734,
+          "p",
+          "opacity: 0; transform: translateX(3.45889px);"
+        ],
+        [
+          3734,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(8.3192px);"
+        ],
+        [
+          3750,
+          "p",
+          "opacity: 0; transform: translateX(2.89351px);"
+        ],
+        [
+          3750,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(7.31198px);"
+        ],
+        [
+          3768,
+          "p",
+          "opacity: 0; transform: translateX(2.33926px);"
+        ],
+        [
+          3768,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.26444px);"
+        ],
+        [
+          3786,
+          "p",
+          "opacity: 0; transform: translateX(1.77899px);"
+        ],
+        [
+          3787,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(5.17484px);"
+        ],
+        [
+          3798,
+          "p",
+          "opacity: 0; transform: translateX(1.4918px);"
+        ],
+        [
+          3798,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.57937px);"
+        ],
+        [
+          3814,
+          "p",
+          "opacity: 0; transform: translateX(1.14156px);"
+        ],
+        [
+          3814,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.81917px);"
+        ],
+        [
+          3836,
+          "p",
+          "opacity: 0; transform: translateX(0.797379px);"
+        ],
+        [
+          3836,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.04456px);"
+        ],
+        [
+          3849,
+          "p",
+          "opacity: 0; transform: translateX(0.605602px);"
+        ],
+        [
+          3849,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.56068px);"
+        ],
+        [
+          3866,
+          "p",
+          "opacity: 0; transform: translateX(0.41602px);"
+        ],
+        [
+          3867,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.05128px);"
+        ],
+        [
+          3886,
+          "p",
+          "opacity: 0; transform: translateX(0.255795px);"
+        ],
+        [
+          3886,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.56456px);"
+        ],
+        [
+          3898,
+          "p",
+          "opacity: 0; transform: translateX(0.17527px);"
+        ],
+        [
+          3898,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.27993px);"
+        ],
+        [
+          3914,
+          "p",
+          "opacity: 0; transform: translateX(0.1px);"
+        ],
+        [
+          3914,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.977094px);"
+        ],
+        [
+          3934,
+          "p",
+          "opacity: 0; transform: translateX(0.03939px);"
+        ],
+        [
+          3934,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.65947px);"
+        ],
+        [
+          3950,
+          "p",
+          "opacity: 0; transform: translateX(0.0169673px);"
+        ],
+        [
+          3950,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.487706px);"
+        ],
+        [
+          3965,
+          "p",
+          "opacity: 0; transform: translateX(0.0042115px);"
+        ],
+        [
+          3965,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.333822px);"
+        ],
+        [
+          3982,
+          "p",
+          "opacity: 0; transform: translateX(0.0002877px);"
+        ],
+        [
+          3982,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.216279px);"
+        ],
+        [
+          3999,
+          "p",
+          "opacity: 1; transform: translateX(0.0002877px);"
+        ],
+        [
+          4004,
+          "p",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          4004,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.096113px);"
+        ],
+        [
+          4016,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0607275px);"
+        ],
+        [
+          4032,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0268979px);"
+        ],
+        [
+          4049,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0077688px);"
+        ],
+        [
+          4064,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0010794px);"
+        ],
+        [
+          4082,
+          "div.home-hero__cta",
+          "opacity: 0; transform: none;"
+        ],
+        [
+          4099,
+          "div.home-hero__cta",
+          "opacity: 1; transform: none;"
+        ]
+      ],
+      "observerOk": {
+        "longtask": true,
+        "loaf": true,
+        "style": true
+      },
+      "errors": [],
+      "metrics": {
+        "TaskDuration": 4909,
+        "ScriptDuration": 1109.5,
+        "LayoutDuration": 1347.3,
+        "RecalcStyleDuration": 516.7,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 276,
+        "Nodes": 783
+      }
+    },
+    "scroll": {
+      "durationMs": 4673,
+      "frames": {
+        "n": 255,
+        "fps": 54.3,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.4,
+        "worst": 100,
+        "over50": 2,
+        "over100": 0
+      },
+      "styleWrites": 1006,
+      "topWriters": [
+        [
+          "div",
+          372
+        ],
+        [
+          "div.home-category-card-wrap",
+          222
+        ],
+        [
+          "div.home-section-heading",
+          87
+        ],
+        [
+          "section.home-newsletter",
+          50
+        ],
+        [
+          "section.home-brands",
+          42
+        ],
+        [
+          "div.home-promo__content",
+          41
+        ],
+        [
+          "p",
+          40
+        ],
+        [
+          "section.home-promo",
+          39
+        ],
+        [
+          "h2",
+          38
+        ],
+        [
+          "a",
+          38
+        ],
+        [
+          "div.home-centered-heading",
+          37
+        ]
+      ],
+      "longTasks": 2,
+      "longTaskMs": 158,
+      "worstLongTasks": [
+        {
+          "t": 8315,
+          "ms": 107
+        },
+        {
+          "t": 7562,
+          "ms": 51
+        }
+      ],
+      "maxAnimations": 22,
+      "slowFrames": [
+        [
+          7978,
+          66.7
+        ],
+        [
+          8411,
+          100
+        ]
+      ],
+      "metrics": {
+        "TaskDuration": 3256.1,
+        "ScriptDuration": 633,
+        "LayoutDuration": 166.6,
+        "RecalcStyleDuration": 578.7,
+        "LayoutCount": 33,
+        "RecalcStyleCount": 305,
+        "Nodes": 24
+      }
+    },
+    "verify": {
+      "labStyles": 1,
+      "bloom": "home-gold-bloom",
+      "bloomDisplay": "block",
+      "h1Shadow": "none",
+      "heroPicture": "block",
+      "promoCV": "auto",
+      "marqueeWC": "transform"
+    }
+  },
+  "no-hero-image#1": {
+    "variant": "no-hero-image",
+    "dclMs": 500,
+    "splashGoneMs": 2902,
+    "load": {
+      "window": "goto -> domcontentloaded + 6500ms",
+      "all": {
+        "n": 264,
+        "fps": 37.8,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 483.3,
+        "worst": 799.9,
+        "over50": 7,
+        "over100": 5
+      },
+      "entrance": {
+        "n": 127,
+        "fps": 47,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 83.4,
+        "worst": 399.9,
+        "over50": 3,
+        "over100": 1
+      },
+      "styleWrites": 143,
+      "classWrites": 4,
+      "writesPerSecond": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          129
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "topWriters": [
+        [
+          "p",
+          44
+        ],
+        [
+          "div.home-hero__cta",
+          44
+        ],
+        [
+          "h1",
+          43
+        ],
+        [
+          "main.app-route-transition",
+          5
+        ],
+        [
+          "span.melano-home-intro__wordmark",
+          4
+        ],
+        [
+          "span.melano-home-intro__rule",
+          2
+        ],
+        [
+          "div.melano-home-intro",
+          1
+        ]
+      ],
+      "longTasks": 6,
+      "longTaskMs": 1862,
+      "worstLongTasks": [
+        {
+          "t": 835,
+          "ms": 790
+        },
+        {
+          "t": 1966,
+          "ms": 317
+        },
+        {
+          "t": 291,
+          "ms": 209
+        },
+        {
+          "t": 2613,
+          "ms": 208
+        },
+        {
+          "t": 2410,
+          "ms": 201
+        },
+        {
+          "t": 1677,
+          "ms": 137
+        }
+      ],
+      "loaf": [
+        {
+          "t": 799,
+          "ms": 809,
+          "blocking": 752,
+          "renderMs": 774,
+          "styleLayoutMs": 739,
+          "scripts": [
+            {
+              "ms": 7,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 28,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 34,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 0,
+          "ms": 570,
+          "blocking": 163,
+          "renderMs": 3,
+          "styleLayoutMs": 1,
+          "scripts": [
+            {
+              "ms": 187,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4174/assets/index-BJL9H_UQ.js",
+              "file": "index-BJL9H_UQ.js"
+            },
+            {
+              "ms": 15,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "file": ""
+            },
+            {
+              "ms": 49,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 1814,
+          "ms": 461,
+          "blocking": 371,
+          "renderMs": 309,
+          "styleLayoutMs": 295,
+          "scripts": [
+            {
+              "ms": 6,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            },
+            {
+              "ms": 6,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 2410,
+          "ms": 391,
+          "blocking": 340,
+          "renderMs": 188,
+          "styleLayoutMs": 166,
+          "scripts": [
+            {
+              "ms": 202,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 22,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 1628,
+          "ms": 176,
+          "blocking": 111,
+          "renderMs": 127,
+          "styleLayoutMs": 93,
+          "scripts": [
+            {
+              "ms": 34,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 30,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 3001,
+          "ms": 58,
+          "blocking": 2,
+          "renderMs": 29,
+          "styleLayoutMs": 28,
+          "scripts": []
+        },
+        {
+          "t": 2821,
+          "ms": 56,
+          "blocking": 0,
+          "renderMs": 18,
+          "styleLayoutMs": 12,
+          "scripts": [
+            {
+              "ms": 6,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 2357,
+          "ms": 51,
+          "blocking": 0,
+          "renderMs": 6,
+          "styleLayoutMs": 3,
+          "scripts": [
+            {
+              "ms": 10,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onload",
+              "file": "index-BJL9H_UQ.js"
+            }
+          ]
+        }
+      ],
+      "maxAnimations": 11,
+      "maxRevealAnims": 2,
+      "animSamples": [
+        [
+          564,
+          0,
+          0
+        ],
+        [
+          614,
+          0,
+          0
+        ],
+        [
+          664,
+          0,
+          0
+        ],
+        [
+          714,
+          0,
+          0
+        ],
+        [
+          764,
+          0,
+          0
+        ],
+        [
+          814,
+          3,
+          0
+        ],
+        [
+          1614,
+          3,
+          0
+        ],
+        [
+          1797,
+          5,
+          2
+        ],
+        [
+          2280,
+          3,
+          0
+        ],
+        [
+          2347,
+          5,
+          1
+        ],
+        [
+          2397,
+          5,
+          1
+        ],
+        [
+          2797,
+          4,
+          0
+        ],
+        [
+          2880,
+          9,
+          0
+        ],
+        [
+          2930,
+          9,
+          0
+        ],
+        [
+          2980,
+          11,
+          2
+        ],
+        [
+          3064,
+          11,
+          2
+        ],
+        [
+          3114,
+          10,
+          2
+        ],
+        [
+          3164,
+          10,
+          2
+        ],
+        [
+          3214,
+          10,
+          2
+        ],
+        [
+          3280,
+          10,
+          2
+        ],
+        [
+          3347,
+          9,
+          2
+        ],
+        [
+          3397,
+          9,
+          2
+        ],
+        [
+          3464,
+          8,
+          2
+        ],
+        [
+          3514,
+          8,
+          2
+        ],
+        [
+          3564,
+          7,
+          2
+        ],
+        [
+          3614,
+          7,
+          2
+        ],
+        [
+          3664,
+          7,
+          2
+        ],
+        [
+          3714,
+          7,
+          2
+        ],
+        [
+          3764,
+          7,
+          2
+        ],
+        [
+          3814,
+          7,
+          2
+        ],
+        [
+          3864,
+          7,
+          2
+        ],
+        [
+          3914,
+          6,
+          1
+        ],
+        [
+          3964,
+          6,
+          1
+        ],
+        [
+          4030,
+          5,
+          0
+        ],
+        [
+          4080,
+          5,
+          0
+        ],
+        [
+          4130,
+          5,
+          0
+        ],
+        [
+          4180,
+          5,
+          0
+        ],
+        [
+          4247,
+          5,
+          0
+        ],
+        [
+          4297,
+          5,
+          0
+        ],
+        [
+          4347,
+          5,
+          0
+        ],
+        [
+          4397,
+          5,
+          0
+        ],
+        [
+          4447,
+          5,
+          0
+        ],
+        [
+          4497,
+          5,
+          0
+        ],
+        [
+          4547,
+          5,
+          0
+        ],
+        [
+          4597,
+          5,
+          0
+        ],
+        [
+          4647,
+          5,
+          0
+        ],
+        [
+          4697,
+          5,
+          0
+        ],
+        [
+          4747,
+          5,
+          0
+        ],
+        [
+          4797,
+          5,
+          0
+        ],
+        [
+          4847,
+          5,
+          0
+        ],
+        [
+          4897,
+          5,
+          0
+        ],
+        [
+          4947,
+          5,
+          0
+        ],
+        [
+          5014,
+          5,
+          0
+        ],
+        [
+          5080,
+          5,
+          0
+        ],
+        [
+          5130,
+          5,
+          0
+        ],
+        [
+          5180,
+          5,
+          0
+        ],
+        [
+          5230,
+          5,
+          0
+        ],
+        [
+          5280,
+          5,
+          0
+        ],
+        [
+          5330,
+          5,
+          0
+        ],
+        [
+          5380,
+          5,
+          0
+        ],
+        [
+          5430,
+          5,
+          0
+        ],
+        [
+          5497,
+          5,
+          0
+        ],
+        [
+          5547,
+          5,
+          0
+        ],
+        [
+          5614,
+          5,
+          0
+        ],
+        [
+          5680,
+          5,
+          0
+        ],
+        [
+          5730,
+          5,
+          0
+        ],
+        [
+          5780,
+          5,
+          0
+        ],
+        [
+          5830,
+          5,
+          0
+        ],
+        [
+          5880,
+          5,
+          0
+        ],
+        [
+          5930,
+          5,
+          0
+        ],
+        [
+          5980,
+          5,
+          0
+        ],
+        [
+          6030,
+          5,
+          0
+        ],
+        [
+          6097,
+          5,
+          0
+        ],
+        [
+          6147,
+          5,
+          0
+        ],
+        [
+          6213,
+          5,
+          0
+        ],
+        [
+          6263,
+          5,
+          0
+        ],
+        [
+          6313,
+          5,
+          0
+        ],
+        [
+          6363,
+          5,
+          0
+        ],
+        [
+          6413,
+          5,
+          0
+        ],
+        [
+          6463,
+          5,
+          0
+        ],
+        [
+          6513,
+          5,
+          0
+        ],
+        [
+          6580,
+          5,
+          0
+        ],
+        [
+          6630,
+          5,
+          0
+        ],
+        [
+          6680,
+          5,
+          0
+        ],
+        [
+          6730,
+          5,
+          0
+        ],
+        [
+          6780,
+          5,
+          0
+        ],
+        [
+          6847,
+          5,
+          0
+        ],
+        [
+          6897,
+          5,
+          0
+        ],
+        [
+          6947,
+          5,
+          0
+        ],
+        [
+          6997,
+          5,
+          0
+        ]
+      ],
+      "slowFrames": [
+        [
+          564,
+          533.1
+        ],
+        [
+          1614,
+          799.9
+        ],
+        [
+          1797,
+          183.4
+        ],
+        [
+          2280,
+          483.3
+        ],
+        [
+          2797,
+          399.9
+        ],
+        [
+          2880,
+          83.4
+        ],
+        [
+          3064,
+          66.6
+        ]
+      ],
+      "revealWrites": [
+        [
+          1710,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(9.43883px); pointer-events: auto;"
+        ],
+        [
+          1711,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(9.43883px); pointer-events: auto;"
+        ],
+        [
+          1711,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(5.57843px) scale(0.986054);"
+        ],
+        [
+          1979,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(0.0123229px); pointer-events: auto;"
+        ],
+        [
+          1980,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(2.59973e-05px) scale(1);"
+        ],
+        [
+          2309,
+          "main.app-route-transition",
+          "opacity: 1; transform: translateY(0.0123229px); pointer-events: auto;"
+        ],
+        [
+          2309,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: translateY(2.59973e-05px) scale(1);"
+        ],
+        [
+          2312,
+          "main.app-route-transition",
+          "opacity: 1; transform: none; pointer-events: auto;"
+        ],
+        [
+          2312,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          2860,
+          "div.melano-home-intro",
+          "pointer-events: none; opacity: 0;"
+        ],
+        [
+          3202,
+          "p",
+          "opacity: 0; transform: translateX(67.5089px);"
+        ],
+        [
+          3223,
+          "p",
+          "opacity: 0; transform: translateX(61.912px);"
+        ],
+        [
+          3234,
+          "p",
+          "opacity: 0; transform: translateX(58.7257px);"
+        ],
+        [
+          3253,
+          "p",
+          "opacity: 0; transform: translateX(53.6324px);"
+        ],
+        [
+          3268,
+          "p",
+          "opacity: 0; transform: translateX(50.2399px);"
+        ],
+        [
+          3290,
+          "p",
+          "opacity: 0; transform: translateX(45.5018px);"
+        ],
+        [
+          3290,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(68.4223px);"
+        ],
+        [
+          3308,
+          "p",
+          "opacity: 0; transform: translateX(41.6545px);"
+        ],
+        [
+          3308,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(63.3536px);"
+        ],
+        [
+          3318,
+          "p",
+          "opacity: 0; transform: translateX(39.214px);"
+        ],
+        [
+          3318,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(60.0241px);"
+        ],
+        [
+          3335,
+          "p",
+          "opacity: 0; transform: translateX(35.9337px);"
+        ],
+        [
+          3335,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(55.6506px);"
+        ],
+        [
+          3355,
+          "p",
+          "opacity: 0; transform: translateX(32.4681px);"
+        ],
+        [
+          3355,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(50.9904px);"
+        ],
+        [
+          3368,
+          "p",
+          "opacity: 0; transform: translateX(30.1088px);"
+        ],
+        [
+          3368,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(47.7114px);"
+        ],
+        [
+          3385,
+          "p",
+          "opacity: 0; transform: translateX(27.532px);"
+        ],
+        [
+          3385,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(44.1941px);"
+        ],
+        [
+          3401,
+          "p",
+          "opacity: 0; transform: translateX(24.7943px);"
+        ],
+        [
+          3402,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(40.4219px);"
+        ],
+        [
+          3419,
+          "p",
+          "opacity: 0; transform: translateX(22.6811px);"
+        ],
+        [
+          3419,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(37.4135px);"
+        ],
+        [
+          3436,
+          "p",
+          "opacity: 0; transform: translateX(20.3262px);"
+        ],
+        [
+          3436,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(34.1075px);"
+        ],
+        [
+          3450,
+          "p",
+          "opacity: 0; transform: translateX(18.3514px);"
+        ],
+        [
+          3450,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(31.3039px);"
+        ],
+        [
+          3471,
+          "p",
+          "opacity: 0; transform: translateX(16.1558px);"
+        ],
+        [
+          3471,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(28.1477px);"
+        ],
+        [
+          3504,
+          "p",
+          "opacity: 0; transform: translateX(12.6318px);"
+        ],
+        [
+          3504,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(22.9753px);"
+        ],
+        [
+          3519,
+          "p",
+          "opacity: 0; transform: translateX(11.3861px);"
+        ],
+        [
+          3519,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(21.0611px);"
+        ],
+        [
+          3533,
+          "p",
+          "opacity: 0; transform: translateX(10.1392px);"
+        ],
+        [
+          3533,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(19.1688px);"
+        ],
+        [
+          3551,
+          "p",
+          "opacity: 0; transform: translateX(8.90803px);"
+        ],
+        [
+          3552,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(17.2709px);"
+        ],
+        [
+          3569,
+          "p",
+          "opacity: 0; transform: translateX(7.56743px);"
+        ],
+        [
+          3569,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(15.2016px);"
+        ],
+        [
+          3584,
+          "p",
+          "opacity: 0; transform: translateX(6.68782px);"
+        ],
+        [
+          3584,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(13.7892px);"
+        ],
+        [
+          3602,
+          "p",
+          "opacity: 0; transform: translateX(5.64415px);"
+        ],
+        [
+          3602,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(12.0782px);"
+        ],
+        [
+          3618,
+          "p",
+          "opacity: 0; transform: translateX(4.76673px);"
+        ],
+        [
+          3618,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(10.6323px);"
+        ],
+        [
+          3637,
+          "p",
+          "opacity: 0; transform: translateX(3.95474px);"
+        ],
+        [
+          3637,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(9.19921px);"
+        ],
+        [
+          3651,
+          "p",
+          "opacity: 0; transform: translateX(3.33496px);"
+        ],
+        [
+          3651,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(8.12064px);"
+        ],
+        [
+          3670,
+          "p",
+          "opacity: 0; transform: translateX(2.65302px);"
+        ],
+        [
+          3670,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.8844px);"
+        ],
+        [
+          3684,
+          "p",
+          "opacity: 0; transform: translateX(2.22312px);"
+        ],
+        [
+          3684,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.0394px);"
+        ],
+        [
+          3700,
+          "p",
+          "opacity: 0; transform: translateX(1.77899px);"
+        ],
+        [
+          3700,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(5.17484px);"
+        ],
+        [
+          3719,
+          "p",
+          "opacity: 0; transform: translateX(1.36059px);"
+        ],
+        [
+          3720,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.29959px);"
+        ],
+        [
+          3736,
+          "p",
+          "opacity: 0; transform: translateX(1.02589px);"
+        ],
+        [
+          3736,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.57159px);"
+        ],
+        [
+          3752,
+          "p",
+          "opacity: 0; transform: translateX(0.781762px);"
+        ],
+        [
+          3752,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.00632px);"
+        ],
+        [
+          3772,
+          "p",
+          "opacity: 0; transform: translateX(0.522483px);"
+        ],
+        [
+          3772,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.33926px);"
+        ],
+        [
+          3784,
+          "p",
+          "opacity: 0; transform: translateX(0.379771px);"
+        ],
+        [
+          3784,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.93547px);"
+        ],
+        [
+          3801,
+          "p",
+          "opacity: 0; transform: translateX(0.250915px);"
+        ],
+        [
+          3801,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.54005px);"
+        ],
+        [
+          3821,
+          "p",
+          "opacity: 0; transform: translateX(0.139803px);"
+        ],
+        [
+          3821,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.14156px);"
+        ],
+        [
+          3834,
+          "p",
+          "opacity: 0; transform: translateX(0.0793001px);"
+        ],
+        [
+          3835,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.878593px);"
+        ],
+        [
+          3850,
+          "p",
+          "opacity: 0; transform: translateX(0.03939px);"
+        ],
+        [
+          3851,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.65947px);"
+        ],
+        [
+          3868,
+          "p",
+          "opacity: 0; transform: translateX(0.0119343px);"
+        ],
+        [
+          3868,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.436731px);"
+        ],
+        [
+          3884,
+          "p",
+          "opacity: 0; transform: translateX(0.0022491px);"
+        ],
+        [
+          3884,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.294426px);"
+        ],
+        [
+          3901,
+          "p",
+          "opacity: 0; transform: translateX(4.49e-05px);"
+        ],
+        [
+          3902,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.186973px);"
+        ],
+        [
+          3918,
+          "p",
+          "opacity: 1; transform: translateX(4.49e-05px);"
+        ],
+        [
+          3923,
+          "p",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          3923,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0827226px);"
+        ],
+        [
+          3937,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0460868px);"
+        ],
+        [
+          3950,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.019498px);"
+        ],
+        [
+          3969,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0042115px);"
+        ],
+        [
+          3984,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0003749px);"
+        ],
+        [
+          4001,
+          "div.home-hero__cta",
+          "opacity: 1; transform: translateX(0.0003749px);"
+        ],
+        [
+          4004,
+          "div.home-hero__cta",
+          "opacity: 1; transform: none;"
+        ]
+      ],
+      "observerOk": {
+        "longtask": true,
+        "loaf": true,
+        "style": true
+      },
+      "errors": [],
+      "metrics": {
+        "TaskDuration": 4876.6,
+        "ScriptDuration": 1014.4,
+        "LayoutDuration": 1336.2,
+        "RecalcStyleDuration": 524.4,
+        "LayoutCount": 20,
+        "RecalcStyleCount": 272,
+        "Nodes": 783
+      }
+    },
+    "scroll": {
+      "durationMs": 4619,
+      "frames": {
+        "n": 249,
+        "fps": 53.7,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 50,
+        "worst": 99.9,
+        "over50": 2,
+        "over100": 0
+      },
+      "styleWrites": 991,
+      "topWriters": [
+        [
+          "div",
+          369
+        ],
+        [
+          "div.home-category-card-wrap",
+          217
+        ],
+        [
+          "div.home-section-heading",
+          86
+        ],
+        [
+          "section.home-newsletter",
+          48
+        ],
+        [
+          "div.home-promo__content",
+          42
+        ],
+        [
+          "section.home-brands",
+          40
+        ],
+        [
+          "p",
+          39
+        ],
+        [
+          "section.home-promo",
+          38
+        ],
+        [
+          "a",
+          38
+        ],
+        [
+          "div.home-centered-heading",
+          37
+        ],
+        [
+          "h2",
+          37
+        ]
+      ],
+      "longTasks": 2,
+      "longTaskMs": 161,
+      "worstLongTasks": [
+        {
+          "t": 8158,
+          "ms": 104
+        },
+        {
+          "t": 7431,
+          "ms": 57
+        }
+      ],
+      "maxAnimations": 22,
+      "slowFrames": [
+        [
+          7847,
+          83.3
+        ],
+        [
+          8247,
+          99.9
+        ]
+      ],
+      "metrics": {
+        "TaskDuration": 3189.2,
+        "ScriptDuration": 615.9,
+        "LayoutDuration": 140.4,
+        "RecalcStyleDuration": 531.2,
+        "LayoutCount": 32,
+        "RecalcStyleCount": 298,
+        "Nodes": 24
+      }
+    },
+    "verify": {
+      "labStyles": 1,
+      "bloom": "home-gold-bloom",
+      "bloomDisplay": "block",
+      "h1Shadow": "rgba(210, 121, 175, 0.14) 0px 14px 40px",
+      "heroPicture": "none",
+      "promoCV": "auto",
+      "marqueeWC": "transform"
+    }
+  },
+  "no-content-visibility#1": {
+    "variant": "no-content-visibility",
+    "dclMs": 572,
+    "splashGoneMs": 3026,
+    "load": {
+      "window": "goto -> domcontentloaded + 6500ms",
+      "all": {
+        "n": 270,
+        "fps": 38.3,
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 271.3,
+        "worst": 933.3,
+        "over50": 11,
+        "over100": 7
+      },
+      "entrance": {
+        "n": 129,
+        "fps": 47.8,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 66.7,
+        "worst": 383.4,
+        "over50": 3,
+        "over100": 1
+      },
+      "styleWrites": 148,
+      "classWrites": 4,
+      "writesPerSecond": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          120
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      "topWriters": [
+        [
+          "h1",
+          45
+        ],
+        [
+          "p",
+          45
+        ],
+        [
+          "div.home-hero__cta",
+          45
+        ],
+        [
+          "main.app-route-transition",
+          6
+        ],
+        [
+          "span.melano-home-intro__wordmark",
+          4
+        ],
+        [
+          "span.melano-home-intro__rule",
+          2
+        ],
+        [
+          "div.melano-home-intro",
+          1
+        ]
+      ],
+      "longTasks": 7,
+      "longTaskMs": 1932,
+      "worstLongTasks": [
+        {
+          "t": 961,
+          "ms": 911
+        },
+        {
+          "t": 346,
+          "ms": 225
+        },
+        {
+          "t": 2519,
+          "ms": 203
+        },
+        {
+          "t": 2724,
+          "ms": 195
+        },
+        {
+          "t": 2089,
+          "ms": 189
+        },
+        {
+          "t": 2298,
+          "ms": 149
+        }
+      ],
+      "loaf": [
+        {
+          "t": 923,
+          "ms": 941,
+          "blocking": 881,
+          "renderMs": 902,
+          "styleLayoutMs": 902,
+          "scripts": [
+            {
+              "ms": 10,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 28,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 2519,
+          "ms": 375,
+          "blocking": 324,
+          "renderMs": 171,
+          "styleLayoutMs": 168,
+          "scripts": [
+            {
+              "ms": 203,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 0,
+          "ms": 340,
+          "blocking": 0,
+          "renderMs": 26,
+          "styleLayoutMs": 2,
+          "scripts": [
+            {
+              "ms": 22,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 2017,
+          "ms": 256,
+          "blocking": 165,
+          "renderMs": 184,
+          "styleLayoutMs": 182,
+          "scripts": [
+            {
+              "ms": 13,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 344,
+          "ms": 228,
+          "blocking": 176,
+          "renderMs": 1,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 218,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4174/assets/index-BJL9H_UQ.js",
+              "file": "index-BJL9H_UQ.js"
+            }
+          ]
+        },
+        {
+          "t": 2279,
+          "ms": 160,
+          "blocking": 94,
+          "renderMs": 141,
+          "styleLayoutMs": 134,
+          "scripts": []
+        },
+        {
+          "t": 1875,
+          "ms": 103,
+          "blocking": 33,
+          "renderMs": 49,
+          "styleLayoutMs": 20,
+          "scripts": [
+            {
+              "ms": 34,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 23,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 573,
+          "ms": 61,
+          "blocking": 0,
+          "renderMs": 0,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 46,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        }
+      ],
+      "maxAnimations": 11,
+      "maxRevealAnims": 2,
+      "animSamples": [
+        [
+          300,
+          0,
+          0
+        ],
+        [
+          567,
+          0,
+          0
+        ],
+        [
+          633,
+          0,
+          0
+        ],
+        [
+          683,
+          0,
+          0
+        ],
+        [
+          733,
+          0,
+          0
+        ],
+        [
+          783,
+          0,
+          0
+        ],
+        [
+          850,
+          0,
+          0
+        ],
+        [
+          900,
+          0,
+          0
+        ],
+        [
+          1867,
+          3,
+          0
+        ],
+        [
+          1983,
+          5,
+          2
+        ],
+        [
+          2267,
+          6,
+          2
+        ],
+        [
+          2433,
+          4,
+          0
+        ],
+        [
+          2500,
+          4,
+          0
+        ],
+        [
+          2900,
+          5,
+          1
+        ],
+        [
+          2967,
+          5,
+          1
+        ],
+        [
+          3067,
+          9,
+          0
+        ],
+        [
+          3117,
+          11,
+          2
+        ],
+        [
+          3200,
+          10,
+          2
+        ],
+        [
+          3250,
+          10,
+          2
+        ],
+        [
+          3300,
+          10,
+          2
+        ],
+        [
+          3367,
+          10,
+          2
+        ],
+        [
+          3433,
+          9,
+          2
+        ],
+        [
+          3483,
+          9,
+          2
+        ],
+        [
+          3533,
+          8,
+          2
+        ],
+        [
+          3583,
+          8,
+          2
+        ],
+        [
+          3633,
+          8,
+          2
+        ],
+        [
+          3683,
+          8,
+          2
+        ],
+        [
+          3733,
+          8,
+          2
+        ],
+        [
+          3783,
+          7,
+          2
+        ],
+        [
+          3833,
+          7,
+          2
+        ],
+        [
+          3883,
+          7,
+          2
+        ],
+        [
+          3950,
+          7,
+          2
+        ],
+        [
+          4016,
+          7,
+          2
+        ],
+        [
+          4066,
+          6,
+          1
+        ],
+        [
+          4133,
+          6,
+          1
+        ],
+        [
+          4183,
+          5,
+          0
+        ],
+        [
+          4233,
+          5,
+          0
+        ],
+        [
+          4283,
+          5,
+          0
+        ],
+        [
+          4333,
+          5,
+          0
+        ],
+        [
+          4400,
+          5,
+          0
+        ],
+        [
+          4450,
+          5,
+          0
+        ],
+        [
+          4516,
+          5,
+          0
+        ],
+        [
+          4566,
+          5,
+          0
+        ],
+        [
+          4616,
+          5,
+          0
+        ],
+        [
+          4666,
+          5,
+          0
+        ],
+        [
+          4716,
+          5,
+          0
+        ],
+        [
+          4766,
+          5,
+          0
+        ],
+        [
+          4816,
+          5,
+          0
+        ],
+        [
+          4866,
+          5,
+          0
+        ],
+        [
+          4916,
+          5,
+          0
+        ],
+        [
+          4966,
+          5,
+          0
+        ],
+        [
+          5016,
+          5,
+          0
+        ],
+        [
+          5083,
+          5,
+          0
+        ],
+        [
+          5150,
+          5,
+          0
+        ],
+        [
+          5200,
+          5,
+          0
+        ],
+        [
+          5250,
+          5,
+          0
+        ],
+        [
+          5300,
+          5,
+          0
+        ],
+        [
+          5350,
+          5,
+          0
+        ],
+        [
+          5400,
+          5,
+          0
+        ],
+        [
+          5450,
+          5,
+          0
+        ],
+        [
+          5516,
+          5,
+          0
+        ],
+        [
+          5583,
+          5,
+          0
+        ],
+        [
+          5633,
+          5,
+          0
+        ],
+        [
+          5700,
+          5,
+          0
+        ],
+        [
+          5750,
+          5,
+          0
+        ],
+        [
+          5800,
+          5,
+          0
+        ],
+        [
+          5866,
+          5,
+          0
+        ],
+        [
+          5916,
+          5,
+          0
+        ],
+        [
+          5966,
+          5,
+          0
+        ],
+        [
+          6016,
+          5,
+          0
+        ],
+        [
+          6066,
+          5,
+          0
+        ],
+        [
+          6116,
+          5,
+          0
+        ],
+        [
+          6183,
+          5,
+          0
+        ],
+        [
+          6233,
+          5,
+          0
+        ],
+        [
+          6283,
+          5,
+          0
+        ],
+        [
+          6333,
+          5,
+          0
+        ],
+        [
+          6383,
+          5,
+          0
+        ],
+        [
+          6433,
+          5,
+          0
+        ],
+        [
+          6483,
+          5,
+          0
+        ],
+        [
+          6533,
+          5,
+          0
+        ],
+        [
+          6600,
+          5,
+          0
+        ],
+        [
+          6666,
+          5,
+          0
+        ],
+        [
+          6716,
+          5,
+          0
+        ],
+        [
+          6766,
+          5,
+          0
+        ],
+        [
+          6833,
+          5,
+          0
+        ],
+        [
+          6883,
+          5,
+          0
+        ],
+        [
+          6950,
+          5,
+          0
+        ],
+        [
+          7000,
+          5,
+          0
+        ],
+        [
+          7050,
+          5,
+          0
+        ]
+      ],
+      "slowFrames": [
+        [
+          300,
+          271.3
+        ],
+        [
+          567,
+          233.3
+        ],
+        [
+          633,
+          66.7
+        ],
+        [
+          1867,
+          933.3
+        ],
+        [
+          1983,
+          116.7
+        ],
+        [
+          2267,
+          250.1
+        ],
+        [
+          2433,
+          166.6
+        ],
+        [
+          2500,
+          66.7
+        ],
+        [
+          2900,
+          383.4
+        ],
+        [
+          2967,
+          66.7
+        ],
+        [
+          3067,
+          66.7
+        ]
+      ],
+      "revealWrites": [
+        [
+          1957,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(18px); pointer-events: auto;"
+        ],
+        [
+          2012,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(4.7922px); pointer-events: auto;"
+        ],
+        [
+          2012,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(2.52115px) scale(0.993697);"
+        ],
+        [
+          2091,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(1.18737px); pointer-events: auto;"
+        ],
+        [
+          2091,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(0.478139px) scale(0.998805);"
+        ],
+        [
+          2304,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(0.0013097px); pointer-events: auto;"
+        ],
+        [
+          2304,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: none;"
+        ],
+        [
+          2494,
+          "main.app-route-transition",
+          "opacity: 1; transform: translateY(0.0013097px); pointer-events: auto;"
+        ],
+        [
+          2495,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          2496,
+          "main.app-route-transition",
+          "opacity: 1; transform: none; pointer-events: auto;"
+        ],
+        [
+          2995,
+          "div.melano-home-intro",
+          "pointer-events: none; opacity: 0;"
+        ],
+        [
+          3337,
+          "p",
+          "opacity: 0; transform: translateX(68.4223px);"
+        ],
+        [
+          3354,
+          "p",
+          "opacity: 0; transform: translateX(63.5475px);"
+        ],
+        [
+          3372,
+          "p",
+          "opacity: 0; transform: translateX(58.7257px);"
+        ],
+        [
+          3386,
+          "p",
+          "opacity: 0; transform: translateX(54.8549px);"
+        ],
+        [
+          3404,
+          "p",
+          "opacity: 0; transform: translateX(50.9904px);"
+        ],
+        [
+          3419,
+          "p",
+          "opacity: 0; transform: translateX(46.9936px);"
+        ],
+        [
+          3419,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(70.4815px);"
+        ],
+        [
+          3443,
+          "p",
+          "opacity: 0; transform: translateX(42.0217px);"
+        ],
+        [
+          3444,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(63.8391px);"
+        ],
+        [
+          3461,
+          "p",
+          "opacity: 0; transform: translateX(38.5843px);"
+        ],
+        [
+          3461,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(59.2798px);"
+        ],
+        [
+          3472,
+          "p",
+          "opacity: 0; transform: translateX(36.2665px);"
+        ],
+        [
+          3472,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(56.0959px);"
+        ],
+        [
+          3490,
+          "p",
+          "opacity: 0; transform: translateX(33.0295px);"
+        ],
+        [
+          3490,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(51.6637px);"
+        ],
+        [
+          3502,
+          "p",
+          "opacity: 0; transform: translateX(30.9421px);"
+        ],
+        [
+          3502,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(48.8425px);"
+        ],
+        [
+          3522,
+          "p",
+          "opacity: 0; transform: translateX(27.9789px);"
+        ],
+        [
+          3522,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(44.8063px);"
+        ],
+        [
+          3538,
+          "p",
+          "opacity: 0; transform: translateX(25.3687px);"
+        ],
+        [
+          3538,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(41.2166px);"
+        ],
+        [
+          3554,
+          "p",
+          "opacity: 0; transform: translateX(23.1234px);"
+        ],
+        [
+          3554,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(38.0303px);"
+        ],
+        [
+          3570,
+          "p",
+          "opacity: 0; transform: translateX(20.9682px);"
+        ],
+        [
+          3571,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(35.0126px);"
+        ],
+        [
+          3595,
+          "p",
+          "opacity: 0; transform: translateX(17.64px);"
+        ],
+        [
+          3595,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(30.2861px);"
+        ],
+        [
+          3605,
+          "p",
+          "opacity: 0; transform: translateX(16.8269px);"
+        ],
+        [
+          3605,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(29.1173px);"
+        ],
+        [
+          3623,
+          "p",
+          "opacity: 0; transform: translateX(14.9043px);"
+        ],
+        [
+          3623,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(26.2737px);"
+        ],
+        [
+          3639,
+          "p",
+          "opacity: 0; transform: translateX(13.2021px);"
+        ],
+        [
+          3639,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(23.8228px);"
+        ],
+        [
+          3654,
+          "p",
+          "opacity: 0; transform: translateX(11.7287px);"
+        ],
+        [
+          3655,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(21.6237px);"
+        ],
+        [
+          3671,
+          "p",
+          "opacity: 0; transform: translateX(10.3693px);"
+        ],
+        [
+          3671,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(19.5643px);"
+        ],
+        [
+          3691,
+          "p",
+          "opacity: 0; transform: translateX(8.8297px);"
+        ],
+        [
+          3692,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(17.1896px);"
+        ],
+        [
+          3704,
+          "p",
+          "opacity: 0; transform: translateX(7.92526px);"
+        ],
+        [
+          3704,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(15.7311px);"
+        ],
+        [
+          3720,
+          "p",
+          "opacity: 0; transform: translateX(6.81845px);"
+        ],
+        [
+          3720,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(13.9652px);"
+        ],
+        [
+          3739,
+          "p",
+          "opacity: 0; transform: translateX(5.7023px);"
+        ],
+        [
+          3739,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(12.1747px);"
+        ],
+        [
+          3754,
+          "p",
+          "opacity: 0; transform: translateX(4.97686px);"
+        ],
+        [
+          3754,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(10.9597px);"
+        ],
+        [
+          3771,
+          "p",
+          "opacity: 0; transform: translateX(4.17196px);"
+        ],
+        [
+          3771,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(9.57888px);"
+        ],
+        [
+          3792,
+          "p",
+          "opacity: 0; transform: translateX(3.26741px);"
+        ],
+        [
+          3792,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(7.97381px);"
+        ],
+        [
+          3802,
+          "p",
+          "opacity: 0; transform: translateX(2.89351px);"
+        ],
+        [
+          3802,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(7.31198px);"
+        ],
+        [
+          3822,
+          "p",
+          "opacity: 0; transform: translateX(2.27542px);"
+        ],
+        [
+          3822,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.16147px);"
+        ],
+        [
+          3837,
+          "p",
+          "opacity: 0; transform: translateX(1.80597px);"
+        ],
+        [
+          3838,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(5.22972px);"
+        ],
+        [
+          3854,
+          "p",
+          "opacity: 0; transform: translateX(1.44457px);"
+        ],
+        [
+          3855,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.49586px);"
+        ],
+        [
+          3869,
+          "p",
+          "opacity: 0; transform: translateX(1.12171px);"
+        ],
+        [
+          3869,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.77467px);"
+        ],
+        [
+          3890,
+          "p",
+          "opacity: 0; transform: translateX(0.797379px);"
+        ],
+        [
+          3890,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.04456px);"
+        ],
+        [
+          3904,
+          "p",
+          "opacity: 0; transform: translateX(0.579805px);"
+        ],
+        [
+          3904,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.49285px);"
+        ],
+        [
+          3919,
+          "p",
+          "opacity: 0; transform: translateX(0.405915px);"
+        ],
+        [
+          3919,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.0219px);"
+        ],
+        [
+          3938,
+          "p",
+          "opacity: 0; transform: translateX(0.263233px);"
+        ],
+        [
+          3938,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.58104px);"
+        ],
+        [
+          3954,
+          "p",
+          "opacity: 0; transform: translateX(0.158648px);"
+        ],
+        [
+          3954,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.21636px);"
+        ],
+        [
+          3969,
+          "p",
+          "opacity: 0; transform: translateX(0.0935783px);"
+        ],
+        [
+          3969,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.941531px);"
+        ],
+        [
+          3988,
+          "p",
+          "opacity: 0; transform: translateX(0.03939px);"
+        ],
+        [
+          3988,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.65947px);"
+        ],
+        [
+          4002,
+          "p",
+          "opacity: 0; transform: translateX(0.0157885px);"
+        ],
+        [
+          4003,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.480193px);"
+        ],
+        [
+          4023,
+          "p",
+          "opacity: 0; transform: translateX(0.0025778px);"
+        ],
+        [
+          4023,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.302592px);"
+        ],
+        [
+          4037,
+          "p",
+          "opacity: 0; transform: translateX(0.0001087px);"
+        ],
+        [
+          4037,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.197114px);"
+        ],
+        [
+          4052,
+          "p",
+          "opacity: 1; transform: translateX(0.0001087px);"
+        ],
+        [
+          4052,
+          "p",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          4053,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.116597px);"
+        ],
+        [
+          4074,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0509484px);"
+        ],
+        [
+          4086,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0237471px);"
+        ],
+        [
+          4104,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.006421px);"
+        ],
+        [
+          4121,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.000599px);"
+        ],
+        [
+          4137,
+          "div.home-hero__cta",
+          "opacity: 0; transform: none;"
+        ],
+        [
+          4152,
+          "div.home-hero__cta",
+          "opacity: 1; transform: none;"
+        ]
+      ],
+      "observerOk": {
+        "longtask": true,
+        "loaf": true,
+        "style": true
+      },
+      "errors": [],
+      "metrics": {
+        "TaskDuration": 5014.4,
+        "ScriptDuration": 1055.2,
+        "LayoutDuration": 1348.9,
+        "RecalcStyleDuration": 592.4,
+        "LayoutCount": 19,
+        "RecalcStyleCount": 273,
+        "Nodes": 783
+      }
+    },
+    "scroll": {
+      "durationMs": 4532,
+      "frames": {
+        "n": 241,
+        "fps": 53.2,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 50,
+        "worst": 100,
+        "over50": 2,
+        "over100": 0
+      },
+      "styleWrites": 964,
+      "topWriters": [
+        [
+          "div",
+          360
+        ],
+        [
+          "div.home-category-card-wrap",
+          213
+        ],
+        [
+          "div.home-section-heading",
+          83
+        ],
+        [
+          "section.home-newsletter",
+          46
+        ],
+        [
+          "div.home-promo__content",
+          39
+        ],
+        [
+          "p",
+          39
+        ],
+        [
+          "section.home-promo",
+          38
+        ],
+        [
+          "section.home-brands",
+          38
+        ],
+        [
+          "div.home-centered-heading",
+          36
+        ],
+        [
+          "h2",
+          36
+        ],
+        [
+          "a",
+          36
+        ]
+      ],
+      "longTasks": 1,
+      "longTaskMs": 94,
+      "worstLongTasks": [
+        {
+          "t": 8286,
+          "ms": 94
+        }
+      ],
+      "maxAnimations": 22,
+      "slowFrames": [
+        [
+          7983,
+          100
+        ],
+        [
+          8366,
+          83.3
+        ]
+      ],
+      "metrics": {
+        "TaskDuration": 3167.3,
+        "ScriptDuration": 600.1,
+        "LayoutDuration": 131.7,
+        "RecalcStyleDuration": 538.7,
+        "LayoutCount": 29,
+        "RecalcStyleCount": 292,
+        "Nodes": 24
+      }
+    },
+    "verify": {
+      "labStyles": 1,
+      "bloom": "home-gold-bloom",
+      "bloomDisplay": "block",
+      "h1Shadow": "rgba(210, 121, 175, 0.14) 0px 14px 40px",
+      "heroPicture": "block",
+      "promoCV": "visible",
+      "marqueeWC": "transform"
+    }
+  },
+  "no-css-animations#1": {
+    "variant": "no-css-animations",
+    "dclMs": 746,
+    "splashGoneMs": 489,
+    "load": {
+      "window": "goto -> domcontentloaded + 6500ms",
+      "all": {
+        "n": 274,
+        "fps": 37.9,
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 383.3,
+        "worst": 866.6,
+        "over50": 10,
+        "over100": 7
+      },
+      "entrance": {
+        "n": 28,
+        "fps": 10.6,
+        "p50": 16.7,
+        "p95": 421.1,
+        "p99": 866.6,
+        "worst": 866.6,
+        "over50": 8,
+        "over100": 6
+      },
+      "styleWrites": 145,
+      "classWrites": 4,
+      "writesPerSecond": [
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          103
+        ],
+        [
+          4,
+          31
+        ]
+      ],
+      "topWriters": [
+        [
+          "p",
+          45
+        ],
+        [
+          "div.home-hero__cta",
+          45
+        ],
+        [
+          "h1",
+          43
+        ],
+        [
+          "main.app-route-transition",
+          5
+        ],
+        [
+          "span.melano-home-intro__wordmark",
+          3
+        ],
+        [
+          "span.melano-home-intro__rule",
+          3
+        ],
+        [
+          "div.melano-home-intro",
+          1
+        ]
+      ],
+      "longTasks": 8,
+      "longTaskMs": 2000,
+      "worstLongTasks": [
+        {
+          "t": 1144,
+          "ms": 843
+        },
+        {
+          "t": 492,
+          "ms": 253
+        },
+        {
+          "t": 2676,
+          "ms": 212
+        },
+        {
+          "t": 2889,
+          "ms": 180
+        },
+        {
+          "t": 2244,
+          "ms": 168
+        },
+        {
+          "t": 2440,
+          "ms": 148
+        }
+      ],
+      "loaf": [
+        {
+          "t": 1105,
+          "ms": 875,
+          "blocking": 818,
+          "renderMs": 836,
+          "styleLayoutMs": 788,
+          "scripts": [
+            {
+              "ms": 7,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 32,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 47,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 0,
+          "ms": 483,
+          "blocking": 0,
+          "renderMs": 20,
+          "styleLayoutMs": 2,
+          "scripts": [
+            {
+              "ms": 16,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 2676,
+          "ms": 369,
+          "blocking": 318,
+          "renderMs": 155,
+          "styleLayoutMs": 155,
+          "scripts": [
+            {
+              "ms": 212,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        },
+        {
+          "t": 492,
+          "ms": 256,
+          "blocking": 204,
+          "renderMs": 1,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 245,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4174/assets/index-BJL9H_UQ.js",
+              "file": "index-BJL9H_UQ.js"
+            }
+          ]
+        },
+        {
+          "t": 2174,
+          "ms": 232,
+          "blocking": 143,
+          "renderMs": 162,
+          "styleLayoutMs": 151,
+          "scripts": [
+            {
+              "ms": 7,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 6,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 1988,
+          "ms": 179,
+          "blocking": 112,
+          "renderMs": 122,
+          "styleLayoutMs": 77,
+          "scripts": [
+            {
+              "ms": 41,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            },
+            {
+              "ms": 44,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion-ffEem2Lq.js"
+            }
+          ]
+        },
+        {
+          "t": 2412,
+          "ms": 166,
+          "blocking": 92,
+          "renderMs": 138,
+          "styleLayoutMs": 132,
+          "scripts": []
+        },
+        {
+          "t": 749,
+          "ms": 84,
+          "blocking": 19,
+          "renderMs": 0,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 69,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-vendor-C-lnhHGE.js"
+            }
+          ]
+        }
+      ],
+      "maxAnimations": 6,
+      "maxRevealAnims": 2,
+      "animSamples": [
+        [
+          453,
+          0,
+          0
+        ],
+        [
+          503,
+          0,
+          0
+        ],
+        [
+          736,
+          0,
+          0
+        ],
+        [
+          820,
+          0,
+          0
+        ],
+        [
+          870,
+          0,
+          0
+        ],
+        [
+          920,
+          0,
+          0
+        ],
+        [
+          970,
+          0,
+          0
+        ],
+        [
+          1020,
+          0,
+          0
+        ],
+        [
+          1070,
+          0,
+          0
+        ],
+        [
+          1120,
+          1,
+          0
+        ],
+        [
+          1986,
+          1,
+          0
+        ],
+        [
+          2169,
+          3,
+          2
+        ],
+        [
+          2403,
+          2,
+          1
+        ],
+        [
+          2586,
+          1,
+          0
+        ],
+        [
+          2653,
+          1,
+          0
+        ],
+        [
+          3053,
+          1,
+          0
+        ],
+        [
+          3153,
+          4,
+          0
+        ],
+        [
+          3203,
+          6,
+          2
+        ],
+        [
+          3253,
+          6,
+          2
+        ],
+        [
+          3319,
+          6,
+          2
+        ],
+        [
+          3369,
+          5,
+          2
+        ],
+        [
+          3419,
+          5,
+          2
+        ],
+        [
+          3469,
+          5,
+          2
+        ],
+        [
+          3519,
+          5,
+          2
+        ],
+        [
+          3569,
+          4,
+          2
+        ],
+        [
+          3619,
+          4,
+          2
+        ],
+        [
+          3669,
+          3,
+          2
+        ],
+        [
+          3736,
+          3,
+          2
+        ],
+        [
+          3803,
+          3,
+          2
+        ],
+        [
+          3853,
+          3,
+          2
+        ],
+        [
+          3919,
+          2,
+          2
+        ],
+        [
+          3986,
+          2,
+          2
+        ],
+        [
+          4036,
+          2,
+          2
+        ],
+        [
+          4086,
+          2,
+          2
+        ],
+        [
+          4153,
+          1,
+          1
+        ],
+        [
+          4203,
+          1,
+          1
+        ],
+        [
+          4253,
+          0,
+          0
+        ],
+        [
+          4303,
+          0,
+          0
+        ],
+        [
+          4353,
+          0,
+          0
+        ],
+        [
+          4403,
+          0,
+          0
+        ],
+        [
+          4453,
+          0,
+          0
+        ],
+        [
+          4503,
+          0,
+          0
+        ],
+        [
+          4569,
+          0,
+          0
+        ],
+        [
+          4619,
+          0,
+          0
+        ],
+        [
+          4686,
+          0,
+          0
+        ],
+        [
+          4736,
+          0,
+          0
+        ],
+        [
+          4786,
+          0,
+          0
+        ],
+        [
+          4836,
+          0,
+          0
+        ],
+        [
+          4886,
+          0,
+          0
+        ],
+        [
+          4936,
+          0,
+          0
+        ],
+        [
+          4986,
+          0,
+          0
+        ],
+        [
+          5036,
+          0,
+          0
+        ],
+        [
+          5103,
+          0,
+          0
+        ],
+        [
+          5153,
+          0,
+          0
+        ],
+        [
+          5219,
+          0,
+          0
+        ],
+        [
+          5269,
+          0,
+          0
+        ],
+        [
+          5336,
+          0,
+          0
+        ],
+        [
+          5386,
+          0,
+          0
+        ],
+        [
+          5436,
+          0,
+          0
+        ],
+        [
+          5486,
+          0,
+          0
+        ],
+        [
+          5536,
+          0,
+          0
+        ],
+        [
+          5586,
+          0,
+          0
+        ],
+        [
+          5636,
+          0,
+          0
+        ],
+        [
+          5686,
+          0,
+          0
+        ],
+        [
+          5736,
+          0,
+          0
+        ],
+        [
+          5786,
+          0,
+          0
+        ],
+        [
+          5853,
+          0,
+          0
+        ],
+        [
+          5919,
+          0,
+          0
+        ],
+        [
+          5969,
+          0,
+          0
+        ],
+        [
+          6036,
+          0,
+          0
+        ],
+        [
+          6103,
+          0,
+          0
+        ],
+        [
+          6153,
+          0,
+          0
+        ],
+        [
+          6219,
+          0,
+          0
+        ],
+        [
+          6269,
+          0,
+          0
+        ],
+        [
+          6319,
+          0,
+          0
+        ],
+        [
+          6369,
+          0,
+          0
+        ],
+        [
+          6419,
+          0,
+          0
+        ],
+        [
+          6469,
+          0,
+          0
+        ],
+        [
+          6519,
+          0,
+          0
+        ],
+        [
+          6569,
+          0,
+          0
+        ],
+        [
+          6619,
+          0,
+          0
+        ],
+        [
+          6669,
+          0,
+          0
+        ],
+        [
+          6736,
+          0,
+          0
+        ],
+        [
+          6786,
+          0,
+          0
+        ],
+        [
+          6836,
+          0,
+          0
+        ],
+        [
+          6903,
+          0,
+          0
+        ],
+        [
+          6953,
+          0,
+          0
+        ],
+        [
+          7003,
+          0,
+          0
+        ],
+        [
+          7053,
+          0,
+          0
+        ],
+        [
+          7103,
+          0,
+          0
+        ],
+        [
+          7153,
+          0,
+          0
+        ],
+        [
+          7203,
+          0,
+          0
+        ],
+        [
+          7253,
+          0,
+          0
+        ]
+      ],
+      "slowFrames": [
+        [
+          453,
+          421.1
+        ],
+        [
+          736,
+          233.3
+        ],
+        [
+          820,
+          83.3
+        ],
+        [
+          1986,
+          866.6
+        ],
+        [
+          2169,
+          183.3
+        ],
+        [
+          2403,
+          233.4
+        ],
+        [
+          2586,
+          183.3
+        ],
+        [
+          2653,
+          66.6
+        ],
+        [
+          3053,
+          383.3
+        ],
+        [
+          3203,
+          50.1
+        ]
+      ],
+      "revealWrites": [
+        [
+          2090,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(18px); pointer-events: auto;"
+        ],
+        [
+          2254,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(0.469809px); pointer-events: auto;"
+        ],
+        [
+          2255,
+          "span.melano-home-intro__wordmark",
+          "opacity: 0; transform: translateY(0.144577px) scale(0.999639);"
+        ],
+        [
+          2443,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: translateY(0.144577px) scale(0.999639);"
+        ],
+        [
+          2446,
+          "span.melano-home-intro__wordmark",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          2446,
+          "main.app-route-transition",
+          "opacity: 0; transform: translateY(3.27418e-08px); pointer-events: auto"
+        ],
+        [
+          2644,
+          "main.app-route-transition",
+          "opacity: 1; transform: translateY(3.27418e-08px); pointer-events: auto"
+        ],
+        [
+          2646,
+          "main.app-route-transition",
+          "opacity: 1; transform: none; pointer-events: auto;"
+        ],
+        [
+          3095,
+          "div.melano-home-intro",
+          "pointer-events: none; opacity: 0;"
+        ],
+        [
+          3428,
+          "p",
+          "opacity: 0; transform: translateX(69.8595px);"
+        ],
+        [
+          3458,
+          "p",
+          "opacity: 0; transform: translateX(61.6264px);"
+        ],
+        [
+          3476,
+          "p",
+          "opacity: 0; transform: translateX(57.1743px);"
+        ],
+        [
+          3489,
+          "p",
+          "opacity: 0; transform: translateX(53.6324px);"
+        ],
+        [
+          3507,
+          "p",
+          "opacity: 0; transform: translateX(49.579px);"
+        ],
+        [
+          3528,
+          "p",
+          "opacity: 0; transform: translateX(44.8063px);"
+        ],
+        [
+          3528,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(67.5089px);"
+        ],
+        [
+          3542,
+          "p",
+          "opacity: 0; transform: translateX(42.243px);"
+        ],
+        [
+          3542,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(64.1316px);"
+        ],
+        [
+          3557,
+          "p",
+          "opacity: 0; transform: translateX(38.7935px);"
+        ],
+        [
+          3557,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(59.5582px);"
+        ],
+        [
+          3574,
+          "p",
+          "opacity: 0; transform: translateX(35.3398px);"
+        ],
+        [
+          3574,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(54.8549px);"
+        ],
+        [
+          3592,
+          "p",
+          "opacity: 0; transform: translateX(32.2824px);"
+        ],
+        [
+          3593,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(50.7394px);"
+        ],
+        [
+          3609,
+          "p",
+          "opacity: 0; transform: translateX(29.2906px);"
+        ],
+        [
+          3609,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(46.5979px);"
+        ],
+        [
+          3626,
+          "p",
+          "opacity: 0; transform: translateX(26.9253px);"
+        ],
+        [
+          3626,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(43.2863px);"
+        ],
+        [
+          3643,
+          "p",
+          "opacity: 0; transform: translateX(24.0759px);"
+        ],
+        [
+          3643,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(39.4254px);"
+        ],
+        [
+          3656,
+          "p",
+          "opacity: 0; transform: translateX(22.2927px);"
+        ],
+        [
+          3656,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(36.8708px);"
+        ],
+        [
+          3675,
+          "p",
+          "opacity: 0; transform: translateX(19.7864px);"
+        ],
+        [
+          3675,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(33.3441px);"
+        ],
+        [
+          3691,
+          "p",
+          "opacity: 0; transform: translateX(18.0982px);"
+        ],
+        [
+          3691,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(30.9421px);"
+        ],
+        [
+          3708,
+          "p",
+          "opacity: 0; transform: translateX(16.1558px);"
+        ],
+        [
+          3708,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(28.1477px);"
+        ],
+        [
+          3724,
+          "p",
+          "opacity: 0; transform: translateX(14.3936px);"
+        ],
+        [
+          3724,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(25.5269px);"
+        ],
+        [
+          3740,
+          "p",
+          "opacity: 0; transform: translateX(12.7312px);"
+        ],
+        [
+          3740,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(23.1234px);"
+        ],
+        [
+          3757,
+          "p",
+          "opacity: 0; transform: translateX(11.2938px);"
+        ],
+        [
+          3757,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(20.9682px);"
+        ],
+        [
+          3773,
+          "p",
+          "opacity: 0; transform: translateX(9.96886px);"
+        ],
+        [
+          3773,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(18.9514px);"
+        ],
+        [
+          3788,
+          "p",
+          "opacity: 0; transform: translateX(8.75183px);"
+        ],
+        [
+          3788,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(17.0682px);"
+        ],
+        [
+          3807,
+          "p",
+          "opacity: 0; transform: translateX(7.45059px);"
+        ],
+        [
+          3807,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(15.0153px);"
+        ],
+        [
+          3824,
+          "p",
+          "opacity: 0; transform: translateX(6.38952px);"
+        ],
+        [
+          3824,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(13.3044px);"
+        ],
+        [
+          3841,
+          "p",
+          "opacity: 0; transform: translateX(5.54811px);"
+        ],
+        [
+          3841,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(11.9185px);"
+        ],
+        [
+          3859,
+          "p",
+          "opacity: 0; transform: translateX(4.57937px);"
+        ],
+        [
+          3859,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(10.2826px);"
+        ],
+        [
+          3871,
+          "p",
+          "opacity: 0; transform: translateX(3.95474px);"
+        ],
+        [
+          3871,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(9.19921px);"
+        ],
+        [
+          3890,
+          "p",
+          "opacity: 0; transform: translateX(3.26741px);"
+        ],
+        [
+          3891,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(7.97381px);"
+        ],
+        [
+          3907,
+          "p",
+          "opacity: 0; transform: translateX(2.62973px);"
+        ],
+        [
+          3907,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(6.81845px);"
+        ],
+        [
+          3925,
+          "p",
+          "opacity: 0; transform: translateX(2.07102px);"
+        ],
+        [
+          3925,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(5.76085px);"
+        ],
+        [
+          3941,
+          "p",
+          "opacity: 0; transform: translateX(1.68238px);"
+        ],
+        [
+          3941,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.97686px);"
+        ],
+        [
+          3957,
+          "p",
+          "opacity: 0; transform: translateX(1.31619px);"
+        ],
+        [
+          3957,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(4.21952px);"
+        ],
+        [
+          3975,
+          "p",
+          "opacity: 0; transform: translateX(0.995207px);"
+        ],
+        [
+          3975,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(3.50087px);"
+        ],
+        [
+          3991,
+          "p",
+          "opacity: 0; transform: translateX(0.711573px);"
+        ],
+        [
+          3991,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.83208px);"
+        ],
+        [
+          4008,
+          "p",
+          "opacity: 0; transform: translateX(0.510713px);"
+        ],
+        [
+          4008,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(2.3072px);"
+        ],
+        [
+          4023,
+          "p",
+          "opacity: 0; transform: translateX(0.360916px);"
+        ],
+        [
+          4023,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.88853px);"
+        ],
+        [
+          4039,
+          "p",
+          "opacity: 0; transform: translateX(0.222934px);"
+        ],
+        [
+          4039,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.44457px);"
+        ],
+        [
+          4056,
+          "p",
+          "opacity: 0; transform: translateX(0.134936px);"
+        ],
+        [
+          4056,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(1.12171px);"
+        ],
+        [
+          4073,
+          "p",
+          "opacity: 0; transform: translateX(0.0696013px);"
+        ],
+        [
+          4073,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.829235px);"
+        ],
+        [
+          4091,
+          "p",
+          "opacity: 0; transform: translateX(0.0285727px);"
+        ],
+        [
+          4092,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.579805px);"
+        ],
+        [
+          4105,
+          "p",
+          "opacity: 0; transform: translateX(0.0101249px);"
+        ],
+        [
+          4106,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.41602px);"
+        ],
+        [
+          4121,
+          "p",
+          "opacity: 0; transform: translateX(0.0017656px);"
+        ],
+        [
+          4121,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.278539px);"
+        ],
+        [
+          4139,
+          "p",
+          "opacity: 0; transform: translateX(5.1e-06px);"
+        ],
+        [
+          4139,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.169606px);"
+        ],
+        [
+          4155,
+          "p",
+          "opacity: 1; transform: translateX(5.1e-06px);"
+        ],
+        [
+          4156,
+          "p",
+          "opacity: 1; transform: none;"
+        ],
+        [
+          4157,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0898604px);"
+        ],
+        [
+          4171,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0460868px);"
+        ],
+        [
+          4188,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0169673px);"
+        ],
+        [
+          4207,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0033281px);"
+        ],
+        [
+          4223,
+          "div.home-hero__cta",
+          "opacity: 0; transform: translateX(0.0002151px);"
+        ],
+        [
+          4240,
+          "div.home-hero__cta",
+          "opacity: 1; transform: translateX(0.0002151px);"
+        ],
+        [
+          4241,
+          "div.home-hero__cta",
+          "opacity: 1; transform: none;"
+        ]
+      ],
+      "observerOk": {
+        "longtask": true,
+        "loaf": true,
+        "style": true
+      },
+      "errors": [],
+      "metrics": {
+        "TaskDuration": 3789.8,
+        "ScriptDuration": 1120,
+        "LayoutDuration": 1329.9,
+        "RecalcStyleDuration": 251.5,
+        "LayoutCount": 26,
+        "RecalcStyleCount": 98,
+        "Nodes": 783
+      }
+    },
+    "scroll": {
+      "durationMs": 4593,
+      "frames": {
+        "n": 251,
+        "fps": 54.6,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 50.1,
+        "worst": 116.6,
+        "over50": 3,
+        "over100": 1
+      },
+      "styleWrites": 1010,
+      "topWriters": [
+        [
+          "div",
+          375
+        ],
+        [
+          "div.home-category-card-wrap",
+          217
+        ],
+        [
+          "div.home-section-heading",
+          90
+        ],
+        [
+          "section.home-newsletter",
+          50
+        ],
+        [
+          "div.home-promo__content",
+          43
+        ],
+        [
+          "section.home-brands",
+          42
+        ],
+        [
+          "p",
+          41
+        ],
+        [
+          "section.home-promo",
+          40
+        ],
+        [
+          "h2",
+          39
+        ],
+        [
+          "a",
+          38
+        ],
+        [
+          "div.home-centered-heading",
+          35
+        ]
+      ],
+      "longTasks": 1,
+      "longTaskMs": 107,
+      "worstLongTasks": [
+        {
+          "t": 8381,
+          "ms": 107
+        }
+      ],
+      "maxAnimations": 17,
+      "slowFrames": [
+        [
+          8253,
+          83.3
+        ],
+        [
+          8486,
+          116.6
+        ]
+      ],
+      "metrics": {
+        "TaskDuration": 2460.9,
+        "ScriptDuration": 551.5,
+        "LayoutDuration": 138.5,
+        "RecalcStyleDuration": 397.1,
+        "LayoutCount": 31,
+        "RecalcStyleCount": 177,
+        "Nodes": 24
+      }
+    },
+    "verify": {
+      "labStyles": 1,
+      "bloom": "none",
+      "bloomDisplay": "block",
+      "h1Shadow": "rgba(210, 121, 175, 0.14) 0px 14px 40px",
+      "heroPicture": "block",
+      "promoCV": "auto",
+      "marqueeWC": "transform"
+    }
+  }
+}

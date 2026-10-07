@@ -1,0 +1,632 @@
+{
+  "baseline": {
+    "variant": "baseline",
+    "css": "",
+    "opts": {
+      "throttle": 4,
+      "reducedMotion": "no-preference",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "dclMs": 1128,
+    "scrollMs": 4858,
+    "metrics": {
+      "load": {
+        "TaskDuration": 5609.4,
+        "ScriptDuration": 2230,
+        "LayoutDuration": 1316.2,
+        "RecalcStyleDuration": 404.9,
+        "LayoutCount": 20,
+        "RecalcStyleCount": 184,
+        "Nodes": 775
+      },
+      "scroll": {
+        "TaskDuration": 3555.6,
+        "ScriptDuration": 634.9,
+        "LayoutDuration": 171.9,
+        "RecalcStyleDuration": 632.4,
+        "LayoutCount": 33,
+        "RecalcStyleCount": 302,
+        "Nodes": -51
+      }
+    },
+    "load": {
+      "variant": "baseline",
+      "observerOk": {
+        "style": false,
+        "longtask": true,
+        "loaf": true
+      },
+      "errors": [
+        "style: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'."
+      ],
+      "splashGoneMs": 4553,
+      "frames": 198,
+      "fps": 27.8,
+      "p50": 16.7,
+      "p95": 66.7,
+      "p99": 866.6,
+      "worst": 1086.5,
+      "over50": 11,
+      "over100": 8,
+      "over200": 5,
+      "longTasks": 11,
+      "longTaskMs": 2850,
+      "worstLongTasks": [
+        {
+          "t": 1977,
+          "ms": 814
+        },
+        {
+          "t": 582,
+          "ms": 545
+        },
+        {
+          "t": 3682,
+          "ms": 387
+        },
+        {
+          "t": 3186,
+          "ms": 257
+        },
+        {
+          "t": 4080,
+          "ms": 255
+        },
+        {
+          "t": 2800,
+          "ms": 141
+        }
+      ],
+      "styleWrites": 0,
+      "loaf": [
+        {
+          "t": 0,
+          "ms": 1142,
+          "blocking": 503,
+          "renderMs": 7,
+          "styleLayoutMs": 4,
+          "scripts": [
+            {
+              "ms": 40,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4173/",
+              "file": ""
+            },
+            {
+              "ms": 512,
+              "type": "module-script",
+              "invoker": "http://127.0.0.1:4173/src/main.jsx",
+              "file": "main.jsx"
+            },
+            {
+              "ms": 30,
+              "type": "event-listener",
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "file": ""
+            }
+          ]
+        },
+        {
+          "t": 1912,
+          "ms": 873,
+          "blocking": 814,
+          "renderMs": 800,
+          "styleLayoutMs": 800,
+          "scripts": [
+            {
+              "ms": 64,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "t": 3682,
+          "ms": 624,
+          "blocking": 563,
+          "renderMs": 226,
+          "styleLayoutMs": 225,
+          "scripts": [
+            {
+              "ms": 387,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "t": 3079,
+          "ms": 356,
+          "blocking": 231,
+          "renderMs": 250,
+          "styleLayoutMs": 242,
+          "scripts": [
+            {
+              "ms": 18,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "t": 2792,
+          "ms": 280,
+          "blocking": 193,
+          "renderMs": 102,
+          "styleLayoutMs": 68,
+          "scripts": [
+            {
+              "ms": 141,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "ms": 25,
+              "type": "user-callback",
+              "invoker": "FrameRequestCallback",
+              "file": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "t": 4337,
+          "ms": 180,
+          "blocking": 64,
+          "renderMs": 40,
+          "styleLayoutMs": 32,
+          "scripts": [
+            {
+              "ms": 74,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "t": 1152,
+          "ms": 136,
+          "blocking": 79,
+          "renderMs": 1,
+          "styleLayoutMs": 0,
+          "scripts": [
+            {
+              "ms": 128,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "t": 3487,
+          "ms": 129,
+          "blocking": 31,
+          "renderMs": 5,
+          "styleLayoutMs": 2,
+          "scripts": [
+            {
+              "ms": 76,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "topWriters": [],
+      "topClassWriters": [],
+      "maxAnimations": 11,
+      "animTimeline": [
+        [
+          1121,
+          0
+        ],
+        [
+          1271,
+          0
+        ],
+        [
+          1338,
+          0
+        ],
+        [
+          1388,
+          0
+        ],
+        [
+          1438,
+          0
+        ],
+        [
+          1488,
+          0
+        ],
+        [
+          1538,
+          0
+        ],
+        [
+          1588,
+          0
+        ],
+        [
+          1638,
+          0
+        ],
+        [
+          1688,
+          0
+        ],
+        [
+          1738,
+          0
+        ],
+        [
+          1788,
+          0
+        ],
+        [
+          1838,
+          0
+        ],
+        [
+          1888,
+          0
+        ],
+        [
+          2788,
+          3
+        ],
+        [
+          3071,
+          5
+        ],
+        [
+          3438,
+          3
+        ],
+        [
+          3605,
+          5
+        ],
+        [
+          3655,
+          5
+        ],
+        [
+          4321,
+          4
+        ],
+        [
+          4521,
+          9
+        ],
+        [
+          4588,
+          9
+        ],
+        [
+          4671,
+          11
+        ],
+        [
+          4721,
+          10
+        ],
+        [
+          4771,
+          10
+        ],
+        [
+          4821,
+          9
+        ],
+        [
+          4888,
+          9
+        ],
+        [
+          4938,
+          9
+        ],
+        [
+          4988,
+          9
+        ],
+        [
+          5038,
+          8
+        ],
+        [
+          5088,
+          8
+        ],
+        [
+          5138,
+          7
+        ],
+        [
+          5188,
+          7
+        ],
+        [
+          5238,
+          7
+        ],
+        [
+          5288,
+          7
+        ],
+        [
+          5338,
+          7
+        ],
+        [
+          5388,
+          7
+        ],
+        [
+          5438,
+          7
+        ],
+        [
+          5488,
+          7
+        ],
+        [
+          5538,
+          7
+        ],
+        [
+          5588,
+          7
+        ],
+        [
+          5654,
+          6
+        ],
+        [
+          5704,
+          5
+        ],
+        [
+          5754,
+          5
+        ],
+        [
+          5804,
+          5
+        ],
+        [
+          5854,
+          5
+        ],
+        [
+          5904,
+          5
+        ],
+        [
+          5954,
+          5
+        ],
+        [
+          6004,
+          5
+        ],
+        [
+          6054,
+          5
+        ],
+        [
+          6104,
+          5
+        ],
+        [
+          6155,
+          5
+        ],
+        [
+          6221,
+          5
+        ],
+        [
+          6271,
+          5
+        ],
+        [
+          6321,
+          5
+        ],
+        [
+          6371,
+          5
+        ],
+        [
+          6421,
+          5
+        ],
+        [
+          6488,
+          5
+        ],
+        [
+          6538,
+          5
+        ],
+        [
+          6604,
+          5
+        ],
+        [
+          6654,
+          5
+        ],
+        [
+          6704,
+          5
+        ],
+        [
+          6771,
+          5
+        ],
+        [
+          6821,
+          5
+        ],
+        [
+          6871,
+          5
+        ],
+        [
+          6921,
+          5
+        ],
+        [
+          6988,
+          5
+        ],
+        [
+          7038,
+          5
+        ],
+        [
+          7104,
+          5
+        ],
+        [
+          7154,
+          5
+        ]
+      ],
+      "frameTimeline": [
+        [
+          1121,
+          1086.5
+        ],
+        [
+          1271,
+          133.2
+        ],
+        [
+          1338,
+          66.7
+        ],
+        [
+          2788,
+          866.6
+        ],
+        [
+          3071,
+          283.3
+        ],
+        [
+          3438,
+          366.7
+        ],
+        [
+          3605,
+          133.3
+        ],
+        [
+          4321,
+          650
+        ],
+        [
+          4521,
+          199.9
+        ],
+        [
+          4588,
+          66.7
+        ],
+        [
+          4671,
+          83.3
+        ]
+      ],
+      "timeline": []
+    },
+    "scroll": {
+      "frames": 250,
+      "fps": 51,
+      "p50": 16.7,
+      "p95": 33.4,
+      "worst": 116.7,
+      "over50": 3,
+      "over100": 2,
+      "longTasks": 3,
+      "longTaskMs": 224,
+      "worstLongTasks": [
+        {
+          "t": 8447,
+          "ms": 122
+        },
+        {
+          "t": 7605,
+          "ms": 51
+        },
+        {
+          "t": 8069,
+          "ms": 51
+        }
+      ],
+      "styleWrites": 0,
+      "topWriters": [],
+      "maxAnimations": 21,
+      "worstFrames": [
+        [
+          8054,
+          116.7
+        ],
+        [
+          8554,
+          116.6
+        ]
+      ],
+      "loaf": [
+        {
+          "t": 8446,
+          "ms": 112,
+          "blocking": 62,
+          "renderMs": 112,
+          "styleLayoutMs": 106,
+          "scripts": []
+        },
+        {
+          "t": 7952,
+          "ms": 84,
+          "blocking": 10,
+          "renderMs": 4,
+          "styleLayoutMs": 2,
+          "scripts": [
+            {
+              "ms": 14,
+              "type": "event-listener",
+              "invoker": "MessagePort.onmessage",
+              "file": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ]
+    },
+    "verify": {
+      "labStyles": 0,
+      "bloomAnimation": "home-gold-bloom",
+      "bloomDisplay": "block",
+      "h1TextShadow": "rgba(210, 121, 175, 0.14) 0px 14px 40px",
+      "promoCV": "auto",
+      "revealWillChange": "auto",
+      "marqueeWC": "transform",
+      "cardShadow": "rgba(0, 0, 0, 0.06) 0px 4px 14px 0px",
+      "dash": true
+    }
+  }
+}

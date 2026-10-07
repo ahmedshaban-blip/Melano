@@ -1,0 +1,83 @@
+{
+  "baseline": {
+    "reps": 3,
+    "fps": 55.4,
+    "p95": 33.3,
+    "over50": 2,
+    "taskMs": 3218,
+    "scriptMs": 483.9,
+    "styleMs": 570.3,
+    "layoutMs": 144.4,
+    "revealWrites": 1055,
+    "waapi": 24,
+    "reveals": 22,
+    "willChange": "auto",
+    "deltaVsBaseline": null
+  },
+  "will-change-transform": {
+    "reps": 3,
+    "fps": 56.4,
+    "p95": 33.3,
+    "over50": 2,
+    "taskMs": 3291.2,
+    "scriptMs": 455.4,
+    "styleMs": 649.3,
+    "layoutMs": 132.5,
+    "revealWrites": 1095,
+    "waapi": 24,
+    "reveals": 22,
+    "willChange": "transform",
+    "deltaVsBaseline": {
+      "fps": 1,
+      "taskMs": 73.2,
+      "scriptMs": -28.5,
+      "styleMs": 79,
+      "layoutMs": -11.9,
+      "revealWrites": 40
+    }
+  },
+  "contain-paint": {
+    "reps": 3,
+    "fps": 55.1,
+    "p95": 33.2,
+    "over50": 2,
+    "taskMs": 3206.5,
+    "scriptMs": 453,
+    "styleMs": 640.4,
+    "layoutMs": 137.2,
+    "revealWrites": 1037,
+    "waapi": 24,
+    "reveals": 22,
+    "willChange": "auto",
+    "deltaVsBaseline": {
+      "fps": -0.3,
+      "taskMs": -11.5,
+      "scriptMs": -30.9,
+      "styleMs": 70.1,
+      "layoutMs": -7.2,
+      "revealWrites": -18
+    }
+  },
+  "no-text-shadow": {
+    "reps": 3,
+    "fps": 52.8,
+    "p95": 33.3,
+    "over50": 3,
+    "taskMs": 3462.9,
+    "scriptMs": 497.7,
+    "styleMs": 573.1,
+    "layoutMs": 155.6,
+    "revealWrites": 934,
+    "waapi": 24,
+    "reveals": 22,
+    "willChange": "auto",
+    "deltaVsBaseline": {
+      "fps": -2.6,
+      "taskMs": 244.9,
+      "scriptMs": 13.8,
+      "styleMs": 2.8,
+      "layoutMs": 11.2,
+      "revealWrites": -121
+    }
+  }
+}

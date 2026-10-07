@@ -55,6 +55,10 @@ function GateProbe() {
 
 beforeEach(() => {
   window.history.replaceState({ idx: 0 }, '', '/')
+  // The splash is shown at most once per session, and a completed intro records
+  // that in sessionStorage. Without this reset a later test would start with the
+  // splash already marked as seen.
+  window.sessionStorage.clear()
   forceRevealGateOpen()
   resetRevealGate()
 })

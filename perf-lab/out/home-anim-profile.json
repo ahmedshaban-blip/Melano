@@ -1,0 +1,1891 @@
+{
+  "mobile-4x-home": {
+    "url": "http://127.0.0.1:4173/",
+    "throttle": 4,
+    "reducedMotion": "no-preference",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "domContentLoadedMs": 3652,
+    "loadPhase": {
+      "longTasks": 12,
+      "longTaskTotalMs": 3554,
+      "worstLongTasks": [
+        {
+          "at": 5818,
+          "ms": 1085
+        },
+        {
+          "at": 7882,
+          "ms": 571
+        },
+        {
+          "at": 7200,
+          "ms": 391
+        },
+        {
+          "at": 3259,
+          "ms": 362
+        },
+        {
+          "at": 8460,
+          "ms": 315
+        },
+        {
+          "at": 6959,
+          "ms": 241
+        },
+        {
+          "at": 3627,
+          "ms": 189
+        },
+        {
+          "at": 8795,
+          "ms": 104
+        }
+      ],
+      "frames": 0,
+      "avgFps": 0,
+      "p95Frame": 0,
+      "worstFrame": 0,
+      "framesOver50ms": 0,
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "styleProps": [],
+      "longAnimationFrames": [
+        {
+          "start": 0,
+          "dur": 2969,
+          "blocking": 1,
+          "styleAndLayout": 34.400000002235174,
+          "scripts": []
+        },
+        {
+          "start": 5712.39999999851,
+          "dur": 1167.300000000745,
+          "blocking": 1109.1,
+          "styleAndLayout": 1061.6000000014901,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 96.69999999925494,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 7882.199999999255,
+          "dur": 867.0999999977648,
+          "blocking": 810.5,
+          "styleAndLayout": 281.79999999701977,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 571.1999999992549,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 5.5,
+              "invoker": "Animation.onfinish",
+              "type": "event-listener",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 6903,
+          "dur": 678.5,
+          "blocking": 530.6,
+          "styleAndLayout": 282.80000000074506,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 241,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 51.5,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 3258.5,
+          "dur": 365,
+          "blocking": 314.2,
+          "styleAndLayout": 1.7000000029802322,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 335.19999999925494,
+              "invoker": "http://127.0.0.1:4173/src/main.jsx",
+              "type": "module-script",
+              "source": "main.jsx"
+            },
+            {
+              "name": "script",
+              "dur": 19,
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "type": "event-listener",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "start": 8775.79999999702,
+          "dur": 194.20000000298023,
+          "blocking": 88,
+          "styleAndLayout": 33,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 104.19999999925494,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 3627.2999999970198,
+          "dur": 189.326,
+          "blocking": 139.3,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 189.10000000149012,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 7591.599999997765,
+          "dur": 137.69999999925494,
+          "blocking": 68.6,
+          "styleAndLayout": 35.399999998509884,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 76,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 5.600000001490116,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 2979.099999997765,
+          "dur": 74.60000000149012,
+          "blocking": 8.3,
+          "styleAndLayout": 0.19999999925494194,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 56.400000002235174,
+              "invoker": "http://127.0.0.1:4173/",
+              "type": "module-script",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "start": 3824.39999999851,
+          "dur": 66.51,
+          "blocking": 16.5,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 66.39999999850988,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 8982.29999999702,
+          "dur": 60.5,
+          "blocking": 0,
+          "styleAndLayout": 29.899999998509884,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 12.300000000745058,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 9047.699999999255,
+          "dur": 59.099999997764826,
+          "blocking": 0,
+          "styleAndLayout": 3.2999999970197678,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 41.600000001490116,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "animatedElements": 29,
+      "totalElements": 462,
+      "nav": {
+        "domInteractive": 2994,
+        "domContentLoaded": 3614,
+        "load": 5001
+      },
+      "lcp": null,
+      "fpsTimeline": [],
+      "metrics": {
+        "TaskDuration": 6202.8,
+        "ScriptDuration": 2615.5,
+        "LayoutDuration": 1554.2,
+        "RecalcStyleDuration": 458.9,
+        "LayoutCount": 21,
+        "RecalcStyleCount": 110,
+        "JSHeapUsedSize": 8243568000,
+        "Nodes": 775,
+        "Documents": 1,
+        "Frames": 0
+      }
+    },
+    "scrollPhase": {
+      "durationMs": 4173,
+      "frames": 0,
+      "avgFps": 0,
+      "p50": 0,
+      "p95": 0,
+      "worst": 0,
+      "framesOver50ms": 0,
+      "pctOver50": 0,
+      "longTasks": 2,
+      "longTaskTotalMs": 135,
+      "worstLongTasks": [
+        {
+          "at": 11509,
+          "ms": 83
+        },
+        {
+          "at": 12068,
+          "ms": 52
+        }
+      ],
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "longAnimationFrames": [
+        {
+          "start": 11998.29999999702,
+          "dur": 84,
+          "blocking": 9.8,
+          "styleAndLayout": 4.899999998509884,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 17,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 7.900000002235174,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 11508.199999999255,
+          "dur": 71.19999999925494,
+          "blocking": 21,
+          "styleAndLayout": 66.30000000074506,
+          "scripts": []
+        },
+        {
+          "start": 11619.5,
+          "dur": 57.29999999701977,
+          "blocking": 0.3,
+          "styleAndLayout": 31,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 16.199999999254942,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "TaskDuration": 3144.5,
+        "ScriptDuration": 563.3,
+        "LayoutDuration": 135.2,
+        "RecalcStyleDuration": 550.4,
+        "LayoutCount": 28,
+        "RecalcStyleCount": 215,
+        "JSHeapUsedSize": -597904000,
+        "Nodes": -51,
+        "Documents": -1,
+        "Frames": 1
+      }
+    },
+    "requests": {
+      "total": 94,
+      "byType": {
+        "document": 1,
+        "script": 53,
+        "stylesheet": 1,
+        "font": 17,
+        "image": 14,
+        "fetch": 8
+      },
+      "failures": []
+    },
+    "consoleErrors": [],
+    "cpuProfile": [
+      {
+        "name": "(program) @ :0",
+        "ms": 6090.2
+      },
+      {
+        "name": "(idle) @ :0",
+        "ms": 5525.7
+      },
+      {
+        "name": "formatCurrency @ productService.js:81",
+        "ms": 155
+      },
+      {
+        "name": "logComponentEffect @ react-dom_client.js?v=d0088749:2498",
+        "ms": 153.5
+      },
+      {
+        "name": "exports.jsxDEV @ react_jsx-dev-runtime.js?v=d0088749:190",
+        "ms": 112
+      },
+      {
+        "name": "react_stack_bottom_frame @ react-dom_client.js?v=d0088749:12863",
+        "ms": 84.1
+      },
+      {
+        "name": "exports.createElement @ react-CZunmVaX.js?v=d0088749:622",
+        "ms": 78.4
+      },
+      {
+        "name": "runWithFiberInDEV @ react-dom_client.js?v=d0088749:846",
+        "ms": 70.5
+      },
+      {
+        "name": "renderHTML @ framer-motion.js?v=d0088749:6748",
+        "ms": 70.4
+      },
+      {
+        "name": "(garbage collector) @ :0",
+        "ms": 62.1
+      },
+      {
+        "name": "logComponentRender @ react-dom_client.js?v=d0088749:2460",
+        "ms": 60.6
+      },
+      {
+        "name": "updateStyle @ client:1188",
+        "ms": 53
+      },
+      {
+        "name": "prepareFreshStack @ react-dom_client.js?v=d0088749:8137",
+        "ms": 31.5
+      },
+      {
+        "name": "exports.unstable_now @ react-dom_client.js?v=d0088749:125",
+        "ms": 31.3
+      },
+      {
+        "name": "completeWork @ react-dom_client.js?v=d0088749:6275",
+        "ms": 30.1
+      },
+      {
+        "name": "(anon) @ client:1",
+        "ms": 30
+      },
+      {
+        "name": "(anon) @ framer-motion.js?v=d0088749:1641",
+        "ms": 29.6
+      },
+      {
+        "name": "flushPassiveEffects @ react-dom_client.js?v=d0088749:8770",
+        "ms": 26
+      },
+      {
+        "name": "processBatch @ framer-motion.js?v=d0088749:392",
+        "ms": 25.9
+      },
+      {
+        "name": "requestAnimationFrame @ :0",
+        "ms": 24.8
+      },
+      {
+        "name": "schedulePerformWorkUntilDeadline @ react-dom_client.js?v=d0088749:141",
+        "ms": 24.3
+      },
+      {
+        "name": "scrollTo @ :0",
+        "ms": 23.8
+      },
+      {
+        "name": "createTask @ :0",
+        "ms": 23.7
+      },
+      {
+        "name": "buildTransform @ framer-motion.js?v=d0088749:6663",
+        "ms": 21.8
+      },
+      {
+        "name": "setInitialProperties @ react-dom_client.js?v=d0088749:9759",
+        "ms": 21.5
+      },
+      {
+        "name": "MotionValue.updateAndNotify @ framer-motion.js?v=d0088749:2721",
+        "ms": 19.6
+      },
+      {
+        "name": "setProp @ react-dom_client.js?v=d0088749:9527",
+        "ms": 19.4
+      },
+      {
+        "name": "LinkWithRef @ react-router-dom.js?v=d0088749:7278",
+        "ms": 19.3
+      },
+      {
+        "name": "notify @ framer-motion.js?v=d0088749:132",
+        "ms": 19.3
+      },
+      {
+        "name": "animateChanges @ framer-motion.js?v=d0088749:7156",
+        "ms": 18.5
+      },
+      {
+        "name": "set @ framer-motion.js?v=d0088749:2833",
+        "ms": 18.4
+      },
+      {
+        "name": "exports.jsxs @ react_jsx-runtime.js?v=d0088749:194",
+        "ms": 17.6
+      },
+      {
+        "name": "(anon) @ :84",
+        "ms": 17.6
+      },
+      {
+        "name": "ReactElement @ react_jsx-dev-runtime.js?v=d0088749:103",
+        "ms": 17
+      },
+      {
+        "name": "setValueForAttribute @ react-dom_client.js?v=d0088749:1215",
+        "ms": 16.8
+      },
+      {
+        "name": "createElement @ :0",
+        "ms": 16.7
+      },
+      {
+        "name": "beginWork @ react-dom_client.js?v=d0088749:6080",
+        "ms": 16.1
+      },
+      {
+        "name": "build @ framer-motion.js?v=d0088749:6866",
+        "ms": 16
+      },
+      {
+        "name": "tick @ framer-motion.js?v=d0088749:1515",
+        "ms": 15.7
+      },
+      {
+        "name": "schedule @ framer-motion.js?v=d0088749:333",
+        "ms": 15.1
+      }
+    ]
+  },
+  "mobile-1x-home": {
+    "url": "http://127.0.0.1:4173/",
+    "throttle": 1,
+    "reducedMotion": "no-preference",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "domContentLoadedMs": 434,
+    "loadPhase": {
+      "longTasks": 2,
+      "longTaskTotalMs": 227,
+      "worstLongTasks": [
+        {
+          "at": 561,
+          "ms": 156
+        },
+        {
+          "at": 1993,
+          "ms": 71
+        }
+      ],
+      "frames": 0,
+      "avgFps": 0,
+      "p95Frame": 0,
+      "worstFrame": 0,
+      "framesOver50ms": 0,
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "styleProps": [],
+      "longAnimationFrames": [
+        {
+          "start": 14.700000002980232,
+          "dur": 312.29999999701977,
+          "blocking": 0,
+          "styleAndLayout": 2.399999998509884,
+          "scripts": []
+        },
+        {
+          "start": 550.3000000007451,
+          "dur": 165.60000000149012,
+          "blocking": 115.1,
+          "styleAndLayout": 154.69999999925494,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 10.300000000745058,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 1988.300000000745,
+          "dur": 110.90000000223517,
+          "blocking": 55.1,
+          "styleAndLayout": 33.600000001490116,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 71,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 718.8000000007451,
+          "dur": 62.400000002235174,
+          "blocking": 5.4,
+          "styleAndLayout": 13.5,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 34,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 7.100000001490116,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "animatedElements": 29,
+      "totalElements": 462,
+      "nav": {
+        "domInteractive": 277,
+        "domContentLoaded": 428,
+        "load": 1589
+      },
+      "lcp": null,
+      "fpsTimeline": [],
+      "metrics": {
+        "TaskDuration": 1645.6,
+        "ScriptDuration": 345,
+        "LayoutDuration": 275.5,
+        "RecalcStyleDuration": 162.1,
+        "LayoutCount": 37,
+        "RecalcStyleCount": 401,
+        "JSHeapUsedSize": 6721584000,
+        "Nodes": 712,
+        "Documents": -1,
+        "Frames": 0
+      }
+    },
+    "scrollPhase": {
+      "durationMs": 3839,
+      "frames": 0,
+      "avgFps": 0,
+      "p50": 0,
+      "p95": 0,
+      "worst": 0,
+      "framesOver50ms": 0,
+      "pctOver50": 0,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "worstLongTasks": [],
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "longAnimationFrames": [],
+      "metrics": {
+        "TaskDuration": 950.9,
+        "ScriptDuration": 143.5,
+        "LayoutDuration": 32.5,
+        "RecalcStyleDuration": 160.1,
+        "LayoutCount": 25,
+        "RecalcStyleCount": 233,
+        "JSHeapUsedSize": 3364300000,
+        "Nodes": 24,
+        "Documents": 2,
+        "Frames": 1
+      }
+    },
+    "requests": {
+      "total": 94,
+      "byType": {
+        "document": 1,
+        "script": 53,
+        "stylesheet": 1,
+        "font": 17,
+        "image": 14,
+        "fetch": 8
+      },
+      "failures": []
+    },
+    "consoleErrors": [],
+    "cpuProfile": [
+      {
+        "name": "(idle) @ :0",
+        "ms": 8813.7
+      },
+      {
+        "name": "(program) @ :0",
+        "ms": 1970.1
+      },
+      {
+        "name": "renderHTML @ framer-motion.js?v=d0088749:6748",
+        "ms": 28.2
+      },
+      {
+        "name": "formatCurrency @ productService.js:81",
+        "ms": 17.6
+      },
+      {
+        "name": "exports.jsxDEV @ react_jsx-dev-runtime.js?v=d0088749:190",
+        "ms": 15.7
+      },
+      {
+        "name": "exports.createElement @ react-CZunmVaX.js?v=d0088749:622",
+        "ms": 15.7
+      },
+      {
+        "name": "runWithFiberInDEV @ react-dom_client.js?v=d0088749:846",
+        "ms": 13.5
+      },
+      {
+        "name": "(garbage collector) @ :0",
+        "ms": 13.1
+      },
+      {
+        "name": "logComponentEffect @ react-dom_client.js?v=d0088749:2498",
+        "ms": 11.6
+      },
+      {
+        "name": "buildHTMLStyles @ framer-motion.js?v=d0088749:6702",
+        "ms": 10.6
+      },
+      {
+        "name": "react_stack_bottom_frame @ react-dom_client.js?v=d0088749:12863",
+        "ms": 9.8
+      },
+      {
+        "name": "processBatch @ framer-motion.js?v=d0088749:392",
+        "ms": 9.4
+      },
+      {
+        "name": "ReactElement @ react_jsx-dev-runtime.js?v=d0088749:103",
+        "ms": 8.7
+      },
+      {
+        "name": "cancel @ framer-motion.js?v=d0088749:4220",
+        "ms": 7.7
+      },
+      {
+        "name": "requestAnimationFrame @ :0",
+        "ms": 7.6
+      },
+      {
+        "name": "(anon) @ framer-motion.js?v=d0088749:1641",
+        "ms": 7.1
+      },
+      {
+        "name": "(anon) @ framer-motion.js?v=d0088749:6211",
+        "ms": 6.6
+      },
+      {
+        "name": "logComponentRender @ react-dom_client.js?v=d0088749:2460",
+        "ms": 6.4
+      },
+      {
+        "name": "commitHookPassiveUnmountEffects @ react-dom_client.js?v=d0088749:6653",
+        "ms": 6.3
+      },
+      {
+        "name": "react_stack_bottom_frame @ react-dom_client.js?v=d0088749:12900",
+        "ms": 6.3
+      },
+      {
+        "name": "buildTransform @ framer-motion.js?v=d0088749:6663",
+        "ms": 6
+      },
+      {
+        "name": "prepareFreshStack @ react-dom_client.js?v=d0088749:8137",
+        "ms": 6
+      },
+      {
+        "name": "updateStyle @ client:1188",
+        "ms": 5.5
+      },
+      {
+        "name": "getValueAsType @ framer-motion.js?v=d0088749:3987",
+        "ms": 5.5
+      },
+      {
+        "name": "flushLayoutEffects @ react-dom_client.js?v=d0088749:8649",
+        "ms": 4.8
+      },
+      {
+        "name": "MotionValue.updateAndNotify @ framer-motion.js?v=d0088749:2721",
+        "ms": 4.5
+      },
+      {
+        "name": "flushPassiveEffects @ react-dom_client.js?v=d0088749:8770",
+        "ms": 4.5
+      },
+      {
+        "name": "transform @ framer-motion.js?v=d0088749:581",
+        "ms": 4.5
+      },
+      {
+        "name": "addObjectDiffToProperties @ react-dom_client.js?v=d0088749:2408",
+        "ms": 4.4
+      },
+      {
+        "name": "logRenderPhase @ react-dom_client.js?v=d0088749:2525",
+        "ms": 4.2
+      },
+      {
+        "name": "createBrowserURLImpl @ react-router-dom.js?v=d0088749:322",
+        "ms": 4.1
+      },
+      {
+        "name": "exports.unstable_now @ react-dom_client.js?v=d0088749:125",
+        "ms": 4
+      },
+      {
+        "name": "notify @ framer-motion.js?v=d0088749:132",
+        "ms": 4
+      },
+      {
+        "name": "serialize @ :169",
+        "ms": 4
+      },
+      {
+        "name": "exports.jsxs @ react_jsx-runtime.js?v=d0088749:194",
+        "ms": 4
+      },
+      {
+        "name": "completeWork @ react-dom_client.js?v=d0088749:6275",
+        "ms": 3.9
+      },
+      {
+        "name": "getTForX @ framer-motion.js?v=d0088749:206",
+        "ms": 3.6
+      },
+      {
+        "name": "VisualElement.render @ framer-motion.js?v=d0088749:6082",
+        "ms": 3.6
+      },
+      {
+        "name": "createTask @ :0",
+        "ms": 3.6
+      },
+      {
+        "name": "(anon) @ framer-motion.js?v=d0088749:1",
+        "ms": 3.5
+      }
+    ]
+  },
+  "desktop-4x-home": {
+    "url": "http://127.0.0.1:4173/",
+    "throttle": 4,
+    "reducedMotion": "no-preference",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "domContentLoadedMs": 1243,
+    "loadPhase": {
+      "longTasks": 14,
+      "longTaskTotalMs": 3302,
+      "worstLongTasks": [
+        {
+          "at": 570,
+          "ms": 672
+        },
+        {
+          "at": 2353,
+          "ms": 661
+        },
+        {
+          "at": 4017,
+          "ms": 540
+        },
+        {
+          "at": 3428,
+          "ms": 300
+        },
+        {
+          "at": 3143,
+          "ms": 220
+        },
+        {
+          "at": 4570,
+          "ms": 201
+        },
+        {
+          "at": 1255,
+          "ms": 195
+        },
+        {
+          "at": 3017,
+          "ms": 112
+        }
+      ],
+      "frames": 0,
+      "avgFps": 0,
+      "p95Frame": 0,
+      "worstFrame": 0,
+      "framesOver50ms": 0,
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "styleProps": [],
+      "longAnimationFrames": [
+        {
+          "start": 2280.599999997765,
+          "dur": 835.4000000022352,
+          "blocking": 731.5,
+          "styleAndLayout": 85.30000000074506,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 71.30000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 4016.699999999255,
+          "dur": 724.0999999977648,
+          "blocking": 660.9,
+          "styleAndLayout": 166.79999999701977,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 540.4000000022352,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 569.5,
+          "dur": 673.8999999985099,
+          "blocking": 623.3,
+          "styleAndLayout": 0.3999999985098839,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 661.2999999970198,
+              "invoker": "http://127.0.0.1:4173/src/main.jsx",
+              "type": "module-script",
+              "source": "main.jsx"
+            },
+            {
+              "name": "script",
+              "dur": 8.199999999254942,
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "type": "event-listener",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "start": 3129.199999999255,
+          "dur": 585,
+          "blocking": 456.3,
+          "styleAndLayout": 56.30000000074506,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 220,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 229,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 11.099999997764826,
+          "dur": 420.69999999925494,
+          "blocking": 11,
+          "styleAndLayout": 19.799999997019768,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 38.69999999925494,
+              "invoker": "http://127.0.0.1:4173/",
+              "type": "module-script",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "start": 1254.7999999970198,
+          "dur": 195.634,
+          "blocking": 145.6,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 195.19999999925494,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 3728.7999999970198,
+          "dur": 169,
+          "blocking": 91.3,
+          "styleAndLayout": 55.099999997764826,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 69.5,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 16.400000002235174,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 4771.5,
+          "dur": 166.19999999925494,
+          "blocking": 63.7,
+          "styleAndLayout": 41.100000001490116,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 71.59999999776483,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 1470.5,
+          "dur": 60.016,
+          "blocking": 10,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 59.80000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 5129.5,
+          "dur": 53.099999997764826,
+          "blocking": 0,
+          "styleAndLayout": 1.8999999985098839,
+          "scripts": []
+        },
+        {
+          "start": 4992.39999999851,
+          "dur": 51.899999998509884,
+          "blocking": 0,
+          "styleAndLayout": 1.5999999977648258,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 28.799999997019768,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 6.399999998509884,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "animatedElements": 29,
+      "totalElements": 462,
+      "nav": {
+        "domInteractive": 332,
+        "domContentLoaded": 1241,
+        "load": 2268
+      },
+      "lcp": null,
+      "fpsTimeline": [],
+      "metrics": {
+        "TaskDuration": 5313.8,
+        "ScriptDuration": 2790.3,
+        "LayoutDuration": 1142.5,
+        "RecalcStyleDuration": 232.7,
+        "LayoutCount": 22,
+        "RecalcStyleCount": 76,
+        "JSHeapUsedSize": 8165660000,
+        "Nodes": 799,
+        "Documents": 3,
+        "Frames": 1
+      }
+    },
+    "scrollPhase": {
+      "durationMs": 3122,
+      "frames": 0,
+      "avgFps": 0,
+      "p50": 0,
+      "p95": 0,
+      "worst": 0,
+      "framesOver50ms": 0,
+      "pctOver50": 0,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "worstLongTasks": [],
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "longAnimationFrames": [
+        {
+          "start": 8396.79999999702,
+          "dur": 50.5,
+          "blocking": 0,
+          "styleAndLayout": 14.799999997019768,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 32.30000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "TaskDuration": 1845.7,
+        "ScriptDuration": 458.5,
+        "LayoutDuration": 51.5,
+        "RecalcStyleDuration": 291.4,
+        "LayoutCount": 22,
+        "RecalcStyleCount": 122,
+        "JSHeapUsedSize": -306700000,
+        "Nodes": -75,
+        "Documents": -3,
+        "Frames": 0
+      }
+    },
+    "requests": {
+      "total": 94,
+      "byType": {
+        "document": 1,
+        "script": 53,
+        "stylesheet": 1,
+        "font": 17,
+        "image": 14,
+        "fetch": 8
+      },
+      "failures": []
+    },
+    "consoleErrors": [],
+    "cpuProfile": null
+  },
+  "mobile-4x-home-reduced-motion": {
+    "url": "http://127.0.0.1:4173/",
+    "throttle": 4,
+    "reducedMotion": "reduce",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "domContentLoadedMs": 1287,
+    "loadPhase": {
+      "longTasks": 13,
+      "longTaskTotalMs": 3236,
+      "worstLongTasks": [
+        {
+          "at": 2334,
+          "ms": 889
+        },
+        {
+          "at": 583,
+          "ms": 712
+        },
+        {
+          "at": 3979,
+          "ms": 392
+        },
+        {
+          "at": 4379,
+          "ms": 286
+        },
+        {
+          "at": 3492,
+          "ms": 248
+        },
+        {
+          "at": 3269,
+          "ms": 176
+        },
+        {
+          "at": 1299,
+          "ms": 125
+        },
+        {
+          "at": 4703,
+          "ms": 88
+        }
+      ],
+      "frames": 0,
+      "avgFps": 0,
+      "p95Frame": 0,
+      "worstFrame": 0,
+      "framesOver50ms": 0,
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "styleProps": [],
+      "longAnimationFrames": [
+        {
+          "start": 2258.400000002235,
+          "dur": 958.8999999985099,
+          "blocking": 894.7,
+          "styleAndLayout": 882.5999999977648,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 61.30000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 583.4000000022352,
+          "dur": 712.5,
+          "blocking": 662.2,
+          "styleAndLayout": 0.19999999925494194,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 689.1999999992549,
+              "invoker": "http://127.0.0.1:4173/src/main.jsx",
+              "type": "module-script",
+              "source": "main.jsx"
+            },
+            {
+              "name": "script",
+              "dur": 10.300000000745058,
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "type": "event-listener",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "start": 3978.900000002235,
+          "dur": 647.8000000007451,
+          "blocking": 589.6,
+          "styleAndLayout": 238.70000000298023,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 391.6000000014901,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 7.100000001490116,
+              "invoker": "Animation.onfinish",
+              "type": "event-listener",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 3223.10000000149,
+          "dur": 510.80000000074506,
+          "blocking": 367.5,
+          "styleAndLayout": 197.19999999925494,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 175.90000000223517,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 39.399999998509884,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 8.200000002980232,
+          "dur": 416.19999999925494,
+          "blocking": 0,
+          "styleAndLayout": 17.100000001490116,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 27,
+              "invoker": "http://127.0.0.1:4173/",
+              "type": "module-script",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "start": 4665.5,
+          "dur": 210.20000000298023,
+          "blocking": 75.3,
+          "styleAndLayout": 35.80000000074506,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 88.60000000149012,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 1296.6000000014901,
+          "dur": 151.10000000149012,
+          "blocking": 96,
+          "styleAndLayout": 4.700000002980232,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 124.60000000149012,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 11.5,
+              "invoker": "DIV#root.ontransitionrun",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 4892.20000000298,
+          "dur": 130.69999999925494,
+          "blocking": 49.8,
+          "styleAndLayout": 76.5,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 20.699999999254942,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 3740.7000000029802,
+          "dur": 96.39999999850988,
+          "blocking": 14.8,
+          "styleAndLayout": 28,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 31.399999998509884,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 3841.400000002235,
+          "dur": 96,
+          "blocking": 21,
+          "styleAndLayout": 1.199999999254942,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 68.30000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 1449.1000000014901,
+          "dur": 89.60000000149012,
+          "blocking": 3,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 6.300000000745058,
+              "invoker": "TimerHandler:setTimeout",
+              "type": "user-callback",
+              "source": "@supabase_supabase-js.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 52.70000000298023,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 5030.5,
+          "dur": 82,
+          "blocking": 4.9,
+          "styleAndLayout": 4.199999999254942,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 48.399999998509884,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "animatedElements": 29,
+      "totalElements": 462,
+      "nav": {
+        "domInteractive": 350,
+        "domContentLoaded": 1285,
+        "load": 2153
+      },
+      "lcp": null,
+      "fpsTimeline": [],
+      "metrics": {
+        "TaskDuration": 4733.6,
+        "ScriptDuration": 2409.4,
+        "LayoutDuration": 1294.9,
+        "RecalcStyleDuration": 178.9,
+        "LayoutCount": 13,
+        "RecalcStyleCount": 21,
+        "JSHeapUsedSize": 7620676000,
+        "Nodes": 774,
+        "Documents": 1,
+        "Frames": 0
+      }
+    },
+    "scrollPhase": {
+      "durationMs": 4057,
+      "frames": 0,
+      "avgFps": 0,
+      "p50": 0,
+      "p95": 0,
+      "worst": 0,
+      "framesOver50ms": 0,
+      "pctOver50": 0,
+      "longTasks": 3,
+      "longTaskTotalMs": 230,
+      "worstLongTasks": [
+        {
+          "at": 9234,
+          "ms": 101
+        },
+        {
+          "at": 8661,
+          "ms": 73
+        },
+        {
+          "at": 8894,
+          "ms": 56
+        }
+      ],
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "longAnimationFrames": [
+        {
+          "start": 9215.900000002235,
+          "dur": 108.39999999850988,
+          "blocking": 47.7,
+          "styleAndLayout": 86.69999999925494,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 7.299999997019768,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 8.600000001490116,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 8989.70000000298,
+          "dur": 99.59999999776483,
+          "blocking": 1.1,
+          "styleAndLayout": 3.899999998509884,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 32.900000002235174,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 8648.10000000149,
+          "dur": 75.19999999925494,
+          "blocking": 13.1,
+          "styleAndLayout": 62.099999997764826,
+          "scripts": []
+        },
+        {
+          "start": 8880.900000002235,
+          "dur": 53,
+          "blocking": 0,
+          "styleAndLayout": 36.80000000074506,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 5.5,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "TaskDuration": 1633,
+        "ScriptDuration": 313.1,
+        "LayoutDuration": 176.7,
+        "RecalcStyleDuration": 251.6,
+        "LayoutCount": 27,
+        "RecalcStyleCount": 122,
+        "JSHeapUsedSize": 1357596000,
+        "Nodes": 24,
+        "Documents": 2,
+        "Frames": 1
+      }
+    },
+    "requests": {
+      "total": 96,
+      "byType": {
+        "document": 1,
+        "script": 53,
+        "stylesheet": 1,
+        "font": 17,
+        "image": 16,
+        "fetch": 8
+      },
+      "failures": []
+    },
+    "consoleErrors": [],
+    "cpuProfile": null
+  },
+  "mobile-4x-control-collection": {
+    "url": "http://127.0.0.1:4173/collection",
+    "throttle": 4,
+    "reducedMotion": "no-preference",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "domContentLoadedMs": 1201,
+    "loadPhase": {
+      "longTasks": 9,
+      "longTaskTotalMs": 2908,
+      "worstLongTasks": [
+        {
+          "at": 2595,
+          "ms": 998
+        },
+        {
+          "at": 561,
+          "ms": 640
+        },
+        {
+          "at": 4358,
+          "ms": 352
+        },
+        {
+          "at": 4040,
+          "ms": 315
+        },
+        {
+          "at": 3694,
+          "ms": 266
+        },
+        {
+          "at": 1211,
+          "ms": 145
+        },
+        {
+          "at": 2510,
+          "ms": 72
+        },
+        {
+          "at": 4785,
+          "ms": 70
+        }
+      ],
+      "frames": 0,
+      "avgFps": 0,
+      "p95Frame": 0,
+      "worstFrame": 0,
+      "framesOver50ms": 0,
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "styleProps": [],
+      "longAnimationFrames": [
+        {
+          "start": 2502.89999999851,
+          "dur": 1069.6000000014901,
+          "blocking": 1000.4,
+          "styleAndLayout": 11.300000000745058,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 5.899999998509884,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 72.59999999776483,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 966,
+              "invoker": "FrameRequestCallback",
+              "type": "user-callback",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 4035.300000000745,
+          "dur": 653.1999999992549,
+          "blocking": 595.6,
+          "styleAndLayout": 328.4000000022352,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 315.5,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 560.8999999985099,
+          "dur": 641.5,
+          "blocking": 590.7,
+          "styleAndLayout": 0.5999999977648258,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 628.3000000007451,
+              "invoker": "http://127.0.0.1:4173/src/main.jsx",
+              "type": "module-script",
+              "source": "main.jsx"
+            },
+            {
+              "name": "script",
+              "dur": 6.400000002235174,
+              "invoker": "DOMWindow.onDOMContentLoaded",
+              "type": "event-listener",
+              "source": "collection"
+            }
+          ]
+        },
+        {
+          "start": 7.199999999254942,
+          "dur": 396.6000000014901,
+          "blocking": 8.5,
+          "styleAndLayout": 14.200000002980232,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 41.5,
+              "invoker": "http://127.0.0.1:4173/collection",
+              "type": "module-script",
+              "source": "collection"
+            }
+          ]
+        },
+        {
+          "start": 3593.5,
+          "dur": 357.30000000074506,
+          "blocking": 246.2,
+          "styleAndLayout": 244.90000000223517,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 38.69999999925494,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            },
+            {
+              "name": "script",
+              "dur": 6.199999999254942,
+              "invoker": "Animation.onfinish",
+              "type": "event-listener",
+              "source": "framer-motion.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 1210.699999999255,
+          "dur": 145.153,
+          "blocking": 95.1,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 145,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 4710.599999997765,
+          "dur": 137.5,
+          "blocking": 45.9,
+          "styleAndLayout": 61.599999997764826,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 33,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 1359.0999999977648,
+          "dur": 50.9,
+          "blocking": 0.9,
+          "styleAndLayout": 0,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 50.80000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "animatedElements": 0,
+      "totalElements": 355,
+      "nav": {
+        "domInteractive": 324,
+        "domContentLoaded": 1197,
+        "load": 2342
+      },
+      "lcp": null,
+      "fpsTimeline": [],
+      "metrics": {
+        "TaskDuration": 5948.4,
+        "ScriptDuration": 1809.8,
+        "LayoutDuration": 1434.3,
+        "RecalcStyleDuration": 549.1,
+        "LayoutCount": 13,
+        "RecalcStyleCount": 211,
+        "JSHeapUsedSize": 7215396000,
+        "Nodes": 709,
+        "Documents": 3,
+        "Frames": 1
+      }
+    },
+    "scrollPhase": {
+      "durationMs": 1893,
+      "frames": 0,
+      "avgFps": 0,
+      "p50": 0,
+      "p95": 0,
+      "worst": 0,
+      "framesOver50ms": 0,
+      "pctOver50": 0,
+      "longTasks": 1,
+      "longTaskTotalMs": 56,
+      "worstLongTasks": [
+        {
+          "at": 9199,
+          "ms": 56
+        }
+      ],
+      "styleWrites": 0,
+      "topStyleWriters": [],
+      "longAnimationFrames": [
+        {
+          "start": 9156.800000000745,
+          "dur": 101.59999999776483,
+          "blocking": 0,
+          "styleAndLayout": 2.399999998509884,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 41.5,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        },
+        {
+          "start": 9280.199999999255,
+          "dur": 57.600000001490116,
+          "blocking": 0,
+          "styleAndLayout": 2.800000000745058,
+          "scripts": [
+            {
+              "name": "script",
+              "dur": 39.30000000074506,
+              "invoker": "MessagePort.onmessage",
+              "type": "event-listener",
+              "source": "react-dom_client.js?v=d0088749"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "TaskDuration": 1444.2,
+        "ScriptDuration": 522.7,
+        "LayoutDuration": 46,
+        "RecalcStyleDuration": 188.4,
+        "LayoutCount": 7,
+        "RecalcStyleCount": 104,
+        "JSHeapUsedSize": 786276000,
+        "Nodes": 222,
+        "Documents": 0,
+        "Frames": 0
+      }
+    },
+    "requests": {
+      "total": 101,
+      "byType": {
+        "document": 1,
+        "script": 59,
+        "stylesheet": 1,
+        "font": 17,
+        "fetch": 8,
+        "image": 15
+      },
+      "failures": []
+    },
+    "consoleErrors": [],
+    "cpuProfile": null
+  }
+}
