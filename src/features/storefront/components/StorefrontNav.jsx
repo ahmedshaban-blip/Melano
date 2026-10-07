@@ -1,9 +1,9 @@
 import { useDeferredValue, useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { supabase } from '../../lib/supabaseClient.js'
-import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../services/productService.js'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { signOut } from '../../auth/index.js'
+import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../catalog/index.js'
 
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true }, { href: '/collection', label: 'المنتجات' },
@@ -95,7 +95,7 @@ export function StorefrontNav() {
   const submitSearch = (event) => { event.preventDefault(); const query = searchValue.trim(); if (!query) return; closeSearch(); navigate(`/search?q=${encodeURIComponent(query)}`) }
   const selectProduct = (productId) => { closeSearch(); navigate(`/product/${productId}`) }
   const selectFilter = (key, value) => { closeSearch(); navigate(`/search?q=${encodeURIComponent(searchValue.trim())}&${key}=${encodeURIComponent(value)}`) }
-  const handleLogout = async () => { await supabase.auth.signOut(); setIsMobileMenuOpen(false); navigate('/login') }
+  const handleLogout = async () => { await signOut(); setIsMobileMenuOpen(false); navigate('/login') }
   const searchProps = { value: searchValue, onChange: handleSearchChange, suggestions, isLoading, error, onSubmit: submitSearch, onSelectProduct: selectProduct, onSelectFilter: selectFilter }
 
   return <nav ref={navRef} className={`home-nav ${isMobileMenuOpen ? 'home-nav--open' : ''}`} aria-label="التنقل الرئيسي">

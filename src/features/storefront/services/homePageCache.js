@@ -1,4 +1,4 @@
-import { activeProductRows } from './productService.js'
+import { activeProductRows } from '../../catalog/index.js'
 
 const CACHE_TTL_MS = 5 * 60 * 1000
 

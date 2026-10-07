@@ -5,29 +5,29 @@ import { Link, useNavigate } from 'react-router-dom'
 // entrance animations may start". It replaces ~20 per-element
 // `useState` + `setTimeout` gates, each of which allocated its own timer,
 // fired at the same instant, and triggered its own re-render.
-import { useRevealGate } from '../../utils/revealGate.js'
-import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
-import { useDeferredSections } from '../../hooks/useDeferredSections.js'
-import { useFrameGate } from '../../hooks/useFrameGate.js'
+import { useRevealGate } from '../../../shared/utils/revealGate.js'
+import { useScrollParallaxEnabled } from '../../../shared/hooks/useScrollParallaxEnabled.js'
+import { usePrefersReducedMotion } from '../../../shared/hooks/usePrefersReducedMotion.js'
+import { useDeferredSections } from '../../../shared/hooks/useDeferredSections.js'
+import { useFrameGate } from '../../../shared/hooks/useFrameGate.js'
 import { heroEntrance } from './heroEntrance.js'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
-import { ProductCard } from '../../components/product/ProductCard.jsx'
-import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { useCartMembership } from '../../hooks/useCartMembership.js'
-import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../services/wishlistService.js'
-import { productCardFromRow } from '../../services/productService.js'
-import { fetchCustomerServicePhone } from '../../services/cartService.js'
-import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
-import { Toast } from '../../components/common/Toast.jsx'
+import { StorefrontLayout } from '../components/StorefrontLayout.jsx'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { ProductCard } from '../../catalog/index.js'
+import { useAuthInterception } from '../../auth/index.js'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { useCartMembership } from '../../cart/index.js'
+import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../wishlist/index.js'
+import { productCardFromRow } from '../../catalog/index.js'
+import { fetchCustomerServicePhone } from '../../cart/index.js'
+import CopyrightNotice from '../../../shared/ui/CopyrightNotice.jsx'
+import { Toast } from '../../../shared/ui/Toast.jsx'
 import {
   fetchActiveProducts,
   readPrimedProducts,
   staleWhileRevalidate,
-} from '../../services/homePageCache.js'
+} from '../services/homePageCache.js'
 
 
 const categoryImageMap = {

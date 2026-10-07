@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { StorefrontNav } from './StorefrontNav.jsx'
-import CopyrightNotice from '../common/CopyrightNotice.jsx'
+import CopyrightNotice from '../../../shared/ui/CopyrightNotice.jsx'
 
 export function StorefrontLayout({ children }) {
   const { pathname } = useLocation()

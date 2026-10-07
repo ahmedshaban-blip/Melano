@@ -5,7 +5,7 @@ import '@testing-library/jest-dom'
 
 import HomePage from './HomePage.jsx'
 import { HERO_SLIDE_X, heroEntrance } from './heroEntrance.js'
-import { useScrollParallaxEnabled } from '../../hooks/useScrollParallaxEnabled.js'
+import { useScrollParallaxEnabled } from '../../../shared/hooks/useScrollParallaxEnabled.js'
 import {
   useRevealGate,
   forceRevealGateOpen,
@@ -14,13 +14,13 @@ import {
   armRevealGateFallback,
   holdRevealGate,
   releaseRevealGate,
-} from '../../utils/revealGate.js'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useCart } from '../../context/CartContext.jsx'
-import { useAuthInterception } from '../../context/AuthBarrierContext.jsx'
-import { activeProductRows } from '../../services/productService.js'
-import { wishlistProductIds } from '../../services/wishlistService.js'
-import { fetchCustomerServicePhone } from '../../services/cartService.js'
+} from '../../../shared/utils/revealGate.js'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
+import { useAuthInterception } from '../../auth/index.js'
+import { activeProductRows } from '../../catalog/index.js'
+import { wishlistProductIds } from '../../wishlist/index.js'
+import { fetchCustomerServicePhone } from '../../cart/index.js'
 
 const { useScrollSpy } = vi.hoisted(() => ({ useScrollSpy: vi.fn() }))
 
@@ -46,19 +46,19 @@ vi.mock('react-router-dom', async (importOriginal) => {
   }
 })
 
-vi.mock('../../hooks/useAuthSession.js', () => ({
+vi.mock('../../auth/hooks/useAuthSession.js', () => ({
   useAuthSession: vi.fn(),
 }))
 
-vi.mock('../../context/CartContext.jsx', () => ({
+vi.mock('../../cart/store/CartContext.jsx', () => ({
   useCart: vi.fn(),
 }))
 
-vi.mock('../../context/AuthBarrierContext.jsx', () => ({
+vi.mock('../../auth/store/AuthBarrierContext.jsx', () => ({
   useAuthInterception: vi.fn(),
 }))
 
-vi.mock('../../services/productService.js', () => ({
+vi.mock('../../catalog/services/productService.js', () => ({
   activeProductRows: vi.fn(),
   productCardFromRow: (row) => ({
     id: row.id,
@@ -74,13 +74,13 @@ vi.mock('../../services/productService.js', () => ({
   searchSuggestionsFromProducts: vi.fn().mockReturnValue({ products: [], brands: [] }),
 }))
 
-vi.mock('../../services/wishlistService.js', () => ({
+vi.mock('../../wishlist/services/wishlistService.js', () => ({
   addWishlistItem: vi.fn(),
   removeWishlistItem: vi.fn(),
   wishlistProductIds: vi.fn(),
 }))
 
-vi.mock('../../services/cartService.js', () => ({
+vi.mock('../../cart/services/cartService.js', () => ({
   fetchCustomerServicePhone: vi.fn(),
 }))
 

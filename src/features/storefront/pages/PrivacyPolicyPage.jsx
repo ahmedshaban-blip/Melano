@@ -1,5 +1,5 @@
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
+import { StorefrontLayout } from '../components/StorefrontLayout.jsx'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
 
 export default function PrivacyPolicyPage() {
   useSeo({
