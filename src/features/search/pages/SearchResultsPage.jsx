@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
-import { ProductCard } from '../../components/product/ProductCard.jsx'
-import { useCart } from '../../context/CartContext.jsx'
-import { useSeo } from '../../hooks/useSeo.js'
-import { activeProductRows, productCardFromRow, searchProducts } from '../../services/productService.js'
-import { recordSearchEventSafely } from '../../services/searchAnalyticsService.js'
-import { fetchCustomerPhone, submitAvailabilityRequest } from '../../services/productAvailabilityService.js'
-import { normalizeEgyptianPhone } from '../../utils/phoneNumbers.js'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
+import { StorefrontLayout } from '../../storefront/index.js'
+import { ProductCard } from '../../catalog/index.js'
+import { useCart } from '../../cart/index.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { activeProductRows, productCardFromRow, searchProducts } from '../../catalog/index.js'
+import { recordSearchEventSafely } from '../services/searchAnalyticsService.js'
+import { fetchCustomerPhone, submitAvailabilityRequest } from '../../availability/index.js'
+import { normalizeEgyptianPhone } from '../../availability/index.js'
+import { useAuthSession } from '../../auth/index.js'
 
 function applyFilters(products, { categories, brands, maxPrice, availability }) {
   return products.filter((product) => {

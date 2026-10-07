@@ -1,5 +1,5 @@
-import { supabase } from '../lib/supabaseClient.js'
-import { normalizeArabic } from './productService.js'
+import { supabase } from '../../../lib/supabaseClient.js'
+import { normalizeArabic } from '../../catalog/index.js'
 
 const SESSION_STORAGE_KEY = 'melano_search_session_id'
 

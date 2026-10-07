@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import SearchResultsPage from './SearchResultsPage.jsx'
-import { searchProducts, activeProductRows } from '../../services/productService.js'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { useCart } from '../../context/CartContext.jsx'
+import { searchProducts, activeProductRows } from '../../catalog/index.js'
+import { useAuthSession } from '../../auth/index.js'
+import { useCart } from '../../cart/index.js'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
@@ -20,25 +20,25 @@ vi.mock('react-router-dom', async (importOriginal) => {
   }
 })
 
-vi.mock('../../hooks/useAuthSession.js', () => ({
+vi.mock('../../auth/hooks/useAuthSession.js', () => ({
   useAuthSession: vi.fn(),
 }))
 
-vi.mock('../../context/CartContext.jsx', () => ({
+vi.mock('../../cart/store/CartContext.jsx', () => ({
   useCart: vi.fn(),
 }))
 
-vi.mock('../../services/productService.js', () => ({
+vi.mock('../../catalog/services/productService.js', () => ({
   searchProducts: vi.fn(),
   activeProductRows: vi.fn(),
   productCardFromRow: (row) => row,
 }))
 
-vi.mock('../../services/searchAnalyticsService.js', () => ({
+vi.mock('../services/searchAnalyticsService.js', () => ({
   recordSearchEventSafely: vi.fn(),
 }))
 
-vi.mock('../../services/productAvailabilityService.js', () => ({
+vi.mock('../../availability/services/productAvailabilityService.js', () => ({
   fetchCustomerPhone: vi.fn().mockResolvedValue(''),
   submitAvailabilityRequest: vi.fn(),
 }))

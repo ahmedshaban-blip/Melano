@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabaseClient.js'
+import { supabase } from '../../../lib/supabaseClient.js'
 
 export const SEARCH_LIMIT_PER_SECTION = 4
 export const SEARCH_DEBOUNCE_MS = 150
