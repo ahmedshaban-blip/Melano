@@ -1,4 +1,5 @@
 import { fetchShippingFee, fetchCodFee } from './cartService.js'
+import { productImageUrlFallback } from './productService.js'
 
 export async function fetchOrderFinancialSettings() {
   try {
@@ -37,7 +38,7 @@ export function calculateOrderFinancials(order, settings = { shippingFee: 50, co
       quantity: qty,
       unitPrice,
       lineTotal: qty * unitPrice,
-      imageUrl: item.image_url || item.imageUrl,
+      imageUrl: item.image_url || item.imageUrl || productImageUrlFallback(),
     }
   })
 

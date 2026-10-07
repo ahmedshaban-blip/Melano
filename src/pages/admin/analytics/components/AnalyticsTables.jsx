@@ -1,4 +1,4 @@
-import { formatCurrency } from '../../../../services/productService.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
 
 export function AnalyticsTables({
   topProducts,
@@ -41,11 +41,7 @@ export function AnalyticsTables({
                   <tr key={idx}>
                     <td style={{ padding: '12px 24px' }}>
                       <div style={{ width: '42px', height: '50px', backgroundColor: 'var(--color-surface-container)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                        {prod.imageUrl ? (
-                          <img src={prod.imageUrl} alt={prod.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        ) : (
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '10px', color: 'var(--color-outline)' }}>مخفي</div>
-                        )}
+                        <img src={prod.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={prod.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </td>
                     <td style={{ fontWeight: '600' }}>{prod.title}</td>
@@ -98,11 +94,7 @@ export function AnalyticsTables({
                   <tr key={idx}>
                     <td style={{ padding: '12px 24px' }}>
                       <div style={{ width: '42px', height: '50px', backgroundColor: 'var(--color-surface-container)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                        {item.imageUrl ? (
-                          <img src={item.imageUrl} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        ) : (
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '10px', color: 'var(--color-outline)' }}>مخفي</div>
-                        )}
+                        <img src={item.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </td>
                     <td style={{ fontWeight: '600' }}>{item.title}</td>

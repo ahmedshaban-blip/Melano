@@ -37,6 +37,7 @@ vi.mock('../../lib/supabaseClient.js', () => ({
 vi.mock('../../services/productService.js', () => ({
     formatCurrency: vi.fn((amount) => `${amount} EGP`),
     productImageUrlFallback: vi.fn(() => 'fallback-image.png'),
+    handleProductImageError: vi.fn(),
     searchProducts: vi.fn(),
     searchSuggestionsFromProducts: vi.fn((products) => ({
         products: Array.isArray(products) ? products : [],

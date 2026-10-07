@@ -13,7 +13,7 @@ import {
   updateCustomerProfile,
   customerFromRow,
 } from '../../services/customerService.js'
-import { formatCurrency } from '../../services/productService.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
 import { orderStatusLabels } from '../../services/orderService.js'
 
 
@@ -860,7 +860,7 @@ function OrderDetailsModal({ order, onClose }) {
             {order.order_items && order.order_items.length > 0 ? (
               order.order_items.map((item) => (
                 <article key={item.id} className="order-details-item">
-                  <img src={item.image_url || 'https://placehold.co/100x120?text=Melano'} alt={item.product_name} />
+                  <img src={item.image_url || productImageUrlFallback()} onError={handleProductImageError} alt={item.product_name} />
                   <div className="order-details-item__info">
                     <h4>{item.product_name}</h4>
                     <p>{item.quantity} × {formatCurrency(Number(item.unit_price))}</p>

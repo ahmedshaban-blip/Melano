@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuthSession } from '../../../../hooks/useAuthSession.js'
 import { useCart } from '../../../../context/CartContext.jsx'
 import { useAuthInterception } from '../../../../context/AuthBarrierContext.jsx'
-import { activeProductRows, fetchAllBrands } from '../../../../services/productService.js'
+import { activeProductRows } from '../../../../services/productService.js'
 import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../../../services/wishlistService.js'
 
 export function useCollectionData() {
@@ -13,7 +13,12 @@ export function useCollectionData() {
   const { handleAction } = useAuthInterception()
 
   const [products, setProducts] = useState([])
-  const [allBrands, setAllBrands] = useState([])
+  // Brands are derived from the loaded products instead of a separate query,
+  // so the products table is read once per page load.
+  const allBrands = useMemo(
+    () => [...new Set(products.map((p) => p.brand).filter(Boolean))].sort(),
+    [products]
+  )
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [wishlistMessage, setWishlistMessage] = useState('')
@@ -23,12 +28,6 @@ export function useCollectionData() {
     () => new Set(cartItems.map((item) => item.product.id)),
     [cartItems]
   )
-
-  useEffect(() => {
-    fetchAllBrands()
-      .then(setAllBrands)
-      .catch(() => setAllBrands([]))
-  }, [])
 
   useEffect(() => {
     let isMounted = true

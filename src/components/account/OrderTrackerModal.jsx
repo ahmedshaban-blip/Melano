@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getCustomerServiceWhatsApp } from '../../services/settingsService.js'
 import { normalizeWhatsAppPhone } from '../../utils/whatsapp.js'
-import { formatCurrency } from '../../services/productService.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
 import { orderStatusLabels } from '../../services/orderService.js'
 import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../services/orderFinancialsService.js'
 
@@ -296,7 +296,7 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
             {financialItems && financialItems.length > 0 ? (
               financialItems.map((item, idx) => (
                 <article key={item.id || idx} className="order-details-item">
-                  <img src={item.imageUrl || 'https://placehold.co/100x120?text=Melano'} alt={item.name} />
+                  <img src={item.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={item.name} />
                   <div className="order-details-item__info">
                     <h4>{item.name}</h4>
                     <p>

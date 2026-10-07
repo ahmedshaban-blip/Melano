@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
 
 export function AdminSpotlightProducts({
   spotlightProducts,
@@ -23,7 +24,8 @@ export function AdminSpotlightProducts({
           <article className="luxury-product-spotlight-card" key={prod.id}>
             <div className="image-container">
               <img
-                src={prod.imageUrl}
+                src={prod.imageUrl || productImageUrlFallback()}
+                onError={handleProductImageError}
                 alt={prod.title}
               />
               <span className={`spotlight-stock-badge ${prod.statusClass}`}>{prod.status}</span>

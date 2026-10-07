@@ -3,7 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
-import { productImageUrlFallback, searchProducts, searchSuggestionsFromProducts } from '../../services/productService.js'
+import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../services/productService.js'
 
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true }, { href: '/collection', label: 'المنتجات' },
@@ -27,7 +27,7 @@ function SearchAutocomplete({ instanceKey, isVisible, value, onChange, onFocus, 
         {isLoading ? <div className="home-search__status" role="status">جاري البحث...</div> : null}
         {error ? <div className="home-search__status" role="alert">{error}</div> : null}
         {!isLoading && !error ? <div id={listboxId} role="listbox" aria-label="اقتراحات البحث">
-          {suggestions.products.length > 0 ? <section className="home-search__group"><h3>منتجات</h3><ul className="home-search__results">{suggestions.products.map((product) => <li key={product.id} className="home-search__result-item"><button className="home-search__result" type="button" onClick={() => onSelectProduct(product.id)}><img src={product.image_urls?.[0] || productImageUrlFallback()} alt="" /><span className="home-search__result-copy"><span className="home-search__result-title">{product.title}</span><small>{product.brand}</small></span></button></li>)}</ul></section> : null}
+          {suggestions.products.length > 0 ? <section className="home-search__group"><h3>منتجات</h3><ul className="home-search__results">{suggestions.products.map((product) => <li key={product.id} className="home-search__result-item"><button className="home-search__result" type="button" onClick={() => onSelectProduct(product.id)}><img src={product.image_urls?.[0] || productImageUrlFallback()} onError={handleProductImageError} alt="" /><span className="home-search__result-copy"><span className="home-search__result-title">{product.title}</span><small>{product.brand}</small></span></button></li>)}</ul></section> : null}
           {suggestions.brands.length > 0 ? <SuggestionGroup title="علامات تجارية" icon="sell" values={suggestions.brands} onSelect={(brand) => onSelectFilter('brand', brand)} /> : null}
           {suggestions.categories.length > 0 ? <SuggestionGroup title="فئات" icon="category" values={suggestions.categories} onSelect={(category) => onSelectFilter('category', category)} /> : null}
           {suggestions.products.length === 0 && suggestions.brands.length === 0 && suggestions.categories.length === 0 ? <div className="home-search__status">لا توجد اقتراحات، جرّبي عرض كل النتائج.</div> : null}

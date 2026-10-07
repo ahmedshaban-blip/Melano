@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { productImageUrlFallback } from '../../services/productService.js'
 
 const FALLBACK_MARKER = 'data-melano-fallback'
@@ -14,19 +13,20 @@ export function OptimizedImage({
   className,
   ...props
 }) {
-  const [imageSrc, setImageSrc] = useState(src || productImageUrlFallback())
-
   const handleError = (event) => {
-    if (event.currentTarget.getAttribute(FALLBACK_MARKER) === 'true') return
-    event.currentTarget.setAttribute(FALLBACK_MARKER, 'true')
-    setImageSrc(productImageUrlFallback())
+    const target = event.currentTarget
+    if (target.getAttribute(FALLBACK_MARKER) === 'true') return
+    target.setAttribute(FALLBACK_MARKER, 'true')
+    const fallback = productImageUrlFallback()
+    if (target.src?.endsWith(fallback)) return
+    target.src = fallback
   }
 
   return (
     <img
       {...props}
       className={className}
-      src={imageSrc}
+      src={src || productImageUrlFallback()}
       alt={alt}
       width={width}
       height={height}

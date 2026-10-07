@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabaseClient.js'
+import { productImageUrlFallback } from './productService.js'
 
 function dateDaysAgo(days) {
     const date = new Date()
@@ -248,7 +249,7 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
             productSalesMap.set(key, {
                 id: item.product_id,
                 title: item.product_name,
-                imageUrl: item.image_url,
+                imageUrl: item.image_url || productImageUrlFallback(),
                 quantity: item.quantity,
                 revenue: revenue,
             })
@@ -313,7 +314,7 @@ export async function fetchAnalyticsOverview(period = 'all', customStart = null,
                 category: prod?.category || 'غير مصنف',
                 price: Number(prod?.price || 0),
                 wishlistCount: count,
-                imageUrl: prod?.image_urls?.[0] || '',
+                imageUrl: prod?.image_urls?.[0] || productImageUrlFallback(),
             }
         })
         .sort((a, b) => b.wishlistCount - a.wishlistCount)

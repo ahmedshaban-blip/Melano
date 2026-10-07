@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import { productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
 
 export function InventoryTable({
   isLoading,
@@ -50,7 +51,8 @@ export function InventoryTable({
                       <div className="product-info-cell">
                         <img
                           className="product-table-img"
-                          src={prod.imageUrl}
+                          src={prod.imageUrl || productImageUrlFallback()}
+                          onError={handleProductImageError}
                           alt={prod.title}
                         />
                         <div>

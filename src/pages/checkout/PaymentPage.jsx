@@ -4,7 +4,7 @@ import { useAuthSession } from '../../hooks/useAuthSession.js'
 import { useSeo } from '../../hooks/useSeo.js'
 import { useCart } from '../../context/CartContext.jsx'
 import { supabase } from '../../lib/supabaseClient.js'
-import { productRow, productCardFromRow, formatCurrency } from '../../services/productService.js'
+import { productRow, productCardFromRow, formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
 import { createStorefrontOrder } from '../../services/orderService.js'
 import { fetchPaymentSettings } from '../../services/cartService.js'
 import { MelanoLoader } from '../../components/common/MelanoLoader.jsx'
@@ -63,7 +63,7 @@ function OrderSummaryPanel({ activeItems, shippingFee, subtotal, total, codFee, 
         {activeItems.map((cartLine) => (
           <article className="payment-summary-item" key={cartLine.id}>
             <div className="payment-summary-item__image">
-              <img src={cartLine.product.imageUrl} alt={cartLine.product.imageAlt} />
+              <img src={cartLine.product.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={cartLine.product.imageAlt} />
             </div>
             <div>
               <h3>{cartLine.product.title}</h3>

@@ -17,7 +17,7 @@ import { RestockModal } from './dashboard/components/RestockModal.jsx'
 import { AdminLowStockAlertCard } from './dashboard/components/AdminLowStockAlertCard.jsx'
 import { AdminClientDetailsModal } from './dashboard/components/AdminClientDetailsModal.jsx'
 import { fetchCustomerById } from '../../services/customerService.js'
-import { productRow, dashboardProductFromRow } from '../../services/productService.js'
+import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../services/productService.js'
 import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
 
 export default function AdminDashboardPage() {
@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
             status: 'مخزون منخفض',
             statusClass: 'status-low',
             quantity: 5,
-            imageUrl: 'https://placehold.co/600x800/f7f0e3/735c00?text=Melano'
+            imageUrl: productImageUrlFallback()
           })
         }
       } catch (err) {

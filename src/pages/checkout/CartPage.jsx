@@ -3,7 +3,7 @@ import { QuantityStepper } from '../../components/common/FormFields.jsx'
 import { StorefrontLayout } from '../../components/layout/StorefrontLayout.jsx'
 import { useSeo } from '../../hooks/useSeo.js'
 import { useCart } from '../../context/CartContext.jsx'
-import { formatCurrency } from '../../services/productService.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
 
 const taxAmount = 0
 const paymentMethods = ['credit_card', 'account_balance_wallet', 'contactless']
@@ -34,7 +34,7 @@ function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }
       </label>
 
       <div className="shopping-cart-line__image-frame">
-        <img src={cartLine.product.imageUrl} alt={cartLine.product.imageAlt} loading="lazy" />
+        <img src={cartLine.product.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={cartLine.product.imageAlt} loading="lazy" />
       </div>
 
       <div className="shopping-cart-line__content">

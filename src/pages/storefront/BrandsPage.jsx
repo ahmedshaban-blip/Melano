@@ -10,8 +10,7 @@ const brands = [
         name: 'شيجلام',
         description:
             'شيجلام يقدم مكياجاً عصرياً بألوان جريئة وتركيبات سهلة الاستخدام، مناسب للإطلالات اليومية واللمسات السريعة التي تمنحك مظهراً متجدداً بدون تعقيد.',
-        imageUrl:
-            'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/brands/sheglam.jpg',
         imageAlt: 'فرش ومنتجات مكياج عصرية بألوان ناعمة تناسب شيجلام',
     },
     {
@@ -20,8 +19,7 @@ const brands = [
         name: 'فيكتوريا سيكريت',
         description:
             'فيكتوريا سيكريت تضيف لمسة أنثوية مميزة من عطور الجسم والسبلاشات الناعمة، بروائح جذابة تناسب الاستخدام اليومي والمناسبات الخفيفة.',
-        imageUrl:
-            'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/brands/victorias-secret.jpg',
         imageAlt: 'زجاجات عطر وردية وأنثوية تناسب فيكتوريا سيكريت',
         reversed: true,
     },
@@ -31,8 +29,7 @@ const brands = [
         name: 'باث اند بودي',
         description:
             'باث اند بودي يقدم عناية يومية للجسم بروائح منعشة وقوام لطيف، من اللوشن إلى مستحضرات الترطيب التي تجعل روتين العناية أكثر دفئاً وراحة.',
-        imageUrl:
-            'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/brands/bath-and-body.jpg',
         imageAlt: 'منتجات عناية بالجسم وكريمات ترطيب على سطح هادئ تناسب باث اند بودي',
     },
     {
@@ -41,8 +38,7 @@ const brands = [
         name: 'لوريال',
         description:
             'لوريال تجمع بين العناية والمكياج وحلول الجمال العملية، لتمنحك منتجات موثوقة تناسب الروتين اليومي وتدعم مظهراً صحياً ومتوازناً.',
-        imageUrl:
-            'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=1200&auto=format&fit=crop',
+        imageUrl: '/images/brands/loreal.jpg',
         imageAlt: 'مستحضرات عناية وتجميل أنيقة على خلفية ناعمة تناسب لوريال',
         reversed: true,
     },
@@ -52,7 +48,7 @@ function BrandArticle({ brand }) {
     return (
         <article className={`brand-story ${brand.reversed ? 'brand-story--reversed' : ''}`}>
             <div className="brand-story__image-frame">
-                <img src={brand.imageUrl} alt={brand.imageAlt} loading="lazy" />
+                <img src={brand.imageUrl} alt={brand.imageAlt} loading="lazy" decoding="async" />
             </div>
             <div className="brand-story__copy">
                 <span>{brand.collection}</span>
@@ -271,8 +267,11 @@ export default function BrandsPage() {
             <main className="brands-page">
                 <section className="brands-hero">
                     <img
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnZ2ZLYeMLaUjJxKxVRdQrKrtZBXSThScu_seT4LNp-cDWDAjaK_-vhiGbiLdla-jgIcOt5TI3ZSsO7LcFv-SYqgDPVMH6Q2EuMUCKQY5--LEjChSIBkUMPqOae5UtPdwWrsffp3RCL9txQgiflKsBJRQvEG7W7aQTXhTHY3WZxIEBcAhSnYkTU224riwGtNsnoNGrs-n7OwhXybo3gk1716pdiN56f4q63lJ-py8CyYE9DoOcTbnp9hlFl4j_vbsFXW5xxZOI9pc"
+                        src="/images/brands/brands-hero.png"
                         alt="ملمس مستحضرات تجميل فاخرة بدرجات بيج وذهبي"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
                     />
                     <div className="brands-hero__content">
                         <h1>العلامات التجارية المختارة</h1>

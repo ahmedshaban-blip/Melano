@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchStockNotifications } from '../../services/stockNotificationService.js'
+import { productImageUrlFallback, handleProductImageError } from '../../services/productService.js'
 
 export function AdminNotificationBell({ onNotificationClick }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -187,7 +188,8 @@ export function AdminNotificationBell({ onNotificationClick }) {
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                 >
                   <img
-                    src={item.imageUrl}
+                    src={item.imageUrl || productImageUrlFallback()}
+                    onError={handleProductImageError}
                     alt={item.title}
                     style={{ width: '40px', height: '40px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
                   />

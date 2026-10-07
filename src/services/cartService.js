@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabaseClient.js'
 import { getCustomerServiceWhatsApp, getSettingsByKeys } from './settingsService.js'
+import { productImageUrlFallback } from './productService.js'
 
 function cartItemFromRow(row) {
     return {
@@ -13,7 +14,7 @@ function cartItemFromRow(row) {
                 title: row.products.title,
                 brand: row.products.brand,
                 price: Number(row.products.price),
-                imageUrl: row.products.image_urls?.[0] || '',
+                imageUrl: row.products.image_urls?.[0] || productImageUrlFallback(),
                 imageAlt: row.products.title,
                 quantity: Number(row.products.quantity || 0),
             }

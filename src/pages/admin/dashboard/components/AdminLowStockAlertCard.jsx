@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchStockNotifications } from '../../../../services/stockNotificationService.js'
+import { productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
 
 export function AdminLowStockAlertCard({ onSelectProduct }) {
   const [stockData, setStockData] = useState({ notifications: [], totalAlerts: 0 })
@@ -70,7 +71,8 @@ export function AdminLowStockAlertCard({ onSelectProduct }) {
             }}
           >
             <img
-              src={item.imageUrl}
+              src={item.imageUrl || productImageUrlFallback()}
+              onError={handleProductImageError}
               alt={item.title}
               style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover' }}
             />

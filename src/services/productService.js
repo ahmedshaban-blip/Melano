@@ -1,7 +1,15 @@
 import { supabase } from '../lib/supabaseClient.js'
 
 const productImagesBucket = 'product-images'
-const fallbackProductImageUrl = '/images/product-fallback.svg'
+const fallbackProductImageUrl = '/images/product-unavailable.jpeg'
+
+export function handleProductImageError(event) {
+    const fallback = fallbackProductImageUrl
+    const target = event?.currentTarget
+    if (!target || target.src?.endsWith(fallback) || target.dataset.melanoFallback === 'true') return
+    target.dataset.melanoFallback = 'true'
+    target.src = fallback
+}
 
 function numericField(inputValue) {
     if (inputValue === '' || inputValue === null || inputValue === undefined) {
@@ -369,18 +377,32 @@ export async function productRows() {
     return productList
 }
 
+let inFlightActiveProductRows = null
+
 export async function activeProductRows() {
-    const { data: activeProducts, error: listError } = await supabase
-        .from('products')
-        .select('id,title,brand,category,description,price,original_price,quantity,tags,image_urls,created_at')
-        .eq('status', 'نشط')
-        .order('created_at', { ascending: false })
+    // De-duplicated: concurrent callers (StrictMode double-mount, priming +
+    // page load) share one request instead of firing the same query twice.
+    if (inFlightActiveProductRows) return inFlightActiveProductRows
 
-    if (listError) {
-        throw listError
+    inFlightActiveProductRows = (async () => {
+        const { data: activeProducts, error: listError } = await supabase
+            .from('products')
+            .select('id,title,brand,category,description,price,original_price,quantity,tags,image_urls,created_at')
+            .eq('status', 'نشط')
+            .order('created_at', { ascending: false })
+
+        if (listError) {
+            throw listError
+        }
+
+        return activeProducts
+    })()
+
+    try {
+        return await inFlightActiveProductRows
+    } finally {
+        inFlightActiveProductRows = null
     }
-
-    return activeProducts
 }
 
 export async function dashboardProductRows() {
@@ -408,22 +430,6 @@ export async function deleteProduct(productId) {
     if (deleteError) {
         throw deleteError
     }
-}
-
-export async function fetchAllBrands() {
-    const { data, error } = await supabase
-        .from('products')
-        .select('brand')
-        .not('brand', 'is', null)
-        .order('brand', { ascending: true })
-
-    if (error) {
-        throw error
-    }
-
-    // Deduplicate and sort
-    const unique = [...new Set((data || []).map((row) => row.brand).filter(Boolean))].sort()
-    return unique
 }
 
 export async function resetProductDiscount(productId, originalPrice, currentDiscountPrice) {

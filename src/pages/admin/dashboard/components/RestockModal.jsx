@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
 
 export function RestockModal({
   product,
@@ -57,7 +58,8 @@ export function RestockModal({
           {/* Product Header Card */}
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '24px', backgroundColor: 'var(--color-surface-container-low)', padding: '16px', borderRadius: 'var(--radius-lg)' }}>
             <img
-              src={product.imageUrl}
+              src={product.imageUrl || productImageUrlFallback()}
+              onError={handleProductImageError}
               alt={product.title}
               style={{ width: '64px', height: '80px', objectFit: 'cover', borderRadius: 'var(--radius-md)' }}
             />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { orderStatusLabels } from '../../../../services/orderService.js'
 import { getWhatsAppUrl } from '../../../../utils/whatsappTemplates.js'
-import { formatCurrency } from '../../../../services/productService.js'
+import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../../../services/productService.js'
 import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../../../services/orderFinancialsService.js'
 
 function statusBadgeClass(status) {
@@ -106,7 +106,7 @@ ${itemsText}
             {selectedOrder.items.map((orderItem) => (
               <div className="drawer-item-card" key={`${selectedOrder.rowId}-${orderItem.name}`}>
                 <div className="item-img-frame">
-                  <img src={orderItem.imageUrl} alt={orderItem.name} />
+                  <img src={orderItem.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={orderItem.name} />
                 </div>
                 <div className="item-details">
                   <div>
