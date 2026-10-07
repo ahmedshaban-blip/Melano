@@ -1,4 +1,4 @@
-import { normalizeArabic } from '../../../../services/productService.js'
+import { normalizeArabic } from '../../catalog/index.js'
 
 function formatSearchDate(date) {
   return new Intl.DateTimeFormat('ar-EG', {

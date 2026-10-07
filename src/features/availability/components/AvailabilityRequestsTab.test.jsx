@@ -5,7 +5,7 @@ import { AvailabilityRequestsTab } from './AvailabilityRequestsTab.jsx'
 import {
   normalizeStatusEnum,
   getStatusArabicLabel,
-} from '../../../../services/productAvailabilityService.js'
+} from '../services/productAvailabilityService.js'
 
 describe('productAvailabilityService Status Mappings', () => {
   it('correctly maps internal status enum keys to Arabic status labels', () => {

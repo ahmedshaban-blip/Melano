@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabaseClient.js'
+import { supabase } from '../../../lib/supabaseClient.js'
 export { normalizeEgyptianPhone } from '../utils/phoneNumbers.js'
 
 export const AVAILABILITY_STATUS_MAP = {
@@ -124,5 +124,9 @@ export function subscribeToAvailabilityRequests(onChange) {
         .channel('product-availability-requests')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'product_availability_requests' }, onChange)
         .subscribe()
+}
+
+export function removeAvailabilityRequestChannel(channel) {
+    return supabase.removeChannel(channel)
 }
 

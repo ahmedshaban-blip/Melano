@@ -1,5 +1,5 @@
-import { normalizeArabic } from '../../../../services/productService.js'
-import { AVAILABILITY_STATUS_MAP } from '../../../../services/productAvailabilityService.js'
+import { normalizeArabic } from '../../catalog/index.js'
+import { AVAILABILITY_STATUS_MAP } from '../services/productAvailabilityService.js'
 
 export function AvailabilityModal({
   modalData,
