@@ -2,17 +2,18 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import AuthCallbackPage from './AuthCallbackPage.jsx'
-import { currentUser, isAdminUser } from '../../services/authService.js'
-import { supabase } from '../../lib/supabaseClient.js'
+import { currentUser, isAdminUser } from '../services/authService.js'
+import { supabase } from '../../../lib/supabaseClient.js'
 import '@testing-library/jest-dom'
 
 // Mock dependencies
-vi.mock('../../services/authService.js', () => ({
+vi.mock('../services/authService.js', async (importOriginal) => ({
+    ...await importOriginal(),
     currentUser: vi.fn(),
     isAdminUser: vi.fn(),
 }))
 
-vi.mock('../../lib/supabaseClient.js', () => ({
+vi.mock('../../../lib/supabaseClient.js', () => ({
     supabase: {
         auth: {
             exchangeCodeForSession: vi.fn(),

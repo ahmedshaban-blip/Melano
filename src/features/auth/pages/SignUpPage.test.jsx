@@ -2,15 +2,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import SignUpPage from './SignUpPage.jsx'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { isAdminUser } from '../../services/authService.js'
+import { useAuthSession } from '../hooks/useAuthSession.js'
+import { isAdminUser } from '../services/authService.js'
 import '@testing-library/jest-dom'
 
-vi.mock('../../hooks/useAuthSession.js', () => ({
+vi.mock('../hooks/useAuthSession.js', () => ({
   useAuthSession: vi.fn().mockReturnValue({ isLoadingSession: false, user: null }),
 }))
 
-vi.mock('../../services/authService.js', () => ({
+vi.mock('../services/authService.js', () => ({
   signUpWithEmailPassword: vi.fn(),
   signInWithGoogle: vi.fn(),
   isAdminUser: vi.fn(),

@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useSeo } from '../../hooks/useSeo.js'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../../services/authService.js'
-import { fetchCustomerServicePhone } from '../../services/cartService.js'
-import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
-import { firstValidationError, validateLoginFields } from '../../utils/authValidation.js'
-import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
-import CopyrightNotice from '../../components/common/CopyrightNotice.jsx'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { useAuthSession } from '../hooks/useAuthSession.js'
+import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../services/authService.js'
+import { fetchCustomerServicePhone } from '../../cart/index.js'
+import { getFriendlyAuthErrorMessage } from '../utils/authErrors.js'
+import { firstValidationError, validateLoginFields } from '../utils/authValidation.js'
+import { buildAuthRedirectDestination } from '../utils/authRedirect.js'
+import CopyrightNotice from '../../../shared/ui/CopyrightNotice.jsx'
 
 function GoogleIcon() {
   return (

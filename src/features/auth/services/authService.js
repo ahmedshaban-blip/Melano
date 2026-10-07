@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabaseClient.js'
+import { supabase } from '../../../lib/supabaseClient.js'
 
 const adminRole = 'admin'
 
@@ -57,4 +57,20 @@ export async function currentUser() {
     }
 
     return data.user
+}
+
+export function exchangeCodeForSession(code) {
+    return supabase.auth.exchangeCodeForSession(code)
+}
+
+export function getAuthUserResult() {
+    return supabase.auth.getUser()
+}
+
+export function subscribeToAuthStateChange(onChange) {
+    return supabase.auth.onAuthStateChange(onChange)
+}
+
+export function signOut() {
+    return supabase.auth.signOut()
 }

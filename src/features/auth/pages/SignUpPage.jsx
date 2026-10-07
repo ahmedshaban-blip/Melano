@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useSeo } from '../../hooks/useSeo.js'
-import { useAuthSession } from '../../hooks/useAuthSession.js'
-import { isAdminUser, signInWithGoogle, signUpWithEmailPassword } from '../../services/authService.js'
-import { getFriendlyAuthErrorMessage } from '../../utils/authErrors.js'
-import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
+import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { useAuthSession } from '../hooks/useAuthSession.js'
+import { isAdminUser, signInWithGoogle, signUpWithEmailPassword } from '../services/authService.js'
+import { getFriendlyAuthErrorMessage } from '../utils/authErrors.js'
+import { buildAuthRedirectDestination } from '../utils/authRedirect.js'
 
 const signupHeroImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuA9jovSkWbizZvMPxgAstaGENh67QqS_9Qc04BuWlUPB-oQuQzi6Qw3EMNyGNM--85KdX-C3URb3BOM3qTOIpBBHThiPu6UoMzK0QThPem6Q7rrp6kDvOQEIXUVz0GGkCfyFE85WqIm8JYx7aH1nETYFyhvQp3Ye9hc_ZlFDBOCHMoj-Uy5OiKKMGf5NVNxQ5JnUf03YcMlXn87Ias9sVEBEcvNjeT4fJqrC_FPbZGKYSmLI5TEIsgVcKpr7q05fnF4vxs5t7BFJ3k'

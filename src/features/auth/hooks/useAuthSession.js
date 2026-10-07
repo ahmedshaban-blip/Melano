@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabaseClient.js'
+import { getAuthUserResult, subscribeToAuthStateChange } from '../services/authService.js'
 
 let cachedAuthUser = null
 let hasResolvedInitialAuthSession = false
@@ -12,7 +12,7 @@ export function useAuthSession() {
         let isMounted = true
 
         async function loadCurrentUser() {
-            const { data, error } = await supabase.auth.getUser()
+            const { data, error } = await getAuthUserResult()
 
             if (!error) {
                 cachedAuthUser = data.user ?? null
@@ -32,7 +32,7 @@ export function useAuthSession() {
 
         const {
             data: { subscription },
-        } = supabase.auth.onAuthStateChange((_event, session) => {
+        } = subscribeToAuthStateChange((_event, session) => {
             cachedAuthUser = session?.user ?? null
             hasResolvedInitialAuthSession = true
             setUser(session?.user ?? null)

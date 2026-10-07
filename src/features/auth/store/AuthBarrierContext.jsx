@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useState, useRef } from 'react'
 import { useAuthSession } from '../hooks/useAuthSession.js'
-import { useCart } from './CartContext.jsx'
-import { productRow, productCardFromRow } from '../services/productService.js'
-import { addWishlistItem } from '../services/wishlistService.js'
-import { router } from '../app/routes.jsx'
+import { useCart } from '../../cart/index.js'
+import { productRow, productCardFromRow } from '../../catalog/index.js'
+import { addWishlistItem } from '../../wishlist/index.js'
+import { navigateWithRouter } from '../../../shared/utils/routerNavigation.js'
 
 const AuthBarrierContext = createContext(null)
 
@@ -47,13 +47,13 @@ export function AuthBarrierProvider({ children }) {
                     if (row) {
                         const product = productCardFromRow(row)
                         await addItem(product)
-                        router.navigate('/cart')
+                        navigateWithRouter('/cart')
                     }
                 } else if (type === 'ADD_TO_WISHLIST') {
                     await addWishlistItem({ productId, userId: user.id })
-                    router.navigate('/wishlist')
+                    navigateWithRouter('/wishlist')
                 } else if (type === 'QUICK_BUY') {
-                    router.navigate(`/checkout/payment?quick_buy=${productId}`)
+                    navigateWithRouter(`/checkout/payment?quick_buy=${productId}`)
                 }
             } catch (err) {
                 console.error('Failed to resume action:', err)
@@ -101,7 +101,7 @@ export function AuthBarrierProvider({ children }) {
                         <p>برجاء تسجيل الدخول لاتمام عمليتك</p>
                         <button className="button button--primary" type="button" onClick={() => {
                             setShowLoginModal(false)
-                            router.navigate('/login')
+                            navigateWithRouter('/login')
                         }}>
                             تسجيل الدخول
                         </button>

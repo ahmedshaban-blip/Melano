@@ -1,8 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { currentUser, isAdminUser } from '../../services/authService.js'
-import { supabase } from '../../lib/supabaseClient.js'
-import { buildAuthRedirectDestination } from '../../utils/authRedirect.js'
+import { currentUser, exchangeCodeForSession, isAdminUser } from '../services/authService.js'
+import { buildAuthRedirectDestination } from '../utils/authRedirect.js'
 
 // Track codes that are currently being processed or have been processed during the current app load
 const processedCodes = new Set()
@@ -41,7 +40,7 @@ export default function AuthCallbackPage() {
                     }
                     processedCodes.add(code)
 
-                    const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code)
+                    const { error: exchangeError } = await exchangeCodeForSession(code)
                     if (exchangeError) {
                         throw exchangeError
                     }
