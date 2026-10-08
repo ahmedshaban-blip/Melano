@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useSeo } from '../../../../shared/hooks/useSeo.js'
 import { useAdminRealtime } from '../../notifications/index.js'
-import { formatArabicDate } from '../constants.js'
 
 import { useAdminDashboardData } from '../hooks/useAdminDashboardData.js'
 import { useAdminActivityOrderModal } from '../hooks/useAdminActivityOrderModal.js'
+import { useDashboardPeriod } from '../hooks/useDashboardPeriod.js'
+import { useUnifiedActivityClick } from '../hooks/useUnifiedActivityClick.js'
 
 import { AdminMetricsGrid } from '../components/AdminMetricsGrid.jsx'
 import { AdminChartSection } from '../components/AdminChartSection.jsx'
@@ -19,8 +20,6 @@ import { AdminOrderDetailsModal } from '../../../orders/index.js'
 import { RestockModal } from '../components/RestockModal.jsx'
 import { AdminLowStockAlertCard } from '../components/AdminLowStockAlertCard.jsx'
 import { AdminClientDetailsModal } from '../components/AdminClientDetailsModal.jsx'
-import { fetchCustomerById } from '../../../account/index.js'
-import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../../catalog/index.js'
 import CopyrightNotice from '../../../../shared/ui/CopyrightNotice.jsx'
 
 export default function AdminDashboardPage() {
@@ -40,7 +39,6 @@ export default function AdminDashboardPage() {
     unlockAudio,
   } = useAdminRealtime()
 
-  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false)
   const [isActivityDrawerOpen, setIsActivityDrawerOpen] = useState(false)
   const [activityFilter, setActivityFilter] = useState('all')
 
@@ -111,116 +109,38 @@ export default function AdminDashboardPage() {
     handleModalStatusChanged,
   } = useAdminActivityOrderModal(shippingFeeInput, codFeeInput, markAsRead, setRefreshKey)
 
-  const [selectedClientModal, setSelectedClientModal] = useState(null)
+  const {
+    isDatePickerOpen,
+    setIsDatePickerOpen,
+    periodLabel,
+    handlePeriodChange,
+    closeDatePicker,
+    selectPresetPeriod,
+    applyCustomPeriod,
+    resetPeriod,
+  } = useDashboardPeriod({
+    timePeriod,
+    setTimePeriod,
+    customStart,
+    setCustomStart,
+    customEnd,
+    setCustomEnd,
+    appliedCustomStart,
+    setAppliedCustomStart,
+    appliedCustomEnd,
+    setAppliedCustomEnd,
+  })
 
-  const handleUnifiedActivityClick = async (event) => {
-    if (!event) return
-
-    const eventId = String(event.id || '')
-    if (event.isRead === false && markAsRead) {
-      markAsRead(eventId)
-    }
-
-    const isOrder = eventId.startsWith('order-') || event.type === 'orders' || event.type === 'order'
-    const isStock = eventId.startsWith('stock-') || eventId.startsWith('product-') || Boolean(event.productId) || event.type === 'stock' || event.type === 'products'
-    const isCustomer = eventId.startsWith('customer-') || event.type === 'customers' || event.type === 'customer'
-
-    if (isOrder) {
-      await handleActivityClick(event)
-    } else if (isStock) {
-      const rawProductId = event.productId || event.entityId || eventId.replace(/^(stock|product)-/, '')
-      try {
-        let prod = spotlightProducts.find(p => p.id === rawProductId)
-        if (!prod && rawProductId) {
-          const rawRow = await productRow(rawProductId)
-          if (rawRow) {
-            prod = dashboardProductFromRow(rawRow)
-          }
-        }
-        if (!prod && spotlightProducts.length > 0) {
-          prod = spotlightProducts[0]
-        }
-        if (prod) {
-          setSelectedRestockProduct(prod)
-        } else {
-          // Fallback product object if DB is offline or mock
-          setSelectedRestockProduct({
-            id: rawProductId || 'prod-1',
-            title: event.title || 'منتج ميلانو',
-            status: 'مخزون منخفض',
-            statusClass: 'status-low',
-            quantity: 5,
-            imageUrl: productImageUrlFallback()
-          })
-        }
-      } catch (err) {
-        console.error('Error opening product restock modal:', err)
-        if (spotlightProducts.length > 0) {
-          setSelectedRestockProduct(spotlightProducts[0])
-        }
-      }
-    } else if (isCustomer) {
-      const customerId = event.entityId || eventId.replace(/^customer-/, '')
-      try {
-        const cust = await fetchCustomerById(customerId)
-        setSelectedClientModal(cust || { full_name: event.title, phone: event.desc || 'غير مسجل' })
-      } catch {
-        setSelectedClientModal({ full_name: event.title, phone: event.desc || 'غير مسجل' })
-      }
-    }
-  }
-
-  const periodChanged = (e) => {
-    const val = e.target.value
-    setTimePeriod(val)
-    if (val !== 'custom') {
-      setAppliedCustomStart(null)
-      setAppliedCustomEnd(null)
-    }
-  }
-
-  const getPeriodLabel = () => {
-    if (timePeriod === 'all') return 'جميع الأوقات'
-    if (timePeriod === '7-days') return 'آخر 7 أيام'
-    if (timePeriod === '30-days') return 'آخر 30 يوماً'
-    if (timePeriod === 'year') return 'السنة الحالية'
-    if (timePeriod === 'custom' && appliedCustomStart) {
-      if (appliedCustomEnd) {
-        return `${formatArabicDate(appliedCustomStart)} - ${formatArabicDate(appliedCustomEnd)}`
-      }
-      return `منذ ${formatArabicDate(appliedCustomStart)}`
-    }
-    return 'تحديد الفترة'
-  }
-
-  const closeDatePicker = () => setIsDatePickerOpen(false)
-
-  const selectPresetPeriod = (periodId) => {
-    setTimePeriod(periodId)
-    setAppliedCustomStart(null)
-    setAppliedCustomEnd(null)
-    closeDatePicker()
-  }
-
-  const applyCustomPeriod = () => {
-    if (!customStart) {
-      alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
-      return
-    }
-    setTimePeriod('custom')
-    setAppliedCustomStart(customStart)
-    setAppliedCustomEnd(customEnd)
-    closeDatePicker()
-  }
-
-  const resetPeriod = () => {
-    setCustomStart('')
-    setCustomEnd('')
-    setAppliedCustomStart(null)
-    setAppliedCustomEnd(null)
-    setTimePeriod('all')
-    closeDatePicker()
-  }
+  const {
+    selectedClientModal,
+    setSelectedClientModal,
+    handleUnifiedActivityClick,
+  } = useUnifiedActivityClick({
+    spotlightProducts,
+    markAsRead,
+    handleActivityClick,
+    setSelectedRestockProduct,
+  })
 
   return (
     <>
@@ -230,7 +150,7 @@ export default function AdminDashboardPage() {
           isRealtimeConnected={isRealtimeConnected}
           unreadCount={unreadCount}
           onOpenActivityDrawer={() => setIsActivityDrawerOpen(true)}
-          periodLabel={getPeriodLabel()}
+          periodLabel={periodLabel}
           onToggleDatePicker={() => setIsDatePickerOpen(!isDatePickerOpen)}
           isExporting={isExporting}
           onExport={handleExport}
@@ -303,7 +223,7 @@ export default function AdminDashboardPage() {
           <AdminChartSection
             chartData={chartData}
             timePeriod={timePeriod}
-            onPeriodChange={periodChanged}
+            onPeriodChange={handlePeriodChange}
           />
 
           <AdminLiveActivityCard
