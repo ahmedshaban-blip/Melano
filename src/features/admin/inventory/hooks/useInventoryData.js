@@ -10,6 +10,21 @@ import {
   clearBulkDiscounts,
   updateProductDiscount,
 } from '../../../catalog/index.js'
+import {
+  INVENTORY_ITEMS_PER_PAGE,
+  buildInventoryExportRows,
+  createFilterParams,
+  didFilterParamsChange,
+  filterProducts,
+  getInventoryExportColumnWidths,
+  getInventoryMetrics,
+  getInventoryOptions,
+  getOriginalPriceDisplay,
+  getPreviousDiscountPriceDisplay,
+  getProductIds,
+  paginateProducts,
+  sortProducts,
+} from './inventoryDataTransforms.js'
 
 export function useInventoryData() {
   const [products, setProducts] = useState([])
@@ -45,7 +60,7 @@ export function useInventoryData() {
   })
 
   const [currentPage, setCurrentPage] = useState(1)
-  const itemsPerPage = 10
+  const itemsPerPage = INVENTORY_ITEMS_PER_PAGE
 
   const closeConfirmModal = () => {
     setConfirmModal(prev => ({ ...prev, isOpen: false, isLoading: false }))
@@ -93,51 +108,25 @@ export function useInventoryData() {
     selectedBrand,
     sortBy,
   })
+  const filterParams = createFilterParams({ searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy })
 
-  if (
-    prevFilterParams.searchTerm !== searchTerm ||
-    prevFilterParams.selectedCategory !== selectedCategory ||
-    prevFilterParams.selectedStatus !== selectedStatus ||
-    prevFilterParams.selectedBrand !== selectedBrand ||
-    prevFilterParams.sortBy !== sortBy
-  ) {
-    setPrevFilterParams({ searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy })
+  if (didFilterParamsChange(prevFilterParams, filterParams)) {
+    setPrevFilterParams(filterParams)
     setCurrentPage(1)
   }
 
-  const totalProductsCount = products.length
-  const activeBrandsCount = new Set(products.map(p => p.brand).filter(Boolean)).size
-  const lowStockCount = products.filter(p => p.status === 'مخزون منخفض').length
-  const totalInventoryValue = products.reduce((sum, p) => sum + (p.priceRaw * p.quantity), 0)
+  const {
+    totalProductsCount,
+    activeBrandsCount,
+    lowStockCount,
+    totalInventoryValue,
+  } = getInventoryMetrics(products)
 
-  const categoriesList = ['all', ...new Set(products.map(p => p.category).filter(Boolean))].sort()
-  const brandsList = ['all', ...new Set(products.map(p => p.brand).filter(Boolean))].sort()
+  const { categoriesList, brandsList } = getInventoryOptions(products)
 
-  const filteredProducts = products.filter((prod) => {
-    const term = searchTerm.toLowerCase()
-    const matchesSearch = (
-      prod.title.toLowerCase().includes(term) ||
-      (prod.brand && prod.brand.toLowerCase().includes(term)) ||
-      (prod.category && prod.category.toLowerCase().includes(term))
-    )
-    const matchesCategory = selectedCategory === 'all' || prod.category === selectedCategory
-    const matchesStatus = selectedStatus === 'all' || prod.status === selectedStatus
-    const matchesBrand = selectedBrand === 'all' || prod.brand === selectedBrand
-
-    return matchesSearch && matchesCategory && matchesStatus && matchesBrand
-  })
-
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortBy === 'price-asc') return a.priceRaw - b.priceRaw
-    if (sortBy === 'price-desc') return b.priceRaw - a.priceRaw
-    if (sortBy === 'name-asc') return a.title.localeCompare(b.title, 'ar')
-    return 0
-  })
-
-  const totalPages = Math.ceil(sortedProducts.length / itemsPerPage)
-  const startIndex = (currentPage - 1) * itemsPerPage
-  const endIndex = startIndex + itemsPerPage
-  const paginatedProducts = sortedProducts.slice(startIndex, endIndex)
+  const filteredProducts = filterProducts(products, filterParams)
+  const sortedProducts = sortProducts(filteredProducts, sortBy)
+  const { totalPages, paginatedProducts } = paginateProducts(sortedProducts, currentPage, itemsPerPage)
 
   const handleExport = async () => {
     setIsExporting(true)
@@ -151,67 +140,13 @@ export function useInventoryData() {
         minute: '2-digit',
       }).format(new Date())
 
-      const aoa = [
-        ['ميلانو لمستحضرات التجميل الفاخرة - تقرير جرد المخزون التفصيلي'],
-        [`تاريخ التصدير: ${formattedDate}`],
-        []
-      ]
-
-      const headers = [
-        'اسم المنتج',
-        'العلامة التجارية',
-        'الفئة',
-        'السعر الفردي',
-        'الخصم',
-        'الكمية المتوفرة',
-        'قيمة المخزون الكلية للمنتج',
-        'الحالة'
-      ]
-      aoa.push(headers)
-
-      let totalQty = 0
-      let totalVal = 0
-
-      sortedProducts.forEach((prod) => {
-        const qty = prod.quantity ?? 0
-        const price = prod.priceRaw ?? 0
-        const itemTotalValue = qty * price
-        totalQty += qty
-        totalVal += itemTotalValue
-
-        aoa.push([
-          prod.title,
-          prod.brand || '-',
-          prod.category || '-',
-          formatCurrency(price),
-          prod.discount || '-',
-          `${qty} قطعة`,
-          formatCurrency(itemTotalValue),
-          prod.status
-        ])
-      })
-
-      aoa.push([])
-      aoa.push(['إجمالي قطع المخزون', '', '', '', '', '', `${totalQty} قطعة`, '', ''])
-      aoa.push(['إجمالي قيمة المخزون الكلية', '', '', '', '', '', formatCurrency(totalVal), '', ''])
+      const aoa = buildInventoryExportRows(sortedProducts, formattedDate, formatCurrency)
 
       const wb = XLSX.utils.book_new()
       const ws = XLSX.utils.aoa_to_sheet(aoa)
       ws['!dir'] = 'rtl'
 
-      const colWidths = []
-      aoa.forEach((row, rIdx) => {
-        row.forEach((val, cIdx) => {
-          const valStr = String(val || '')
-          let len = valStr.length
-          if (rIdx < 3) len = 10
-          const wch = Math.max(len + 4, 12)
-          if (!colWidths[cIdx] || colWidths[cIdx] < wch) {
-            colWidths[cIdx] = wch
-          }
-        })
-      })
-      ws['!cols'] = colWidths.map(w => ({ wch: w }))
+      ws['!cols'] = getInventoryExportColumnWidths(aoa)
 
       XLSX.utils.book_append_sheet(wb, ws, 'تقرير المخزون')
 
@@ -262,7 +197,7 @@ export function useInventoryData() {
   }
 
   const handleResetProductDiscount = (id, title, originalPrice, originalPriceFormatted, priceRaw) => {
-    const displayPrice = originalPriceFormatted || (originalPrice ? `${originalPrice} ج.م` : '')
+    const displayPrice = getOriginalPriceDisplay(originalPrice, originalPriceFormatted)
     setConfirmModal({
       isOpen: true,
       title: 'إلغاء الخصم للمنتج',
@@ -288,7 +223,7 @@ export function useInventoryData() {
   }
 
   const handleReapplyProductDiscount = (id, title, previousDiscountPrice, previousDiscountPriceFormatted, currentPriceFormatted, priceRaw) => {
-    const displayPrevPrice = previousDiscountPriceFormatted || (previousDiscountPrice ? `${previousDiscountPrice} ج.م` : '')
+    const displayPrevPrice = getPreviousDiscountPriceDisplay(previousDiscountPrice, previousDiscountPriceFormatted)
     setConfirmModal({
       isOpen: true,
       title: 'إعادة تطبيق الخصم السابق',
@@ -314,7 +249,7 @@ export function useInventoryData() {
   }
 
   const handleApplyBulkDiscount = async (percentage) => {
-    const targetIds = sortedProducts.map(p => p.id)
+    const targetIds = getProductIds(sortedProducts)
     if (targetIds.length === 0) {
       alert('لا توجد منتجات مطابقة لتطبيق الخصم عليها.')
       return
@@ -333,7 +268,7 @@ export function useInventoryData() {
   }
 
   const handleClearBulkDiscounts = () => {
-    const targetIds = sortedProducts.map(p => p.id)
+    const targetIds = getProductIds(sortedProducts)
     if (targetIds.length === 0) {
       alert('لا توجد منتجات مطابقة لإلغاء الخصومات عنها.')
       return
