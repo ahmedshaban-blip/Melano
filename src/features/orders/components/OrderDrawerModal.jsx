@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { orderStatusLabels } from '../services/orderService.js'
 import { getWhatsAppUrl } from '../../../shared/utils/whatsappTemplates.js'
 import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
-import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../checkout/index.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../services/orderFinancialsService.js'
 
 function statusBadgeClass(status) {
   if (status === 'delivered') return 'badge-available'

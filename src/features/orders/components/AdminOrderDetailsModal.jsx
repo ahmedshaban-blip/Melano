@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { formatCurrency } from '../../catalog/index.js'
 import { orderStatusLabels } from '../services/orderService.js'
 import { formatPreciseArabicDate } from '../../admin/dashboard/index.js'
-import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../checkout/index.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../services/orderFinancialsService.js'
 
 export function AdminOrderDetailsModal({
   order,

@@ -8,7 +8,7 @@ import {
   isCancelledStatus,
   isCompletedStatus,
 } from '../constants/orderStatus.js'
-import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../../checkout/index.js'
+import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../services/orderFinancialsService.js'
 
 const TRACKING_STEPS = [
   { key: ORDER_STATUS.NEW, label: 'تم الاستلام', icon: 'receipt_long' },

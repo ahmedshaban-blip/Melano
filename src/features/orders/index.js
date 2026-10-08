@@ -8,6 +8,10 @@ export {
     updateOrderStatus,
 } from './services/orderService.js'
 export {
+    calculateOrderFinancials,
+    fetchOrderFinancialSettings,
+} from './services/orderFinancialsService.js'
+export {
     CANCELLED_STATUSES,
     COMPLETED_STATUSES,
     ORDER_STATUS,
