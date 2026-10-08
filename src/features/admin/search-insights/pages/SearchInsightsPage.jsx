@@ -1,4 +1,3 @@
-import { AdminLayout } from '../../index.js'
 import { useSearchInsightsData } from '../hooks/useSearchInsightsData.js'
 import { SearchInsightsTab } from '../components/SearchInsightsTab.jsx'
 import { AvailabilityRequestsTab } from '../../../availability/index.js'
@@ -41,7 +40,7 @@ export default function SearchInsightsPage() {
   } = useSearchInsightsData()
 
   return (
-    <AdminLayout title="بحث العملاء">
+    <>
       <header className="dashboard-header">
         <div>
           <h2>بحث العملاء</h2>
@@ -101,6 +100,6 @@ export default function SearchInsightsPage() {
           <span>{toastMessage}</span>
         </div>
       )}
-    </AdminLayout>
+    </>
   )
 }

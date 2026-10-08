@@ -1,4 +1,3 @@
-import { AdminLayout } from '../../index.js'
 import { useClientsData } from '../hooks/useClientsData.js'
 import { ClientsMetrics } from '../components/ClientsMetrics.jsx'
 import { ClientsTable } from '../components/ClientsTable.jsx'
@@ -35,7 +34,7 @@ export default function ClientsPage() {
   } = useClientsData()
 
   return (
-    <AdminLayout>
+    <>
       <header className="dashboard-header">
         <div>
           <h2 className="font-headline-md text-headline-md text-primary tracking-tight">إدارة العملاء</h2>
@@ -104,6 +103,6 @@ export default function ClientsPage() {
         formatSpent={formatSpent}
         onDeleteClient={handleDeleteClient}
       />
-    </AdminLayout>
+    </>
   )
 }

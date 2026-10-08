@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { AdminLayout } from '../../index.js'
 import { useProductForm } from '../hooks/useProductForm.js'
 import { ProductFormFields } from '../components/ProductFormFields.jsx'
 import { ProductImageUpload } from '../components/ProductImageUpload.jsx'
@@ -35,7 +34,7 @@ export default function AddProductPage() {
   } = useProductForm()
 
   return (
-    <AdminLayout>
+    <>
       <header className="dashboard-header" style={{ marginBottom: '40px' }}>
         <div>
           <nav className="eyebrow-label" style={{ display: 'flex', gap: '8px', fontSize: '12px', marginBottom: '8px', textTransform: 'none' }}>
@@ -105,6 +104,6 @@ export default function AddProductPage() {
           />
         </div>
       </form>
-    </AdminLayout>
+    </>
   )
 }

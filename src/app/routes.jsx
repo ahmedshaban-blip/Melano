@@ -1,9 +1,10 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
-import { AdminRoute } from '../features/auth/index.js'
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary.jsx'
 import RootLayout from './RootLayout.jsx'
 import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
 import { StorefrontLayout } from './layouts/storefront/StorefrontLayout.jsx'
+import { AdminLayout } from './layouts/admin/AdminLayout.jsx'
+import { AdminRoute } from './routes/guards/AdminRoute.jsx'
 
 const lazyRoute = (importPage) => async () => ({
   Component: (await importPage()).default,
@@ -42,14 +43,19 @@ export const router = createBrowserRouter([
       {
         element: <AdminRoute />,
         children: [
-          { path: '/admin', lazy: lazyRoute(() => import('../features/admin/dashboard/pages/AdminDashboardPage.jsx')) },
-          { path: '/admin/inventory', lazy: lazyRoute(() => import('../features/admin/inventory/pages/InventoryPage.jsx')) },
-          { path: '/admin/inventory/add', lazy: lazyRoute(() => import('../features/admin/inventory/pages/AddProductPage.jsx')) },
-          { path: '/admin/inventory/:productId/edit', lazy: lazyRoute(() => import('../features/admin/inventory/pages/AddProductPage.jsx')) },
-          { path: '/admin/orders', lazy: lazyRoute(() => import('../features/orders/pages/OrdersPage.jsx')) },
-          { path: '/admin/clients', lazy: lazyRoute(() => import('../features/admin/clients/pages/ClientsPage.jsx')) },
-          { path: '/admin/analytics', lazy: lazyRoute(() => import('../features/admin/analytics/pages/AnalyticsPage.jsx')) },
-          { path: '/admin/search-insights', lazy: lazyRoute(() => import('../features/admin/search-insights/pages/SearchInsightsPage.jsx')) },
+          {
+            element: <AdminLayout />,
+            children: [
+              { path: '/admin', lazy: lazyRoute(() => import('../features/admin/dashboard/pages/AdminDashboardPage.jsx')) },
+              { path: '/admin/inventory', lazy: lazyRoute(() => import('../features/admin/inventory/pages/InventoryPage.jsx')) },
+              { path: '/admin/inventory/add', lazy: lazyRoute(() => import('../features/admin/inventory/pages/AddProductPage.jsx')) },
+              { path: '/admin/inventory/:productId/edit', lazy: lazyRoute(() => import('../features/admin/inventory/pages/AddProductPage.jsx')) },
+              { path: '/admin/orders', lazy: lazyRoute(() => import('../features/orders/pages/OrdersPage.jsx')) },
+              { path: '/admin/clients', lazy: lazyRoute(() => import('../features/admin/clients/pages/ClientsPage.jsx')) },
+              { path: '/admin/analytics', handle: { title: 'تحليلات الأداء المتقدمة' }, lazy: lazyRoute(() => import('../features/admin/analytics/pages/AnalyticsPage.jsx')) },
+              { path: '/admin/search-insights', handle: { title: 'بحث العملاء' }, lazy: lazyRoute(() => import('../features/admin/search-insights/pages/SearchInsightsPage.jsx')) },
+            ],
+          },
         ],
       },
       { path: '*', element: <Navigate to="/" replace /> },

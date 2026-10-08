@@ -1,4 +1,3 @@
-import { AdminLayout } from '../../index.js'
 import CopyrightNotice from '../../../../shared/ui/CopyrightNotice.jsx'
 import { useAnalyticsData } from '../hooks/useAnalyticsData.js'
 import { AnalyticsHeader } from '../components/AnalyticsHeader.jsx'
@@ -34,7 +33,7 @@ export default function AnalyticsPage() {
   } = useAnalyticsData()
 
   return (
-    <AdminLayout title="تحليلات الأداء المتقدمة">
+    <>
       <AnalyticsHeader
         getPeriodLabel={getPeriodLabel}
         isDatePickerOpen={isDatePickerOpen}
@@ -89,6 +88,6 @@ export default function AnalyticsPage() {
       <footer className="admin-footer-copyright">
         <CopyrightNotice />
       </footer>
-    </AdminLayout>
+    </>
   )
 }

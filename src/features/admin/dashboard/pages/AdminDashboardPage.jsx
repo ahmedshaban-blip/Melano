@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { AdminLayout } from '../../index.js'
 import { useSeo } from '../../../../shared/hooks/useSeo.js'
 import { useAdminRealtime } from '../../notifications/index.js'
 import { formatArabicDate } from '../constants.js'
@@ -192,7 +191,7 @@ export default function AdminDashboardPage() {
 
   return (
     <>
-      <AdminLayout>
+      <>
         {/* Header section */}
         <header className="dashboard-header">
           <div>
@@ -617,7 +616,7 @@ export default function AdminDashboardPage() {
         <footer className="admin-footer-copyright">
           <CopyrightNotice />
         </footer>
-      </AdminLayout>
+      </>
 
       <RestockModal
         product={selectedRestockProduct}

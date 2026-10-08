@@ -1,7 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { useAuthSession } from '../hooks/useAuthSession.js'
-import { isAdminUser } from '../services/authService.js'
-import { AdminRealtimeProvider } from '../../admin/notifications/index.js'
+import { isAdminUser, useAuthSession } from '../../../features/auth/index.js'
+import { AdminRealtimeProvider } from '../../../features/admin/notifications/index.js'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
 
 export function AdminRoute() {

@@ -1,4 +1,3 @@
-import { AdminLayout } from '../../admin/index.js'
 import { useOrdersData } from '../hooks/useOrdersData.js'
 import { OrdersMetrics } from '../components/OrdersMetrics.jsx'
 import { OrdersTable } from '../components/OrdersTable.jsx'
@@ -35,7 +34,7 @@ export default function OrdersPage() {
   } = useOrdersData()
 
   return (
-    <AdminLayout>
+    <>
       <header className="dashboard-header">
         <div>
           <h2 className="font-headline-md text-headline-md text-primary tracking-tight">إدارة الطلبات</h2>
@@ -100,6 +99,6 @@ export default function OrdersPage() {
         setIsDrawerOpen={setIsDrawerOpen}
         selectedOrder={selectedOrder}
       />
-    </AdminLayout>
+    </>
   )
 }

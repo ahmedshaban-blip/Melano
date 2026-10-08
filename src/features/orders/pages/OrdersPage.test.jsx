@@ -41,11 +41,6 @@ vi.mock('../services/orderService.js', () => ({
     })
 }))
 
-// Mock AdminLayout to render children
-vi.mock('../../admin/components/AdminLayout.jsx', () => ({
-    AdminLayout: ({ children }) => <div data-testid="admin-layout">{children}</div>,
-}))
-
 describe('OrdersPage', () => {
     const mockOrders = [
         {

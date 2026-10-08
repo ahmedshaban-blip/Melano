@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react'
-import { NavLink } from 'react-router-dom'
-import { currentUser } from '../../auth/index.js'
-import { signOut } from '../../auth/index.js'
-import { AdminNotificationBell } from '../notifications/index.js'
-import { AdminCommandPalette } from '../notifications/index.js'
-import { RestockModal } from '../dashboard/index.js'
-import { restockProduct as applyRestockToInventory } from '../inventory/index.js'
-import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../catalog/index.js'
+import { NavLink, Outlet, useMatches } from 'react-router-dom'
+import { currentUser, signOut } from '../../../features/auth/index.js'
+import { AdminNotificationBell, AdminCommandPalette } from '../../../features/admin/notifications/index.js'
+import { RestockModal } from '../../../features/admin/dashboard/index.js'
+import { restockProduct as applyRestockToInventory } from '../../../features/admin/inventory/index.js'
+import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../../features/catalog/index.js'
 import '../../../styles/fonts-admin.css'
 import '../../../styles/admin.css'
 
 export function AdminLayout({ children, title }) {
+  const matches = useMatches()
+  const routeTitle = [...matches].reverse().find((match) => match.handle?.title)?.handle?.title
+  const resolvedTitle = title ?? routeTitle
   const [user, setUser] = useState(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
@@ -359,10 +360,10 @@ export function AdminLayout({ children, title }) {
           }}
         >
           <div>
-            {title && (
+            {resolvedTitle && (
               <>
                 <span className="eyebrow-label" style={{ fontSize: '12px', display: 'block', marginBottom: '4px' }}>إدارة المتجر</span>
-                <h2 style={{ fontSize: '24px', fontWeight: 'bold', margin: 0 }}>{title}</h2>
+                <h2 style={{ fontSize: '24px', fontWeight: 'bold', margin: 0 }}>{resolvedTitle}</h2>
               </>
             )}
           </div>
@@ -417,7 +418,7 @@ export function AdminLayout({ children, title }) {
           </div>
         </header>
 
-        {children}
+        {children ?? <Outlet />}
       </main>
 
       <AdminCommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} />

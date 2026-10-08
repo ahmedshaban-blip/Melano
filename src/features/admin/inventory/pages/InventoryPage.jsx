@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import { AdminLayout } from '../../index.js'
 import { useInventoryData } from '../hooks/useInventoryData.js'
 import { InventoryMetrics } from '../components/InventoryMetrics.jsx'
 import { InventoryToolbar } from '../components/InventoryToolbar.jsx'
@@ -64,7 +63,7 @@ export default function InventoryPage() {
   const endIndex = startIndex + itemsPerPage
 
   return (
-    <AdminLayout>
+    <>
       <header className="dashboard-header">
         <div>
           <h2>مخزون المنتجات</h2>
@@ -161,6 +160,6 @@ export default function InventoryPage() {
         icon={confirmModal.icon}
         isLoading={confirmModal.isLoading}
       />
-    </AdminLayout>
+    </>
   )
 }
