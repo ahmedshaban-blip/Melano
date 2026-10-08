@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
@@ -6,21 +6,14 @@ import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
 import { useAuthSession } from '../../auth/index.js'
 import { useCart } from '../../cart/index.js'
 import { OrderTrackerModal } from '../../orders/index.js'
-import { signOut } from '../../auth/index.js'
 import { AccountAddressesSection } from '../components/AccountAddressesSection.jsx'
 import { AccountOrdersSection } from '../components/AccountOrdersSection.jsx'
 import { AccountOverview } from '../components/AccountOverview.jsx'
 import { AccountSidebar } from '../components/AccountSidebar.jsx'
 import { AddressModal } from '../components/AddressModal.jsx'
 import { DeleteAddressModal } from '../components/DeleteAddressModal.jsx'
-import {
-  getOrCreateCustomerProfile,
-  updateCustomerProfile,
-  customerFromRow,
-} from '../services/customerService.js'
-
-
-const generateAddressId = () => `address-${Date.now()}`
+import { useAccountProfile } from '../hooks/useAccountProfile.js'
+import { useAccountAddresses } from '../hooks/useAccountAddresses.js'
 
 export default function AccountPage() {
   useSeo({
@@ -32,30 +25,38 @@ export default function AccountPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const [activeSection, setActiveSection] = useState('all') // 'all', 'orders', 'addresses'
-  const [isEditing, setIsEditing] = useState(false)
-  const [profile, setProfile] = useState(null)
-  const [orders, setOrders] = useState([])
-  const [isLoadingProfile, setIsLoadingProfile] = useState(true)
-  const [errorMessage, setErrorMessage] = useState('')
   const [selectedOrder, setSelectedOrder] = useState(null)
-  const [editForm, setEditForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-  })
+  const [errorMessage, setErrorMessage] = useState('')
 
-  // Address Management States
-  const [addressModalOpen, setAddressModalOpen] = useState(false)
-  const [editingAddress, setEditingAddress] = useState(null)
-  const [addressForm, setAddressForm] = useState({
-    title: '',
-    recipient: '',
-    street: '',
-    city: 'القاهرة',
-    phone: '',
-    isDefault: false
-  })
-  const [addressToDeleteId, setAddressToDeleteId] = useState(null)
+  const {
+    profile,
+    setProfile,
+    orders,
+    isLoadingProfile,
+    isEditing,
+    setIsEditing,
+    editForm,
+    handleInputChange,
+    handleSave,
+    handleCancel,
+    handleLogout,
+  } = useAccountProfile({ user, isLoadingSession, setErrorMessage, navigate })
+
+  const {
+    userAddresses,
+    addressModalOpen,
+    editingAddress,
+    addressForm,
+    setAddressForm,
+    setAddressModalOpen,
+    addressToDeleteId,
+    setAddressToDeleteId,
+    handleOpenAddAddress,
+    handleOpenEditAddress,
+    handleSaveAddress,
+    handleDeleteAddress,
+    handleConfirmDeleteAddress,
+  } = useAccountAddresses({ user, profile, setProfile, setErrorMessage })
 
   const handleReorderOrder = async (orderToReorder) => {
     if (!orderToReorder?.order_items?.length) return
@@ -76,231 +77,6 @@ export default function AccountPage() {
       navigate('/cart')
     }
   }
-
-  // Prepare addresses list using database address if available
-  let userAddresses = []
-  if (profile && profile.address && profile.address !== '-') {
-    const rawAddress = profile.address.trim()
-    if (rawAddress.startsWith('[')) {
-      try {
-        userAddresses = JSON.parse(rawAddress)
-      } catch (err) {
-        console.error('Failed to parse addresses JSON:', err)
-      }
-    } else {
-      userAddresses = [
-        {
-          id: 'default',
-          title: 'عنوان الشحن الافتراضي',
-          recipient: profile.name || '',
-          street: profile.address,
-          city: 'مصر',
-          phone: profile.phone || '',
-          isDefault: true
-        }
-      ]
-    }
-  }
-
-  const handleLogout = async () => {
-    setErrorMessage('')
-    try {
-      const { error } = await signOut()
-      if (error) throw error
-      navigate('/login')
-    } catch (err) {
-      setErrorMessage(err.message || 'تعذر تسجيل الخروج.')
-    }
-  }
-
-  useEffect(() => {
-    let isMounted = true
-    if (isLoadingSession) return
-
-    if (!user) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsLoadingProfile(false)
-      return
-    }
-
-    async function loadProfile() {
-      try {
-        const customerData = await getOrCreateCustomerProfile(user)
-        if (isMounted) {
-          const formatted = customerFromRow(customerData)
-          setProfile(formatted)
-          setOrders(customerData.orders || [])
-          setEditForm({
-            name: formatted.name,
-            email: formatted.email,
-            phone: formatted.phone,
-          })
-        }
-      } catch (err) {
-        if (isMounted) {
-          setErrorMessage(err.message || 'تعذر تحميل بيانات الحساب.')
-        }
-      } finally {
-        if (isMounted) {
-          setIsLoadingProfile(false)
-        }
-      }
-    }
-
-    loadProfile()
-
-    return () => {
-      isMounted = false
-    }
-  }, [isLoadingSession, user])
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target
-    setEditForm((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSave = async (e) => {
-    e.preventDefault()
-    setErrorMessage('')
-    try {
-      const updated = await updateCustomerProfile(user.id, editForm)
-      const formatted = customerFromRow(updated)
-      setProfile(formatted)
-      setIsEditing(false)
-    } catch (err) {
-      setErrorMessage(err.message || 'تعذر تحديث بيانات الحساب.')
-    }
-  }
-
-  const handleCancel = () => {
-    if (profile) {
-      setEditForm({
-        name: profile.name,
-        email: profile.email,
-        phone: profile.phone,
-      })
-    }
-    setIsEditing(false)
-  }
-
-  // Address Handlers
-  const handleOpenAddAddress = () => {
-    setEditingAddress(null)
-    setAddressForm({
-      title: '',
-      recipient: profile?.name || '',
-      street: '',
-      city: 'القاهرة',
-      phone: profile?.phone || '',
-      isDefault: userAddresses.length === 0
-    })
-    setAddressModalOpen(true)
-  }
-
-  const handleOpenEditAddress = (address) => {
-    setEditingAddress(address)
-    setAddressForm({
-      title: address.title,
-      recipient: address.recipient,
-      street: address.street,
-      city: address.city,
-      phone: address.phone,
-      isDefault: address.isDefault
-    })
-    setAddressModalOpen(true)
-  }
-
-  const handleSaveAddress = async (e) => {
-    e.preventDefault()
-    setErrorMessage('')
-
-    if (!addressForm.recipient.trim() || !addressForm.street.trim() || !addressForm.phone.trim()) {
-      setErrorMessage('يرجى ملء جميع الحقول المطلوبة للعنوان.')
-      return
-    }
-
-    try {
-      let updatedAddresses = [...userAddresses]
-
-      if (editingAddress) {
-        updatedAddresses = updatedAddresses.map(addr => {
-          if (addr.id === editingAddress.id) {
-            return {
-              ...addr,
-              title: addressForm.title.trim() || 'عنوان شحن',
-              recipient: addressForm.recipient.trim(),
-              street: addressForm.street.trim(),
-              city: addressForm.city.trim(),
-              phone: addressForm.phone.trim(),
-              isDefault: addressForm.isDefault
-            }
-          }
-          return addressForm.isDefault ? { ...addr, isDefault: false } : addr
-        })
-      } else {
-        const newAddress = {
-          id: generateAddressId(),
-          title: addressForm.title.trim() || 'عنوان شحن',
-          recipient: addressForm.recipient.trim(),
-          street: addressForm.street.trim(),
-          city: addressForm.city.trim(),
-          phone: addressForm.phone.trim(),
-          isDefault: addressForm.isDefault
-        }
-
-        if (newAddress.isDefault) {
-          updatedAddresses = updatedAddresses.map(addr => ({ ...addr, isDefault: false }))
-        }
-        updatedAddresses.push(newAddress)
-      }
-
-      if (updatedAddresses.length === 1) {
-        updatedAddresses[0].isDefault = true
-      }
-
-      const updated = await updateCustomerProfile(user.id, {
-        name: profile.name,
-        phone: profile.phone,
-        address: JSON.stringify(updatedAddresses)
-      })
-
-      const formatted = customerFromRow(updated)
-      setProfile(formatted)
-      setAddressModalOpen(false)
-    } catch (err) {
-      setErrorMessage(err.message || 'تعذر حفظ العنوان.')
-    }
-  }
-
-  const handleDeleteAddress = async (addressId) => {
-    setAddressToDeleteId(addressId)
-  }
-
-  const handleConfirmDeleteAddress = async () => {
-    if (!addressToDeleteId) return
-    setErrorMessage('')
-
-    try {
-      let updatedAddresses = userAddresses.filter(addr => addr.id !== addressToDeleteId)
-
-      if (updatedAddresses.length > 0 && !updatedAddresses.some(addr => addr.isDefault)) {
-        updatedAddresses[0].isDefault = true
-      }
-
-      const updated = await updateCustomerProfile(user.id, {
-        name: profile.name,
-        phone: profile.phone,
-        address: updatedAddresses.length > 0 ? JSON.stringify(updatedAddresses) : '-'
-      })
-
-      const formatted = customerFromRow(updated)
-      setProfile(formatted)
-      setAddressToDeleteId(null)
-    } catch (err) {
-      setErrorMessage(err.message || 'تعذر حذف العنوان.')
-    }
-  }
-
 
   if (isLoadingSession || isLoadingProfile) {
     return (
@@ -330,7 +106,6 @@ export default function AccountPage() {
       </>
     )
   }
-
 
   return (
     <>
