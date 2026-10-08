@@ -134,7 +134,9 @@ function OffersEmptyState({ hasCatalogProducts, onClearFilters }) {
   )
 }
 
-export default function OffersPage() {
+const EMPTY_PRODUCT_ID_SET = new Set()
+
+export default function OffersPage({ commerce = {} }) {
   useSeo({
     title: 'عروض الموسم والتخفيضات الحصرية',
     description: 'استمتعي بخصومات وتخفيضات حصرية على أفضل منتجات العناية بالبشرة والمكياج والعطور الفاخرة من ميلانو.',
@@ -165,16 +167,19 @@ export default function OffersPage() {
     products,
     isLoading,
     errorMessage,
-    wishlistMessage,
-    wishlistToastType,
-    wishlistProductIdSet,
-    cartProductIdSet,
-    addingProductId,
-    isLoadingSession,
+  } = useCollectionData()
+
+  const {
+    wishlistMessage = '',
+    wishlistToastType = 'success',
+    wishlistProductIdSet = EMPTY_PRODUCT_ID_SET,
+    cartProductIdSet = EMPTY_PRODUCT_ID_SET,
+    addingProductId = null,
+    isLoadingSession = false,
     handleWishlistClick,
     handleQuickBuyClick,
     handleAddToCartClick,
-  } = useCollectionData()
+  } = commerce
 
   const offerProducts = useMemo(() => {
     return products.filter(

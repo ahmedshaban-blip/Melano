@@ -2,11 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import ProductDetailsPage from './ProductDetailsPage.jsx'
-import { useAuthSession } from '../../auth/index.js'
-import { useCart } from '../../cart/index.js'
-import { useAuthInterception } from '../../auth/index.js'
 import { productRow, activeProductRows } from '../services/productService.js'
-import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../wishlist/index.js'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
@@ -25,19 +21,6 @@ vi.mock('react-router-dom', async (importOriginal) => {
   }
 })
 
-// Mock context/hooks/services
-vi.mock('../../auth/hooks/useAuthSession.js', () => ({
-  useAuthSession: vi.fn(),
-}))
-
-vi.mock('../../cart/store/CartContext.jsx', () => ({
-  useCart: vi.fn(),
-}))
-
-vi.mock('../../auth/store/AuthBarrierContext.jsx', () => ({
-  useAuthInterception: vi.fn(),
-}))
-
 vi.mock('../services/productService.js', () => ({
   productRow: vi.fn(),
   activeProductRows: vi.fn(),
@@ -52,14 +35,7 @@ vi.mock('../services/productService.js', () => ({
   }),
 }))
 
-vi.mock('../../wishlist/services/wishlistService.js', () => ({
-  addWishlistItem: vi.fn(),
-  removeWishlistItem: vi.fn(),
-  wishlistProductIds: vi.fn(),
-}))
-
 describe('ProductDetailsPage', () => {
-  const mockUser = { id: 'user-123', email: 'test@example.com' }
   const mockProduct = {
     id: 'prod-123',
     title: 'سيروم الذهب الفاخر',
@@ -75,24 +51,10 @@ describe('ProductDetailsPage', () => {
     image_urls: ['gold-serum.png'],
   }
 
-  const mockCart = {
-    addItem: vi.fn(),
-    cartItems: [],
-    addingProductId: null,
-  }
-
-  const mockAuthInterception = {
-    handleAction: vi.fn((type, prod, cb) => cb()),
-  }
-
   beforeEach(() => {
     vi.clearAllMocks()
-    useAuthSession.mockReturnValue({ isLoadingSession: false, user: mockUser })
-    useCart.mockReturnValue(mockCart)
-    useAuthInterception.mockReturnValue(mockAuthInterception)
     productRow.mockResolvedValue(mockProduct)
     activeProductRows.mockResolvedValue([])
-    wishlistProductIds.mockResolvedValue([])
   })
 
   it('renders product details correctly when product is loaded', async () => {
@@ -229,9 +191,10 @@ describe('ProductDetailsPage', () => {
   })
 
   it('supports adding product to cart with dynamic feedback', async () => {
+    const handleAddToCartClick = vi.fn()
     render(
       <MemoryRouter>
-        <ProductDetailsPage />
+        <ProductDetailsPage commerce={{ handleAddToCartClick }} />
       </MemoryRouter>
     )
 
@@ -242,18 +205,14 @@ describe('ProductDetailsPage', () => {
     const cartButton = screen.getByRole('button', { name: /أضف إلى السلة/ })
     fireEvent.click(cartButton)
 
-    expect(mockCart.addItem).toHaveBeenCalledWith(expect.any(Object), 1)
-    await waitFor(() => {
-      expect(screen.getByText('تمت إضافة المنتج إلى حقيبة التسوق.')).toBeInTheDocument()
-    })
+    expect(handleAddToCartClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'prod-123' }), 1, { toggleExisting: false })
   })
 
   it('supports toggling product in wishlist', async () => {
-    wishlistProductIds.mockResolvedValue([])
-
-    render(
+    const handleWishlistClick = vi.fn()
+    const { rerender } = render(
       <MemoryRouter>
-        <ProductDetailsPage />
+        <ProductDetailsPage commerce={{ handleWishlistClick, wishlistProductIdSet: new Set() }} />
       </MemoryRouter>
     )
 
@@ -261,33 +220,23 @@ describe('ProductDetailsPage', () => {
       expect(screen.getByRole('heading', { name: 'سيروم الذهب الفاخر', level: 1 })).toBeInTheDocument()
     })
 
-    // Initial state: not wishlisted
     const wishlistButton = screen.getByRole('button', { name: /إضافة سيروم الذهب الفاخر إلى المفضلة/ })
     expect(wishlistButton).toBeInTheDocument()
 
-    // Click to add
     fireEvent.click(wishlistButton)
 
-    expect(addWishlistItem).toHaveBeenCalledWith({ productId: 'prod-123', userId: 'user-123' })
-    await waitFor(() => {
-      expect(screen.getByText('تمت إضافة المنتج إلى المفضلة.')).toBeInTheDocument()
-    })
+    expect(handleWishlistClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'prod-123' }), { optimistic: true })
+
+    rerender(
+      <MemoryRouter>
+        <ProductDetailsPage commerce={{ handleWishlistClick, wishlistProductIdSet: new Set(['prod-123']) }} />
+      </MemoryRouter>
+    )
 
     // Verify it updates to wishlisted state with exact accessible removal name
     const activeWishlistButton = screen.getByRole('button', { name: 'حذف سيروم الذهب الفاخر من المفضلة' })
     expect(activeWishlistButton).toBeInTheDocument()
     expect(activeWishlistButton).toHaveAttribute('aria-pressed', 'true')
-
-    // Click to remove
-    fireEvent.click(activeWishlistButton)
-
-    expect(removeWishlistItem).toHaveBeenCalledWith({ productId: 'prod-123', userId: 'user-123' })
-    await waitFor(() => {
-      expect(screen.getByText('تمت إزالة المنتج من المفضلة.')).toBeInTheDocument()
-    })
-
-    // Verify it reverts back
-    expect(screen.getByRole('button', { name: /إضافة سيروم الذهب الفاخر إلى المفضلة/ })).toBeInTheDocument()
   })
 
   it('keeps responsive hook elements present for breadcrumbs, actions, and related products', async () => {

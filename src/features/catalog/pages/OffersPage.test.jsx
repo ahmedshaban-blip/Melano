@@ -1,11 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import OffersPage from './OffersPage.jsx'
-import { useAuthSession } from '../../auth/index.js'
-import { useCart } from '../../cart/index.js'
-import { useAuthInterception } from '../../auth/index.js'
 import { activeProductRows } from '../services/productService.js'
-import { wishlistProductIds } from '../../wishlist/index.js'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom'
 
@@ -25,18 +21,6 @@ vi.mock('react-router-dom', async (importOriginal) => {
   }
 })
 
-vi.mock('../../auth/hooks/useAuthSession.js', () => ({
-  useAuthSession: vi.fn(),
-}))
-
-vi.mock('../../cart/store/CartContext.jsx', () => ({
-  useCart: vi.fn(),
-}))
-
-vi.mock('../../auth/store/AuthBarrierContext.jsx', () => ({
-  useAuthInterception: vi.fn(),
-}))
-
 vi.mock('../services/productService.js', () => ({
   activeProductRows: vi.fn(),
   formatCurrency: (val) => `${val} EGP`,
@@ -51,13 +35,7 @@ vi.mock('../services/productService.js', () => ({
   }),
 }))
 
-vi.mock('../../wishlist/services/wishlistService.js', () => ({
-  addWishlistItem: vi.fn(),
-  wishlistProductIds: vi.fn(),
-}))
-
 describe('OffersPage', () => {
-  const mockUser = { id: 'user-123', email: 'test@example.com' }
   const mockProducts = [
     {
       id: 'prod-1',
@@ -91,25 +69,11 @@ describe('OffersPage', () => {
     }
   ]
 
-  const mockCart = {
-    addItem: vi.fn(),
-    cartItems: [],
-    addingProductId: null,
-  }
-
-  const mockAuthInterception = {
-    handleAction: vi.fn((type, prod, cb) => cb()),
-  }
-
   let observerCallback
   beforeEach(() => {
     vi.clearAllMocks()
     mockSearchParams = new URLSearchParams()
-    useAuthSession.mockReturnValue({ isLoadingSession: false, user: mockUser })
-    useCart.mockReturnValue(mockCart)
-    useAuthInterception.mockReturnValue(mockAuthInterception)
     activeProductRows.mockResolvedValue(mockProducts)
-    wishlistProductIds.mockResolvedValue([])
 
     // Mock IntersectionObserver
     window.IntersectionObserver = class {

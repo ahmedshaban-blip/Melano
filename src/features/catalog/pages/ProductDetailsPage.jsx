@@ -1,15 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import '../../../styles/product-details.css'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { ProductCard } from '../components/ProductCard.jsx'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
-import { useAuthInterception } from '../../auth/index.js'
-import { useCart } from '../../cart/index.js'
-import { useCartMembership } from '../../cart/index.js'
-import { useAuthSession } from '../../auth/index.js'
-import { addWishlistItem, removeWishlistItem, wishlistProductIds } from '../../wishlist/index.js'
 import {
   activeProductRows,
   formatCurrency,
@@ -18,9 +13,10 @@ import {
   productRow,
 } from '../services/productService.js'
 
-export default function ProductDetailsPage() {
+const EMPTY_PRODUCT_ID_SET = new Set()
+
+export default function ProductDetailsPage({ commerce = {} }) {
   const { productId } = useParams()
-  const navigate = useNavigate()
 
   // State Management
   const [product, setProduct] = useState(null)
@@ -30,13 +26,18 @@ export default function ProductDetailsPage() {
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [statusMessage, setStatusMessage] = useState('')
-  const [wishlistProductIdSet, setWishlistProductIdSet] = useState(() => new Set())
-  const [isWishlistPending, setIsWishlistPending] = useState(false)
-
-  // Context & Session Hooks
-  const { user, isLoadingSession } = useAuthSession()
-  const { addItem, cartItems, addingProductId } = useCart()
-  const { handleAction } = useAuthInterception()
+  const {
+    addingProductId = null,
+    cartProductIdSet = EMPTY_PRODUCT_ID_SET,
+    handleAddToCartClick,
+    handleQuickBuyClick,
+    handleWishlistClick,
+    isLoadingSession = false,
+    isWishlistPending = false,
+    wishlistProductIdSet = EMPTY_PRODUCT_ID_SET,
+    statusMessage: commerceStatusMessage = '',
+    clearStatusMessage,
+  } = commerce
 
   useSeo({
     title: product ? product.title : 'جاري التحميل...',
@@ -47,8 +48,6 @@ export default function ProductDetailsPage() {
   })
 
   // Derived Values
-  const cartProductIdSet = useCartMembership(cartItems)
-
   const images = useMemo(() => {
     if (product?.image_urls && product.image_urls.length > 0) {
       return product.image_urls
@@ -66,6 +65,8 @@ export default function ProductDetailsPage() {
     : 0
 
   const isMainProductWishlisted = product ? wishlistProductIdSet.has(product.id) : false
+
+  const displayedStatusMessage = statusMessage || commerceStatusMessage
 
   // Load product and related products
   useEffect(() => {
@@ -138,32 +139,6 @@ export default function ProductDetailsPage() {
     }
   }, [productId])
 
-  // Load wishlist items
-  useEffect(() => {
-    let isMounted = true
-
-    async function loadWishlist() {
-      if (!user) {
-        setWishlistProductIdSet(new Set())
-        return
-      }
-      try {
-        const productIds = await wishlistProductIds(user.id)
-        if (isMounted) {
-          setWishlistProductIdSet(new Set(productIds))
-        }
-      } catch (err) {
-        console.error('Failed to load wishlist items:', err)
-      }
-    }
-
-    loadWishlist()
-
-    return () => {
-      isMounted = false
-    }
-  }, [user])
-
   // Stepper functions
   const handleQuantityChange = (val) => {
     const maxStock = product?.quantity ?? 0
@@ -191,118 +166,32 @@ export default function ProductDetailsPage() {
   const handleMainAddToCart = () => {
     if (!product) return
     setStatusMessage('')
-    handleAction('ADD_TO_CART', product, async () => {
-      try {
-        await addItem(product, quantity)
-        setStatusMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
-      } catch (err) {
-        setStatusMessage(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
-      }
-    })
+    clearStatusMessage?.()
+    handleAddToCartClick?.(product, quantity, { toggleExisting: false })
   }
 
   const handleMainWishlistToggle = () => {
     if (!product || isWishlistPending) return
     setStatusMessage('')
-    handleAction('ADD_TO_WISHLIST', product, async () => {
-      setIsWishlistPending(true)
-      const isCurrentlyWishlisted = isMainProductWishlisted
-      // Optimistically update wishlist state
-      setWishlistProductIdSet((prev) => {
-        const next = new Set(prev)
-        if (isCurrentlyWishlisted) {
-          next.delete(product.id)
-        } else {
-          next.add(product.id)
-        }
-        return next
-      })
-
-      try {
-        if (isCurrentlyWishlisted) {
-          await removeWishlistItem({ productId: product.id, userId: user.id })
-          setStatusMessage('تمت إزالة المنتج من المفضلة.')
-        } else {
-          await addWishlistItem({ productId: product.id, userId: user.id })
-          setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
-        }
-      } catch (err) {
-        // Rollback optimistic update on error
-        setWishlistProductIdSet((prev) => {
-          const next = new Set(prev)
-          if (isCurrentlyWishlisted) {
-            next.add(product.id)
-          } else {
-            next.delete(product.id)
-          }
-          return next
-        })
-        setStatusMessage(err.message || 'تعذر تحديث المفضلة.')
-      } finally {
-        setIsWishlistPending(false)
-      }
-    })
+    clearStatusMessage?.()
+    handleWishlistClick?.(product, { optimistic: true })
   }
 
   const handleRelatedAddToCart = (targetProduct) => {
     setStatusMessage('')
-    handleAction('ADD_TO_CART', targetProduct, async () => {
-      try {
-        await addItem(targetProduct, 1)
-        setStatusMessage('تمت إضافة المنتج إلى حقيبة التسوق.')
-      } catch (err) {
-        setStatusMessage(err.message || 'تعذر إضافة المنتج إلى حقيبة التسوق.')
-      }
-    })
+    clearStatusMessage?.()
+    handleAddToCartClick?.(targetProduct, 1, { toggleExisting: false })
   }
 
   const handleRelatedWishlistToggle = (targetProduct) => {
     if (isWishlistPending) return
     setStatusMessage('')
-    const isWishlisted = wishlistProductIdSet.has(targetProduct.id)
-    handleAction('ADD_TO_WISHLIST', targetProduct, async () => {
-      setIsWishlistPending(true)
-      // Optimistically update wishlist state
-      setWishlistProductIdSet((prev) => {
-        const next = new Set(prev)
-        if (isWishlisted) {
-          next.delete(targetProduct.id)
-        } else {
-          next.add(targetProduct.id)
-        }
-        return next
-      })
-
-      try {
-        if (isWishlisted) {
-          await removeWishlistItem({ productId: targetProduct.id, userId: user.id })
-          setStatusMessage('تمت إزالة المنتج من المفضلة.')
-        } else {
-          await addWishlistItem({ productId: targetProduct.id, userId: user.id })
-          setStatusMessage('تمت إضافة المنتج إلى المفضلة.')
-        }
-      } catch (err) {
-        // Rollback optimistic update on error
-        setWishlistProductIdSet((prev) => {
-          const next = new Set(prev)
-          if (isWishlisted) {
-            next.add(targetProduct.id)
-          } else {
-            next.delete(targetProduct.id)
-          }
-          return next
-        })
-        setStatusMessage(err.message || 'تعذر تحديث المفضلة.')
-      } finally {
-        setIsWishlistPending(false)
-      }
-    })
+    clearStatusMessage?.()
+    handleWishlistClick?.(targetProduct, { optimistic: true })
   }
 
   const handleRelatedQuickBuy = (targetProduct) => {
-    handleAction('QUICK_BUY', targetProduct, () => {
-      navigate(`/checkout/payment?quick_buy=${targetProduct.id}`)
-    })
+    handleQuickBuyClick?.(targetProduct)
   }
 
   // Render States
@@ -339,7 +228,7 @@ export default function ProductDetailsPage() {
         </nav>
 
         {/* Status Message Alert */}
-        {statusMessage && (
+        {displayedStatusMessage && (
           <div style={{
             padding: '1rem',
             marginBottom: '1.5rem',
@@ -349,7 +238,7 @@ export default function ProductDetailsPage() {
             fontSize: 'var(--font-size-body-md)',
             borderRadius: 'var(--radius-sm)'
           }}>
-            {statusMessage}
+            {displayedStatusMessage}
           </div>
         )}
 

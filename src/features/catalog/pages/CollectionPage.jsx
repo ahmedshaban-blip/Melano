@@ -13,7 +13,9 @@ import { InfiniteScrollPagination } from '../components/InfiniteScrollPagination
 import { Toast } from '../../../shared/ui/Toast.jsx'
 export { LoginRequiredWindow } from '../components/LoginRequiredWindow.jsx'
 
-export default function CollectionPage() {
+const EMPTY_PRODUCT_ID_SET = new Set()
+
+export default function CollectionPage({ commerce = {} }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const [showMobileFilters, setShowMobileFilters] = useState(false)
 
@@ -39,16 +41,19 @@ export default function CollectionPage() {
     allBrands,
     isLoading,
     errorMessage,
-    wishlistMessage,
-    wishlistToastType,
-    wishlistProductIdSet,
-    cartProductIdSet,
-    addingProductId,
-    isLoadingSession,
+  } = useCollectionData()
+
+  const {
+    wishlistMessage = '',
+    wishlistToastType = 'success',
+    wishlistProductIdSet = EMPTY_PRODUCT_ID_SET,
+    cartProductIdSet = EMPTY_PRODUCT_ID_SET,
+    addingProductId = null,
+    isLoadingSession = false,
     handleWishlistClick,
     handleQuickBuyClick,
     handleAddToCartClick,
-  } = useCollectionData()
+  } = commerce
 
   const {
     selectedCategories,
