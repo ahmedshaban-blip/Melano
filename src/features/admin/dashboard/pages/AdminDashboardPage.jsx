@@ -11,6 +11,10 @@ import { AdminChartSection } from '../components/AdminChartSection.jsx'
 import { AdminSpotlightProducts } from '../components/AdminSpotlightProducts.jsx'
 import { AdminSettingsPanel } from '../components/AdminSettingsPanel.jsx'
 import { AdminActivityDrawer } from '../components/AdminActivityDrawer.jsx'
+import { AdminDashboardHeader } from '../components/AdminDashboardHeader.jsx'
+import { AdminPeriodDatePicker } from '../components/AdminPeriodDatePicker.jsx'
+import { AdminAudioUnlockBanner } from '../components/AdminAudioUnlockBanner.jsx'
+import { AdminLiveActivityCard } from '../components/AdminLiveActivityCard.jsx'
 import { AdminOrderDetailsModal } from '../../../orders/index.js'
 import { RestockModal } from '../components/RestockModal.jsx'
 import { AdminLowStockAlertCard } from '../components/AdminLowStockAlertCard.jsx'
@@ -189,275 +193,65 @@ export default function AdminDashboardPage() {
     return 'تحديد الفترة'
   }
 
+  const closeDatePicker = () => setIsDatePickerOpen(false)
+
+  const selectPresetPeriod = (periodId) => {
+    setTimePeriod(periodId)
+    setAppliedCustomStart(null)
+    setAppliedCustomEnd(null)
+    closeDatePicker()
+  }
+
+  const applyCustomPeriod = () => {
+    if (!customStart) {
+      alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
+      return
+    }
+    setTimePeriod('custom')
+    setAppliedCustomStart(customStart)
+    setAppliedCustomEnd(customEnd)
+    closeDatePicker()
+  }
+
+  const resetPeriod = () => {
+    setCustomStart('')
+    setCustomEnd('')
+    setAppliedCustomStart(null)
+    setAppliedCustomEnd(null)
+    setTimePeriod('all')
+    closeDatePicker()
+  }
+
   return (
     <>
       <>
         {/* Header section */}
-        <header className="dashboard-header">
-          <div>
-            <h2>نظرة عامة</h2>
-            <p className="font-body-md text-on-surface-variant">مقاييس الأداء لشركة ميلانو لمستحضرات التجميل الفاخرة.</p>
-          </div>
-          <div className="header-actions" style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="dashboard-notification-trigger"
-              onClick={() => setIsActivityDrawerOpen(true)}
-              aria-label="فتح سجل الأنشطة والإشعارات"
-            >
-              <span className="dashboard-notification-trigger__icon material-symbols-outlined">notifications</span>
-              <span className="dashboard-notification-trigger__copy">
-                <strong>الإشعارات المباشرة</strong>
-                <small>{isRealtimeConnected ? 'الاتصال المباشر يعمل الآن' : 'جاري تهيئة الاتصال المباشر'}</small>
-              </span>
-              <span className={`dashboard-notification-trigger__count ${unreadCount > 0 ? 'has-unread' : ''}`}>
-                {unreadCount}
-              </span>
-            </button>
-            <button
-              className="date-badge"
-              onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                cursor: 'pointer',
-                background: 'var(--color-surface-container-low)',
-                border: '1px solid rgba(208, 197, 175, 0.3)',
-                padding: '8px 16px',
-                borderRadius: 'var(--radius-lg)',
-                color: 'var(--color-on-surface)',
-                fontFamily: 'inherit',
-                fontSize: 'inherit',
-                fontWeight: '500'
-              }}
-            >
-              <span className="material-symbols-outlined text-[20px]">calendar_today</span>
-              <span>{getPeriodLabel()}</span>
-              <span className="material-symbols-outlined text-[16px]" style={{ marginRight: '4px' }}>
-                expand_more
-              </span>
-            </button>
-
-            {isDatePickerOpen && (
-              <>
-                <div
-                  style={{
-                    position: 'fixed',
-                    inset: 0,
-                    zIndex: 998,
-                    background: 'transparent'
-                  }}
-                  onClick={() => setIsDatePickerOpen(false)}
-                />
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '100%',
-                    left: 0,
-                    marginTop: '8px',
-                    backgroundColor: 'var(--color-surface-container-lowest)',
-                    border: '1px solid rgba(208, 197, 175, 0.25)',
-                    borderRadius: 'var(--radius-xl)',
-                    boxShadow: 'var(--admin-shadow-luxury)',
-                    padding: '20px',
-                    zIndex: 999,
-                    minWidth: '320px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '16px'
-                  }}
-                >
-                  <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 'bold', color: 'var(--color-on-surface)' }}>تصفية حسب التاريخ</h4>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                    {[
-                      { id: 'all', label: 'جميع الأوقات' },
-                      { id: '7-days', label: 'آخر 7 أيام' },
-                      { id: '30-days', label: 'آخر 30 يوماً' },
-                      { id: 'year', label: 'السنة الحالية' }
-                    ].map(p => (
-                      <button
-                        key={p.id}
-                        onClick={() => { setTimePeriod(p.id); setAppliedCustomStart(null); setAppliedCustomEnd(null); setIsDatePickerOpen(false); }}
-                        style={{
-                          padding: '8px 12px',
-                          background: timePeriod === p.id ? 'var(--color-primary-container)' : 'transparent',
-                          color: timePeriod === p.id ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
-                          border: '1px solid rgba(208, 197, 175, 0.2)',
-                          borderRadius: 'var(--radius-md)',
-                          cursor: 'pointer',
-                          fontSize: '12px',
-                          fontWeight: timePeriod === p.id ? '600' : 'normal'
-                        }}
-                      >
-                        {p.label}
-                      </button>
-                    ))}
-                  </div>
-                  <div style={{ borderTop: '1px solid rgba(208, 197, 175, 0.15)', paddingTop: '16px' }}>
-                    <p style={{ margin: '0 0 8px 0', fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)' }}>أو اختر فترة مخصصة:</p>
-                    <div style={{ display: 'flex', gap: '8px', flexDirection: 'column' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
-                        <span style={{ fontSize: '12px' }}>من:</span>
-                        <input
-                          type="date"
-                          value={customStart}
-                          onChange={(e) => setCustomStart(e.target.value)}
-                          style={{
-                            padding: '6px 12px',
-                            border: '1px solid var(--color-outline-variant)',
-                            borderRadius: 'var(--radius-md)',
-                            fontSize: '12px',
-                            fontFamily: 'inherit',
-                            background: 'var(--color-surface-container-lowest)',
-                            color: 'var(--color-on-surface)'
-                          }}
-                        />
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'space-between' }}>
-                        <span style={{ fontSize: '12px' }}>إلى:</span>
-                        <input
-                          type="date"
-                          value={customEnd}
-                          onChange={(e) => setCustomEnd(e.target.value)}
-                          style={{
-                            padding: '6px 12px',
-                            border: '1px solid var(--color-outline-variant)',
-                            borderRadius: 'var(--radius-md)',
-                            fontSize: '12px',
-                            fontFamily: 'inherit',
-                            background: 'var(--color-surface-container-lowest)',
-                            color: 'var(--color-on-surface)'
-                          }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                    <button
-                      onClick={() => {
-                        if (!customStart) {
-                          alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
-                          return
-                        }
-                        setTimePeriod('custom')
-                        setAppliedCustomStart(customStart)
-                        setAppliedCustomEnd(customEnd)
-                        setIsDatePickerOpen(false)
-                      }}
-                      style={{
-                        flex: 1,
-                        padding: '8px 16px',
-                        background: 'var(--color-primary)',
-                        color: 'var(--color-on-primary)',
-                        border: 'none',
-                        borderRadius: 'var(--radius-md)',
-                        cursor: 'pointer',
-                        fontSize: '12px',
-                        fontWeight: 'bold'
-                      }}
-                    >
-                      تطبيق مخصص
-                    </button>
-                    <button
-                      onClick={() => {
-                        setCustomStart('')
-                        setCustomEnd('')
-                        setAppliedCustomStart(null)
-                        setAppliedCustomEnd(null)
-                        setTimePeriod('all')
-                        setIsDatePickerOpen(false)
-                      }}
-                      style={{
-                        padding: '8px 12px',
-                        background: 'transparent',
-                        color: 'var(--color-on-surface-variant)',
-                        border: '1px solid var(--color-outline-variant)',
-                        borderRadius: 'var(--radius-md)',
-                        cursor: 'pointer',
-                        fontSize: '12px'
-                      }}
-                    >
-                      إعادة تعيين
-                    </button>
-                  </div>
-                </div>
-              </>
-            )}
-            <button
-              className="export-btn"
-              onClick={handleExport}
-              disabled={isExporting}
-            >
-              {isExporting ? 'جاري التصدير...' : 'تصدير البيانات'}
-            </button>
-          </div>
-        </header>
+        <AdminDashboardHeader
+          isRealtimeConnected={isRealtimeConnected}
+          unreadCount={unreadCount}
+          onOpenActivityDrawer={() => setIsActivityDrawerOpen(true)}
+          periodLabel={getPeriodLabel()}
+          onToggleDatePicker={() => setIsDatePickerOpen(!isDatePickerOpen)}
+          isExporting={isExporting}
+          onExport={handleExport}
+        >
+          {isDatePickerOpen && (
+            <AdminPeriodDatePicker
+              timePeriod={timePeriod}
+              customStart={customStart}
+              customEnd={customEnd}
+              onClose={closeDatePicker}
+              onCustomStartChange={(e) => setCustomStart(e.target.value)}
+              onCustomEndChange={(e) => setCustomEnd(e.target.value)}
+              onSelectPresetPeriod={selectPresetPeriod}
+              onApplyCustomPeriod={applyCustomPeriod}
+              onResetPeriod={resetPeriod}
+            />
+          )}
+        </AdminDashboardHeader>
 
         {isAudioBlocked && (
-          <div
-            onClick={unlockAudio}
-            style={{
-              background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05))',
-              border: '2px dashed var(--color-primary)',
-              borderRadius: 'var(--radius-xl)',
-              padding: '16px 24px',
-              marginBottom: '24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              cursor: 'pointer',
-              direction: 'rtl',
-              boxShadow: '0 8px 32px rgba(115, 92, 0, 0.06)',
-              transition: 'all 0.3s ease',
-              gap: '16px',
-              flexWrap: 'wrap'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flex: 1, minWidth: '280px' }}>
-              <div style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--color-primary)',
-                flexShrink: 0
-              }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '24px', animation: 'pulseAnim 2s infinite ease-in-out' }}>
-                  volume_off
-                </span>
-              </div>
-              <div>
-                <h4 style={{ margin: 0, fontSize: '15px', color: 'var(--color-on-surface)', fontWeight: 'bold', fontFamily: 'var(--font-heading)' }}>
-                  صوت التنبيهات معطل تلقائياً بواسطة المتصفح 🔊
-                </h4>
-                <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: 'var(--color-on-surface-variant)', lineHeight: '1.5' }}>
-                  تمنع المتصفحات تشغيل الصوت تلقائياً لحين تفاعل المستخدم. انقر في أي مكان داخل هذا المربع لتنشيط واختبار الصوت فوراً للاستماع للتنبيهات الفورية والطلبات الجديدة.
-                </p>
-              </div>
-            </div>
-            <button style={{
-              backgroundColor: 'var(--color-primary)',
-              color: 'var(--color-on-primary)',
-              border: 'none',
-              borderRadius: '999px',
-              padding: '10px 24px',
-              fontSize: '13px',
-              fontWeight: 'bold',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              boxShadow: '0 4px 12px rgba(115, 92, 0, 0.15)',
-              flexShrink: 0
-            }}>
-              <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>volume_up</span>
-              تفعيل وتجربة الصوت
-            </button>
-          </div>
+          <AdminAudioUnlockBanner onUnlockAudio={unlockAudio} />
         )}
 
         {dashboardError ? (
@@ -512,96 +306,15 @@ export default function AdminDashboardPage() {
             onPeriodChange={periodChanged}
           />
 
-          <div className="live-activity-card-wrapper">
-            <div className="live-activity-card-header" style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '16px', marginBottom: '16px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span className={`dashboard-live-pill ${isRealtimeConnected ? 'is-live' : 'is-pending'}`} style={{ padding: '6px 12px 7px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', lineHeight: '1' }}>
-                    <span className="dashboard-live-pill__dot" style={{ margin: 0 }}></span>
-                    <span style={{ display: 'inline-block', transform: 'translateY(-1px)' }}>
-                      {isRealtimeConnected ? 'مراقبة مباشرة' : 'جاري الاتصال'}
-                    </span>
-                  </span>
-                  <h4 style={{ margin: 0, fontSize: '18px', fontFamily: 'var(--font-heading)', fontWeight: '600' }}>النشاط المباشر</h4>
-                </div>
-                <span className={`live-badge ${unreadCount > 0 ? 'has-unread' : ''}`} style={{
-                  fontSize: '11px',
-                  padding: '6px 12px 7px',
-                  borderRadius: '999px',
-                  fontWeight: '700',
-                  background: unreadCount > 0 ? 'var(--color-primary)' : 'rgba(115, 92, 0, 0.08)',
-                  color: unreadCount > 0 ? 'var(--color-on-primary)' : 'var(--color-primary)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  lineHeight: '1',
-                  transition: 'all 0.2s ease'
-                }}>
-                  <span style={{ display: 'inline-block', transform: 'translateY(-1px)' }}>
-                    {unreadCount} غير مقروء
-                  </span>
-                </span>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', fontSize: '11px', color: 'var(--color-on-surface-variant)' }}>
-                <span
-                  onClick={unlockAudio}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    cursor: 'pointer',
-                    padding: '4px 8px',
-                    borderRadius: '6px',
-                    backgroundColor: isAudioBlocked ? 'rgba(212, 175, 55, 0.12)' : 'transparent',
-                    color: isAudioBlocked ? 'var(--color-primary)' : 'inherit',
-                    fontWeight: isAudioBlocked ? '600' : 'normal',
-                    transition: 'all 0.2s ease',
-                    border: isAudioBlocked ? '1px dashed rgba(212, 175, 55, 0.3)' : '1px solid transparent'
-                  }}
-                  title={isAudioBlocked ? "اضغط هنا لتفعيل واختبار صوت التنبيهات" : "صوت التنبيه مفعّل ونشط"}
-                >
-                  <span className="material-symbols-outlined" style={{ fontSize: '14px', animation: isAudioBlocked ? 'pulseAnim 2s infinite' : 'none' }}>
-                    {isAudioBlocked ? 'volume_off' : 'volume_up'}
-                  </span>
-                  <span>{audioNotice}</span>
-                </span>
-                {realtimeNotifications.length > 0 && (
-                  <span style={{ fontSize: '10px', color: 'var(--color-primary)', fontWeight: '600' }}>
-                    آخر تحديث: {realtimeNotifications[0].absoluteTime || 'الآن'}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="timeline-feed">
-              {realtimeNotifications.length === 0 ? (
-                <p className="text-on-surface-variant font-body-md" style={{ textAlign: 'center', padding: '24px 0' }}>لا يوجد نشاط لعرضه حالياً.</p>
-              ) : null}
-              {realtimeNotifications.slice(0, 3).map((event) => (
-                <div className={`timeline-item ${event.isNew ? 'is-new' : ''}`} key={event.id}>
-                  <div className="timeline-badge">
-                    <span className={`badge-dot dot-${event.type}`}></span>
-                    <span className="line"></span>
-                  </div>
-                  <div className="timeline-content">
-                    <div className="timeline-content__headline-row">
-                      <p className="item-title">{event.title}</p>
-                      {event.isNew ? <span className="timeline-live-chip">جديد</span> : null}
-                    </div>
-                    <p className="item-desc">{event.desc}</p>
-                    <div className="timeline-content__meta-row">
-                      <p className="item-time">{event.time}</p>
-                      {event.absoluteTime ? <p className="item-time item-time-absolute">{event.absoluteTime}</p> : null}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <button className="view-all-btn" onClick={() => setIsActivityDrawerOpen(true)} style={{ marginTop: '16px' }}>
-              عرض السجل الكامل
-            </button>
-          </div>
+          <AdminLiveActivityCard
+            isRealtimeConnected={isRealtimeConnected}
+            unreadCount={unreadCount}
+            audioNotice={audioNotice}
+            isAudioBlocked={isAudioBlocked}
+            onUnlockAudio={unlockAudio}
+            notifications={realtimeNotifications}
+            onViewAllActivity={() => setIsActivityDrawerOpen(true)}
+          />
         </section>
 
         <AdminSpotlightProducts
