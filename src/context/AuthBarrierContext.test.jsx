@@ -2,32 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { AuthBarrierProvider, useAuthInterception } from '../features/auth/index.js'
 import { useAuthSession } from '../features/auth/index.js'
-import { useCart } from '../features/cart/index.js'
-import { productRow } from '../features/catalog/index.js'
-import { addWishlistItem } from '../features/wishlist/index.js'
-import { router } from '../app/routes.jsx'
-import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
 import React from 'react'
 import '@testing-library/jest-dom'
 
 // Mock dependencies
 vi.mock('../features/auth/hooks/useAuthSession.js', () => ({
     useAuthSession: vi.fn(),
-}))
-vi.mock('../features/cart/store/CartContext.jsx', () => ({
-    useCart: vi.fn(),
-}))
-vi.mock('../features/catalog/services/productService.js', () => ({
-    productRow: vi.fn(),
-    productCardFromRow: vi.fn((row) => ({ id: row.id, title: row.title, price: row.price })),
-}))
-vi.mock('../features/wishlist/services/wishlistService.js', () => ({
-    addWishlistItem: vi.fn(),
-}))
-vi.mock('../app/routes.jsx', () => ({
-    router: {
-        navigate: vi.fn(),
-    },
 }))
 
 // Test Component using interception hook
@@ -52,22 +32,21 @@ function TestComponent({ actionType, product }) {
 describe('AuthBarrierContext', () => {
     const mockUser = { id: 'user-123', email: 'test@example.com' }
     const mockProduct = { id: 'prod-456', title: 'Luxury Cream', price: 99.9 }
-    const mockCartContext = {
-        addItem: vi.fn(),
-    }
+    let resumePendingAction
+    let loginRequested
 
     beforeEach(() => {
         vi.clearAllMocks()
-        registerRouterNavigation(router)
         sessionStorage.clear()
-        useCart.mockReturnValue(mockCartContext)
+        resumePendingAction = vi.fn()
+        loginRequested = vi.fn()
     })
 
     it('runs callback immediately for authenticated user', () => {
         useAuthSession.mockReturnValue({ isLoadingSession: false, user: mockUser })
 
         render(
-            <AuthBarrierProvider>
+            <AuthBarrierProvider onResumePendingAction={resumePendingAction} onLoginRequested={loginRequested}>
                 <TestComponent actionType="ADD_TO_CART" product={mockProduct} />
             </AuthBarrierProvider>
         )
@@ -82,7 +61,7 @@ describe('AuthBarrierContext', () => {
         useAuthSession.mockReturnValue({ isLoadingSession: false, user: null })
 
         render(
-            <AuthBarrierProvider>
+            <AuthBarrierProvider onResumePendingAction={resumePendingAction} onLoginRequested={loginRequested}>
                 <TestComponent actionType="ADD_TO_CART" product={mockProduct} />
             </AuthBarrierProvider>
         )
@@ -105,7 +84,7 @@ describe('AuthBarrierContext', () => {
         useAuthSession.mockReturnValue({ isLoadingSession: false, user: null })
 
         render(
-            <AuthBarrierProvider>
+            <AuthBarrierProvider onResumePendingAction={resumePendingAction} onLoginRequested={loginRequested}>
                 <TestComponent actionType="ADD_TO_CART" product={mockProduct} />
             </AuthBarrierProvider>
         )
@@ -113,7 +92,7 @@ describe('AuthBarrierContext', () => {
         fireEvent.click(screen.getByText('Trigger Action'))
         fireEvent.click(screen.getByRole('button', { name: 'تسجيل الدخول' }))
 
-        expect(router.navigate).toHaveBeenCalledWith('/login')
+        expect(loginRequested).toHaveBeenCalled()
     })
 
     it('resumes ADD_TO_CART pending action once logged in and navigates to /cart', async () => {
@@ -123,23 +102,22 @@ describe('AuthBarrierContext', () => {
             productId: 'prod-456'
         }))
 
-        // Mock product row retrieval
-        productRow.mockResolvedValue({ id: 'prod-456', title: 'Luxury Cream', price: 99.9 })
-
         // Mount with user now authenticated
         useAuthSession.mockReturnValue({ isLoadingSession: false, user: mockUser })
 
         render(
-            <AuthBarrierProvider>
+            <AuthBarrierProvider onResumePendingAction={resumePendingAction} onLoginRequested={loginRequested}>
                 <div>Mounted</div>
             </AuthBarrierProvider>
         )
 
         await waitFor(() => {
-            expect(productRow).toHaveBeenCalledWith('prod-456')
+            expect(resumePendingAction).toHaveBeenCalledWith({
+                type: 'ADD_TO_CART',
+                productId: 'prod-456',
+                user: mockUser,
+            })
         })
-        expect(mockCartContext.addItem).toHaveBeenCalledWith({ id: 'prod-456', title: 'Luxury Cream', price: 99.9 })
-        expect(router.navigate).toHaveBeenCalledWith('/cart')
         expect(sessionStorage.getItem('melano_pending_action')).toBeNull()
     })
 
@@ -152,15 +130,18 @@ describe('AuthBarrierContext', () => {
         useAuthSession.mockReturnValue({ isLoadingSession: false, user: mockUser })
 
         render(
-            <AuthBarrierProvider>
+            <AuthBarrierProvider onResumePendingAction={resumePendingAction} onLoginRequested={loginRequested}>
                 <div>Mounted</div>
             </AuthBarrierProvider>
         )
 
         await waitFor(() => {
-            expect(addWishlistItem).toHaveBeenCalledWith({ productId: 'prod-456', userId: mockUser.id })
+            expect(resumePendingAction).toHaveBeenCalledWith({
+                type: 'ADD_TO_WISHLIST',
+                productId: 'prod-456',
+                user: mockUser,
+            })
         })
-        expect(router.navigate).toHaveBeenCalledWith('/wishlist')
         expect(sessionStorage.getItem('melano_pending_action')).toBeNull()
     })
 
@@ -173,13 +154,17 @@ describe('AuthBarrierContext', () => {
         useAuthSession.mockReturnValue({ isLoadingSession: false, user: mockUser })
 
         render(
-            <AuthBarrierProvider>
+            <AuthBarrierProvider onResumePendingAction={resumePendingAction} onLoginRequested={loginRequested}>
                 <div>Mounted</div>
             </AuthBarrierProvider>
         )
 
         await waitFor(() => {
-            expect(router.navigate).toHaveBeenCalledWith('/checkout/payment?quick_buy=prod-456')
+            expect(resumePendingAction).toHaveBeenCalledWith({
+                type: 'QUICK_BUY',
+                productId: 'prod-456',
+                user: mockUser,
+            })
         })
         expect(sessionStorage.getItem('melano_pending_action')).toBeNull()
     })

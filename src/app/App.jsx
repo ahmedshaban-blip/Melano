@@ -1,14 +1,14 @@
 import { RouterProvider } from 'react-router-dom'
 import { CartProvider } from '../features/cart/index.js'
-import { AuthBarrierProvider } from '../features/auth/index.js'
+import { AuthActionProvider } from './providers/AuthActionProvider.jsx'
 import { router } from './routes.jsx'
 
 function App() {
   return (
     <CartProvider>
-      <AuthBarrierProvider>
+      <AuthActionProvider>
         <RouterProvider router={router} />
-      </AuthBarrierProvider>
+      </AuthActionProvider>
     </CartProvider>
   )
 }

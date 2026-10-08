@@ -17,8 +17,8 @@ vi.mock('../services/authService.js', () => ({
   isAdminUser: vi.fn(),
 }))
 
-vi.mock('../../cart/services/cartService.js', () => ({
-  fetchCustomerServicePhone: vi.fn().mockResolvedValue('01013857887'),
+vi.mock('../../../shared/services/settingsService.js', () => ({
+  getCustomerServiceWhatsApp: vi.fn().mockResolvedValue('01013857887'),
 }))
 
 const mockNavigate = vi.fn()

@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { useAuthSession } from '../hooks/useAuthSession.js'
 import { isAdminUser, signInWithEmailPassword, signInWithGoogle } from '../services/authService.js'
-import { fetchCustomerServicePhone } from '../../cart/index.js'
+import { getCustomerServiceWhatsApp } from '../../../shared/services/settingsService.js'
 import { getFriendlyAuthErrorMessage } from '../utils/authErrors.js'
 import { firstValidationError, validateLoginFields } from '../utils/authValidation.js'
 import { buildAuthRedirectDestination } from '../utils/authRedirect.js'
@@ -56,8 +56,8 @@ export default function LoginPage() {
   }, [isLoadingSession, user, returnTo, phone, navigate])
 
   useEffect(() => {
-    fetchCustomerServicePhone()
-      .then((phone) => setSupportPhone(phone))
+    getCustomerServiceWhatsApp()
+      .then((phone) => setSupportPhone(phone || '01013857887'))
       .catch((err) => console.error('Failed to load support phone:', err))
   }, [])
 

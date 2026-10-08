@@ -1,15 +1,10 @@
 import { createContext, useContext, useEffect, useState, useRef } from 'react'
 import { useAuthSession } from '../hooks/useAuthSession.js'
-import { useCart } from '../../cart/index.js'
-import { productRow, productCardFromRow } from '../../catalog/index.js'
-import { addWishlistItem } from '../../wishlist/index.js'
-import { navigateWithRouter } from '../../../shared/utils/routerNavigation.js'
 
 const AuthBarrierContext = createContext(null)
 
-export function AuthBarrierProvider({ children }) {
+export function AuthBarrierProvider({ children, onResumePendingAction, onLoginRequested }) {
     const { isLoadingSession, user } = useAuthSession()
-    const { addItem } = useCart()
     const [showLoginModal, setShowLoginModal] = useState(false)
     const isProcessingRef = useRef(false)
 
@@ -42,19 +37,7 @@ export function AuthBarrierProvider({ children }) {
 
         async function resumeAction() {
             try {
-                if (type === 'ADD_TO_CART') {
-                    const row = await productRow(productId)
-                    if (row) {
-                        const product = productCardFromRow(row)
-                        await addItem(product)
-                        navigateWithRouter('/cart')
-                    }
-                } else if (type === 'ADD_TO_WISHLIST') {
-                    await addWishlistItem({ productId, userId: user.id })
-                    navigateWithRouter('/wishlist')
-                } else if (type === 'QUICK_BUY') {
-                    navigateWithRouter(`/checkout/payment?quick_buy=${productId}`)
-                }
+                await onResumePendingAction?.({ type, productId, user })
             } catch (err) {
                 console.error('Failed to resume action:', err)
             } finally {
@@ -63,7 +46,7 @@ export function AuthBarrierProvider({ children }) {
         }
 
         resumeAction()
-    }, [isLoadingSession, user, addItem])
+    }, [isLoadingSession, user, onResumePendingAction])
 
     const handleAction = (type, product, onAuthenticatedCallback) => {
         if (isLoadingSession) return
@@ -101,7 +84,7 @@ export function AuthBarrierProvider({ children }) {
                         <p>برجاء تسجيل الدخول لاتمام عمليتك</p>
                         <button className="button button--primary" type="button" onClick={() => {
                             setShowLoginModal(false)
-                            navigateWithRouter('/login')
+                            onLoginRequested?.()
                         }}>
                             تسجيل الدخول
                         </button>
