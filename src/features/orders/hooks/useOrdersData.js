@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
+import { orderFromRow, orderRows, updateOrderStatus } from '../services/orderService.js'
+import { countOrdersByStatus } from './orderCounts.js'
+import { filterOrders } from './orderFilters.js'
 import {
-  orderFromRow,
-  orderRows,
-  orderStatusLabels,
-  updateOrderStatus,
-} from '../services/orderService.js'
-import { formatCurrency, normalizeArabic } from '../../catalog/index.js'
+  buildOrdersExportAoa,
+  computeColumnWidths,
+  formatExportDate,
+} from './orderExport.js'
+import {
+  findOrderByTargetParams,
+  hasOrderTargetParam,
+  toggleStatusParam,
+  withStatusParam,
+  withoutOrderTargetParams,
+} from './orderUrlParams.js'
+
+const DEFAULT_ORDERS_ERROR = 'تعذر تحميل الطلبات من قاعدة البيانات.'
+const DEFAULT_STATUS_ERROR = 'تعذر تحديث حالة الطلب.'
 
 export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
   const location = useLocation()
@@ -26,67 +37,22 @@ export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
   const [hasMore, setHasMore] = useState(false)
 
   const handleSetStatusFilter = (nextStatus) => {
-    const targetStatus = nextStatus === statusFilter ? 'all' : (nextStatus || 'all')
+    const targetStatus = toggleStatusParam(nextStatus, statusFilter)
     setLocalStatusFilter(targetStatus)
-    const nextParams = new URLSearchParams(searchParams)
-    if (targetStatus === 'all') {
-      nextParams.delete('status')
-    } else {
-      nextParams.set('status', targetStatus)
-    }
-    setSearchParams(nextParams, { replace: true })
+    setSearchParams(withStatusParam(searchParams, targetStatus), { replace: true })
   }
 
-  const newOrders = orders.filter((order) => order.status === 'new').length
-  const processingOrders = orders.filter((order) => order.status === 'processing').length
-  const shippedOrders = orders.filter((order) => order.status === 'shipped').length
-  const deliveredOrders = orders.filter((order) => order.status === 'delivered').length
-  const completedOrders = deliveredOrders
-  const cancelledOrders = orders.filter((order) => order.status === 'cancelled').length
-  const pendingOrders = newOrders + processingOrders
+  const {
+    new: newOrders,
+    processing: processingOrders,
+    shipped: shippedOrders,
+    delivered: deliveredOrders,
+    completed: completedOrders,
+    cancelled: cancelledOrders,
+    pending: pendingOrders,
+  } = countOrdersByStatus(orders)
 
-  const filteredOrders = orders.filter((order) => {
-    // 1. Status Filter matching
-    if (statusFilter && statusFilter !== 'all') {
-      const normFilter = normalizeArabic(statusFilter)
-      const normStatusKey = normalizeArabic(order.status)
-      const normStatusLabel = normalizeArabic(orderStatusLabels[order.status] || '')
-
-      const statusMatches =
-        order.status === statusFilter ||
-        normStatusKey === normFilter ||
-        normStatusLabel === normFilter ||
-        normStatusLabel.includes(normFilter) ||
-        normFilter.includes(normStatusLabel)
-
-      if (!statusMatches) return false
-    }
-
-    // 2. Search Term matching
-    if (searchTerm && searchTerm.trim()) {
-      const term = normalizeArabic(searchTerm)
-      const normId = normalizeArabic(order.id)
-      const normClient = normalizeArabic(order.client)
-      const normPhone = order.phone || ''
-      const normAddress = normalizeArabic(order.address || '')
-      const normStatusKey = normalizeArabic(order.status)
-      const normStatusLabel = normalizeArabic(orderStatusLabels[order.status] || '')
-      const itemsMatch = (order.items || []).some((item) => normalizeArabic(item.name).includes(term))
-
-      const searchMatches =
-        normId.includes(term) ||
-        normClient.includes(term) ||
-        normPhone.includes(term) ||
-        normAddress.includes(term) ||
-        normStatusKey.includes(term) ||
-        normStatusLabel.includes(term) ||
-        itemsMatch
-
-      if (!searchMatches) return false
-    }
-
-    return true
-  })
+  const filteredOrders = filterOrders(orders, { statusFilter, searchTerm })
 
   // Load orders with server-side pagination
   useEffect(() => {
@@ -105,7 +71,7 @@ export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
         setHasMore(Array.isArray(result) ? false : Boolean(result.hasMore))
       } catch (ordersLoadError) {
         if (isMounted) {
-          setErrorMessage(ordersLoadError.message || 'تعذر تحميل الطلبات من قاعدة البيانات.')
+          setErrorMessage(ordersLoadError.message || DEFAULT_ORDERS_ERROR)
         }
       } finally {
         if (isMounted) {
@@ -123,31 +89,19 @@ export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
 
   // React to URL query params changes (e.g. from Command Palette or direct links)
   useEffect(() => {
-    const targetOrderId = searchParams.get('orderId')
-    const targetOrderNum = searchParams.get('orderNumber')
-
-    if ((targetOrderId || targetOrderNum) && orders.length > 0) {
-      const found = orders.find(
-        (o) =>
-          (targetOrderId && (o.rowId === targetOrderId || o.id === targetOrderId)) ||
-          (targetOrderNum && (o.id === targetOrderNum || o.id.includes(targetOrderNum)))
-      )
-      if (found) {
-        // مزامنة مع نظام خارجي (URL deep-link عبر ?orderId=) — external sync, not render-derived state.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setSelectedOrder(found)
-        setIsDrawerOpen(true)
-      }
+    const found = findOrderByTargetParams(orders, searchParams)
+    if (found) {
+      // مزامنة مع نظام خارجي (URL deep-link عبر ?orderId=) — external sync, not render-derived state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelectedOrder(found)
+      setIsDrawerOpen(true)
     }
   }, [location.search, orders, searchParams])
 
   const handleSetIsDrawerOpen = (open) => {
     setIsDrawerOpen(open)
-    if (!open && (searchParams.has('orderId') || searchParams.has('orderNumber'))) {
-      const nextParams = new URLSearchParams(searchParams)
-      nextParams.delete('orderId')
-      nextParams.delete('orderNumber')
-      setSearchParams(nextParams, { replace: true })
+    if (!open && hasOrderTargetParam(searchParams)) {
+      setSearchParams(withoutOrderTargetParams(searchParams), { replace: true })
     }
   }
 
@@ -166,10 +120,10 @@ export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
     } catch (statusError) {
       setOrders(previousOrders)
       if (selectedOrder?.rowId === orderId) {
-        const originalOrder = previousOrders.find((o) => o.rowId === orderId)
+        const originalOrder = previousOrders.find((order) => order.rowId === orderId)
         setSelectedOrder(originalOrder || selectedOrder)
       }
-      setErrorMessage(statusError.message || 'تعذر تحديث حالة الطلب.')
+      setErrorMessage(statusError.message || DEFAULT_STATUS_ERROR)
     }
   }
 
@@ -177,91 +131,12 @@ export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
     setIsExporting(true)
     try {
       const XLSX = await import('xlsx')
-      const formattedDate = new Intl.DateTimeFormat('ar-EG', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-      }).format(new Date())
-
-      const aoa = [
-        ['ميلانو لمستحضرات التجميل الفاخرة - تقرير سجل الطلبات التفصيلي'],
-        [`تاريخ التصدير: ${formattedDate}`],
-        []
-      ]
-
-      const headers = [
-        'رقم الطلب',
-        'تاريخ الطلب',
-        'اسم العميل',
-        'رقم الهاتف',
-        'عنوان الشحن بالكامل',
-        'المنتجات المطلوبة',
-        'المجموع الفرعي',
-        'رسوم الشحن',
-        'إجمالي الطلب الكلي',
-        'حالة الطلب'
-      ]
-      aoa.push(headers)
-
-      let totalSalesAmount = 0
-
-      filteredOrders.forEach((order) => {
-        const totalRaw = order.totalRaw || 0
-        totalSalesAmount += totalRaw
-
-        let displayPhone = order.phone || '-'
-        let displayAddress = order.address || '-'
-        if (order.address && order.address.includes('|')) {
-          const parts = order.address.split('|').map(p => p.trim())
-          if (parts.length >= 3) {
-            displayPhone = parts[1]
-            displayAddress = parts[2]
-          }
-        }
-
-        const productsText = order.items && order.items.length > 0
-          ? order.items.map(item => `${item.name} (العدد: ${item.quantity})`).join(' | ')
-          : 'لا توجد منتجات'
-
-        const statusLabel = orderStatusLabels[order.status] || order.status
-
-        aoa.push([
-          `#${order.id}`,
-          order.date,
-          order.client,
-          displayPhone,
-          displayAddress,
-          productsText,
-          order.subtotal,
-          order.shippingFee,
-          order.total,
-          statusLabel
-        ])
-      })
-
-      aoa.push([])
-      aoa.push(['إجمالي عدد الطلبات', `${filteredOrders.length} طلب`, '', '', '', '', '', '', '', ''])
-      aoa.push(['إجمالي قيمة المبيعات', formatCurrency(totalSalesAmount), '', '', '', '', '', '', '', ''])
+      const { aoa } = buildOrdersExportAoa(filteredOrders, formatExportDate())
 
       const wb = XLSX.utils.book_new()
       const ws = XLSX.utils.aoa_to_sheet(aoa)
       ws['!dir'] = 'rtl'
-
-      const colWidths = []
-      aoa.forEach((row, rIdx) => {
-        row.forEach((val, cIdx) => {
-          const valStr = String(val || '')
-          let len = valStr.length
-          if (rIdx < 3) len = 10
-          const wch = Math.max(len + 4, 12)
-          if (!colWidths[cIdx] || colWidths[cIdx] < wch) {
-            colWidths[cIdx] = wch
-          }
-        })
-      })
-      ws['!cols'] = colWidths.map(w => ({ wch: w }))
+      ws['!cols'] = computeColumnWidths(aoa)
 
       XLSX.utils.book_append_sheet(wb, ws, 'سجل الطلبات')
 
