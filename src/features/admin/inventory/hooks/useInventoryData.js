@@ -12,11 +12,18 @@ import {
 } from '../../../catalog/index.js'
 import {
   INVENTORY_ITEMS_PER_PAGE,
+  buildClearBulkDiscountsConfirm,
+  buildDeleteProductConfirm,
   buildInventoryExportRows,
+  buildReapplyDiscountConfirm,
+  buildResetDiscountConfirm,
   createFilterParams,
+  createInitialConfirmModalState,
   didFilterParamsChange,
   filterProducts,
+  formatInventoryExportTimestamp,
   getInventoryExportColumnWidths,
+  getInventoryLoadErrorMessage,
   getInventoryMetrics,
   getInventoryOptions,
   getOriginalPriceDisplay,
@@ -48,16 +55,7 @@ export function useInventoryData() {
   const [quickDiscountProduct, setQuickDiscountProduct] = useState(null)
   const [isSavingQuickDiscount, setIsSavingQuickDiscount] = useState(false)
 
-  const [confirmModal, setConfirmModal] = useState({
-    isOpen: false,
-    title: '',
-    message: '',
-    confirmText: 'تأكيد',
-    confirmVariant: 'primary',
-    icon: 'help_outline',
-    isLoading: false,
-    onConfirm: null
-  })
+  const [confirmModal, setConfirmModal] = useState(createInitialConfirmModalState)
 
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = INVENTORY_ITEMS_PER_PAGE
@@ -66,28 +64,32 @@ export function useInventoryData() {
     setConfirmModal(prev => ({ ...prev, isOpen: false, isLoading: false }))
   }
 
+  const fetchInventoryProducts = useCallback(async () => {
+    const inventoryRows = await productRows()
+    return inventoryRows.map(inventoryProductFromRow)
+  }, [])
+
   const loadProducts = useCallback(async () => {
     try {
-      const inventoryRows = await productRows()
-      setProducts(inventoryRows.map(inventoryProductFromRow))
+      setProducts(await fetchInventoryProducts())
     } catch (productsLoadError) {
-      setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات من قاعدة البيانات.')
+      setErrorMessage(getInventoryLoadErrorMessage(productsLoadError))
     } finally {
       setIsLoading(false)
     }
-  }, [])
+  }, [fetchInventoryProducts])
 
   useEffect(() => {
     let isMounted = true
     async function init() {
       try {
-        const inventoryRows = await productRows()
+        const inventoryProducts = await fetchInventoryProducts()
         if (isMounted) {
-          setProducts(inventoryRows.map(inventoryProductFromRow))
+          setProducts(inventoryProducts)
         }
       } catch (productsLoadError) {
         if (isMounted) {
-          setErrorMessage(productsLoadError.message || 'تعذر تحميل المنتجات من قاعدة البيانات.')
+          setErrorMessage(getInventoryLoadErrorMessage(productsLoadError))
         }
       } finally {
         if (isMounted) {
@@ -99,7 +101,7 @@ export function useInventoryData() {
     return () => {
       isMounted = false
     }
-  }, [])
+  }, [fetchInventoryProducts])
 
   const [prevFilterParams, setPrevFilterParams] = useState({
     searchTerm,
@@ -132,13 +134,7 @@ export function useInventoryData() {
     setIsExporting(true)
     try {
       const XLSX = await import('xlsx')
-      const formattedDate = new Intl.DateTimeFormat('ar-EG', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-      }).format(new Date())
+      const formattedDate = formatInventoryExportTimestamp()
 
       const aoa = buildInventoryExportRows(sortedProducts, formattedDate, formatCurrency)
 
@@ -174,11 +170,7 @@ export function useInventoryData() {
   const productDeleted = (id, name) => {
     setConfirmModal({
       isOpen: true,
-      title: 'حذف المنتج',
-      message: `هل أنت متأكد من حذف المنتج "${name}" نهائياً من المخزون؟`,
-      confirmText: 'نعم، حذف المنتج',
-      confirmVariant: 'danger',
-      icon: 'delete',
+      ...buildDeleteProductConfirm({ name }),
       isLoading: false,
       onConfirm: async () => {
         setConfirmModal(prev => ({ ...prev, isLoading: true }))
@@ -200,11 +192,7 @@ export function useInventoryData() {
     const displayPrice = getOriginalPriceDisplay(originalPrice, originalPriceFormatted)
     setConfirmModal({
       isOpen: true,
-      title: 'إلغاء الخصم للمنتج',
-      message: `هل أنت متأكد من إلغاء الخصم عن المنتج "${title}" وإعادة سعره الأصلي${displayPrice ? ` (${displayPrice})` : ''}؟`,
-      confirmText: 'نعم، استرجاع السعر الأصلي',
-      confirmVariant: 'primary',
-      icon: 'restart_alt',
+      ...buildResetDiscountConfirm({ title, displayPrice }),
       isLoading: false,
       onConfirm: async () => {
         setConfirmModal(prev => ({ ...prev, isLoading: true }))
@@ -226,11 +214,7 @@ export function useInventoryData() {
     const displayPrevPrice = getPreviousDiscountPriceDisplay(previousDiscountPrice, previousDiscountPriceFormatted)
     setConfirmModal({
       isOpen: true,
-      title: 'إعادة تطبيق الخصم السابق',
-      message: `هل أنت متأكد من إعادة تطبيق الخصم السابق على المنتج "${title}" ليصبح السعر ${displayPrevPrice} بدلاً من ${currentPriceFormatted || priceRaw}؟`,
-      confirmText: 'نعم، إعادة الخصم',
-      confirmVariant: 'primary',
-      icon: 'redo',
+      ...buildReapplyDiscountConfirm({ title, displayPrevPrice, currentPriceFormatted, priceRaw }),
       isLoading: false,
       onConfirm: async () => {
         setConfirmModal(prev => ({ ...prev, isLoading: true }))
@@ -276,11 +260,7 @@ export function useInventoryData() {
 
     setConfirmModal({
       isOpen: true,
-      title: 'إلغاء جميع الخصومات',
-      message: `هل أنت متأكد من إلغاء الخصومات عن جميع المنتجات المعروضة (${targetIds.length} منتج) وإرجاعها لأسعارها الأصلية؟`,
-      confirmText: 'نعم، إلغاء الخصومات الجماعية',
-      confirmVariant: 'warning',
-      icon: 'restart_alt',
+      ...buildClearBulkDiscountsConfirm({ targetCount: targetIds.length }),
       isLoading: false,
       onConfirm: async () => {
         setConfirmModal(prev => ({ ...prev, isLoading: true }))
