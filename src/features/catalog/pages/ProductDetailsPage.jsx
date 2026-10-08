@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import '../../../styles/product-details.css'
 import { Link, useParams } from 'react-router-dom'
-import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
-import { ProductCard } from '../components/ProductCard.jsx'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
+import { ProductBreadcrumbs } from '../components/product-details/ProductBreadcrumbs.jsx'
+import { ProductGallery } from '../components/product-details/ProductGallery.jsx'
+import { ProductInfoPanel } from '../components/product-details/ProductInfoPanel.jsx'
+import { ProductStatusMessage } from '../components/product-details/ProductStatusMessage.jsx'
+import { RelatedProductsSection } from '../components/product-details/RelatedProductsSection.jsx'
 import {
   activeProductRows,
   formatCurrency,
@@ -219,209 +222,51 @@ export default function ProductDetailsPage({ commerce = {} }) {
     <>
       <div className="product-detail-container">
         {/* Breadcrumbs */}
-        <nav className="product-breadcrumbs" aria-label="مسار الصفحة">
-          <Link to="/">الرئيسية</Link>
-          <span className="material-symbols-outlined separator mirror-rtl">chevron_right</span>
-          <Link to="/collection">المنتجات</Link>
-          <span className="material-symbols-outlined separator mirror-rtl">chevron_right</span>
-          <span className="current">{product.title}</span>
-        </nav>
+        <ProductBreadcrumbs productTitle={product.title} />
 
         {/* Status Message Alert */}
-        {displayedStatusMessage && (
-          <div style={{
-            padding: '1rem',
-            marginBottom: '1.5rem',
-            backgroundColor: 'var(--color-surface-container-low)',
-            borderRight: '4px solid var(--color-primary)',
-            color: 'var(--color-on-surface)',
-            fontSize: 'var(--font-size-body-md)',
-            borderRadius: 'var(--radius-sm)'
-          }}>
-            {displayedStatusMessage}
-          </div>
-        )}
+        <ProductStatusMessage message={displayedStatusMessage} />
 
         {/* Product Details Section */}
         <div className="product-detail-layout" data-testid="product-details-section">
           {/* Right Column: Images Gallery */}
-          <div className="product-gallery">
-            {/* Thumbnails list */}
-            {images.length > 1 && (
-              <div className="product-thumbnails">
-                {images.map((imgUrl, idx) => (
-                  <button
-                    key={idx}
-                    className={activeImageIndex === idx ? 'active' : ''}
-                    onClick={() => setActiveImageIndex(idx)}
-                    onMouseEnter={() => setActiveImageIndex(idx)}
-                  >
-                    <OptimizedImage src={imgUrl} alt={`${product.title} - لقطة ${idx + 1}`} width="96" height="120" sizes="96px" />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Main Display Image */}
-            <div className="product-main-image product-image-zoom">
-              {product.tags?.[0] && (
-                <span className="badge-spotlight">{product.tags[0]}</span>
-              )}
-              <OptimizedImage src={images[activeImageIndex]} alt={product.title} width="600" height="750" loading="eager" fetchPriority="high" sizes="(max-width: 767px) 92vw, 600px" />
-            </div>
-          </div>
+          <ProductGallery
+            product={product}
+            images={images}
+            activeImageIndex={activeImageIndex}
+            onActiveImageChange={setActiveImageIndex}
+          />
 
           {/* Left Column: Product Information */}
-          <div className="product-info">
-            {product.brand && <span className="brand-eyebrow">{product.brand}</span>}
-            <h1>{product.title}</h1>
-
-            {/* Metadata (Category, Collection, SKU) */}
-            <div className="product-meta" style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
-              {product.category && (
-                <span className="category-badge">الفئة: {product.category}</span>
-              )}
-              {product.collection && (
-                <span className="category-badge" style={{ background: 'var(--color-surface-container-high)', border: '1px solid var(--color-outline-variant)' }}>
-                  المجموعة: {product.collection}
-                </span>
-              )}
-
-            </div>
-
-            {/* Pricing Details */}
-            <div className="price-summary">
-              <span className="current-price">{formatCurrency(product.price)}</span>
-              {hasDiscount && (
-                <>
-                  <span className="original-price">{formatCurrency(product.original_price)}</span>
-                  <span className="discount-badge">خصم {discountPercent}%</span>
-                </>
-              )}
-            </div>
-
-            {/* Description */}
-            {product.description && <p className="description-text">{product.description}</p>}
-
-            {/* Tags */}
-            {product.tags && product.tags.length > 0 && (
-              <div className="product-tags" style={{ display: 'flex', gap: 'var(--space-1)', flexWrap: 'wrap', marginTop: 'var(--space-1)' }}>
-                {product.tags.map((tag, idx) => (
-                  <span key={idx} style={{
-                    fontSize: 'var(--font-size-label-sm)',
-                    color: 'var(--color-primary)',
-                    background: 'rgba(115, 92, 0, 0.05)',
-                    padding: '0.1rem 0.5rem',
-                    borderRadius: 'var(--radius-sm)'
-                  }}>
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Stock Level display */}
-            <div className="product-stock" style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #ba1a1a)' : product.quantity < 5 ? 'var(--color-primary)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
-              {product.quantity <= 0 ? (
-                'نفد من المخزون'
-              ) : product.quantity < 5 ? (
-                `مخزون محدود للغاية: متبقي ${product.quantity} قطع فقط!`
-              ) : (
-                'متوفر في المخزون'
-              )}
-            </div>
-
-            {/* Action buttons and Quantity Stepper */}
-            <div className="action-block">
-              <div className="stepper-row">
-                <div className="quantity-stepper">
-                  <button onClick={() => adjustQuantity(-1)} disabled={product.quantity <= 0 || quantity <= 1} aria-label="تقليل الكمية">
-                    <span className="material-symbols-outlined">remove</span>
-                  </button>
-                  <input
-                    type="number"
-                    value={quantity}
-                    onChange={(e) => handleQuantityChange(e.target.value)}
-                    min="1"
-                    max={product.quantity}
-                    disabled={product.quantity <= 0}
-                    aria-label="الكمية المطلوب شراؤها"
-                  />
-                  <button onClick={() => adjustQuantity(1)} disabled={product.quantity <= 0 || quantity >= product.quantity} aria-label="زيادة الكمية">
-                    <span className="material-symbols-outlined">add</span>
-                  </button>
-                </div>
-
-                <button
-                  className="add-to-cart-btn"
-                  onClick={handleMainAddToCart}
-                  disabled={product.quantity <= 0 || addingProductId === product.id}
-                >
-                  {product.quantity <= 0 ? (
-                    'نفد من المخزون'
-                  ) : addingProductId === product.id ? (
-                    'جاري الإضافة...'
-                  ) : (
-                    <>
-                      أضف إلى السلة
-                      <span className="material-symbols-outlined mirror-rtl">arrow_forward</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {product.quantity > 0 && quantity >= product.quantity && (
-                <div style={{
-                  fontSize: 'var(--font-size-label-sm)',
-                  color: 'var(--color-primary)',
-                  marginTop: '0.25rem',
-                  fontWeight: 500,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px'
-                }} className="max-stock-alert">
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>info</span>
-                  لقد حددت أقصى كمية متوفرة في مخزوننا حالياً.
-                </div>
-              )}
-
-              <button
-                className={`wishlist-btn${isMainProductWishlisted ? ' wishlist-btn--active' : ''}`}
-                onClick={handleMainWishlistToggle}
-                disabled={isLoadingSession || isWishlistPending}
-                aria-label={isMainProductWishlisted ? `حذف ${product.title} من المفضلة` : `إضافة ${product.title} إلى المفضلة`}
-                aria-pressed={isMainProductWishlisted}
-              >
-                <span className="material-symbols-outlined" style={{ fontVariationSettings: isMainProductWishlisted ? "'FILL' 1" : "'FILL' 0" }}>
-                  favorite
-                </span>
-                {isMainProductWishlisted ? 'موجود في قائمة المفضلة' : 'أضف إلى قائمة المفضلة'}
-              </button>
-            </div>
-          </div>
+          <ProductInfoPanel
+            product={product}
+            quantity={quantity}
+            hasDiscount={hasDiscount}
+            discountPercent={discountPercent}
+            currentPriceText={formatCurrency(product.price)}
+            originalPriceText={formatCurrency(product.original_price)}
+            addingProductId={addingProductId}
+            isLoadingSession={isLoadingSession}
+            isWishlistPending={isWishlistPending}
+            isMainProductWishlisted={isMainProductWishlisted}
+            onQuantityChange={handleQuantityChange}
+            onQuantityAdjust={adjustQuantity}
+            onAddToCart={handleMainAddToCart}
+            onWishlistToggle={handleMainWishlistToggle}
+          />
         </div>
 
         {/* Related Products Grid */}
-        {formattedRelated.length > 0 && (
-          <div className="related-products-wrapper" data-testid="related-products-section">
-            <h2>قد يعجبك أيضاً</h2>
-            <div className="related-grid">
-              {formattedRelated.map((relatedProd) => (
-                <ProductCard
-                  key={relatedProd.id}
-                  product={relatedProd}
-                  isWishlisted={wishlistProductIdSet.has(relatedProd.id)}
-                  isWishlistDisabled={isLoadingSession}
-                  isInCart={cartProductIdSet.has(relatedProd.id)}
-                  isAddingToCart={addingProductId === relatedProd.id}
-                  onQuickBuyClick={handleRelatedQuickBuy}
-                  onWishlistClick={handleRelatedWishlistToggle}
-                  onAddToCartClick={handleRelatedAddToCart}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        <RelatedProductsSection
+          relatedProducts={formattedRelated}
+          wishlistProductIdSet={wishlistProductIdSet}
+          cartProductIdSet={cartProductIdSet}
+          addingProductId={addingProductId}
+          isLoadingSession={isLoadingSession}
+          onQuickBuyClick={handleRelatedQuickBuy}
+          onWishlistClick={handleRelatedWishlistToggle}
+          onAddToCartClick={handleRelatedAddToCart}
+        />
       </div>
     </>
   )
