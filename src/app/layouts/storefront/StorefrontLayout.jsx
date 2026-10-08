@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation, Link } from 'react-router-dom'
+import { useLocation, Link, Outlet } from 'react-router-dom'
 import { StorefrontNav } from './StorefrontNav.jsx'
 import CopyrightNotice from '../../../shared/ui/CopyrightNotice.jsx'
 
@@ -15,7 +15,7 @@ export function StorefrontLayout({ children }) {
   return (
     <div className="page-shell page-shell--storefront" dir="rtl">
       <StorefrontNav />
-      <main className="storefront-main">{children}</main>
+      <main className="storefront-main">{children ?? <Outlet />}</main>
       {!isHomePage && (
         <footer className="site-footer app-container">
           <CopyrightNotice as="div" />

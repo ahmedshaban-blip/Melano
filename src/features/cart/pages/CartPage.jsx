@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { QuantityStepper } from '../../../shared/ui/FormFields.jsx'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { useCart } from '../store/CartContext.jsx'
 import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
@@ -191,7 +190,7 @@ export default function CartPage() {
   } = useCart()
 
   return (
-    <StorefrontLayout>
+    <>
       <section className="shopping-cart-page app-container">
         <CartHeader />
         {isLoadingCart ? (
@@ -259,6 +258,6 @@ export default function CartPage() {
           </div>
         ) : null}
       </section>
-    </StorefrontLayout>
+    </>
   )
 }

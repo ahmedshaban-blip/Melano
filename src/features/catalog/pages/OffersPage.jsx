@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { productCardFromRow } from '../services/productService.js'
 import { useCollectionData } from '../hooks/useCollectionData.js'
@@ -215,7 +214,7 @@ export default function OffersPage() {
   const formattedProducts = pagedProducts.map(productCardFromRow)
 
   return (
-    <StorefrontLayout>
+    <>
       <section className="collection-page app-container" dir="rtl">
         <h1 className="visually-hidden">عروض الموسم والتخفيضات الحصرية</h1>
         <ProductListing
@@ -260,6 +259,6 @@ export default function OffersPage() {
           )}
         />
       </section>
-    </StorefrontLayout>
+    </>
   )
 }

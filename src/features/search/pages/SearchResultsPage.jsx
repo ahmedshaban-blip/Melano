@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { ProductCard } from '../../catalog/index.js'
 import { useCart } from '../../cart/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
@@ -218,7 +217,7 @@ export default function SearchResultsPage() {
   const hasNoCatalogMatches = !isLoading && !errorMessage && products.length === 0
 
   return (
-    <StorefrontLayout>
+    <>
       <section className="search-results-page app-container">
         <header className="search-results-hero">
           <p className="eyebrow-label">اكتشفي تشكيلتنا</p>
@@ -382,6 +381,6 @@ export default function SearchResultsPage() {
           </div>
         ) : null}
       </section>
-    </StorefrontLayout>
+    </>
   )
 }

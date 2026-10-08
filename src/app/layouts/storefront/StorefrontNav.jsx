@@ -1,9 +1,8 @@
 import { useDeferredValue, useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { useAuthSession } from '../../auth/index.js'
-import { useCart } from '../../cart/index.js'
-import { signOut } from '../../auth/index.js'
-import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../catalog/index.js'
+import { useAuthSession, signOut } from '../../../features/auth/index.js'
+import { useCart } from '../../../features/cart/index.js'
+import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../../features/catalog/index.js'
 
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true }, { href: '/collection', label: 'المنتجات' },

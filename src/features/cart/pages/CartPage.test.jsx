@@ -11,11 +11,6 @@ vi.mock('../store/CartContext.jsx', () => ({
   CartProvider: ({ children }) => children,
 }))
 
-// Mock StorefrontLayout to avoid nav/cart context dependencies
-vi.mock('../../storefront/components/StorefrontLayout.jsx', () => ({
-  StorefrontLayout: ({ children }) => <div data-testid="layout">{children}</div>,
-}))
-
 describe('CartPage Redesign', () => {
   const mockCartItems = [
     {

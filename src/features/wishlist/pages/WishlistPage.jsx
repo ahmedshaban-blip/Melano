@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
 import { SectionHeader } from '../../../shared/ui/SectionHeader.jsx'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { useCartMembership } from '../../cart/index.js'
 import { ProductCard } from '../../catalog/index.js'
@@ -107,7 +106,7 @@ export default function WishlistPage() {
   }, [wishlistErrorMessage])
 
   return (
-    <StorefrontLayout>
+    <>
       <section className="app-container page-section">
         <SectionHeader eyebrow="المفضلة" title="قائمة المفضلة" description="اختيارات محفوظة للعودة إليها لاحقاً." />
         {isLoadingSession || isLoadingWishlist ? (
@@ -142,6 +141,6 @@ export default function WishlistPage() {
           <EmptyState icon="✧" title="لا توجد منتجات" description="أضيفي منتجاتك المفضلة من صفحة المنتجات." />
         ) : null}
       </section>
-    </StorefrontLayout>
+    </>
   )
 }

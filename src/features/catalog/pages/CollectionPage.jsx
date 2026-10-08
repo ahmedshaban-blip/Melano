@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { ProductCard } from '../components/ProductCard.jsx'
 import { productCardFromRow } from '../services/productService.js'
 
@@ -75,7 +74,7 @@ export default function CollectionPage() {
   const formattedProducts = pagedProducts.map(productCardFromRow)
 
   return (
-    <StorefrontLayout>
+    <>
       <section className="collection-page app-container">
         <h1 className="visually-hidden">{dynamicSeoTitle}</h1>
 
@@ -177,6 +176,6 @@ export default function CollectionPage() {
           </div>
         </div>
       </section>
-    </StorefrontLayout>
+    </>
   )
 }

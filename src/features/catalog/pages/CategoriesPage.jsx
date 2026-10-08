@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 
 const categories = [
@@ -94,7 +93,7 @@ export default function CategoriesPage() {
         canonicalUrl: 'https://melano.store/categories',
     })
     return (
-        <StorefrontLayout>
+        <>
             <main className="categories-page app-container">
                 <header className="categories-hero">
                     <h1>استكشفي عالم ميلانو</h1>
@@ -107,6 +106,6 @@ export default function CategoriesPage() {
                 </div>
                 <CategoriesFeature />
             </main>
-        </StorefrontLayout>
+        </>
     )
 }

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
@@ -305,11 +304,11 @@ export default function AccountPage() {
 
   if (isLoadingSession || isLoadingProfile) {
     return (
-      <StorefrontLayout>
+      <>
         <section className="account-page app-container">
           <MelanoLoader message="جاري تحميل بيانات الحساب..." minHeight="60vh" />
         </section>
-      </StorefrontLayout>
+      </>
     )
   }
 
@@ -318,7 +317,7 @@ export default function AccountPage() {
     const loginCtaLink = `/login?returnTo=${encodeURIComponent(returnToTarget)}`
 
     return (
-      <StorefrontLayout>
+      <>
         <section className="account-page app-container" style={{ display: 'grid', placeItems: 'center', minHeight: '60vh' }}>
           <EmptyState
             icon="👤"
@@ -328,13 +327,13 @@ export default function AccountPage() {
             ctaLink={loginCtaLink}
           />
         </section>
-      </StorefrontLayout>
+      </>
     )
   }
 
 
   return (
-    <StorefrontLayout>
+    <>
       <section className="account-page app-container">
         {errorMessage ? (
           <p className="collection-status-message text-on-surface-variant font-body-md" style={{ marginBottom: 'var(--space-4)', color: 'red' }}>{errorMessage}</p>
@@ -814,7 +813,7 @@ export default function AccountPage() {
           </section>
         </div>
       )}
-    </StorefrontLayout>
+    </>
   )
 }
 

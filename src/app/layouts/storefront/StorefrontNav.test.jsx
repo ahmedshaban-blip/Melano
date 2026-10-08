@@ -3,9 +3,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import '@testing-library/jest-dom/vitest'
 import { StorefrontNav } from './StorefrontNav.jsx'
-import { useAuthSession } from '../../auth/index.js'
-import { useCart } from '../../cart/index.js'
-import { searchProducts } from '../../catalog/index.js'
+import { useAuthSession } from '../../../features/auth/index.js'
+import { useCart } from '../../../features/cart/index.js'
+import { searchProducts } from '../../../features/catalog/index.js'
 
 const mockNavigate = vi.fn()
 
@@ -18,11 +18,11 @@ vi.mock('react-router-dom', async () => {
     }
 })
 
-vi.mock('../../auth/hooks/useAuthSession.js', () => ({
+vi.mock('../../../features/auth/hooks/useAuthSession.js', () => ({
     useAuthSession: vi.fn(),
 }))
 
-vi.mock('../../cart/store/CartContext.jsx', () => ({
+vi.mock('../../../features/cart/store/CartContext.jsx', () => ({
     useCart: vi.fn(),
 }))
 
@@ -34,7 +34,7 @@ vi.mock('../../../lib/supabaseClient.js', () => ({
     },
 }))
 
-vi.mock('../../catalog/services/productService.js', () => ({
+vi.mock('../../../features/catalog/services/productService.js', () => ({
     formatCurrency: vi.fn((amount) => `${amount} EGP`),
     productImageUrlFallback: vi.fn(() => 'fallback-image.png'),
     handleProductImageError: vi.fn(),

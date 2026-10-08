@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import '../../../styles/product-details.css'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { ProductCard } from '../components/ProductCard.jsx'
@@ -309,26 +308,26 @@ export default function ProductDetailsPage() {
   // Render States
   if (loading) {
     return (
-      <StorefrontLayout>
+      <>
         <MelanoLoader message="جاري تحميل تفاصيل المنتج..." minHeight="60vh" />
-      </StorefrontLayout>
+      </>
     )
   }
 
   if (error || !product) {
     return (
-      <StorefrontLayout>
+      <>
         <div className="product-details-error">
           <h2>عذراً، لم نتمكن من العثور على المنتج</h2>
           <p>{error || 'قد يكون المنتج غير متوفر حالياً أو تم حذفه.'}</p>
           <Link to="/collection">العودة إلى المجموعة</Link>
         </div>
-      </StorefrontLayout>
+      </>
     )
   }
 
   return (
-    <StorefrontLayout>
+    <>
       <div className="product-detail-container">
         {/* Breadcrumbs */}
         <nav className="product-breadcrumbs" aria-label="مسار الصفحة">
@@ -535,6 +534,6 @@ export default function ProductDetailsPage() {
           </div>
         )}
       </div>
-    </StorefrontLayout>
+    </>
   )
 }

@@ -1,4 +1,3 @@
-import { StorefrontLayout } from '../components/StorefrontLayout.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 
 export default function TermsPage() {
@@ -135,7 +134,7 @@ export default function TermsPage() {
   }
 
   return (
-    <StorefrontLayout>
+    <>
       <div className="policy-page" dir="rtl">
         <header className="policy-hero">
           <h1>شروط الخدمة</h1>
@@ -166,6 +165,6 @@ export default function TermsPage() {
           </main>
         </div>
       </div>
-    </StorefrontLayout>
+    </>
   )
 }

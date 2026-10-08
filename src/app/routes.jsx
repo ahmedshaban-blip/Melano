@@ -3,6 +3,7 @@ import { AdminRoute } from '../features/auth/index.js'
 import { ErrorBoundary } from '../shared/ui/ErrorBoundary.jsx'
 import RootLayout from './RootLayout.jsx'
 import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
+import { StorefrontLayout } from './layouts/storefront/StorefrontLayout.jsx'
 
 const lazyRoute = (importPage) => async () => ({
   Component: (await importPage()).default,
@@ -16,23 +17,28 @@ export const router = createBrowserRouter([
       </ErrorBoundary>
     ),
     children: [
-      { path: '/', lazy: lazyRoute(() => import('../features/storefront/pages/HomePage.jsx')) },
-      { path: '/collection', lazy: lazyRoute(() => import('../features/catalog/pages/CollectionPage.jsx')) },
-      { path: '/search', lazy: lazyRoute(() => import('../features/search/pages/SearchResultsPage.jsx')) },
-      { path: '/offers', lazy: lazyRoute(() => import('../features/catalog/pages/OffersPage.jsx')) },
-      { path: '/categories', lazy: lazyRoute(() => import('../features/catalog/pages/CategoriesPage.jsx')) },
-      { path: '/brands', lazy: lazyRoute(() => import('../features/catalog/pages/BrandsPage.jsx')) },
-      { path: '/product/:productId', lazy: lazyRoute(() => import('../features/catalog/pages/ProductDetailsPage.jsx')) },
-      { path: '/wishlist', lazy: lazyRoute(() => import('../features/wishlist/pages/WishlistPage.jsx')) },
-      { path: '/cart', lazy: lazyRoute(() => import('../features/cart/pages/CartPage.jsx')) },
+      {
+        element: <StorefrontLayout />,
+        children: [
+          { path: '/', lazy: lazyRoute(() => import('../features/storefront/pages/HomePage.jsx')) },
+          { path: '/collection', lazy: lazyRoute(() => import('../features/catalog/pages/CollectionPage.jsx')) },
+          { path: '/search', lazy: lazyRoute(() => import('../features/search/pages/SearchResultsPage.jsx')) },
+          { path: '/offers', lazy: lazyRoute(() => import('../features/catalog/pages/OffersPage.jsx')) },
+          { path: '/categories', lazy: lazyRoute(() => import('../features/catalog/pages/CategoriesPage.jsx')) },
+          { path: '/brands', lazy: lazyRoute(() => import('../features/catalog/pages/BrandsPage.jsx')) },
+          { path: '/product/:productId', lazy: lazyRoute(() => import('../features/catalog/pages/ProductDetailsPage.jsx')) },
+          { path: '/wishlist', lazy: lazyRoute(() => import('../features/wishlist/pages/WishlistPage.jsx')) },
+          { path: '/cart', lazy: lazyRoute(() => import('../features/cart/pages/CartPage.jsx')) },
+          { path: '/privacy-policy', lazy: lazyRoute(() => import('../features/storefront/pages/PrivacyPolicyPage.jsx')) },
+          { path: '/terms', lazy: lazyRoute(() => import('../features/storefront/pages/TermsPage.jsx')) },
+          { path: '/account', lazy: lazyRoute(() => import('../features/account/pages/AccountPage.jsx')) },
+        ],
+      },
       { path: '/checkout/shipping', lazy: lazyRoute(() => import('../features/checkout/pages/ShippingPage.jsx')) },
       { path: '/checkout/payment', lazy: lazyRoute(() => import('../features/checkout/pages/PaymentPage.jsx')) },
       { path: '/login', lazy: lazyRoute(() => import('../features/auth/pages/LoginPage.jsx')) },
       { path: '/signup', lazy: lazyRoute(() => import('../features/auth/pages/SignUpPage.jsx')) },
-      { path: '/privacy-policy', lazy: lazyRoute(() => import('../features/storefront/pages/PrivacyPolicyPage.jsx')) },
-      { path: '/terms', lazy: lazyRoute(() => import('../features/storefront/pages/TermsPage.jsx')) },
       { path: '/auth/callback', lazy: lazyRoute(() => import('../features/auth/pages/AuthCallbackPage.jsx')) },
-      { path: '/account', lazy: lazyRoute(() => import('../features/account/pages/AccountPage.jsx')) },
       {
         element: <AdminRoute />,
         children: [

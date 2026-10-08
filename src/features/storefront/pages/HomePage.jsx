@@ -11,7 +11,6 @@ import { usePrefersReducedMotion } from '../../../shared/hooks/usePrefersReduced
 import { useDeferredSections } from '../../../shared/hooks/useDeferredSections.js'
 import { useFrameGate } from '../../../shared/hooks/useFrameGate.js'
 import { heroEntrance } from './heroEntrance.js'
-import { StorefrontLayout } from '../components/StorefrontLayout.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { ProductCard } from '../../catalog/index.js'
 import { useAuthInterception } from '../../auth/index.js'
@@ -1038,7 +1037,7 @@ export default function HomePage() {
   const sectionsReady = useDeferredSections()
 
   return (
-    <StorefrontLayout>
+    <>
       <div className="home-page" dir="rtl">
         <CinematicHero />
         {homeErrorMessage ? (
@@ -1101,6 +1100,6 @@ export default function HomePage() {
         )}
       </div>
       <Toast type={wishlistToastType} message={wishlistMessage} />
-    </StorefrontLayout>
+    </>
   )
 }

@@ -1,4 +1,3 @@
-import { StorefrontLayout } from '../components/StorefrontLayout.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 
 export default function PrivacyPolicyPage() {
@@ -136,7 +135,7 @@ export default function PrivacyPolicyPage() {
   }
 
   return (
-    <StorefrontLayout>
+    <>
       <div className="policy-page" dir="rtl">
         <header className="policy-hero">
           <h1>سياسة الخصوصية</h1>
@@ -167,6 +166,6 @@ export default function PrivacyPolicyPage() {
           </main>
         </div>
       </div>
-    </StorefrontLayout>
+    </>
   )
 }

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StorefrontLayout } from '../../storefront/index.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 
 const brands = [
@@ -263,7 +262,7 @@ export default function BrandsPage() {
         canonicalUrl: 'https://melano.store/brands',
     })
     return (
-        <StorefrontLayout>
+        <>
             <main className="brands-page">
                 <section className="brands-hero">
                     <img
@@ -285,7 +284,7 @@ export default function BrandsPage() {
                 </section>
                 <BrandMatcherQuiz />
             </main>
-        </StorefrontLayout>
+        </>
     )
 }
 
