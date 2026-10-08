@@ -1,19 +1,11 @@
 import { useEffect, useState } from 'react'
 import { dashboardOverview, exportDashboardToExcel, fetchDashboardSettings, upsertDashboardSetting, updateDashboardStock } from '../services/dashboardService.js'
-import { fetchNewAvailabilityRequestCount, subscribeToAvailabilityRequests } from '../../../availability/index.js'
-import { removeAvailabilityRequestChannel } from '../../../availability/index.js'
+import { fetchNewAvailabilityRequestCount, removeAvailabilityRequestChannel, subscribeToAvailabilityRequests } from '../../../availability/index.js'
 import { defaultMetrics } from '../constants.js'
-
-const SETTINGS_KEYS = [
-  'shipping_fee',
-  'cod_fee',
-  'customer_service_phone',
-  'free_shipping_threshold',
-  'free_shipping_active',
-  'payment_wallet_number',
-  'payment_instapay_address',
-  'payment_instapay_phone',
-]
+import { paginateActivities } from './activitiesPagination.js'
+import { createFilterParams, hasFilterParamsChanged } from './dashboardFilters.js'
+import { applySettingsInputOverrides, readSettingsInputOverrides, SETTINGS_KEYS, toSettingsMap } from './dashboardSettings.js'
+import { createSettingSaver } from './settingSaver.js'
 
 export function useAdminDashboardData() {
   const [timePeriod, setTimePeriod] = useState('all')
@@ -58,20 +50,11 @@ export function useAdminDashboardData() {
   const [activitiesPage, setActivitiesPage] = useState(0)
   const [activitiesPageSize, setActivitiesPageSize] = useState(20)
 
-  const [prevFilterParams, setPrevFilterParams] = useState({
-    timePeriod,
-    appliedCustomStart,
-    appliedCustomEnd,
-    refreshKey,
-  })
+  const filterParams = createFilterParams({ timePeriod, appliedCustomStart, appliedCustomEnd, refreshKey })
+  const [prevFilterParams, setPrevFilterParams] = useState(filterParams)
 
-  if (
-    prevFilterParams.timePeriod !== timePeriod ||
-    prevFilterParams.appliedCustomStart !== appliedCustomStart ||
-    prevFilterParams.appliedCustomEnd !== appliedCustomEnd ||
-    prevFilterParams.refreshKey !== refreshKey
-  ) {
-    setPrevFilterParams({ timePeriod, appliedCustomStart, appliedCustomEnd, refreshKey })
+  if (hasFilterParamsChanged(prevFilterParams, filterParams)) {
+    setPrevFilterParams(filterParams)
     setIsLoading(true)
   }
 
@@ -97,32 +80,18 @@ export function useAdminDashboardData() {
         setAllActivities(overview.allActivities || [])
         setActivitiesPage(0)
 
-        const settingsMap = new Map((settingsResult.data || []).map((row) => [row.key, row.value]))
+        const settingsInputs = readSettingsInputOverrides(toSettingsMap(settingsResult.data))
 
-        if (settingsMap.has('shipping_fee')) {
-          setShippingFeeInput(settingsMap.get('shipping_fee'))
-        }
-        if (settingsMap.has('cod_fee')) {
-          setCodFeeInput(settingsMap.get('cod_fee'))
-        }
-        if (settingsMap.has('customer_service_phone')) {
-          setPhoneInput(settingsMap.get('customer_service_phone'))
-        }
-        if (settingsMap.has('free_shipping_threshold')) {
-          setFreeShippingThresholdInput(settingsMap.get('free_shipping_threshold'))
-        }
-        if (settingsMap.has('free_shipping_active')) {
-          setFreeShippingActiveInput(settingsMap.get('free_shipping_active') !== 'false' ? 'true' : 'false')
-        }
-        if (settingsMap.has('payment_wallet_number')) {
-          setWalletNumberInput(settingsMap.get('payment_wallet_number'))
-        }
-        if (settingsMap.has('payment_instapay_address')) {
-          setInstapayAddressInput(settingsMap.get('payment_instapay_address'))
-        }
-        if (settingsMap.has('payment_instapay_phone')) {
-          setInstapayPhoneInput(settingsMap.get('payment_instapay_phone'))
-        }
+        applySettingsInputOverrides(settingsInputs, {
+          shipping_fee: setShippingFeeInput,
+          cod_fee: setCodFeeInput,
+          customer_service_phone: setPhoneInput,
+          free_shipping_threshold: setFreeShippingThresholdInput,
+          free_shipping_active: setFreeShippingActiveInput,
+          payment_wallet_number: setWalletNumberInput,
+          payment_instapay_address: setInstapayAddressInput,
+          payment_instapay_phone: setInstapayPhoneInput,
+        })
       } catch (dashboardLoadError) {
         if (isMounted) {
           setDashboardError(dashboardLoadError.message || 'تعذر تحميل بيانات لوحة القيادة من Supabase.')
@@ -160,111 +129,59 @@ export function useAdminDashboardData() {
     }
   }
 
-  const handleSaveShippingFee = async () => {
-    setIsSavingFee(true)
-    setDashboardError('')
-    try {
-      const { error } = await upsertDashboardSetting('shipping_fee', shippingFeeInput)
+  const handleSaveShippingFee = createSettingSaver({
+    steps: [() => upsertDashboardSetting('shipping_fee', shippingFeeInput)],
+    successMessage: 'تم حفظ تكلفة الشحن بنجاح.',
+    errorPrefix: 'تعذر حفظ تكلفة الشحن: ',
+    setSaving: setIsSavingFee,
+    setError: setDashboardError,
+  })
 
-      if (error) throw error
-      alert('تم حفظ تكلفة الشحن بنجاح.')
-    } catch (err) {
-      console.error(err)
-      setDashboardError('تعذر حفظ تكلفة الشحن: ' + err.message)
-    } finally {
-      setIsSavingFee(false)
-    }
-  }
+  const handleSaveCodFee = createSettingSaver({
+    steps: [() => upsertDashboardSetting('cod_fee', codFeeInput)],
+    successMessage: 'تم حفظ رسوم الدفع عند الاستلام بنجاح.',
+    errorPrefix: 'تعذر حفظ رسوم الدفع عند الاستلام: ',
+    setSaving: setIsSavingCodFee,
+    setError: setDashboardError,
+  })
 
-  const handleSaveCodFee = async () => {
-    setIsSavingCodFee(true)
-    setDashboardError('')
-    try {
-      const { error } = await upsertDashboardSetting('cod_fee', codFeeInput)
+  const handleSavePhone = createSettingSaver({
+    steps: [() => upsertDashboardSetting('customer_service_phone', phoneInput)],
+    successMessage: 'تم حفظ رقم خدمة العملاء بنجاح.',
+    errorPrefix: 'تعذر حفظ رقم خدمة العملاء: ',
+    setSaving: setIsSavingPhone,
+    setError: setDashboardError,
+  })
 
-      if (error) throw error
-      alert('تم حفظ رسوم الدفع عند الاستلام بنجاح.')
-    } catch (err) {
-      console.error(err)
-      setDashboardError('تعذر حفظ رسوم الدفع عند الاستلام: ' + err.message)
-    } finally {
-      setIsSavingCodFee(false)
-    }
-  }
+  const handleSaveFreeShippingSettings = createSettingSaver({
+    steps: [
+      () => upsertDashboardSetting('free_shipping_active', freeShippingActiveInput),
+      () => upsertDashboardSetting('free_shipping_threshold', freeShippingThresholdInput),
+    ],
+    successMessage: 'تم حفظ إعدادات الشحن المجاني بنجاح.',
+    errorPrefix: 'تعذر حفظ إعدادات الشحن المجاني: ',
+    setSaving: setIsSavingThreshold,
+    setError: setDashboardError,
+  })
 
-  const handleSavePhone = async () => {
-    setIsSavingPhone(true)
-    setDashboardError('')
-    try {
-      const { error } = await upsertDashboardSetting('customer_service_phone', phoneInput)
+  const handleSaveWalletNumber = createSettingSaver({
+    steps: [() => upsertDashboardSetting('payment_wallet_number', walletNumberInput)],
+    successMessage: 'تم حفظ أرقام المحافظ بنجاح.',
+    errorPrefix: 'تعذر حفظ أرقام المحافظ: ',
+    setSaving: setIsSavingWallet,
+    setError: setDashboardError,
+  })
 
-      if (error) throw error
-      alert('تم حفظ رقم خدمة العملاء بنجاح.')
-    } catch (err) {
-      console.error(err)
-      setDashboardError('تعذر حفظ رقم خدمة العملاء: ' + err.message)
-    } finally {
-      setIsSavingPhone(false)
-    }
-  }
-
-  const handleSaveFreeShippingSettings = async () => {
-    setIsSavingThreshold(true)
-    setDashboardError('')
-    try {
-      const { error: activeError } = await upsertDashboardSetting('free_shipping_active', freeShippingActiveInput)
-
-      if (activeError) throw activeError
-
-      const { error: thresholdError } = await upsertDashboardSetting('free_shipping_threshold', freeShippingThresholdInput)
-
-      if (thresholdError) throw thresholdError
-
-      alert('تم حفظ إعدادات الشحن المجاني بنجاح.')
-    } catch (err) {
-      console.error(err)
-      setDashboardError('تعذر حفظ إعدادات الشحن المجاني: ' + err.message)
-    } finally {
-      setIsSavingThreshold(false)
-    }
-  }
-
-  const handleSaveWalletNumber = async () => {
-    setIsSavingWallet(true)
-    setDashboardError('')
-    try {
-      const { error } = await upsertDashboardSetting('payment_wallet_number', walletNumberInput)
-
-      if (error) throw error
-      alert('تم حفظ أرقام المحافظ بنجاح.')
-    } catch (err) {
-      console.error(err)
-      setDashboardError('تعذر حفظ أرقام المحافظ: ' + err.message)
-    } finally {
-      setIsSavingWallet(false)
-    }
-  }
-
-  const handleSaveInstapay = async () => {
-    setIsSavingInstapay(true)
-    setDashboardError('')
-    try {
-      const { error: errAddr } = await upsertDashboardSetting('payment_instapay_address', instapayAddressInput)
-
-      if (errAddr) throw errAddr
-
-      const { error: errPhone } = await upsertDashboardSetting('payment_instapay_phone', instapayPhoneInput)
-
-      if (errPhone) throw errPhone
-
-      alert('تم حفظ بيانات إنستا باي بنجاح.')
-    } catch (err) {
-      console.error(err)
-      setDashboardError('تعذر حفظ بيانات إنستا باي: ' + err.message)
-    } finally {
-      setIsSavingInstapay(false)
-    }
-  }
+  const handleSaveInstapay = createSettingSaver({
+    steps: [
+      () => upsertDashboardSetting('payment_instapay_address', instapayAddressInput),
+      () => upsertDashboardSetting('payment_instapay_phone', instapayPhoneInput),
+    ],
+    successMessage: 'تم حفظ بيانات إنستا باي بنجاح.',
+    errorPrefix: 'تعذر حفظ بيانات إنستا باي: ',
+    setSaving: setIsSavingInstapay,
+    setError: setDashboardError,
+  })
 
   const handleSaveStock = async () => {
     if (!selectedRestockProduct) return
@@ -287,10 +204,11 @@ export function useAdminDashboardData() {
     }
   }
 
-  // Client-side activities pagination (same page/pageSize + hasMore pattern as searchProductsByTitle)
-  const activitiesFrom = activitiesPage * activitiesPageSize
-  const activities = allActivities.slice(activitiesFrom, activitiesFrom + activitiesPageSize)
-  const activitiesHasMore = allActivities.length > activitiesFrom + activitiesPageSize
+  const { activities, activitiesHasMore, activitiesTotalCount } = paginateActivities(
+    allActivities,
+    activitiesPage,
+    activitiesPageSize,
+  )
 
   return {
     timePeriod,
@@ -313,7 +231,7 @@ export function useAdminDashboardData() {
     activitiesPageSize,
     setActivitiesPageSize,
     activitiesHasMore,
-    activitiesTotalCount: allActivities.length,
+    activitiesTotalCount,
     isLoading,
     dashboardError,
     shippingFeeInput,
