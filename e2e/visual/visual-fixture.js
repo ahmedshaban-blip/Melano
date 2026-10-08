@@ -40,6 +40,19 @@ function rowsForTable(table) {
   return null
 }
 
+function mutableRowsForTable(table, state) {
+  if (table === 'products') return state.products
+  if (table === 'cart') return state.cartRows
+  if (table === 'customers') return state.customers
+  if (table === 'orders') return state.orders
+  if (table === 'order_items') return state.orders.flatMap((order) => order.order_items)
+  if (table === 'settings') return state.settings
+  if (table === 'notifications') return state.notifications
+  if (table === 'wishlist_items') return state.wishlistItems
+  if (table === 'product_availability_requests') return []
+  return null
+}
+
 function filterRows(table, rows, url) {
   const idFilter = url.searchParams.get('id')
   if (idFilter?.startsWith('eq.')) rows = rows.filter((row) => row.id === idFilter.slice(3))
@@ -90,7 +103,17 @@ async function installDeterministicBrowser(page, authMode) {
 }
 
 async function mockSupabase(page, authMode, unmockedRequests) {
-  const user = authMode === 'admin' ? adminUser : customerUser
+  let user = authMode === 'admin' ? adminUser : customerUser
+  let isAuthenticated = authMode !== 'anonymous'
+  const state = {
+    products: structuredClone(products),
+    cartRows: structuredClone(cartRows),
+    customers: [structuredClone(customer)],
+    orders: structuredClone(orders),
+    settings: structuredClone(settings),
+    notifications: structuredClone(notifications),
+    wishlistItems: [],
+  }
 
   await page.routeWebSocket(/wss:\/\/[^/]+\.supabase\.co\/.*/, async (webSocket) => {
     await webSocket.close({ code: 1000, reason: 'Blocked by visual regression fixture' })
@@ -102,7 +125,7 @@ async function mockSupabase(page, authMode, unmockedRequests) {
     const headers = { 'access-control-allow-origin': '*', 'content-type': 'application/json' }
 
     if (url.pathname === '/auth/v1/user') {
-      if (authMode === 'anonymous') {
+      if (!isAuthenticated) {
         await route.fulfill({ status: 401, headers, body: JSON.stringify({ message: 'Auth session missing!' }) })
       } else {
         await route.fulfill({ status: 200, headers, body: JSON.stringify(user) })
@@ -111,14 +134,135 @@ async function mockSupabase(page, authMode, unmockedRequests) {
     }
 
     if (url.pathname === '/auth/v1/token') {
+      isAuthenticated = true
+      user = customerUser
       await route.fulfill({ status: 200, headers, body: JSON.stringify(sessionFor(user)) })
       return
     }
 
+    if (url.pathname === '/rest/v1/rpc/place_storefront_order' && request.method() === 'POST') {
+      const payload = request.postDataJSON()
+      const orderItems = (payload.p_items || []).map((item, index) => {
+        const product = state.products.find((row) => row.id === item.product_id) || state.products[0]
+        return {
+          id: `created-item-${index + 1}`,
+          product_id: product.id,
+          product_name: product.title,
+          quantity: item.quantity || 1,
+          unit_price: product.price,
+          image_url: product.image_urls?.[0] || null,
+        }
+      })
+      const subtotal = orderItems.reduce((sum, item) => sum + item.quantity * item.unit_price, 0)
+      const shippingFee = 50
+      const codFee = payload.p_payment_method === 'cash' ? 15 : 0
+      const createdOrder = {
+        id: 'order-created',
+        order_number: 'MLN-2099',
+        customer_id: payload.p_customer_id || customer.id,
+        status: 'new',
+        payment_method: payload.p_payment_method || 'cash',
+        shipping_address: payload.p_shipping_address,
+        total_amount: subtotal + shippingFee + codFee,
+        shipping_fee: shippingFee,
+        cod_fee: codFee,
+        discount_amount: 0,
+        placed_at: FIXED_NOW,
+        created_at: FIXED_NOW,
+        customers: state.customers[0],
+        order_items: orderItems,
+      }
+      state.orders.unshift(createdOrder)
+      await route.fulfill({ status: 200, headers, body: JSON.stringify(createdOrder) })
+      return
+    }
+
     const restMatch = url.pathname.match(/^\/rest\/v1\/([^/]+)$/)
+    if (restMatch && request.method() === 'POST') {
+      const table = restMatch[1]
+      const wantsObject = request.headers().accept?.includes('application/vnd.pgrst.object+json')
+      if (table === 'cart') {
+        const payload = request.postDataJSON()
+        const product = state.products.find((row) => row.id === payload.product_id) || state.products[0]
+        const existing = state.cartRows.find((row) => row.user_id === payload.user_id && row.product_id === payload.product_id)
+        const row = existing || {
+          id: `cart-${state.cartRows.length + 1}`,
+          user_id: payload.user_id,
+          product_id: payload.product_id,
+          quantity: payload.quantity || 1,
+          selected: payload.selected ?? true,
+          created_at: FIXED_NOW,
+          products: product,
+        }
+        if (!existing) state.cartRows.unshift(row)
+        await route.fulfill({ status: 201, headers, body: JSON.stringify(wantsObject ? row : [row]) })
+        return
+      }
+      if (table === 'wishlist_items') {
+        const payload = request.postDataJSON()
+        const product = state.products.find((row) => row.id === payload.product_id) || state.products[0]
+        const row = {
+          id: `wishlist-${state.wishlistItems.length + 1}`,
+          user_id: payload.user_id,
+          product_id: payload.product_id,
+          created_at: FIXED_NOW,
+          products: product,
+        }
+        state.wishlistItems.unshift(row)
+        await route.fulfill({ status: 201, headers, body: JSON.stringify(wantsObject ? row : [row]) })
+        return
+      }
+    }
+
+    if (restMatch && request.method() === 'PATCH') {
+      const table = restMatch[1]
+      const payload = request.postDataJSON()
+      const idFilter = url.searchParams.get('id')
+      const id = idFilter?.startsWith('eq.') ? idFilter.slice(3) : null
+      if (table === 'orders' && id) {
+        state.orders = state.orders.map((order) => (order.id === id ? { ...order, ...payload } : order))
+        await route.fulfill({ status: 204, headers, body: '' })
+        return
+      }
+      if (table === 'notifications') {
+        const activityFilter = url.searchParams.get('activity_id')
+        const activityId = activityFilter?.startsWith('eq.') ? activityFilter.slice(3) : null
+        state.notifications = state.notifications.map((notification) => (
+          !activityId || notification.activity_id === activityId ? { ...notification, ...payload } : notification
+        ))
+        await route.fulfill({ status: 204, headers, body: '' })
+        return
+      }
+      if (table === 'cart' && id) {
+        state.cartRows = state.cartRows.map((row) => (row.id === id ? { ...row, ...payload } : row))
+        const row = state.cartRows.find((item) => item.id === id)
+        const wantsObject = request.headers().accept?.includes('application/vnd.pgrst.object+json')
+        await route.fulfill({ status: 200, headers, body: JSON.stringify(wantsObject ? (row ?? null) : (row ? [row] : [])) })
+        return
+      }
+    }
+
+    if (restMatch && request.method() === 'DELETE') {
+      const table = restMatch[1]
+      if (table === 'wishlist_items') {
+        const productFilter = url.searchParams.get('product_id')
+        const productId = productFilter?.startsWith('eq.') ? productFilter.slice(3) : null
+        state.wishlistItems = productId ? state.wishlistItems.filter((row) => row.product_id !== productId) : []
+        await route.fulfill({ status: 204, headers, body: '' })
+        return
+      }
+      if (table === 'cart') {
+        const idFilter = url.searchParams.get('id')
+        const id = idFilter?.startsWith('eq.') ? idFilter.slice(3) : null
+        state.cartRows = id ? state.cartRows.filter((row) => row.id !== id) : []
+        await route.fulfill({ status: 204, headers, body: '' })
+        return
+      }
+    }
+
     if (restMatch && ['GET', 'HEAD'].includes(request.method())) {
       const table = restMatch[1]
-      const sourceRows = rowsForTable(table)
+      const sourceRows = mutableRowsForTable(table, state) ?? rowsForTable(table)
       if (sourceRows) {
         const rows = filterRows(table, [...sourceRows], url)
         const responseHeaders = { ...headers, 'content-range': `0-${Math.max(rows.length - 1, 0)}/${rows.length}` }
