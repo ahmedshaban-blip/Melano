@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
@@ -7,17 +7,17 @@ import { useAuthSession } from '../../auth/index.js'
 import { useCart } from '../../cart/index.js'
 import { OrderTrackerModal } from '../../orders/index.js'
 import { signOut } from '../../auth/index.js'
+import { AccountAddressesSection } from '../components/AccountAddressesSection.jsx'
+import { AccountOrdersSection } from '../components/AccountOrdersSection.jsx'
+import { AccountOverview } from '../components/AccountOverview.jsx'
+import { AccountSidebar } from '../components/AccountSidebar.jsx'
+import { AddressModal } from '../components/AddressModal.jsx'
+import { DeleteAddressModal } from '../components/DeleteAddressModal.jsx'
 import {
   getOrCreateCustomerProfile,
   updateCustomerProfile,
   customerFromRow,
 } from '../services/customerService.js'
-import { formatCurrency } from '../../catalog/index.js'
-import {
-  ORDER_STATUS_LABELS,
-  isCancelledStatus,
-  isCompletedStatus,
-} from '../../orders/index.js'
 
 
 const generateAddressId = () => `address-${Date.now()}`
@@ -339,312 +339,43 @@ export default function AccountPage() {
           <p className="collection-status-message text-on-surface-variant font-body-md" style={{ marginBottom: 'var(--space-4)', color: 'red' }}>{errorMessage}</p>
         ) : null}
         <div className="account-layout">
+          <AccountSidebar
+            activeSection={activeSection}
+            onLogout={handleLogout}
+            onSectionChange={setActiveSection}
+            profile={profile}
+          />
 
-          {/* Account Side Navigation */}
-          <aside className="account-sidebar">
-            <div className="account-sidebar__card">
-              <div className="account-profile-header">
-                <div className="account-avatar-wrapper">
-                  {profile.avatar && profile.avatar.startsWith('http') ? (
-                    <img src={profile.avatar} alt="الملف الشخصي" />
-                  ) : (
-                    <div style={{
-                      display: 'grid',
-                      placeItems: 'center',
-                      width: '100%',
-                      height: '100%',
-                      background: 'var(--color-primary-container)',
-                      color: 'var(--color-on-primary-container)',
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: 'var(--font-size-headline-sm)',
-                      fontWeight: '800',
-                      borderRadius: 'var(--radius-full)'
-                    }}>
-                      {profile.avatar || 'M'}
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <h2 className="account-profile-name">{profile.name}</h2>
-                  <p className="account-profile-tier">{profile.loyaltyTier || 'عضو Privé'}</p>
-                </div>
-              </div>
-              <nav className="account-nav-list">
-                <button
-                  onClick={() => setActiveSection('all')}
-                  className={`account-nav-item ${activeSection === 'all' ? 'account-nav-item--active' : ''}`}
-                >
-                  <span className="material-symbols-outlined">account_circle</span>
-                  <span>حسابي</span>
-                </button>
-                <button
-                  onClick={() => setActiveSection('orders')}
-                  className={`account-nav-item ${activeSection === 'orders' ? 'account-nav-item--active' : ''}`}
-                >
-                  <span className="material-symbols-outlined">receipt_long</span>
-                  <span>الطلبات</span>
-                </button>
-                <Link to="/wishlist" className="account-nav-item">
-                  <span className="material-symbols-outlined">favorite</span>
-                  <span>قائمة المفضلة</span>
-                </Link>
-                <button
-                  onClick={() => setActiveSection('addresses')}
-                  className={`account-nav-item ${activeSection === 'addresses' ? 'account-nav-item--active' : ''}`}
-                >
-                  <span className="material-symbols-outlined">location_on</span>
-                  <span>العناوين</span>
-                </button>
-                <div className="account-nav-divider"></div>
-                <button onClick={handleLogout} className="account-nav-item account-nav-item--logout">
-                  <span className="material-symbols-outlined">logout</span>
-                  <span>تسجيل الخروج</span>
-                </button>
-              </nav>
-            </div>
-          </aside>
-
-          {/* Dashboard Content */}
           <div className="account-content">
-
-            {/* Bento Grid: Personal Info & Loyalty Card */}
             {activeSection === 'all' && (
-              <div className="account-bento-grid">
-
-                {/* Personal Info Card */}
-                <section className="account-info-card">
-                  <div className="account-info-header">
-                    <h2>المعلومات الشخصية</h2>
-                    {!isEditing && (
-                      <button onClick={() => setIsEditing(true)} className="account-edit-btn">
-                        <span className="material-symbols-outlined">edit</span>
-                        <span>تعديل الملف الشخصي</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {isEditing ? (
-                    <form onSubmit={handleSave} className="account-form">
-                      <div className="account-form-grid">
-                        <div className="account-form-group">
-                          <label htmlFor="name">الاسم الكامل</label>
-                          <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value={editForm.name}
-                            onChange={handleInputChange}
-                            required
-                          />
-                        </div>
-                        <div className="account-form-group">
-                          <label htmlFor="email">البريد الإلكتروني</label>
-                          <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={editForm.email}
-                            disabled
-                            style={{ direction: 'ltr', textAlign: 'right', opacity: 0.6 }}
-                          />
-                        </div>
-                        <div className="account-form-group">
-                          <label htmlFor="phone">رقم الهاتف</label>
-                          <input
-                            type="text"
-                            id="phone"
-                            name="phone"
-                            value={editForm.phone}
-                            onChange={handleInputChange}
-                            required
-                            style={{ direction: 'ltr', textAlign: 'right' }}
-                          />
-                        </div>
-                      </div>
-                      <div className="account-form-actions">
-                        <button type="submit" className="account-btn-primary">
-                          حفظ التغييرات
-                        </button>
-                        <button type="button" onClick={handleCancel} className="account-btn-secondary">
-                          إلغاء
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <div className="account-info-display">
-                      <div className="account-info-item">
-                        <span>الاسم الكامل</span>
-                        <p>{profile.name}</p>
-                      </div>
-                      <div className="account-info-item">
-                        <span>البريد الإلكتروني</span>
-                        <p style={{ direction: 'ltr', textAlign: 'right' }}>{profile.email}</p>
-                      </div>
-                      <div className="account-info-item">
-                        <span>رقم الهاتف</span>
-                        <p style={{ direction: 'ltr', textAlign: 'right' }}>{profile.phone}</p>
-                      </div>
-                      <div className="account-info-item">
-                        <span>تاريخ الانضمام</span>
-                        <p>{profile.joined}</p>
-                      </div>
-                    </div>
-                  )}
-                </section>
-
-                {/* Loyalty Card */}
-                <section className="account-loyalty-card">
-                  <div className="loyalty-card-glow"></div>
-                  <div className="loyalty-card-content">
-                    <div className="loyalty-header">
-                      <h3>MELANO PRIVÉ</h3>
-                      <p>{profile.loyaltyTier || 'عضو Privé'}</p>
-                    </div>
-                    <div className="loyalty-stats">
-                      <div className="loyalty-points">
-                        <p className="points-number">{profile.orders}</p>
-                        <p className="points-label">إجمالي الطلبات</p>
-                      </div>
-                      <div className="loyalty-points">
-                        <p className="points-number">{formatCurrency(profile.spentRaw)}</p>
-                        <p className="points-label">إجمالي المشتريات</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="loyalty-decor-icon">
-                    <span className="material-symbols-outlined">auto_awesome</span>
-                  </div>
-                </section>
-              </div>
+              <AccountOverview
+                editForm={editForm}
+                isEditing={isEditing}
+                onCancel={handleCancel}
+                onEdit={() => setIsEditing(true)}
+                onInputChange={handleInputChange}
+                onSave={handleSave}
+                profile={profile}
+              />
             )}
 
-            {/* Recent Orders Section */}
             {(activeSection === 'all' || activeSection === 'orders') && (
-              <section className="account-orders-section">
-                <div className="orders-header">
-                  <h2>الطلبات الأخيرة</h2>
-                  {activeSection === 'all' && (
-                    <button onClick={() => setActiveSection('orders')} className="orders-view-all">
-                      عرض كافة الطلبات
-                    </button>
-                  )}
-                </div>
-                <div className="orders-table-wrapper">
-                  <table className="orders-table">
-                    <thead>
-                      <tr>
-                        <th>رقم الطلب</th>
-                        <th>التاريخ</th>
-                        <th>الحالة</th>
-                        <th className="text-left">الإجمالي</th>
-                        <th className="text-center">الإجراء</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {orders.length === 0 ? (
-                        <tr>
-                          <td colSpan="5" style={{ textAlign: 'center', padding: 'var(--space-4)', color: 'var(--color-on-surface-variant)' }}>
-                            لا توجد طلبات سابقة حالياً.
-                          </td>
-                        </tr>
-                      ) : (
-                        orders.map((order) => (
-                          <tr key={order.id}>
-                            <td className="order-id">#{order.order_number || order.id.slice(0, 8)}</td>
-                            <td className="order-date">{new Date(order.placed_at || order.created_at).toLocaleDateString('ar-EG')}</td>
-                            <td>
-                              <span
-                                className={`order-status-badge ${isCompletedStatus(order.status)
-                                  ? 'order-status-badge--success'
-                                  : isCancelledStatus(order.status)
-                                    ? 'order-status-badge--danger'
-                                    : 'order-status-badge--pending'
-                                  }`}
-                              >
-                                {ORDER_STATUS_LABELS[order.status] || order.status}
-                              </span>
-                            </td>
-                            <td className="order-total text-left">{formatCurrency(Number(order.total_amount))}</td>
-                            <td className="text-center">
-                              <button className="order-action-btn" onClick={() => setSelectedOrder(order)}>التفاصيل</button>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
+              <AccountOrdersSection
+                activeSection={activeSection}
+                onSectionChange={setActiveSection}
+                onSelectOrder={setSelectedOrder}
+                orders={orders}
+              />
             )}
 
-            {/* Addresses Section */}
             {(activeSection === 'all' || activeSection === 'addresses') && (
-              <section className="account-addresses-section">
-                <div className="addresses-grid">
-
-                  {/* Add New Address Card */}
-                  <div className="address-card address-card--add-new" onClick={handleOpenAddAddress} style={{ cursor: 'pointer' }}>
-                    <span className="material-symbols-outlined">add_location_alt</span>
-                    <p>إضافة عنوان جديد</p>
-                  </div>
-
-                  {/* Render saved addresses */}
-                  {userAddresses.map((address) => (
-                    <div key={address.id} className="address-card">
-                      <div className="address-card-header">
-                        <div>
-                          {address.isDefault && <span className="address-default-badge">افتراضي</span>}
-                          <h3>{address.title}</h3>
-                        </div>
-                        <div className="address-card-actions" style={{ display: 'flex', gap: '0.5rem' }}>
-                          <button
-                            onClick={() => handleOpenEditAddress(address)}
-                            style={{
-                              background: 'transparent',
-                              border: '0',
-                              color: 'var(--color-primary)',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              padding: '0.25rem'
-                            }}
-                            title="تعديل"
-                          >
-                            <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>edit</span>
-                          </button>
-                          <button
-                            onClick={() => handleDeleteAddress(address.id)}
-                            style={{
-                              background: 'transparent',
-                              border: '0',
-                              color: 'var(--color-error)',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              padding: '0.25rem'
-                            }}
-                            title="حذف"
-                          >
-                            <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>delete</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div className="address-card-body">
-                        <p className="recipient-name">{address.recipient}</p>
-                        <p>{address.street}</p>
-                        <p>{address.city}</p>
-                        <p className="phone-number" style={{ direction: 'ltr', textAlign: 'right' }}>
-                          {address.phone}
-                        </p>
-                      </div>
-                      <div className="address-card-hover-overlay"></div>
-                    </div>
-                  ))}
-
-                </div>
-              </section>
+              <AccountAddressesSection
+                addresses={userAddresses}
+                onAddAddress={handleOpenAddAddress}
+                onDeleteAddress={handleDeleteAddress}
+                onEditAddress={handleOpenEditAddress}
+              />
             )}
-
           </div>
         </div>
       </section>
@@ -656,164 +387,20 @@ export default function AccountPage() {
         />
       )}
       {addressModalOpen && (
-        <div className="order-details-modal" role="dialog" aria-modal="true" aria-labelledby="address-modal-title">
-          <div className="order-details-modal__backdrop" onClick={() => setAddressModalOpen(false)} />
-          <section className="order-details-modal__panel" style={{ maxWidth: '500px' }}>
-            <header className="order-details-modal__header">
-              <h2 id="address-modal-title">{editingAddress ? 'تعديل العنوان' : 'إضافة عنوان جديد'}</h2>
-              <button className="order-details-modal__close" type="button" aria-label="إغلاق" onClick={() => setAddressModalOpen(false)}>×</button>
-            </header>
-
-            <form onSubmit={handleSaveAddress} className="order-details-modal__body" dir="rtl" style={{ display: 'grid', gap: 'var(--space-3)' }}>
-              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
-                <label htmlFor="addr-title" style={{ fontWeight: '600' }}>اسم العنوان (مثلاً: المنزل، العمل)</label>
-                <input
-                  type="text"
-                  id="addr-title"
-                  value={addressForm.title}
-                  onChange={(e) => setAddressForm({ ...addressForm, title: e.target.value })}
-                  placeholder="مثال: المنزل"
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    border: '1px solid var(--color-outline-variant)',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'var(--color-surface)'
-                  }}
-                />
-              </div>
-
-              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
-                <label htmlFor="addr-recipient" style={{ fontWeight: '600' }}>اسم المستلم *</label>
-                <input
-                  type="text"
-                  id="addr-recipient"
-                  value={addressForm.recipient}
-                  onChange={(e) => setAddressForm({ ...addressForm, recipient: e.target.value })}
-                  required
-                  placeholder="الاسم الكامل للمستلم"
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    border: '1px solid var(--color-outline-variant)',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'var(--color-surface)'
-                  }}
-                />
-              </div>
-
-              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
-                <label htmlFor="addr-phone" style={{ fontWeight: '600' }}>رقم الهاتف *</label>
-                <input
-                  type="text"
-                  id="addr-phone"
-                  value={addressForm.phone}
-                  onChange={(e) => setAddressForm({ ...addressForm, phone: e.target.value })}
-                  required
-                  dir="ltr"
-                  placeholder="مثال: 01012345678"
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    border: '1px solid var(--color-outline-variant)',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'var(--color-surface)',
-                    textAlign: 'right'
-                  }}
-                />
-              </div>
-
-              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
-                <label htmlFor="addr-street" style={{ fontWeight: '600' }}>العنوان بالتفصيل *</label>
-                <input
-                  type="text"
-                  id="addr-street"
-                  value={addressForm.street}
-                  onChange={(e) => setAddressForm({ ...addressForm, street: e.target.value })}
-                  required
-                  placeholder="اسم الشارع، رقم المبنى، رقم الشقة"
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    border: '1px solid var(--color-outline-variant)',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'var(--color-surface)'
-                  }}
-                />
-              </div>
-
-              <div className="account-form-group" style={{ display: 'grid', gap: '4px' }}>
-                <label htmlFor="addr-city" style={{ fontWeight: '600' }}>المحافظة / المدينة *</label>
-                <input
-                  type="text"
-                  id="addr-city"
-                  value={addressForm.city}
-                  onChange={(e) => setAddressForm({ ...addressForm, city: e.target.value })}
-                  required
-                  placeholder="مثال: القاهرة"
-                  style={{
-                    width: '100%',
-                    padding: '0.75rem',
-                    border: '1px solid var(--color-outline-variant)',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'var(--color-surface)'
-                  }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: 'var(--space-1)' }}>
-                <input
-                  type="checkbox"
-                  id="addr-default"
-                  checked={addressForm.isDefault}
-                  onChange={(e) => setAddressForm({ ...addressForm, isDefault: e.target.checked })}
-                  disabled={editingAddress?.isDefault}
-                  style={{ width: '1.25rem', height: '1.25rem', accentColor: 'var(--color-primary)' }}
-                />
-                <label htmlFor="addr-default" style={{ userSelect: 'none', cursor: 'pointer' }}>تعيين كعنوان شحن افتراضي</label>
-              </div>
-
-              <div style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-3)' }}>
-                <button type="submit" className="button button--primary" style={{ flex: 1, minHeight: '48px' }}>
-                  حفظ العنوان
-                </button>
-                <button type="button" className="button button--outline" onClick={() => setAddressModalOpen(false)} style={{ flex: 1, minHeight: '48px', border: '1px solid var(--color-outline)', background: 'transparent', color: 'var(--color-on-surface)' }}>
-                  إلغاء
-                </button>
-              </div>
-            </form>
-          </section>
-        </div>
+        <AddressModal
+          addressForm={addressForm}
+          editingAddress={editingAddress}
+          onChangeAddressForm={setAddressForm}
+          onClose={() => setAddressModalOpen(false)}
+          onSave={handleSaveAddress}
+        />
       )}
       {addressToDeleteId && (
-        <div className="order-details-modal" role="dialog" aria-modal="true" aria-labelledby="delete-confirm-title">
-          <div className="order-details-modal__backdrop" onClick={() => setAddressToDeleteId(null)} />
-          <section className="order-details-modal__panel" style={{ maxWidth: '400px', padding: '2rem', textAlign: 'center', borderRadius: 'var(--radius-xl)' }}>
-            <span className="material-symbols-outlined" style={{ fontSize: '3.5rem', color: '#ba1a1a', marginBottom: '1rem' }}>delete_forever</span>
-            <h2 id="delete-confirm-title" style={{ fontSize: 'var(--font-size-headline-sm)', marginBottom: '0.75rem', fontFamily: 'var(--font-heading)' }}>حذف العنوان</h2>
-            <p style={{ color: 'var(--color-on-surface-variant)', fontSize: 'var(--font-size-body-md)', marginBottom: '2rem', lineHeight: 1.6 }}>
-              هل أنتِ متأكدة من رغبتكِ في حذف هذا العنوان؟ لا يمكن التراجع عن هذا الإجراء بعد إتمامه.
-            </p>
-            <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-              <button
-                onClick={handleConfirmDeleteAddress}
-                className="button button--primary"
-                style={{ flex: 1, minHeight: '48px', background: '#ba1a1a', borderColor: '#ba1a1a', color: '#ffffff' }}
-              >
-                نعم، احذف
-              </button>
-              <button
-                onClick={() => setAddressToDeleteId(null)}
-                className="button button--outline"
-                style={{ flex: 1, minHeight: '48px', border: '1px solid var(--color-outline)', background: 'transparent', color: 'var(--color-on-surface)' }}
-              >
-                إلغاء
-              </button>
-            </div>
-          </section>
-        </div>
+        <DeleteAddressModal
+          onCancel={() => setAddressToDeleteId(null)}
+          onConfirm={handleConfirmDeleteAddress}
+        />
       )}
     </>
   )
 }
-
