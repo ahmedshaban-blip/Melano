@@ -44,6 +44,68 @@ describe('useInventoryData hook - Effect & Pagination Refactoring', () => {
     expect(result.current.products).toHaveLength(2)
   })
 
+  it('exposes the full admin surface after splitting into composed hooks', async () => {
+    const { result } = renderHook(() => useInventoryData())
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    // The hook is composed from useInventoryProducts + useInventoryExport +
+    // useInventoryDiscounts and a `...discounts` spread, so guard the surface
+    // the inventory UI reads rather than trusting the spread to stay aligned.
+    expect(Object.keys(result.current).sort()).toEqual([
+      'activeBrandsCount',
+      'brandsList',
+      'categoriesList',
+      'closeConfirmModal',
+      'confirmModal',
+      'currentPage',
+      'deletingProductId',
+      'errorMessage',
+      'filteredProducts',
+      'handleApplyBulkDiscount',
+      'handleClearBulkDiscounts',
+      'handleExport',
+      'handleReapplyProductDiscount',
+      'handleResetFilters',
+      'handleResetProductDiscount',
+      'handleSaveQuickDiscount',
+      'isApplyingDiscount',
+      'isBulkDiscountOpen',
+      'isExporting',
+      'isFilterOpen',
+      'isLoading',
+      'isSavingQuickDiscount',
+      'lowStockCount',
+      'paginatedProducts',
+      'productDeleted',
+      'products',
+      'quickDiscountProduct',
+      'resettingProductId',
+      'searchFocused',
+      'searchTerm',
+      'selectedBrand',
+      'selectedCategory',
+      'selectedStatus',
+      'setCurrentPage',
+      'setIsBulkDiscountOpen',
+      'setIsFilterOpen',
+      'setQuickDiscountProduct',
+      'setSearchFocused',
+      'setSearchTerm',
+      'setSelectedBrand',
+      'setSelectedCategory',
+      'setSelectedStatus',
+      'setSortBy',
+      'sortBy',
+      'sortedProducts',
+      'totalInventoryValue',
+      'totalPages',
+      'totalProductsCount',
+    ])
+  })
+
   it('resets currentPage to 1 when filter parameters change during render', async () => {
     const { result } = renderHook(() => useInventoryData())
 
