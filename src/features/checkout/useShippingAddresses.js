@@ -3,37 +3,7 @@ import { fetchCustomerAddressRow, updateCustomerAddresses } from './services/shi
 
 export const generateAddressId = () => `address-${Date.now()}`
 
-function readGuestAddress() {
-  const saved = localStorage.getItem('melano_guest_address')
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved)
-      return {
-        name: parsed.name || '',
-        phone: parsed.phone || '',
-        address: parsed.address || '',
-      }
-    } catch {
-      // Ignore malformed guest address payloads.
-    }
-  }
-  return { name: '', phone: '', address: '' }
-}
-
-function hasCompleteGuestAddress() {
-  const saved = localStorage.getItem('melano_guest_address')
-  if (saved) {
-    try {
-      const parsed = JSON.parse(saved)
-      if (parsed.address && parsed.phone && parsed.name) {
-        return true
-      }
-    } catch {
-      // Ignore malformed guest address payloads.
-    }
-  }
-  return false
-}
+const emptyAddressForm = { name: '', phone: '', address: '' }
 
 export function useShippingAddresses({ user, isLoadingSession }) {
   const [addresses, setAddresses] = useState([])
@@ -50,8 +20,8 @@ export function useShippingAddresses({ user, isLoadingSession }) {
   })
   const [addressToDeleteId, setAddressToDeleteId] = useState(null)
 
-  const [addressForm, setAddressForm] = useState(readGuestAddress)
-  const [isEditingAddress, setIsEditingAddress] = useState(() => !hasCompleteGuestAddress())
+  const [addressForm, setAddressForm] = useState(emptyAddressForm)
+  const [isEditingAddress, setIsEditingAddress] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
 
   useEffect(() => {

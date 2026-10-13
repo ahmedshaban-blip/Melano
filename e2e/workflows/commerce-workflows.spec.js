@@ -61,6 +61,18 @@ test.describe('commerce workflow baselines', () => {
       await expect(page.getByRole('heading', { name: 'إتمام الدفع' })).toBeVisible()
       await expect(page.getByText(/شراء سريع/).first()).toBeVisible()
     })
+
+    test('redirects direct checkout navigation to login while preserving quick-buy', async ({ visualPage }) => {
+      const { page } = visualPage
+
+      await page.goto('/checkout/payment?quick_buy=rose-serum', { waitUntil: 'domcontentloaded' })
+      await expect(page).toHaveURL(/\/login\?returnTo=%2Fcheckout%2Fpayment%3Fquick_buy%3Drose-serum/)
+      await loginWithEmail(page)
+
+      await expect(page).toHaveURL(/\/checkout\/payment\?quick_buy=rose-serum/)
+      await expect(page.getByRole('heading', { name: 'إتمام الدفع' })).toBeVisible()
+      await expect(page.getByText(/شراء سريع/).first()).toBeVisible()
+    })
   })
 
   test('reorders from account order tracking into the cart', async ({ visualPage }) => {

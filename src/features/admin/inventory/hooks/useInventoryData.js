@@ -31,7 +31,7 @@ export function useInventoryData() {
   const [currentPage, setCurrentPage] = useState(1)
   const itemsPerPage = INVENTORY_ITEMS_PER_PAGE
 
-  const { products, setProducts, isLoading, errorMessage, loadProducts } = useInventoryProducts()
+  const { products, isLoading, errorMessage, loadProducts, removeProduct } = useInventoryProducts()
 
   const [prevFilterParams, setPrevFilterParams] = useState({
     searchTerm,
@@ -62,7 +62,7 @@ export function useInventoryData() {
 
   const { isExporting, handleExport } = useInventoryExport(sortedProducts)
 
-  const discounts = useInventoryDiscounts({ setProducts, sortedProducts, loadProducts })
+  const discounts = useInventoryDiscounts({ removeProduct, sortedProducts, loadProducts })
 
   const handleResetFilters = () => {
     setSelectedCategory('all')

@@ -10,6 +10,7 @@ import { AdminMobileHeader } from './components/AdminMobileHeader.jsx'
 import { AdminSidebar } from './components/AdminSidebar.jsx'
 import '../../../styles/fonts-admin.css'
 import '../../../styles/admin.css'
+import '../../../styles/admin-editorial-atelier.css'
 
 export function AdminLayout({ children, title }) {
   const matches = useMatches()

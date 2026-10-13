@@ -149,7 +149,7 @@ ${itemsText}
             {(isCashOnDelivery || codFee > 0) && (
               <div className="totals-row">
                 <span>رسوم الدفع عند الاستلام</span>
-                <span>{formatCurrency(codFee > 0 ? codFee : 15)}</span>
+                <span>{formatCurrency(codFee)}</span>
               </div>
             )}
             {discount > 0 && (

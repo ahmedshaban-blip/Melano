@@ -31,6 +31,15 @@ export function useInventoryProducts() {
     }
   }, [fetchInventoryProducts])
 
+  // After a delete we already know the row is gone, so drop it locally instead
+  // of refetching the whole inventory list. Returning `prev` when the row is
+  // absent keeps React from re-rendering on a no-op.
+  const removeProduct = useCallback((productId) => {
+    setProducts(prev => (prev.some(row => row.id === productId)
+      ? prev.filter(row => row.id !== productId)
+      : prev))
+  }, [])
+
   useEffect(() => {
     let isMounted = true
     async function init() {
@@ -55,5 +64,5 @@ export function useInventoryProducts() {
     }
   }, [fetchInventoryProducts])
 
-  return { products, isLoading, errorMessage, loadProducts }
+  return { products, isLoading, errorMessage, loadProducts, removeProduct }
 }

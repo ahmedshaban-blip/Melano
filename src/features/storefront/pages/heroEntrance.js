@@ -37,7 +37,7 @@ export const HERO_STAGGER = 0.09
  * lets the fade get under way so the entrance is seen arriving through it
  * instead of its first frames playing under a still-opaque overlay.
  */
-export const HERO_ENTER_DELAY = 0.15
+export const HERO_ENTER_DELAY = 0.02
 
 const HERO_EASE = [0.33, 1, 0.68, 1]
 // Longer than the old 0.72s: the travel is now a full viewport instead of 72px,

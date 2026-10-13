@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import { useInventoryData } from './useInventoryData.js'
-import { productRows } from '../../../catalog/index.js'
+import { deleteProduct, productRows } from '../../../catalog/index.js'
 
 vi.mock('../../../catalog/services/productService.js', () => ({
   productRows: vi.fn(),
@@ -124,5 +124,69 @@ describe('useInventoryData hook - Effect & Pagination Refactoring', () => {
       result.current.setSearchTerm('سيروم')
     })
     expect(result.current.currentPage).toBe(1)
+  })
+
+  it('drops the row from the table only after the delete mutation resolves', async () => {
+    const { result } = renderHook(() => useInventoryData())
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    let resolveDelete
+    deleteProduct.mockImplementationOnce(() => new Promise((resolve) => {
+      resolveDelete = resolve
+    }))
+
+    act(() => {
+      result.current.productDeleted('1', 'سيروم الهيالورونيك')
+    })
+
+    // The row must stay visible while the request is still in flight.
+    expect(result.current.products).toHaveLength(2)
+    expect(result.current.confirmModal.isLoading).toBe(false)
+
+    let confirmPromise
+    act(() => {
+      confirmPromise = result.current.confirmModal.onConfirm()
+    })
+
+    await waitFor(() => {
+      expect(deleteProduct).toHaveBeenCalledWith('1')
+    })
+    expect(result.current.deletingProductId).toBe('1')
+    expect(result.current.products).toHaveLength(2)
+
+    await act(async () => {
+      resolveDelete()
+      await confirmPromise
+    })
+
+    expect(result.current.products.map(p => p.id)).toEqual(['2'])
+    expect(result.current.confirmModal.isOpen).toBe(false)
+    expect(result.current.deletingProductId).toBe(null)
+  })
+
+  it('keeps the row and surfaces the failure when the delete is rejected', async () => {
+    const { result } = renderHook(() => useInventoryData())
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    deleteProduct.mockRejectedValueOnce(new Error('لم يتم حذف المنتج. تحقّق من صلاحياتك.'))
+
+    const errorSpy = vi.spyOn(globalThis, 'alert').mockImplementation(() => {})
+    act(() => {
+      result.current.productDeleted('2', 'كريم الليل الترطيبي')
+    })
+
+    await act(async () => {
+      await result.current.confirmModal.onConfirm()
+    })
+
+    expect(errorSpy).toHaveBeenCalledWith('لم يتم حذف المنتج. تحقّق من صلاحياتك.')
+    expect(result.current.products).toHaveLength(2)
+    errorSpy.mockRestore()
   })
 })

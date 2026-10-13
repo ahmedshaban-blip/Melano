@@ -1,0 +1,136 @@
+/* Editorial Atelier direction — restrained admin layer.
+   Loaded after admin.css, so it only adjusts composition and motion; it does
+   not change the existing Melano palette or data workflows. */
+
+.admin-layout-root {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(212, 175, 55, 0.08), transparent 30rem),
+    linear-gradient(180deg, var(--color-surface-container-low) 0, var(--color-surface) 28rem);
+}
+
+.admin-sidebar {
+  border-left-color: rgba(212, 175, 55, 0.26);
+  box-shadow: -0.8rem 0 2rem rgba(43, 23, 36, 0.08);
+}
+
+.admin-sidebar .sidebar-brand {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  margin-inline: 0.75rem;
+  padding-inline: 0.75rem;
+}
+
+.admin-sidebar .sidebar-nav .sidebar-link {
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+.admin-sidebar .sidebar-nav .sidebar-link.active {
+  border-color: rgba(212, 175, 55, 0.24);
+  border-radius: 0;
+}
+
+.admin-main-content {
+  background: transparent;
+}
+
+.admin-main-content .dashboard-header {
+  position: relative;
+  align-items: flex-end;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  background: rgba(255, 251, 252, 0.82);
+  box-shadow: var(--admin-shadow-luxury);
+}
+
+.admin-main-content .dashboard-header::before {
+  content: '';
+  position: absolute;
+  inset: 0.65rem;
+  border: 1px solid rgba(140, 115, 131, 0.14);
+  pointer-events: none;
+}
+
+.admin-main-content .dashboard-header h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.admin-main-content .dashboard-header p {
+  max-width: 58ch;
+  line-height: 1.8;
+}
+
+.metrics-grid-container,
+.search-insights-metrics {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.luxury-dashboard-card,
+.revenue-chart-card-wrapper,
+.live-activity-card-wrapper,
+.luxury-product-spotlight-card,
+.search-insights-metrics article,
+.data-table-wrapper,
+.inventory-table-wrapper,
+.orders-table-wrapper,
+.clients-table-wrapper,
+.admin-settings-panel {
+  border-color: rgba(212, 175, 55, 0.18) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0.8rem 2.5rem rgba(43, 23, 36, 0.055) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.luxury-dashboard-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-dashboard-card::after {
+  content: '';
+  position: absolute;
+  inset-inline: 1.25rem;
+  inset-block-end: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(115, 92, 0, 0.36), transparent);
+}
+
+.dashboard-details-grid,
+.dashboard-details-grid--equal {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.spotlight-cards-grid {
+  gap: clamp(1rem, 2vw, 1.5rem) !important;
+}
+
+.luxury-product-spotlight-card .image-container img {
+  transition: transform 700ms var(--motion-ease-out-expo), filter 700ms var(--motion-ease-out-expo);
+}
+
+.luxury-product-spotlight-card:hover .image-container img {
+  filter: saturate(1.04);
+}
+
+.timeline-feed .timeline-item,
+.admin-command-palette,
+.modal-content,
+.order-drawer,
+.client-details-drawer {
+  border-radius: 0 !important;
+}
+
+.admin-main-content button,
+.admin-main-content a,
+.admin-sidebar a {
+  transition-duration: 220ms;
+  transition-timing-function: var(--motion-ease-out-quart);
+}
+
+@media (max-width: 900px) {
+  .admin-main-content .dashboard-header {
+    display: grid;
+    gap: var(--space-3);
+  }
+}

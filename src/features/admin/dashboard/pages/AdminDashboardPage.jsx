@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
     isUpdatingModalOrderStatus,
     handleActivityClick,
     handleModalStatusChanged,
-  } = useAdminActivityOrderModal(shippingFeeInput, codFeeInput, markAsRead, setRefreshKey)
+  } = useAdminActivityOrderModal(markAsRead, setRefreshKey)
 
   const {
     isDatePickerOpen,

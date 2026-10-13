@@ -26,7 +26,7 @@ import {
  * rather than a `window.confirm`, so the confirm copy stays owned by the
  * transform builders and the loading state is rendered inside the modal.
  */
-export function useInventoryDiscounts({ setProducts, sortedProducts, loadProducts }) {
+export function useInventoryDiscounts({ removeProduct, sortedProducts, loadProducts }) {
   const [deletingProductId, setDeletingProductId] = useState(null)
   const [resettingProductId, setResettingProductId] = useState(null)
 
@@ -52,7 +52,7 @@ export function useInventoryDiscounts({ setProducts, sortedProducts, loadProduct
         setDeletingProductId(id)
         try {
           await deleteProduct(id)
-          setProducts(prev => prev.filter(p => p.id !== id))
+          removeProduct(id)
         } catch (err) {
           alert(err.message || 'تعذر حذف المنتج.')
         } finally {

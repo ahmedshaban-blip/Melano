@@ -19,7 +19,17 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
 
   const isCancelled = isCancelledStatus(order.status)
   const isCompleted = isCompletedStatus(order.status)
-  const orderNumber = order.order_number || order.id?.slice(0, 8) || 'غير محدد'
+  // `orderFromRow` publishes the human-facing order number on `id` and keeps
+  // the row PK on `rowId`, so `id` is the order number for view models and is
+  // never truncated. The raw `orders` row — still what
+  // `getOrCreateCustomerProfile()` hands the account page — carries the same
+  // value on `order_number`, so it is read first to keep that caller showing
+  // the order number instead of the row PK.
+  const orderNumber = order.order_number || order.id || 'غير محدد'
+  // `orderFromRow` maps line items onto `items`; a raw row still reaches this
+  // modal with `order_items`. Reading only the raw column left `canReorder`
+  // permanently false, hiding the 1-click re-order button for view models.
+  const canReorder = Boolean(order.items?.length ?? order.order_items?.length)
 
   // Fetch Admin Customer Service Phone & Supabase Settings (cod_fee, shipping_fee)
   useEffect(() => {
@@ -74,7 +84,7 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
 
           {/* Action Header: Re-order & WhatsApp Support */}
           <OrderTrackerActions
-            canReorder={Boolean(order.order_items?.length)}
+            canReorder={canReorder}
             isReordering={isReordering}
             onReorder={handleReorderClick}
             supportPhone={supportPhone}

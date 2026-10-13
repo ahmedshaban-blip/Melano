@@ -26,7 +26,7 @@ export function OrderFinancialSummary({ codFee, discount, grandTotal, isCashOnDe
         {(isCashOnDelivery || codFee > 0) && (
           <div>
             <dt>رسوم الدفع عند الاستلام</dt>
-            <dd>{formatCurrency(codFee > 0 ? codFee : 15)}</dd>
+            <dd>{formatCurrency(codFee)}</dd>
           </div>
         )}
         {discount > 0 && (

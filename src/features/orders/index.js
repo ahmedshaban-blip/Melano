@@ -6,6 +6,7 @@ export {
     orderRows,
     orderStatusLabels,
     updateOrderStatus,
+    withResolvedProductImages,
 } from './services/orderService.js'
 export {
     calculateOrderFinancials,

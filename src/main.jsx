@@ -13,6 +13,7 @@ import './styles/base.css'
 import './styles/material-symbols-subset.css'
 import './styles/variants.css'
 import './styles/utilities.css'
+import './styles/editorial-atelier.css'
 import App from './app/App.jsx'
 import { primeActiveProducts } from './features/storefront/index.js'
 

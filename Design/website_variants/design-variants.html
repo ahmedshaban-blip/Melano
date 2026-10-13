@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Melano — Website organization variants</title>
+  <style>
+    :root {
+      --color-surface: #ffffff;
+      --color-surface-container-lowest: #ffffff;
+      --color-surface-container-low: #fffbfc;
+      --color-surface-container: #fff6fb;
+      --color-surface-container-high: #fdf0f7;
+      --color-surface-container-highest: #fae4f1;
+      --color-on-surface: #2b1724;
+      --color-on-surface-variant: #594151;
+      --color-outline: #8c7383;
+      --color-outline-variant: #dfc8d7;
+      --color-primary: #d279af;
+      --color-on-primary: #ffffff;
+      --color-primary-container: #E7B7D5;
+      --color-secondary: #7c5d6e;
+      --color-secondary-container: #f9e2ef;
+      --color-gold: #d4af37;
+      --color-gold-deep: #735c00;
+      --color-gold-soft: rgba(212, 175, 55, 0.15);
+      --shadow-ambient: 0 0.25rem 1.25rem rgba(26, 26, 26, 0.05);
+      --shadow-raised: 0 0.8rem 2rem rgba(43, 23, 36, 0.10);
+      --font-heading: Georgia, 'Times New Roman', serif;
+      --font-body: Tahoma, 'Segoe UI', Arial, sans-serif;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --container: min(1280px, calc(100vw - 48px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color: var(--color-on-surface); background: var(--color-surface); }
+    body { margin: 0; font-family: var(--font-body); background: var(--color-surface); }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--color-on-primary); background: var(--color-primary); }
+
+    .page-shell {
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, .12), transparent 32rem),
+        linear-gradient(180deg, var(--color-surface-container-low) 0, var(--color-surface) 28rem);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: var(--container);
+      margin-inline: auto;
+      padding: 1rem 0;
+      background: rgba(255, 251, 252, .94);
+      border-bottom: 1px solid var(--color-outline-variant);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: var(--color-gold-deep);
+    }
+
+    .topbar nav { display: flex; gap: clamp(.75rem, 2vw, 2rem); color: var(--color-on-surface-variant); font-weight: 700; }
+    .topbar a { position: relative; padding-block: .35rem; }
+    .topbar a::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 1px; transform: scaleX(.32); background: var(--color-gold-deep); transition: transform 220ms var(--ease-out); }
+    .topbar a:hover::after, .topbar a:focus-visible::after { transform: scaleX(1); }
+    .topbar a:focus-visible, .variant-link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+
+    .intro {
+      width: var(--container);
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 7rem) 0 clamp(2rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, .72fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: end;
+    }
+
+    .intro h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-family: var(--font-heading);
+      font-size: clamp(3.2rem, 9vw, 7.4rem);
+      line-height: .92;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    .intro p { margin: 1.5rem 0 0; max-width: 56ch; color: var(--color-on-surface-variant); font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.9; }
+
+    .brief-panel {
+      position: relative;
+      padding: 1.35rem;
+      background: var(--color-surface-container-lowest);
+      border: 1px solid var(--color-outline-variant);
+      box-shadow: var(--shadow-ambient);
+    }
+
+    .brief-panel::before {
+      content: '';
+      position: absolute;
+      inset: .65rem;
+      border: 1px solid rgba(212, 175, 55, .28);
+      pointer-events: none;
+    }
+
+    .brief-panel strong { display: block; margin-bottom: .75rem; color: var(--color-gold-deep); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+    .brief-panel ul { position: relative; margin: 0; padding: 0 1.1rem 0 0; color: var(--color-on-surface-variant); line-height: 1.9; }
+
+    .variant-nav {
+      width: var(--container);
+      margin: 0 auto clamp(3rem, 6vw, 5rem);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--color-outline-variant);
+      background: var(--color-outline-variant);
+    }
+
+    .variant-link {
+      min-height: 8rem;
+      padding: 1rem;
+      background: var(--color-surface-container-lowest);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 260ms var(--ease-out), background-color 260ms var(--ease-out);
+    }
+
+    .variant-link:hover { transform: translateY(-4px); background: var(--color-surface-container); }
+    .variant-link span { color: var(--color-gold-deep); font-family: var(--font-heading); font-size: 1.35rem; }
+    .variant-link small { color: var(--color-on-surface-variant); font-weight: 700; line-height: 1.6; }
+
+    .variant {
+      position: relative;
+      width: var(--container);
+      margin: 0 auto clamp(4rem, 8vw, 7rem);
+      padding-top: clamp(2rem, 5vw, 4rem);
+    }
+
+    .variant::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 1px;
+      background: var(--color-outline-variant);
+    }
+
+    .variant-head {
+      display: grid;
+      grid-template-columns: minmax(0, .75fr) minmax(18rem, 1fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+      align-items: start;
+      margin-bottom: 2rem;
+    }
+
+    .variant-head h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.35rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.045em; }
+    .variant-head p { margin: 0; color: var(--color-on-surface-variant); font-size: 1.05rem; line-height: 1.9; }
+    .motion-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-outline-variant); color: var(--color-gold-deep); font-weight: 800; }
+
+    .stage {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      background: var(--color-surface-container-lowest);
+      box-shadow: var(--shadow-ambient);
+      padding: 1rem;
+    }
+
+    .stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(212, 175, 55, .18); margin: .75rem; }
+
+    .variant-one .stage {
+      display: grid;
+      grid-template-columns: .92fr 1.18fr;
+      gap: 0;
+    }
+
+    .atelier-copy { padding: clamp(2rem, 5vw, 4rem); display: grid; align-content: center; gap: 1.25rem; }
+    .atelier-copy h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.3rem, 4vw, 4.6rem); line-height: 1; letter-spacing: -.045em; }
+    .atelier-copy p { margin: 0; color: var(--color-on-surface-variant); line-height: 1.9; max-width: 42ch; }
+    .atelier-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .75rem; }
+    .btn { border: 1px solid var(--color-gold-deep); background: var(--color-gold-deep); color: var(--color-on-primary); padding: .9rem 1.45rem; font-weight: 800; letter-spacing: .08em; box-shadow: 0 .75rem 1.75rem rgba(43, 23, 36, .12); }
+    .btn.secondary { background: transparent; color: var(--color-gold-deep); box-shadow: none; }
+    .atelier-gallery { position: relative; min-height: 620px; isolation: isolate; }
+    .atelier-gallery figure { position: absolute; margin: 0; overflow: hidden; box-shadow: var(--shadow-raised); background: var(--color-surface-container); }
+    .atelier-gallery figure:nth-child(1) { inset: 3rem 18% auto auto; width: 48%; height: 62%; animation: float-one 7s var(--ease-out) infinite alternate; }
+    .atelier-gallery figure:nth-child(2) { inset: auto 5% 3rem auto; width: 44%; height: 34%; animation: float-two 8s var(--ease-out) infinite alternate; }
+    .atelier-gallery figure:nth-child(3) { inset: 9rem auto auto 7%; width: 32%; height: 42%; animation: float-three 9s var(--ease-out) infinite alternate; }
+    .atelier-caption { position: absolute; left: 3rem; bottom: 3rem; width: 15rem; padding: 1rem; background: rgba(255, 251, 252, .94); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface-variant); line-height: 1.7; box-shadow: var(--shadow-ambient); }
+
+    .variant-two .stage { padding: clamp(1rem, 3vw, 2rem); display: grid; grid-template-columns: 18rem 1fr; gap: 1.5rem; }
+    .shop-rail { display: grid; gap: 1px; align-content: stretch; background: var(--color-outline-variant); border: 1px solid var(--color-outline-variant); }
+    .shop-rail div { padding: 1rem; background: var(--color-surface-container-lowest); display: grid; align-content: center; }
+    .shop-rail strong { color: var(--color-gold-deep); font-family: var(--font-heading); font-size: 1.35rem; }
+    .shop-rail span { color: var(--color-on-surface-variant); font-size: .9rem; line-height: 1.6; }
+    .shop-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-template-rows: 1fr 1fr; gap: 1rem; }
+    .shop-tile { position: relative; overflow: hidden; background: var(--color-surface-container); min-height: 250px; }
+    .shop-tile:first-child { grid-row: span 2; }
+    .shop-tile img { transition: transform 900ms var(--ease-out), filter 900ms var(--ease-out); }
+    .shop-tile:hover img { transform: scale(1.055); filter: saturate(1.04); }
+    .shop-tile p { position: absolute; inset-inline: 1rem; bottom: 1rem; margin: 0; padding: .9rem 1rem; color: var(--color-on-surface); background: rgba(255, 251, 252, .92); border: 1px solid rgba(212, 175, 55, .22); font-weight: 800; }
+    .shop-meter { position: absolute; inset-inline: 0; top: 0; height: 3px; transform-origin: right; background: var(--color-gold-deep); animation: tile-meter 3s var(--ease-out) infinite; }
+
+    .variant-three .stage { display: grid; grid-template-columns: 1fr 1fr; background: linear-gradient(90deg, var(--color-surface-container-high) 0 50%, var(--color-surface-container-lowest) 50%); }
+    .ritual-steps { padding: clamp(2rem, 5vw, 4rem); display: grid; align-content: center; gap: 1.15rem; counter-reset: ritual; }
+    .ritual-step { display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; align-items: center; padding: 1rem .75rem; border-bottom: 1px solid var(--color-outline-variant); }
+    .ritual-step::before { counter-increment: ritual; content: counter(ritual, decimal-leading-zero); display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border: 1px solid var(--color-gold-deep); color: var(--color-gold-deep); font-weight: 900; }
+    .ritual-step strong { display: block; color: var(--color-gold-deep); font-family: var(--font-heading); font-size: 1.45rem; }
+    .ritual-step span { color: var(--color-on-surface-variant); line-height: 1.7; }
+    .ritual-focus { position: relative; padding: 3rem; display: grid; place-items: center; }
+    .ritual-focus::before { content: ''; position: absolute; width: min(70%, 24rem); aspect-ratio: 1; border: 1px solid rgba(115, 92, 0, .24); animation: rotate-soft 16s linear infinite; }
+    .ritual-focus img { width: min(72%, 26rem); height: min(72%, 26rem); object-fit: cover; box-shadow: var(--shadow-raised); animation: breathe 5s var(--ease-out) infinite alternate; }
+    .ritual-label { position: absolute; right: 2rem; bottom: 2rem; width: 17rem; padding: 1rem; background: rgba(255, 255, 255, .92); border: 1px solid var(--color-outline-variant); color: var(--color-on-surface-variant); line-height: 1.8; }
+
+    .variant-four .stage { display: grid; grid-template-columns: .78fr 1.22fr; }
+    .concierge-sidebar { padding: clamp(1.5rem, 4vw, 3rem); background: var(--color-on-surface); color: var(--color-surface-container); display: grid; align-content: space-between; gap: 2rem; }
+    .concierge-sidebar h3 { margin: 0; color: var(--color-surface-container); font-family: var(--font-heading); font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1; letter-spacing: -.04em; }
+    .concierge-sidebar p { color: var(--color-outline-variant); line-height: 1.9; }
+    .concierge-feed { padding: clamp(1.5rem, 4vw, 3rem); display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem; }
+    .assistant-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-outline-variant); }
+    .assistant-bar strong { color: var(--color-gold-deep); font-family: var(--font-heading); font-size: 1.5rem; }
+    .conversation { display: grid; align-content: center; gap: 1rem; }
+    .bubble { max-width: 72%; padding: 1rem 1.1rem; line-height: 1.8; border: 1px solid var(--color-outline-variant); background: var(--color-surface-container-lowest); animation: bubble-in 650ms var(--ease-out) both; }
+    .bubble:nth-child(2) { justify-self: end; background: var(--color-surface-container-high); animation-delay: 120ms; }
+    .bubble:nth-child(3) { animation-delay: 240ms; }
+    .product-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; }
+    .mini-product { min-height: 11rem; overflow: hidden; position: relative; background: var(--color-surface-container); }
+    .mini-product span { position: absolute; inset-inline: .7rem; bottom: .7rem; padding: .55rem .7rem; background: rgba(255,255,255,.9); color: var(--color-gold-deep); font-weight: 900; }
+
+    .decision-close {
+      width: var(--container);
+      margin: 0 auto 4rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid var(--color-outline-variant);
+      background: var(--color-surface-container-low);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+    .decision-close h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -.04em; }
+    .decision-close p { margin: .85rem 0 0; color: var(--color-on-surface-variant); line-height: 1.8; }
+
+    @keyframes float-one { to { transform: translate3d(-1.2rem, 1rem, 0) scale(1.015); } }
+    @keyframes float-two { to { transform: translate3d(.75rem, -1.3rem, 0) scale(1.02); } }
+    @keyframes float-three { to { transform: translate3d(1rem, .5rem, 0) scale(.985); } }
+    @keyframes tile-meter { 0% { transform: scaleX(.08); opacity: .35; } 45% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(.08); opacity: .35; } }
+    @keyframes rotate-soft { to { transform: rotate(360deg); } }
+    @keyframes breathe { to { transform: translateY(-.8rem) scale(1.015); box-shadow: 0 1.35rem 3rem rgba(43, 23, 36, .14); } }
+    @keyframes bubble-in { from { opacity: .001; transform: translateY(1rem); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: translateY(0); clip-path: inset(0); } }
+
+    @media (max-width: 900px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .topbar nav { width: 100%; overflow-x: auto; padding-bottom: .25rem; }
+      .intro, .variant-head, .decision-close { grid-template-columns: 1fr; }
+      .variant-nav { grid-template-columns: 1fr 1fr; }
+      .variant-one .stage, .variant-two .stage, .variant-three .stage, .variant-four .stage { grid-template-columns: 1fr; }
+      .atelier-gallery, .stage { min-height: auto; }
+      .atelier-gallery { height: 540px; }
+      .shop-grid { grid-template-columns: 1fr 1fr; }
+      .shop-tile:first-child { grid-column: span 2; grid-row: auto; }
+      .ritual-focus { min-height: 460px; }
+      .product-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --container: min(100vw - 32px, 1280px); }
+      .variant-nav { grid-template-columns: 1fr; }
+      .intro h1 { font-size: clamp(2.8rem, 18vw, 4.4rem); }
+      .atelier-gallery { height: 430px; }
+      .atelier-gallery figure:nth-child(1) { inset: 2rem 8% auto auto; width: 62%; height: 55%; }
+      .atelier-gallery figure:nth-child(2) { inset: auto 8% 2rem auto; width: 58%; height: 30%; }
+      .atelier-gallery figure:nth-child(3) { inset: 7rem auto auto 4%; width: 38%; height: 36%; }
+      .atelier-caption { left: 1rem; bottom: 1rem; width: 13rem; }
+      .shop-grid { grid-template-columns: 1fr; }
+      .shop-tile:first-child { grid-column: auto; }
+      .ritual-step { grid-template-columns: 1fr; }
+      .bubble { max-width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar" aria-label="Design variants navigation">
+      <div class="brand">MELANO</div>
+      <nav>
+        <a href="#atelier">Atelier</a>
+        <a href="#shopfloor">Shopfloor</a>
+        <a href="#ritual">Ritual</a>
+        <a href="#concierge">Concierge</a>
+      </nav>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">اتجاهات تنظيم الموقع والحركة</h1>
+        <p>هذه صفحة قرار فقط قبل تعديل التطبيق. كل اتجاه يحافظ على ألوان Melano الحالية، ويغيّر ترتيب العناصر، إيقاع الصفحات، ونوع الحركة حتى نختار نظاماً واضحاً قبل التنفيذ.</p>
+      </div>
+      <aside class="brief-panel">
+        <strong>ثوابت لا تتغير</strong>
+        <ul>
+          <li>نفس لوحة الأبيض، الوردي الفاخر، البرقوق، والذهبي الحالي.</li>
+          <li>لا قوالب AI متشابهة: كل اتجاه له بنية ومشهد حركة مختلف.</li>
+          <li>الموقع كامل لاحقاً: الرئيسية، المجموعة، المنتج، السلة، الحساب، والـ admin.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <nav class="variant-nav" aria-label="Variant jump links">
+      <a class="variant-link" href="#atelier"><span>01</span><small>Editorial Atelier — واجهة مجلة فاخرة</small></a>
+      <a class="variant-link" href="#shopfloor"><span>02</span><small>Curated Shopfloor — تسوق سريع ومنظم</small></a>
+      <a class="variant-link" href="#ritual"><span>03</span><small>Beauty Ritual — رحلة روتين شخصية</small></a>
+      <a class="variant-link" href="#concierge"><span>04</span><small>Concierge Commerce — مساعد تسوق هادئ</small></a>
+    </nav>
+
+    <section class="variant variant-one" id="atelier">
+      <div class="variant-head">
+        <h2>Editorial Atelier</h2>
+        <div>
+          <p>تنظيم الصفحة مثل افتتاحية مجلة جمال: hero كبير، منتج أو فئة كبطل بصري، ثم أقسام أقل عدداً وأكثر اتساعاً. مناسب لو أردنا أن يبدو Melano أرقى وأهدأ، مع قرارات شراء تقاد بالصورة واللغة.</p>
+          <p class="motion-note">الحركة: طبقات صور عائمة ببطء، CTA بلمعة واحدة، وانتقالات مقطعية كأن الصفحة تُفتح مثل كتالوج.</p>
+        </div>
+      </div>
+      <div class="stage" aria-label="Editorial Atelier mockup">
+        <div class="atelier-copy">
+          <h3>إعادة تعريف الأناقة اليومية</h3>
+          <p>أول شاشة تضع القصة والمنتج في نفس الوزن. بعد ذلك تأتي الفئات كتحرير بصري، ثم المنتجات كاختيارات منتقاة لا كشبكة مزدحمة.</p>
+          <div class="atelier-actions">
+            <a class="btn" href="#">تسوقي المجموعة</a>
+            <a class="btn secondary" href="#">شاهدي الروتين</a>
+          </div>
+        </div>
+        <div class="atelier-gallery" aria-hidden="true">
+          <figure><img src="../../public/images/hero_pink_cosmetics.webp" alt="" /></figure>
+          <figure><img src="../../public/images/home-categories/skincare.webp" alt="" /></figure>
+          <figure><img src="../../public/images/home-categories/fragrance.webp" alt="" /></figure>
+          <div class="atelier-caption">يناسب الرئيسية، صفحات الحملات، وصفحات المنتجات الفاخرة.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant variant-two" id="shopfloor">
+      <div class="variant-head">
+        <h2>Curated Shopfloor</h2>
+        <div>
+          <p>تنظيم عملي للموقع كصالة عرض مرتبة: فلاتر وفئات واضحة في rail ثابت، بجانب مساحة منتجات ذات أحجام مختلفة حسب الأهمية. أقل رومانسية من الأول، وأكثر سرعة ووضوحاً للشراء.</p>
+          <p class="motion-note">الحركة: مؤشرات خفيفة للتحميل والاختيار، تكبير صور محسوب، وتثبيت سياق الفلاتر أثناء التصفح.</p>
+        </div>
+      </div>
+      <div class="stage" aria-label="Curated Shopfloor mockup">
+        <aside class="shop-rail">
+          <div><strong>البشرة</strong><span>روتين، سيروم، ترطيب</span></div>
+          <div><strong>المكياج</strong><span>وجه، عين، شفاه</span></div>
+          <div><strong>العطور</strong><span>اختيار حسب المزاج</span></div>
+          <div><strong>العروض</strong><span>خصومات بدون إزعاج بصري</span></div>
+        </aside>
+        <div class="shop-grid">
+          <article class="shop-tile"><span class="shop-meter"></span><img src="../../public/images/home-categories/makeup.webp" alt="" /><p>منتجات بارزة بحجم أكبر</p></article>
+          <article class="shop-tile"><img src="../../public/images/home-categories/hair.webp" alt="" /><p>وصل حديثاً</p></article>
+          <article class="shop-tile"><img src="../../public/images/home-categories/accessories.webp" alt="" /><p>اختيارات سريعة</p></article>
+          <article class="shop-tile"><img src="../../public/images/home-categories/skincare.webp" alt="" /><p>روتينات جاهزة</p></article>
+          <article class="shop-tile"><img src="../../public/images/home-categories/fragrance.webp" alt="" /><p>الأكثر طلباً</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant variant-three" id="ritual">
+      <div class="variant-head">
+        <h2>Beauty Ritual</h2>
+        <div>
+          <p>تنظيم الموقع حول الرحلة: اكتشاف الاحتياج، اختيار الروتين، مقارنة المنتجات، ثم الشراء. ممتاز لو نريد زيادة الثقة وتقليل الحيرة، خصوصاً للبشرة والعناية.</p>
+          <p class="motion-note">الحركة: تقدّم ناعم بين خطوات الروتين، صورة مركزية تتنفس، وتحوّل الأقسام كأنها مراحل خدمة شخصية.</p>
+        </div>
+      </div>
+      <div class="stage" aria-label="Beauty Ritual mockup">
+        <div class="ritual-steps">
+          <div class="ritual-step"><div><strong>حددي الهدف</strong><span>ترطيب، إشراق، ثبات، أو عطر يومي.</span></div></div>
+          <div class="ritual-step"><div><strong>اختاري الروتين</strong><span>مجموعة مقترحة بدل عشرات الاختيارات المفتوحة.</span></div></div>
+          <div class="ritual-step"><div><strong>راجعي التفاصيل</strong><span>مكونات، نتائج متوقعة، وطريقة الاستخدام.</span></div></div>
+          <div class="ritual-step"><div><strong>أكملي الطلب</strong><span>سلة و checkout بنفس لغة الثقة والهدوء.</span></div></div>
+        </div>
+        <div class="ritual-focus">
+          <img src="../../public/images/promo_pink_skincare.webp" alt="" />
+          <p class="ritual-label">ينقل الصفحة من “متجر منتجات” إلى “اختيار روتين” بدون تغيير الهوية اللونية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="variant variant-four" id="concierge">
+      <div class="variant-head">
+        <h2>Concierge Commerce</h2>
+        <div>
+          <p>تنظيم الموقع حول خدمة مساعدة: البحث، الطلبات، المنتجات غير المتوفرة، والواتساب يصبحون جزءاً من تجربة واحدة. مناسب جداً لأن الموقع لديه flow للإبلاغ عند توفر المنتجات وخدمة عملاء.</p>
+          <p class="motion-note">الحركة: رسائل تظهر بترتيب، اقتراحات منتجات تنزلق من المحادثة، وحالات empty/search أكثر إنسانية.</p>
+        </div>
+      </div>
+      <div class="stage" aria-label="Concierge Commerce mockup">
+        <aside class="concierge-sidebar">
+          <div>
+            <h3>مساعدة تسوق بلا ضجيج</h3>
+            <p>بدلاً من أن يكون البحث صفحة منفصلة فقط، يصبح بوابة لفهم طلب العميل، حفظ الاهتمام، والعودة له عند التوفر.</p>
+          </div>
+          <a class="btn" href="#">ابدئي الاستشارة</a>
+        </aside>
+        <div class="concierge-feed">
+          <div class="assistant-bar"><strong>Melano Concierge</strong><span>متصل الآن</span></div>
+          <div class="conversation">
+            <div class="bubble">أبحث عن عطر ناعم للاستخدام اليومي، ليس ثقيلاً.</div>
+            <div class="bubble">اختاري من العطور الهادئة أو سجلي طلب توفر إذا لم تجدي ما يناسبك.</div>
+            <div class="bubble">هذه اقتراحات قريبة من بحثك، ويمكنك حفظها في المفضلة أو المتابعة للشراء.</div>
+          </div>
+          <div class="product-strip">
+            <div class="mini-product"><img src="../../public/images/home-categories/fragrance.webp" alt="" /><span>عطور هادئة</span></div>
+            <div class="mini-product"><img src="../../public/images/home-categories/makeup.webp" alt="" /><span>إطلالة كاملة</span></div>
+            <div class="mini-product"><img src="../../public/images/home-categories/skincare.webp" alt="" /><span>روتين مناسب</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="decision-close">
+      <div>
+        <h2>اختاري الاتجاه قبل التنفيذ</h2>
+        <p>بعد اختيار Variant واحد، أطبقه كخطة تنظيم وحركة للموقع الكامل مع الحفاظ على نفس الألوان والهوية، ثم نبدأ تحويله داخل React تدريجياً.</p>
+      </div>
+      <a class="btn secondary" href="#page-title">العودة للأعلى</a>
+    </section>
+  </main>
+</body>
+</html>

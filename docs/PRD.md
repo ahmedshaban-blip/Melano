@@ -117,6 +117,8 @@ When the catalog has no match for a search:
 
 ### 4.7 Checkout Flow
 
+Checkout is available to authenticated customers only (see roles in §3); anonymous visitors are redirected to login with their intended checkout URL preserved.
+
 | Step | Route | Description |
 |------|-------|-------------|
 | **Shipping** | `/checkout/shipping` | Address form, shipping details |

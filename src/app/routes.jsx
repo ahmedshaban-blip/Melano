@@ -5,6 +5,7 @@ import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
 import { StorefrontLayout } from './layouts/storefront/StorefrontLayout.jsx'
 import { AdminLayout } from './layouts/admin/AdminLayout.jsx'
 import { AdminRoute } from './routes/guards/AdminRoute.jsx'
+import { CheckoutRoute } from './routes/guards/CheckoutRoute.jsx'
 
 const lazyRoute = (importPage) => async () => ({
   Component: (await importPage()).default,
@@ -35,8 +36,13 @@ export const router = createBrowserRouter([
           { path: '/account', lazy: lazyRoute(() => import('../features/account/pages/AccountPage.jsx')) },
         ],
       },
-      { path: '/checkout/shipping', lazy: lazyRoute(() => import('../features/checkout/pages/ShippingPage.jsx')) },
-      { path: '/checkout/payment', lazy: lazyRoute(() => import('../features/checkout/pages/PaymentPage.jsx')) },
+      {
+        element: <CheckoutRoute />,
+        children: [
+          { path: '/checkout/shipping', lazy: lazyRoute(() => import('../features/checkout/pages/ShippingPage.jsx')) },
+          { path: '/checkout/payment', lazy: lazyRoute(() => import('../features/checkout/pages/PaymentPage.jsx')) },
+        ],
+      },
       { path: '/login', lazy: lazyRoute(() => import('../features/auth/pages/LoginPage.jsx')) },
       { path: '/signup', lazy: lazyRoute(() => import('../features/auth/pages/SignUpPage.jsx')) },
       { path: '/auth/callback', lazy: lazyRoute(() => import('../features/auth/pages/AuthCallbackPage.jsx')) },

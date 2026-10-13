@@ -29,7 +29,7 @@ export function AdminOrderDetailsModal({
   if (!order && !isLoading && !error) return null
 
   const financials = calculateOrderFinancials(order, financialSettings)
-  const { subtotal, shippingFee, codFee, discount, grandTotal, isCashOnDelivery } = financials
+  const { subtotal, shippingFee, codFee, discount, grandTotal, isCashOnDelivery, paymentMethodLabel } = financials
 
   return (
     <>
@@ -101,14 +101,14 @@ export function AdminOrderDetailsModal({
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                   <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>بيانات العميل</h5>
-                  <p style={{ margin: '0 0 4px 0', fontWeight: 'bold', fontSize: '14px' }}>{order.customerName}</p>
-                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--color-on-surface-variant)', direction: 'ltr', textAlign: 'right' }}>{order.customerPhone}</p>
+                  <p style={{ margin: '0 0 4px 0', fontWeight: 'bold', fontSize: '14px' }}>{order.client}</p>
+                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--color-on-surface-variant)', direction: 'ltr', textAlign: 'right' }}>{order.phone}</p>
                 </div>
                 <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                   <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>تاريخ وحالة الدفع</h5>
-                  <p style={{ margin: '0 0 4px 0', fontSize: '13px' }}>التاريخ: <strong>{formatPreciseArabicDate(order.created_at || order.createdAt)}</strong></p>
+                  <p style={{ margin: '0 0 4px 0', fontSize: '13px' }}>التاريخ: <strong>{order.createdAt ? formatPreciseArabicDate(order.createdAt) : order.date}</strong></p>
                   <p style={{ margin: 0, fontSize: '13px' }}>
-                    طريقة الدفع: <strong>{order.paymentMethod === 'cash' ? 'الدفع عند الاستلام (COD)' : 'محفظة إلكترونية / InstaPay'}</strong>
+                    طريقة الدفع: <strong>{paymentMethodLabel}</strong>
                   </p>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export function AdminOrderDetailsModal({
               {/* Shipping Address */}
               <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                 <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>عنوان الشحن والتسليم</h5>
-                <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.6' }}>{order.shippingAddress || 'غير محدد'}</p>
+                <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.6' }}>{order.address || 'غير محدد'}</p>
                 {order.notes && (
                   <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: 'var(--color-on-surface-variant)', background: 'var(--color-surface-container-low)', padding: '8px 12px', borderRadius: '6px' }}>
                     <strong>ملاحظات العميل:</strong> {order.notes}
@@ -139,9 +139,9 @@ export function AdminOrderDetailsModal({
                     <tbody>
                       {order.items && order.items.map((item, idx) => (
                         <tr key={idx} style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.1)' }}>
-                          <td style={{ padding: '10px 12px', fontWeight: 'bold' }}>{item.product_title || item.title || 'منتج'}</td>
+                          <td style={{ padding: '10px 12px', fontWeight: 'bold' }}>{item.name}</td>
                           <td style={{ padding: '10px 12px', textAlign: 'center' }}>{item.quantity}</td>
-                          <td style={{ padding: '10px 12px', textAlign: 'left' }}>{formatCurrency(Number(item.unit_price || item.price || 0) * item.quantity)}</td>
+                          <td style={{ padding: '10px 12px', textAlign: 'left' }}>{item.price}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -165,7 +165,7 @@ export function AdminOrderDetailsModal({
                 {(isCashOnDelivery || codFee > 0) && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
                     <span>رسوم الدفع عند الاستلام</span>
-                    <span>{formatCurrency(codFee > 0 ? codFee : 15)}</span>
+                    <span>{formatCurrency(codFee)}</span>
                   </div>
                 )}
                 {discount > 0 && (
@@ -176,7 +176,7 @@ export function AdminOrderDetailsModal({
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '800', borderTop: '2px dashed var(--color-outline-variant)', paddingTop: '8px', marginTop: '4px', color: 'var(--color-primary)' }}>
                   <span>الإجمالي</span>
-                  <span>{formatCurrency(grandTotal > 0 ? grandTotal : Number(order.totalAmount || 0))}</span>
+                  <span>{formatCurrency(grandTotal > 0 ? grandTotal : Number(order.totalRaw || 0))}</span>
                 </div>
               </div>
             </div>

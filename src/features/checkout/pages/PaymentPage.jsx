@@ -10,6 +10,7 @@ import { fetchPaymentSettings } from '../../cart/index.js'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
 import { useCheckoutTotals } from '../useCheckoutTotals.js'
 import { useShippingAddresses, generateAddressId } from '../useShippingAddresses.js'
+import { getOrderErrorMessage } from '../orderErrorMessages.js'
 import ShippingForm from '../ShippingForm.jsx'
 import PaymentErrorMessage from '../components/payment/PaymentErrorMessage.jsx'
 import PaymentMethodPanel from '../components/payment/PaymentMethodPanel.jsx'
@@ -24,6 +25,7 @@ export default function PaymentPage() {
   const [searchParams] = useSearchParams()
   const quickBuyId = searchParams.get('quick_buy')
 
+  // CheckoutRoute guarantees a session, so `user` is always present here.
   const { isLoadingSession, user } = useAuthSession()
   const { selectedItems, freeShippingThreshold } = useCart()
   const [paymentMethod, setPaymentMethod] = useState('cash')
@@ -110,55 +112,44 @@ export default function PaymentPage() {
     setIsConfirming(true)
 
     try {
-      const itemsPayload = activeItems.map((item) => ({
-        productId: item.product.id,
-        name: item.product.title,
-        quantity: item.quantity,
-        unitPrice: item.product.price,
-        imageUrl: item.product.imageUrl || '',
-      }))
-
       const orderData = await createStorefrontOrder({
-        customerId: user?.id || null,
+        customerId: user.id,
         shippingAddress: `${addressForm.name} | ${addressForm.phone} | ${addressForm.address} | طريقة الدفع: ${paymentMethod === 'cash' ? 'كاش (الدفع عند الاستلام)' : 'إلكتروني'}`,
-        totalAmount: total,
-        currency: 'EGP',
-        items: itemsPayload,
+        items: activeItems.map((item) => ({
+          productId: item.product.id,
+          quantity: item.quantity,
+        })),
         paymentMethod: paymentMethod === 'cash' ? 'cash' : 'wallet',
       })
 
-      if (user) {
-        let updatedAddresses = [...addresses]
-        const formAddressClean = addressForm.address.trim()
-        const matchedIndex = updatedAddresses.findIndex(addr =>
-          addr.recipient === addressForm.name.trim() &&
-          addr.phone === addressForm.phone.trim() &&
-          (`${addr.street}, ${addr.city}` === formAddressClean || addr.street === formAddressClean)
-        )
+      let updatedAddresses = [...addresses]
+      const formAddressClean = addressForm.address.trim()
+      const matchedIndex = updatedAddresses.findIndex(addr =>
+        addr.recipient === addressForm.name.trim() &&
+        addr.phone === addressForm.phone.trim() &&
+        (`${addr.street}, ${addr.city}` === formAddressClean || addr.street === formAddressClean)
+      )
 
-        if (matchedIndex === -1) {
-          const newAddress = {
-            id: generateAddressId(),
-            title: `عنوان شحن - ${new Date().toLocaleDateString('ar-EG')}`,
-            recipient: addressForm.name.trim(),
-            street: addressForm.address.trim(),
-            city: '',
-            phone: addressForm.phone.trim(),
-            isDefault: updatedAddresses.length === 0
-          }
-          updatedAddresses.push(newAddress)
+      if (matchedIndex === -1) {
+        const newAddress = {
+          id: generateAddressId(),
+          title: `عنوان شحن - ${new Date().toLocaleDateString('ar-EG')}`,
+          recipient: addressForm.name.trim(),
+          street: addressForm.address.trim(),
+          city: '',
+          phone: addressForm.phone.trim(),
+          isDefault: updatedAddresses.length === 0
         }
-
-        await updateCustomerShippingDetails(user.id, addressForm.name.trim(), addressForm.phone.trim(), updatedAddresses)
-      } else {
-        localStorage.setItem('melano_guest_address', JSON.stringify(addressForm))
+        updatedAddresses.push(newAddress)
       }
+
+      await updateCustomerShippingDetails(user.id, addressForm.name.trim(), addressForm.phone.trim(), updatedAddresses)
 
       setConfirmedOrderNumber(orderData.order_number)
       setIsConfirmed(true)
     } catch (err) {
       console.error(err)
-      setErrorMessage(err.message || 'تعذر إتمام الطلب، يرجى المحاولة مرة أخرى.')
+      setErrorMessage(getOrderErrorMessage(err))
     } finally {
       setIsConfirming(false)
     }

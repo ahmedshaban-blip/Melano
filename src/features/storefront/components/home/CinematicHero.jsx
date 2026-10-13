@@ -112,6 +112,19 @@ export function CinematicHero() {
           frame. The CSS keyframe alone now drives it, and the existing
           `.home-hero--paused` rule suspends it once the hero scrolls away. */}
       <span className="home-hero__gold-bloom" aria-hidden="true" />
+      <div className="home-hero__atelier-gallery" aria-hidden="true">
+        <picture className="home-hero__atelier-frame home-hero__atelier-frame--skincare">
+          <source srcSet="/images/home-categories/skincare.avif" type="image/avif" />
+          <source srcSet="/images/home-categories/skincare.webp" type="image/webp" />
+          <img src="/images/home-categories/skincare.jpg" alt="" width="700" height="700" loading="eager" decoding="async" />
+        </picture>
+        <picture className="home-hero__atelier-frame home-hero__atelier-frame--fragrance">
+          <source srcSet="/images/home-categories/fragrance.avif" type="image/avif" />
+          <source srcSet="/images/home-categories/fragrance.webp" type="image/webp" />
+          <img src="/images/home-categories/fragrance.jpg" alt="" width="700" height="700" loading="eager" decoding="async" />
+        </picture>
+        <p className="home-hero__atelier-note">اختيارات محررة بعناية من روتين الجمال اليومي.</p>
+      </div>
       <div className="home-container home-hero__content">
         {/* The h1 is the LCP element, and a text node is only reported as
             painted once it paints — so unlike the body and the CTA it never
@@ -127,6 +140,7 @@ export function CinematicHero() {
         </motion.p>
         <motion.div className="home-hero__cta" {...entrance.cta}>
           <Link to="/collection">تسوقي المجموعة</Link>
+          <Link to="/categories">استكشفي الفئات</Link>
         </motion.div>
       </div>
     </header>

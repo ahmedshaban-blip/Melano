@@ -1,4 +1,5 @@
 import { supabase } from '../../../lib/supabaseClient.js'
+import { withResolvedProductImages } from '../../orders/services/orderService.js'
 
 const avatarClasses = [
     'bg-secondary-fixed text-on-secondary-fixed',
@@ -144,7 +145,9 @@ export async function getOrCreateCustomerProfile(user) {
     }
 
     if (customer) {
-        return customer
+        // The tracker/details modals read `image_url` off each line item, and
+        // the orders nested here never carried one, so resolve it now.
+        return { ...customer, orders: await withResolvedProductImages(customer.orders || []) }
     }
 
     // Create a new customer profile row

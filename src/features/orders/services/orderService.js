@@ -10,10 +10,47 @@
  * @module services/orderService
  */
 import { supabase } from '../../../lib/supabaseClient.js'
-import { formatCurrency, productImageUrlFallback } from '../../catalog/index.js'
+import { fetchProductImageUrlMap, formatCurrency, productImageUrlFallback } from '../../catalog/index.js'
 import { ORDER_STATUS, ORDER_STATUS_LABELS } from '../constants/orderStatus.js'
 
 const orderStatusLabels = ORDER_STATUS_LABELS
+
+/**
+ * Attaches product images to order line items.
+ *
+ * `order_items.image_url` is a snapshot that older orders never received, so
+ * the line items are enriched from the live catalogue in a single batched read
+ * (see `fetchProductImageUrlMap`) instead of one query per item. Precedence is
+ * live catalogue image → stored snapshot → placeholder, and a failed lookup
+ * leaves the rows untouched rather than rejecting.
+ *
+ * @param {Array<object>} orders Rows shaped like `orders` with nested `order_items`.
+ * @returns {Promise<Array<object>>} Orders whose items carry a resolved `image_url`.
+ */
+export async function withResolvedProductImages(orders) {
+    const orderList = Array.isArray(orders) ? orders : []
+
+    if (orderList.length === 0) {
+        return orderList
+    }
+
+    const productIds = orderList.flatMap(order =>
+        (order.order_items || []).map(item => item?.product_id))
+
+    const urlMap = await fetchProductImageUrlMap(productIds)
+
+    if (urlMap.size === 0) {
+        return orderList
+    }
+
+    return orderList.map(order => ({
+        ...order,
+        order_items: (order.order_items || []).map(item => ({
+            ...item,
+            image_url: urlMap.get(item.product_id) || item.image_url || productImageUrlFallback(),
+        })),
+    }))
+}
 
 function arabicDate(dateValue) {
     return new Intl.DateTimeFormat('ar-EG', {
@@ -81,6 +118,7 @@ export function orderFromRow(orderRow, index = 0) {
             avatar: '؟',
             avatarClass: customerAvatarClass(index),
             date: 'تاريخ غير معروف',
+            createdAt: null,
             total: formatCurrency(0),
             totalRaw: 0,
             subtotal: formatCurrency(0),
@@ -109,6 +147,11 @@ export function orderFromRow(orderRow, index = 0) {
         avatar: customer.avatar_initials || '؟',
         avatarClass: customerAvatarClass(index),
         date: orderRow.placed_at ? arabicDate(orderRow.placed_at) : 'تاريخ غير معروف',
+        // Raw ISO timestamp behind `date`. `date` is already a formatted
+        // Arabic string, which cannot be re-parsed, so consumers that need the
+        // precise date (e.g. AdminOrderDetailsModal) read this instead and fall
+        // back to `date` when the row carried no `placed_at`.
+        createdAt: orderRow.placed_at || null,
         total: formatCurrency(totalAmount),
         totalRaw: totalAmount,
         subtotal: formatCurrency(itemsSubtotal),
@@ -117,11 +160,24 @@ export function orderFromRow(orderRow, index = 0) {
         phone: customer.phone || '',
         address: orderRow.shipping_address || '',
         items: orderItems.map(orderItemFromRow),
+        // Authoritative amounts persisted by `place_storefront_order`, passed
+        // through under their canonical column names so
+        // `calculateOrderFinancials` can tell "recorded by the RPC" from
+        // "absent, pre-migration row" with no translation layer to drift. The
+        // pre-formatted `subtotal`/`shippingFee` display fields above occupy
+        // the camelCase names, so these cannot be aliased onto them. Normalised
+        // to `null` so a column the row did not select still reads as legacy.
+        payment_method: orderRow.payment_method ?? null,
+        subtotal_amount: orderRow.subtotal_amount ?? null,
+        shipping_fee: orderRow.shipping_fee ?? null,
+        cod_fee: orderRow.cod_fee ?? null,
+        discount_amount: orderRow.discount_amount ?? null,
     }
 }
 
 /**
- * Loads orders (newest first) with customer + items joins for admin.
+ * Loads orders (newest first) with customer + items joins for admin, then
+ * enriches the line items with product images.
  * Supports optional server-side pagination; without args returns all rows.
  * @param {{ page?: number, pageSize?: number }} [args={}]
  * @returns {Promise<import('../../../shared/types/database.js').OrderRow[] | { orders: import('../../../shared/types/database.js').OrderRow[], total: number }>}
@@ -143,7 +199,7 @@ export async function orderRows({ page, pageSize } = {}) {
 
         const totalCount = count ?? (orders || []).length
         return {
-            rows: orders || [],
+            rows: await withResolvedProductImages(orders || []),
             totalCount,
             hasMore: from + (orders || []).length < totalCount,
         }
@@ -158,7 +214,7 @@ export async function orderRows({ page, pageSize } = {}) {
         throw orderError
     }
 
-    return orders
+    return withResolvedProductImages(orders || [])
 }
 
 /**
@@ -187,8 +243,8 @@ export async function updateOrderStatus(orderId, status) {
  * @returns {Promise<import('../../../shared/types/database.js').OrderRow>} The created order row.
  */
 export async function createStorefrontOrder({ customerId, shippingAddress, items, paymentMethod }) {
-    // Security: order totals, unit prices and stock are recomputed server-side
-    // by place_storefront_order(). The client sends only product ids + quantities.
+    // Security: order totals and unit prices are recomputed server-side by
+    // place_storefront_order(). The client sends only product ids + quantities.
     const itemsPayload = items.map((item) => ({
         product_id: item.productId,
         quantity: item.quantity,

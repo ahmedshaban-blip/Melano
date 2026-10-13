@@ -192,7 +192,7 @@ Detailed schema documentation is available in the `dataBase Tabels/` directory.
 
 - **Google Sign-In** for customer registration and login
 - **Session Management** via Supabase Auth
-- **Protected Routes** for account and admin areas
+- **Protected Routes** for account, checkout, and admin areas
 - **Role-based Access Control** (customer vs. admin)
 - **Availability-request controls**: submissions require authentication and consent; the database normalizes Egyptian numbers, prevents duplicate open requests, limits submissions per phone number, and restricts request management to administrators
 

@@ -2,7 +2,18 @@ import { useState } from 'react'
 import { fetchActivityOrder } from '../services/dashboardService.js'
 import { orderFromRow, updateOrderStatus } from '../../../orders/index.js'
 
-export function useAdminActivityOrderModal(shippingFeeInput, codFeeInput, markAsRead, setRefreshKey) {
+/**
+ * Owns the admin activity feed's "open an order" modal: fetches the single
+ * order row behind an `order-*` notification and exposes it as the
+ * `orderFromRow` view model.
+ *
+ * The view model carries `orders.payment_method` and the four persisted
+ * breakdown columns, which is all `calculateOrderFinancials` needs to render
+ * the invoice verbatim. This hook therefore derives nothing from the
+ * `total - items` gap: that heuristic lives in one place
+ * (`orderFinancialsService`) and only runs for pre-migration rows.
+ */
+export function useAdminActivityOrderModal(markAsRead, setRefreshKey) {
   const [selectedActivityOrder, setSelectedActivityOrder] = useState(null)
   const [isOrderModalLoading, setIsOrderModalLoading] = useState(false)
   const [orderModalError, setOrderModalError] = useState('')
@@ -28,51 +39,7 @@ export function useAdminActivityOrderModal(shippingFeeInput, codFeeInput, markAs
       if (error) throw error
       if (!data) throw new Error('الطلب غير موجود في قاعدة البيانات.')
 
-      const formatted = orderFromRow(data)
-
-      const itemsSubtotal = data.order_items
-        ? data.order_items.reduce((sum, item) => sum + Number(item?.unit_price || 0) * (item?.quantity || 0), 0)
-        : Number(data.total_amount || 0)
-      const diff = Number(data.total_amount || 0) - itemsSubtotal
-
-      const dbShippingFee = Number(shippingFeeInput || 50)
-      const dbCodFee = Number(codFeeInput || 15)
-
-      let resolvedShippingFee = 0
-      let resolvedCodFee = 0
-      let resolvedPaymentMethod = 'wallet'
-
-      if (diff > 0) {
-        if (Math.abs(diff - dbCodFee) < 0.01) {
-          resolvedShippingFee = 0
-          resolvedCodFee = dbCodFee
-          resolvedPaymentMethod = 'cash'
-        } else if (Math.abs(diff - dbShippingFee) < 0.01) {
-          resolvedShippingFee = dbShippingFee
-          resolvedCodFee = 0
-          resolvedPaymentMethod = 'wallet'
-        } else if (Math.abs(diff - (dbShippingFee + dbCodFee)) < 0.01) {
-          resolvedShippingFee = dbShippingFee
-          resolvedCodFee = dbCodFee
-          resolvedPaymentMethod = 'cash'
-        } else {
-          if (diff >= dbShippingFee) {
-            resolvedShippingFee = dbShippingFee
-            resolvedCodFee = diff - dbShippingFee
-            resolvedPaymentMethod = resolvedCodFee > 0 ? 'cash' : 'wallet'
-          } else {
-            resolvedShippingFee = 0
-            resolvedCodFee = diff
-            resolvedPaymentMethod = 'cash'
-          }
-        }
-      }
-
-      formatted.resolvedShippingFee = resolvedShippingFee
-      formatted.resolvedCodFee = resolvedCodFee
-      formatted.paymentMethod = resolvedPaymentMethod
-
-      setSelectedActivityOrder(formatted)
+      setSelectedActivityOrder(orderFromRow(data))
     } catch (err) {
       console.error('Failed to fetch order details for activity:', err)
       setOrderModalError(err.message || 'تعذر تحميل تفاصيل الطلب.')

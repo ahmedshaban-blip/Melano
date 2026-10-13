@@ -84,8 +84,9 @@ export function buildBrandSales(orderItems, productsMap) {
 }
 
 /**
- * Best sellers, highest revenue first. Falls back to the item's snapshot name
- * and image when the product has since been deleted.
+ * Best sellers, highest revenue first. The image comes from the live catalogue
+ * row and only falls back to the item's snapshot when the product has since
+ * been deleted or has no image left.
  * @param {Array<object>} orderItems
  * @param {Map<string, object>} productsMap
  * @returns {Array<object>} Up to 5 entries.
@@ -118,6 +119,9 @@ export function buildTopProducts(orderItems, productsMap) {
             return {
                 ...p,
                 category: actualProd?.category || 'غير مصنف',
+                // Line items rarely carry a snapshot, so prefer the live
+                // catalogue image and keep the snapshot as the fallback.
+                imageUrl: actualProd?.image_urls?.[0] || p.imageUrl,
             }
         })
         .sort((a, b) => b.revenue - a.revenue)
