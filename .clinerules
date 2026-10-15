@@ -1,0 +1,7 @@
+# Tool Rules — Memory-First Protocol (Cline / Kilo Code / Antigravity / OpenCode)
+
+For EVERY task in this repository:
+
+1. Phase 1 — Context Ingestion: read `memory-bank/activeContext.md`, `memory-bank/systemPatterns.md`, `memory-bank/progress.md` (plus `projectbrief.md`/`productContext.md`/`techContext.md` as needed). Do not full-rescan the codebase when the bank already covers it.
+2. Phase 2 — Targeted Implementation: follow `systemPatterns.md` (feature-sliced `src/features/*/`, routes in `src/app/routes.jsx`, admin guard `AdminRoute`, services in feature dirs or `src/shared/services/` — NOT `src/services/` which is empty; `src/pages/` does not exist). Minimal focused edits.
+3. Phase 3 — Memory Synchronization: before finishing, update `memory-bank/activeContext.md` (what changed, decisions) and `memory-bank/progress.md` (completed/pending/blockers); update `systemPatterns.md`/`techContext.md` only if architecture/deps changed. Never report done without the memory write.
