@@ -1,0 +1,1263 @@
+[
+  {
+    "arm": "baseline",
+    "rep": 1,
+    "height": 5692,
+    "frames": 209,
+    "durationMs": 5137,
+    "avgFps": 40.8,
+    "p50": 16.7,
+    "p90": 50,
+    "p95": 66.7,
+    "worst": 116.6,
+    "over33": 22,
+    "over50": 11,
+    "over100": 2,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 13,
+    "loafBlocking": 0,
+    "loafStyleLayout": 29,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        1669,
+        116.6
+      ],
+      [
+        702,
+        100.1
+      ],
+      [
+        169,
+        100
+      ],
+      [
+        1186,
+        100
+      ],
+      [
+        1469,
+        99.9
+      ],
+      [
+        1019,
+        83.4
+      ],
+      [
+        1552,
+        83.4
+      ],
+      [
+        4219,
+        83.4
+      ],
+      [
+        1369,
+        66.7
+      ],
+      [
+        1736,
+        66.7
+      ]
+    ],
+    "layoutMs": 20.6,
+    "styleMs": 119.5,
+    "scriptMs": 114.8,
+    "taskMs": 703.6,
+    "recalcStyleCount": 244,
+    "layoutCount": 30,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "no-parallax",
+    "rep": 1,
+    "height": 6036,
+    "frames": 217,
+    "durationMs": 4804,
+    "avgFps": 45.4,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 50.1,
+    "worst": 133.4,
+    "over33": 18,
+    "over50": 11,
+    "over100": 3,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 10,
+    "loafBlocking": 0,
+    "loafStyleLayout": 16,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        717,
+        133.4
+      ],
+      [
+        1267,
+        133.3
+      ],
+      [
+        200,
+        116.6
+      ],
+      [
+        1033,
+        100
+      ],
+      [
+        84,
+        66.7
+      ],
+      [
+        1517,
+        66.7
+      ],
+      [
+        1700,
+        66.6
+      ],
+      [
+        3883,
+        66.6
+      ],
+      [
+        1417,
+        50.1
+      ],
+      [
+        1567,
+        50.1
+      ]
+    ],
+    "layoutMs": 31.7,
+    "styleMs": 115.8,
+    "scriptMs": 108.1,
+    "taskMs": 668.8,
+    "recalcStyleCount": 253,
+    "layoutCount": 30,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "no-bloom",
+    "rep": 1,
+    "height": 6036,
+    "frames": 224,
+    "durationMs": 4672,
+    "avgFps": 48.1,
+    "p50": 16.7,
+    "p90": 33.3,
+    "p95": 50,
+    "worst": 100.1,
+    "over33": 16,
+    "over50": 7,
+    "over100": 1,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 7,
+    "loafBlocking": 0,
+    "loafStyleLayout": 10,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        158,
+        100.1
+      ],
+      [
+        675,
+        100
+      ],
+      [
+        1158,
+        99.9
+      ],
+      [
+        992,
+        83.4
+      ],
+      [
+        3725,
+        66.6
+      ],
+      [
+        1525,
+        50.1
+      ],
+      [
+        3792,
+        50.1
+      ]
+    ],
+    "layoutMs": 27.5,
+    "styleMs": 105.5,
+    "scriptMs": 103.9,
+    "taskMs": 617.4,
+    "recalcStyleCount": 260,
+    "layoutCount": 32,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "none",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 2
+    }
+  },
+  {
+    "arm": "no-css-anims",
+    "rep": 1,
+    "height": 6036,
+    "frames": 224,
+    "durationMs": 4543,
+    "avgFps": 49.4,
+    "p50": 16.7,
+    "p90": 16.8,
+    "p95": 50,
+    "worst": 100,
+    "over33": 14,
+    "over50": 6,
+    "over100": 0,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 8,
+    "loafBlocking": 0,
+    "loafStyleLayout": 13,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        683,
+        100
+      ],
+      [
+        1167,
+        100
+      ],
+      [
+        3750,
+        100
+      ],
+      [
+        167,
+        83.4
+      ],
+      [
+        1000,
+        83.4
+      ],
+      [
+        1650,
+        66.6
+      ]
+    ],
+    "layoutMs": 24.1,
+    "styleMs": 91,
+    "scriptMs": 95.4,
+    "taskMs": 532.9,
+    "recalcStyleCount": 161,
+    "layoutCount": 30,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "none",
+      "marqueeAnim": "none",
+      "runningAnims": 0
+    }
+  },
+  {
+    "arm": "no-hero-image",
+    "rep": 1,
+    "height": 6036,
+    "frames": 226,
+    "durationMs": 4722,
+    "avgFps": 48,
+    "p50": 16.7,
+    "p90": 33.3,
+    "p95": 50,
+    "worst": 100.1,
+    "over33": 12,
+    "over50": 6,
+    "over100": 1,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 5,
+    "loafBlocking": 0,
+    "loafStyleLayout": 7,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        1138,
+        100.1
+      ],
+      [
+        138,
+        100
+      ],
+      [
+        988,
+        100
+      ],
+      [
+        638,
+        99.9
+      ],
+      [
+        1588,
+        66.8
+      ],
+      [
+        2322,
+        50.1
+      ]
+    ],
+    "layoutMs": 27.4,
+    "styleMs": 98.8,
+    "scriptMs": 106.4,
+    "taskMs": 614.5,
+    "recalcStyleCount": 226,
+    "layoutCount": 29,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 1
+    }
+  },
+  {
+    "arm": "no-shadows",
+    "rep": 1,
+    "height": 6036,
+    "frames": 221,
+    "durationMs": 4726,
+    "avgFps": 47,
+    "p50": 16.7,
+    "p90": 33.3,
+    "p95": 50,
+    "worst": 149.9,
+    "over33": 18,
+    "over50": 7,
+    "over100": 2,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 8,
+    "loafBlocking": 0,
+    "loafStyleLayout": 16,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        752,
+        149.9
+      ],
+      [
+        169,
+        116.7
+      ],
+      [
+        1135,
+        100
+      ],
+      [
+        1269,
+        99.9
+      ],
+      [
+        3902,
+        66.6
+      ],
+      [
+        1369,
+        50.1
+      ],
+      [
+        3802,
+        50.1
+      ]
+    ],
+    "layoutMs": 27.6,
+    "styleMs": 130,
+    "scriptMs": 114.3,
+    "taskMs": 708.6,
+    "recalcStyleCount": 257,
+    "layoutCount": 31,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "baseline",
+    "rep": 2,
+    "height": 6036,
+    "frames": 215,
+    "durationMs": 4744,
+    "avgFps": 45.5,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 50,
+    "worst": 116.7,
+    "over33": 17,
+    "over50": 6,
+    "over100": 2,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 7,
+    "loafBlocking": 0,
+    "loafStyleLayout": 9,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        161,
+        116.7
+      ],
+      [
+        978,
+        100.1
+      ],
+      [
+        645,
+        83.4
+      ],
+      [
+        1128,
+        83.3
+      ],
+      [
+        1345,
+        66.7
+      ],
+      [
+        3828,
+        66.6
+      ]
+    ],
+    "layoutMs": 22,
+    "styleMs": 119.1,
+    "scriptMs": 111.3,
+    "taskMs": 663.9,
+    "recalcStyleCount": 250,
+    "layoutCount": 32,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "no-parallax",
+    "rep": 2,
+    "height": 6036,
+    "frames": 217,
+    "durationMs": 4792,
+    "avgFps": 45.5,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 50,
+    "worst": 100,
+    "over33": 14,
+    "over50": 9,
+    "over100": 0,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 9,
+    "loafBlocking": 0,
+    "loafStyleLayout": 12,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        168,
+        100
+      ],
+      [
+        685,
+        100
+      ],
+      [
+        1151,
+        100
+      ],
+      [
+        1001,
+        83.3
+      ],
+      [
+        1468,
+        66.7
+      ],
+      [
+        1335,
+        66.6
+      ],
+      [
+        3868,
+        66.6
+      ],
+      [
+        1568,
+        50.1
+      ],
+      [
+        3651,
+        50.1
+      ]
+    ],
+    "layoutMs": 25.6,
+    "styleMs": 117.5,
+    "scriptMs": 110.4,
+    "taskMs": 666.5,
+    "recalcStyleCount": 252,
+    "layoutCount": 30,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "no-bloom",
+    "rep": 2,
+    "height": 6036,
+    "frames": 231,
+    "durationMs": 4849,
+    "avgFps": 47.7,
+    "p50": 16.7,
+    "p90": 33.3,
+    "p95": 50,
+    "worst": 116.7,
+    "over33": 16,
+    "over50": 9,
+    "over100": 1,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 11,
+    "loafBlocking": 0,
+    "loafStyleLayout": 18,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        1206,
+        116.7
+      ],
+      [
+        672,
+        100
+      ],
+      [
+        1022,
+        100
+      ],
+      [
+        156,
+        99.9
+      ],
+      [
+        1406,
+        83.4
+      ],
+      [
+        1322,
+        66.7
+      ],
+      [
+        3856,
+        66.7
+      ],
+      [
+        4022,
+        66.6
+      ],
+      [
+        1506,
+        50.1
+      ]
+    ],
+    "layoutMs": 26.5,
+    "styleMs": 115,
+    "scriptMs": 112.6,
+    "taskMs": 663,
+    "recalcStyleCount": 267,
+    "layoutCount": 33,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "none",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 2
+    }
+  },
+  {
+    "arm": "no-css-anims",
+    "rep": 2,
+    "height": 6036,
+    "frames": 228,
+    "durationMs": 4518,
+    "avgFps": 50.6,
+    "p50": 16.7,
+    "p90": 16.8,
+    "p95": 50,
+    "worst": 99.9,
+    "over33": 15,
+    "over50": 8,
+    "over100": 0,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 9,
+    "loafBlocking": 0,
+    "loafStyleLayout": 15,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        936,
+        99.9
+      ],
+      [
+        1052,
+        83.4
+      ],
+      [
+        602,
+        83.3
+      ],
+      [
+        1152,
+        66.7
+      ],
+      [
+        1586,
+        66.7
+      ],
+      [
+        119,
+        66.6
+      ],
+      [
+        1269,
+        66.6
+      ],
+      [
+        1319,
+        50.1
+      ]
+    ],
+    "layoutMs": 23.2,
+    "styleMs": 96.6,
+    "scriptMs": 99.6,
+    "taskMs": 545.8,
+    "recalcStyleCount": 161,
+    "layoutCount": 30,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "none",
+      "marqueeAnim": "none",
+      "runningAnims": 0
+    }
+  },
+  {
+    "arm": "no-hero-image",
+    "rep": 2,
+    "height": 6036,
+    "frames": 232,
+    "durationMs": 4509,
+    "avgFps": 51.5,
+    "p50": 16.7,
+    "p90": 16.8,
+    "p95": 49.9,
+    "worst": 100,
+    "over33": 12,
+    "over50": 6,
+    "over100": 0,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 7,
+    "loafBlocking": 0,
+    "loafStyleLayout": 9,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        1085,
+        100
+      ],
+      [
+        135,
+        83.3
+      ],
+      [
+        602,
+        83.3
+      ],
+      [
+        919,
+        83.3
+      ],
+      [
+        1252,
+        66.7
+      ],
+      [
+        1185,
+        50.1
+      ]
+    ],
+    "layoutMs": 25.7,
+    "styleMs": 88.7,
+    "scriptMs": 101.3,
+    "taskMs": 552.9,
+    "recalcStyleCount": 231,
+    "layoutCount": 33,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 1
+    }
+  },
+  {
+    "arm": "no-shadows",
+    "rep": 2,
+    "height": 6036,
+    "frames": 225,
+    "durationMs": 4789,
+    "avgFps": 47.2,
+    "p50": 16.7,
+    "p90": 33.3,
+    "p95": 50,
+    "worst": 116.6,
+    "over33": 17,
+    "over50": 8,
+    "over100": 2,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 8,
+    "loafBlocking": 0,
+    "loafStyleLayout": 13,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        203,
+        116.6
+      ],
+      [
+        1053,
+        100.1
+      ],
+      [
+        703,
+        100
+      ],
+      [
+        1203,
+        99.9
+      ],
+      [
+        87,
+        66.7
+      ],
+      [
+        3970,
+        66.7
+      ],
+      [
+        1303,
+        50.1
+      ],
+      [
+        1470,
+        50.1
+      ]
+    ],
+    "layoutMs": 25.2,
+    "styleMs": 103.7,
+    "scriptMs": 93.5,
+    "taskMs": 584.5,
+    "recalcStyleCount": 259,
+    "layoutCount": 31,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "baseline",
+    "rep": 3,
+    "height": 6036,
+    "frames": 224,
+    "durationMs": 5580,
+    "avgFps": 40.3,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 66.6,
+    "worst": 133.3,
+    "over33": 21,
+    "over50": 16,
+    "over100": 4,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 16,
+    "loafBlocking": 0,
+    "loafStyleLayout": 32,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        814,
+        133.3
+      ],
+      [
+        248,
+        116.8
+      ],
+      [
+        131,
+        116.6
+      ],
+      [
+        1164,
+        100.1
+      ],
+      [
+        1331,
+        100
+      ],
+      [
+        1631,
+        100
+      ],
+      [
+        4581,
+        83.4
+      ],
+      [
+        1531,
+        83.3
+      ],
+      [
+        1781,
+        83.3
+      ],
+      [
+        1697,
+        66.7
+      ]
+    ],
+    "layoutMs": 32.7,
+    "styleMs": 141.8,
+    "scriptMs": 120.3,
+    "taskMs": 795.1,
+    "recalcStyleCount": 258,
+    "layoutCount": 32,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "no-parallax",
+    "rep": 3,
+    "height": 6036,
+    "frames": 210,
+    "durationMs": 5317,
+    "avgFps": 39.7,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 66.6,
+    "worst": 166.7,
+    "over33": 18,
+    "over50": 15,
+    "over100": 5,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 12,
+    "loafBlocking": 0,
+    "loafStyleLayout": 29,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        1168,
+        166.7
+      ],
+      [
+        768,
+        133.3
+      ],
+      [
+        1401,
+        133.3
+      ],
+      [
+        218,
+        116.7
+      ],
+      [
+        1735,
+        116.6
+      ],
+      [
+        1618,
+        100
+      ],
+      [
+        4301,
+        100
+      ],
+      [
+        1851,
+        66.7
+      ],
+      [
+        4418,
+        66.7
+      ],
+      [
+        101,
+        66.6
+      ]
+    ],
+    "layoutMs": 35.2,
+    "styleMs": 127.3,
+    "scriptMs": 117.1,
+    "taskMs": 777.4,
+    "recalcStyleCount": 244,
+    "layoutCount": 33,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  },
+  {
+    "arm": "no-bloom",
+    "rep": 3,
+    "height": 6036,
+    "frames": 214,
+    "durationMs": 4973,
+    "avgFps": 43.1,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 50,
+    "worst": 116.7,
+    "over33": 18,
+    "over50": 10,
+    "over100": 3,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 11,
+    "loafBlocking": 0,
+    "loafStyleLayout": 25,
+    "loafInvokers": [
+      [
+        "user-callback :: FrameRequestCallback :: framer-motion-q_H3wBAF.js",
+        5
+      ]
+    ],
+    "worstFrames": [
+      [
+        169,
+        116.7
+      ],
+      [
+        735,
+        116.7
+      ],
+      [
+        1319,
+        116.6
+      ],
+      [
+        1152,
+        100
+      ],
+      [
+        1735,
+        66.8
+      ],
+      [
+        1419,
+        66.7
+      ],
+      [
+        4052,
+        66.7
+      ],
+      [
+        4152,
+        66.7
+      ],
+      [
+        1535,
+        66.6
+      ],
+      [
+        1019,
+        50.1
+      ]
+    ],
+    "layoutMs": 33.8,
+    "styleMs": 131.2,
+    "scriptMs": 122.3,
+    "taskMs": 748.6,
+    "recalcStyleCount": 249,
+    "layoutCount": 33,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "none",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 2
+    }
+  },
+  {
+    "arm": "no-css-anims",
+    "rep": 3,
+    "height": 6036,
+    "frames": 222,
+    "durationMs": 4902,
+    "avgFps": 45.4,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 50.1,
+    "worst": 133.3,
+    "over33": 20,
+    "over50": 13,
+    "over100": 5,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 13,
+    "loafBlocking": 0,
+    "loafStyleLayout": 17,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        4028,
+        133.3
+      ],
+      [
+        1145,
+        116.7
+      ],
+      [
+        1328,
+        116.7
+      ],
+      [
+        195,
+        116.6
+      ],
+      [
+        795,
+        116.6
+      ],
+      [
+        278,
+        66.7
+      ],
+      [
+        562,
+        66.7
+      ],
+      [
+        1545,
+        66.6
+      ],
+      [
+        1662,
+        66.6
+      ],
+      [
+        1428,
+        50.1
+      ]
+    ],
+    "layoutMs": 38.6,
+    "styleMs": 122.3,
+    "scriptMs": 124,
+    "taskMs": 706.4,
+    "recalcStyleCount": 158,
+    "layoutCount": 32,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "none",
+      "marqueeAnim": "none",
+      "runningAnims": 0
+    }
+  },
+  {
+    "arm": "no-hero-image",
+    "rep": 3,
+    "height": 6036,
+    "frames": 202,
+    "durationMs": 4829,
+    "avgFps": 41.9,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 50,
+    "worst": 150,
+    "over33": 16,
+    "over50": 10,
+    "over100": 3,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 9,
+    "loafBlocking": 0,
+    "loafStyleLayout": 17,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        234,
+        150
+      ],
+      [
+        1267,
+        116.7
+      ],
+      [
+        1067,
+        100.1
+      ],
+      [
+        717,
+        100
+      ],
+      [
+        1734,
+        83.4
+      ],
+      [
+        1384,
+        66.7
+      ],
+      [
+        1517,
+        66.7
+      ],
+      [
+        1450,
+        66.6
+      ],
+      [
+        1617,
+        50.1
+      ],
+      [
+        4434,
+        50.1
+      ]
+    ],
+    "layoutMs": 34.4,
+    "styleMs": 101.4,
+    "scriptMs": 116.4,
+    "taskMs": 678.3,
+    "recalcStyleCount": 203,
+    "layoutCount": 31,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 1
+    }
+  },
+  {
+    "arm": "no-shadows",
+    "rep": 3,
+    "height": 6036,
+    "frames": 214,
+    "durationMs": 4932,
+    "avgFps": 43.6,
+    "p50": 16.7,
+    "p90": 33.4,
+    "p95": 66.7,
+    "worst": 133.4,
+    "over33": 14,
+    "over50": 12,
+    "over100": 3,
+    "longTasks": 0,
+    "longTaskMs": 0,
+    "loafN": 13,
+    "loafBlocking": 0,
+    "loafStyleLayout": 28,
+    "loafInvokers": [],
+    "worstFrames": [
+      [
+        1239,
+        133.4
+      ],
+      [
+        1056,
+        116.7
+      ],
+      [
+        706,
+        100.1
+      ],
+      [
+        206,
+        100
+      ],
+      [
+        4122,
+        100
+      ],
+      [
+        106,
+        83.3
+      ],
+      [
+        1506,
+        83.3
+      ],
+      [
+        1656,
+        83.3
+      ],
+      [
+        3972,
+        83.3
+      ],
+      [
+        1373,
+        66.7
+      ]
+    ],
+    "layoutMs": 29.8,
+    "styleMs": 141,
+    "scriptMs": 128.6,
+    "taskMs": 813,
+    "recalcStyleCount": 250,
+    "layoutCount": 31,
+    "passes": {
+      "heroTransform": "transform: scale(1.06);",
+      "promoTransform": "transform: translateY(-40px) scale(1.22);",
+      "bloomAnim": "home-gold-bloom",
+      "marqueeAnim": "home-brands-marquee",
+      "runningAnims": 3
+    }
+  }
+]

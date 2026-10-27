@@ -4825,7 +4825,13 @@
   animation-play-state: running;
 }
 
-.home-hero--paused .home-hero__gold-bloom {
+/* The atelier frames drift forever too (`atelier-frame-drift` 8s and
+   `atelier-frame-drift-alt` 9s, both declared in editorial-atelier.css), so
+   they must be suspended with the bloom: measured still `running` at
+   scrollY=4332 with the hero `inViewport=false`. */
+.home-hero--paused .home-hero__gold-bloom,
+.home-hero--paused .home-hero__atelier-frame--skincare,
+.home-hero--paused .home-hero__atelier-frame--fragrance {
   animation-play-state: paused;
 }
 
@@ -5515,15 +5521,34 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* The brand strip is a deliberate, narrow exception to the global
+     reduced-motion reset in `base.css`. Freezing it does not read as
+     "motion disabled", it reads as "the strip is broken" - every logo sits
+     still in a section whose only content is the scroll. So it keeps moving,
+     at a third of normal speed (measured 20 px/s against 61 px/s), which is a
+     slow crawl rather than the usual sweep, and it still stops the moment it
+     scrolls out of view via `.home-brands--in-view` above.
+     `!important` is required because base.css sets duration and iteration
+     count on `*` with `!important`; a plain declaration here would lose.
+     Play state is untouched on purpose - the visibility gating above already
+     covers it and needs no override. */
   .home-brands div {
-    animation: none;
+    animation-duration: 120s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
-/* The track renders its brand list twice, so -50% is exactly one full cycle. */
+/* One full cycle is exactly one copy of the list: four identical copies, so
+   25% of the track is the same pixel width as a copy. Percentages (not a px
+   length) keep the loop exact if the brand names ever change width.
+   The sign is positive because the page is RTL: the track starts flush with the
+   right edge and extends left, so a negative translate slid it out of the
+   viewport and the strip sat empty for most of the cycle - the "gap between
+   the first and last logo". Moving right keeps content flowing the reading
+   direction and leaves the track covering the box at every phase. */
 @keyframes home-brands-marquee {
   to {
-    transform: translateX(-50%);
+    transform: translateX(25%);
   }
 }
 

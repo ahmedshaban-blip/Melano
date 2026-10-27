@@ -1,0 +1,1400 @@
+{
+  "mobile-390-home": {
+    "scenario": "mobile-390",
+    "page": "home",
+    "dom": {
+      "dpr": 3,
+      "viewport": [
+        390,
+        844
+      ],
+      "cardCount": 8,
+      "imgCount": 22,
+      "withSrcset": 0,
+      "withSizes": 10,
+      "withSizesNoSrcset": 10,
+      "loadingLazy": 15,
+      "loadingEager": 3,
+      "oversize": [
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.2
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.3
+        },
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.2
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.3
+        }
+      ]
+    },
+    "imageResponses": [
+      {
+        "url": "Sanosan_KIDS_Shower_Shampoo_Strawberry_400ml_PNG_fg_ver",
+        "kb": 457.3
+      },
+      {
+        "url": "1719626706temp4253899590015900802.png",
+        "kb": 130.7
+      },
+      {
+        "url": "s-l1600.webp",
+        "kb": 111.3
+      },
+      {
+        "url": "hero_pink_cosmetics.avif",
+        "kb": 62.3
+      },
+      {
+        "url": "22539_1.jpg?fit=1024%2C1024&ssl=1?v=1734171072",
+        "kb": 54.4
+      },
+      {
+        "url": "whatsapp.png",
+        "kb": 30.1
+      },
+      {
+        "url": "kids.avif",
+        "kb": 25.4
+      },
+      {
+        "url": "favicon.png",
+        "kb": 18.4
+      },
+      {
+        "url": "hair.avif",
+        "kb": 17.1
+      },
+      {
+        "url": "makeup.avif",
+        "kb": 16.4
+      },
+      {
+        "url": "fragrance.avif",
+        "kb": 13.5
+      },
+      {
+        "url": "accessories.avif",
+        "kb": 12.3
+      },
+      {
+        "url": "promo_pink_skincare.avif",
+        "kb": 11.5
+      },
+      {
+        "url": "skincare.avif",
+        "kb": 7.4
+      }
+    ],
+    "imageResponseTotalKB": 968.1,
+    "decoded": {
+      "decodedKB": 265.8,
+      "transferKB": 269,
+      "count": 14
+    },
+    "jsHeapMB": 5.3,
+    "nodes": 829,
+    "taskMs": 1192,
+    "layoutMs": 149,
+    "styleMs": 178
+  },
+  "mobile-390-collection": {
+    "scenario": "mobile-390",
+    "page": "collection",
+    "dom": {
+      "dpr": 3,
+      "viewport": [
+        390,
+        844
+      ],
+      "cardCount": 12,
+      "imgCount": 16,
+      "withSrcset": 0,
+      "withSizes": 12,
+      "withSizesNoSrcset": 12,
+      "loadingLazy": 12,
+      "loadingEager": 0,
+      "oversize": [
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.2
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.3
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.5
+        },
+        {
+          "nat": [
+            2560,
+            1850
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.5
+        },
+        {
+          "nat": [
+            1080,
+            1080
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.5
+        },
+        {
+          "nat": [
+            720,
+            720
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.7
+        },
+        {
+          "nat": [
+            320,
+            294
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.3
+        },
+        {
+          "nat": [
+            600,
+            600
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.6
+        }
+      ]
+    },
+    "imageResponses": [
+      {
+        "url": "Sanosan_KIDS_Shower_Shampoo_Strawberry_400ml_PNG_fg_ver",
+        "kb": 457.3
+      },
+      {
+        "url": "AZHA-PEELING-SOLUTION-30ML-PARABEN-FREE.png",
+        "kb": 251.4
+      },
+      {
+        "url": "0a7ed843-3ddb-4fb9-aa48-ec1d08a86b1a-scaled.jpg",
+        "kb": 149.3
+      },
+      {
+        "url": "1719626706temp4253899590015900802.png",
+        "kb": 130.7
+      },
+      {
+        "url": "s-l1600.webp",
+        "kb": 111.2
+      },
+      {
+        "url": "1729948024_2087.jpg",
+        "kb": 84.6
+      },
+      {
+        "url": "22539_1.jpg?fit=1024%2C1024&ssl=1?v=1734171072",
+        "kb": 54.4
+      },
+      {
+        "url": "whatsapp.png",
+        "kb": 30.1
+      },
+      {
+        "url": "images?q=tbn:ANd9GcSNbKs8X9VqD6iSUoyzsY8pQy4EJW1hpFr_fz",
+        "kb": 27.7
+      },
+      {
+        "url": "0bfb71465e15ad46e2a01732311a0531_480x480.jpg?v=16628314",
+        "kb": 25.5
+      },
+      {
+        "url": "images?q=tbn:ANd9GcRiUwtCZtir9PO7OGhGo3nSQ5i3N9C2VtDtd_",
+        "kb": 24.9
+      },
+      {
+        "url": "100957-scaled.jpg",
+        "kb": 20.3
+      },
+      {
+        "url": "images?q=tbn:ANd9GcQSYxnZP0jSRhfaXll1TzifwcRXxwqs_ttuWW",
+        "kb": 19
+      },
+      {
+        "url": "favicon.png",
+        "kb": 18.4
+      }
+    ],
+    "imageResponseTotalKB": 1404.8,
+    "decoded": {
+      "decodedKB": 126.5,
+      "transferKB": 127.7,
+      "count": 14
+    },
+    "jsHeapMB": 4.2,
+    "nodes": 950,
+    "taskMs": 682,
+    "layoutMs": 202,
+    "styleMs": 66
+  },
+  "mobile-390-offers": {
+    "scenario": "mobile-390",
+    "page": "offers",
+    "dom": {
+      "dpr": 3,
+      "viewport": [
+        390,
+        844
+      ],
+      "cardCount": 12,
+      "imgCount": 16,
+      "withSrcset": 0,
+      "withSizes": 12,
+      "withSizesNoSrcset": 12,
+      "loadingLazy": 12,
+      "loadingEager": 0,
+      "oversize": [
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.2
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1.3
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.5
+        },
+        {
+          "nat": [
+            2560,
+            1850
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.5
+        },
+        {
+          "nat": [
+            1080,
+            1080
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 1
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.5
+        },
+        {
+          "nat": [
+            720,
+            720
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.7
+        },
+        {
+          "nat": [
+            320,
+            294
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.3
+        },
+        {
+          "nat": [
+            600,
+            600
+          ],
+          "box": [
+            346,
+            433
+          ],
+          "neededW": 1038,
+          "factor": 0.6
+        }
+      ]
+    },
+    "imageResponses": [
+      {
+        "url": "Sanosan_KIDS_Shower_Shampoo_Strawberry_400ml_PNG_fg_ver",
+        "kb": 457.3
+      },
+      {
+        "url": "AZHA-PEELING-SOLUTION-30ML-PARABEN-FREE.png",
+        "kb": 251.4
+      },
+      {
+        "url": "0a7ed843-3ddb-4fb9-aa48-ec1d08a86b1a-scaled.jpg",
+        "kb": 149.3
+      },
+      {
+        "url": "1719626706temp4253899590015900802.png",
+        "kb": 130.7
+      },
+      {
+        "url": "s-l1600.webp",
+        "kb": 111.2
+      },
+      {
+        "url": "1729948024_2087.jpg",
+        "kb": 84.6
+      },
+      {
+        "url": "22539_1.jpg?fit=1024%2C1024&ssl=1?v=1734171072",
+        "kb": 54.4
+      },
+      {
+        "url": "whatsapp.png",
+        "kb": 30.1
+      },
+      {
+        "url": "images?q=tbn:ANd9GcSNbKs8X9VqD6iSUoyzsY8pQy4EJW1hpFr_fz",
+        "kb": 27.7
+      },
+      {
+        "url": "0bfb71465e15ad46e2a01732311a0531_480x480.jpg?v=16628314",
+        "kb": 25.5
+      },
+      {
+        "url": "images?q=tbn:ANd9GcRiUwtCZtir9PO7OGhGo3nSQ5i3N9C2VtDtd_",
+        "kb": 24.9
+      },
+      {
+        "url": "100957-scaled.jpg",
+        "kb": 20.3
+      },
+      {
+        "url": "images?q=tbn:ANd9GcQSYxnZP0jSRhfaXll1TzifwcRXxwqs_ttuWW",
+        "kb": 19
+      },
+      {
+        "url": "favicon.png",
+        "kb": 18.4
+      }
+    ],
+    "imageResponseTotalKB": 1404.8,
+    "decoded": {
+      "decodedKB": 126.5,
+      "transferKB": 127.7,
+      "count": 14
+    },
+    "jsHeapMB": 4.2,
+    "nodes": 944,
+    "taskMs": 655,
+    "layoutMs": 194,
+    "styleMs": 67
+  },
+  "desktop-1440-home": {
+    "scenario": "desktop-1440",
+    "page": "home",
+    "dom": {
+      "dpr": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "cardCount": 8,
+      "imgCount": 22,
+      "withSrcset": 0,
+      "withSizes": 10,
+      "withSizesNoSrcset": 10,
+      "loadingLazy": 15,
+      "loadingEager": 3,
+      "oversize": [
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 3.4
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 4.1
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 3.5
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 4.5
+        },
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 3.4
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 4.1
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 3.5
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            292,
+            366
+          ],
+          "neededW": 292,
+          "factor": 4.5
+        }
+      ]
+    },
+    "imageResponses": [
+      {
+        "url": "Sanosan_KIDS_Shower_Shampoo_Strawberry_400ml_PNG_fg_ver",
+        "kb": 457.3
+      },
+      {
+        "url": "1719626706temp4253899590015900802.png",
+        "kb": 130.7
+      },
+      {
+        "url": "s-l1600.webp",
+        "kb": 111.1
+      },
+      {
+        "url": "hero_pink_cosmetics.avif",
+        "kb": 62.3
+      },
+      {
+        "url": "22539_1.jpg?fit=1024%2C1024&ssl=1?v=1734171072",
+        "kb": 54.4
+      },
+      {
+        "url": "whatsapp.png",
+        "kb": 30.1
+      },
+      {
+        "url": "kids.avif",
+        "kb": 25.4
+      },
+      {
+        "url": "favicon.png",
+        "kb": 18.4
+      },
+      {
+        "url": "hair.avif",
+        "kb": 17.1
+      },
+      {
+        "url": "makeup.avif",
+        "kb": 16.4
+      },
+      {
+        "url": "fragrance.avif",
+        "kb": 13.5
+      },
+      {
+        "url": "accessories.avif",
+        "kb": 12.3
+      },
+      {
+        "url": "promo_pink_skincare.avif",
+        "kb": 11.5
+      },
+      {
+        "url": "skincare.avif",
+        "kb": 7.4
+      }
+    ],
+    "imageResponseTotalKB": 967.9,
+    "decoded": {
+      "decodedKB": 265.8,
+      "transferKB": 269,
+      "count": 14
+    },
+    "jsHeapMB": 5.4,
+    "nodes": 829,
+    "taskMs": 2069,
+    "layoutMs": 147,
+    "styleMs": 187
+  },
+  "desktop-1440-collection": {
+    "scenario": "desktop-1440",
+    "page": "collection",
+    "dom": {
+      "dpr": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "cardCount": 15,
+      "imgCount": 19,
+      "withSrcset": 0,
+      "withSizes": 15,
+      "withSizesNoSrcset": 15,
+      "loadingLazy": 15,
+      "loadingEager": 0,
+      "oversize": [
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.5
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 5.4
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.6
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 5.9
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            2560,
+            1850
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 11.5
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            1080,
+            1080
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.9
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            720,
+            720
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 3.2
+        },
+        {
+          "nat": [
+            320,
+            294
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 1.4
+        },
+        {
+          "nat": [
+            600,
+            600
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.7
+        },
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.5
+        },
+        {
+          "nat": [
+            2048,
+            2048
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 9.2
+        },
+        {
+          "nat": [
+            2048,
+            2048
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 9.2
+        }
+      ]
+    },
+    "imageResponses": [
+      {
+        "url": "Sanosan_KIDS_Shower_Shampoo_Strawberry_400ml_PNG_fg_ver",
+        "kb": 457.3
+      },
+      {
+        "url": "cad3c11e-36cf-4e0e-bc59-ed87f687c03a.jpeg",
+        "kb": 377.1
+      },
+      {
+        "url": "2f7ac58e-c4f7-4da7-aee4-a4266c0c335c.jpeg",
+        "kb": 316.2
+      },
+      {
+        "url": "AZHA-PEELING-SOLUTION-30ML-PARABEN-FREE.png",
+        "kb": 251.4
+      },
+      {
+        "url": "0a7ed843-3ddb-4fb9-aa48-ec1d08a86b1a-scaled.jpg",
+        "kb": 149.3
+      },
+      {
+        "url": "1719626706temp4253899590015900802.png",
+        "kb": 130.7
+      },
+      {
+        "url": "s-l1600.webp",
+        "kb": 111.2
+      },
+      {
+        "url": "1729948024_2087.jpg",
+        "kb": 84.6
+      },
+      {
+        "url": "22539_1.jpg?fit=1024%2C1024&ssl=1?v=1734171072",
+        "kb": 54.4
+      },
+      {
+        "url": "92CX8HOzd9p2vrbIrBHt6B8ndDavDPKtylvQ69Ix.png",
+        "kb": 36.7
+      },
+      {
+        "url": "whatsapp.png",
+        "kb": 30.1
+      },
+      {
+        "url": "100957-scaled.jpg",
+        "kb": 29.9
+      },
+      {
+        "url": "images?q=tbn:ANd9GcSNbKs8X9VqD6iSUoyzsY8pQy4EJW1hpFr_fz",
+        "kb": 27.7
+      },
+      {
+        "url": "0bfb71465e15ad46e2a01732311a0531_480x480.jpg?v=16628314",
+        "kb": 25.5
+      },
+      {
+        "url": "images?q=tbn:ANd9GcRiUwtCZtir9PO7OGhGo3nSQ5i3N9C2VtDtd_",
+        "kb": 24.9
+      },
+      {
+        "url": "images?q=tbn:ANd9GcQSYxnZP0jSRhfaXll1TzifwcRXxwqs_ttuWW",
+        "kb": 19
+      },
+      {
+        "url": "favicon.png",
+        "kb": 18.4
+      }
+    ],
+    "imageResponseTotalKB": 2144.4,
+    "decoded": {
+      "decodedKB": 126.5,
+      "transferKB": 127.7,
+      "count": 17
+    },
+    "jsHeapMB": 4.6,
+    "nodes": 1061,
+    "taskMs": 689,
+    "layoutMs": 158,
+    "styleMs": 72
+  },
+  "desktop-1440-offers": {
+    "scenario": "desktop-1440",
+    "page": "offers",
+    "dom": {
+      "dpr": 1,
+      "viewport": [
+        1440,
+        900
+      ],
+      "cardCount": 15,
+      "imgCount": 19,
+      "withSrcset": 0,
+      "withSizes": 15,
+      "withSizesNoSrcset": 15,
+      "loadingLazy": 15,
+      "loadingEager": 0,
+      "oversize": [
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.5
+        },
+        {
+          "nat": [
+            1200,
+            1200
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 5.4
+        },
+        {
+          "nat": [
+            1024,
+            1024
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.6
+        },
+        {
+          "nat": [
+            1320,
+            1264
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 5.9
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            2560,
+            1850
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 11.5
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            1080,
+            1080
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.9
+        },
+        {
+          "nat": [
+            554,
+            554
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.5
+        },
+        {
+          "nat": [
+            720,
+            720
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 3.2
+        },
+        {
+          "nat": [
+            320,
+            294
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 1.4
+        },
+        {
+          "nat": [
+            600,
+            600
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 2.7
+        },
+        {
+          "nat": [
+            1000,
+            1000
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 4.5
+        },
+        {
+          "nat": [
+            2048,
+            2048
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 9.2
+        },
+        {
+          "nat": [
+            2048,
+            2048
+          ],
+          "box": [
+            222,
+            278
+          ],
+          "neededW": 222,
+          "factor": 9.2
+        }
+      ]
+    },
+    "imageResponses": [
+      {
+        "url": "Sanosan_KIDS_Shower_Shampoo_Strawberry_400ml_PNG_fg_ver",
+        "kb": 457.3
+      },
+      {
+        "url": "cad3c11e-36cf-4e0e-bc59-ed87f687c03a.jpeg",
+        "kb": 377.1
+      },
+      {
+        "url": "2f7ac58e-c4f7-4da7-aee4-a4266c0c335c.jpeg",
+        "kb": 316.2
+      },
+      {
+        "url": "AZHA-PEELING-SOLUTION-30ML-PARABEN-FREE.png",
+        "kb": 251.4
+      },
+      {
+        "url": "0a7ed843-3ddb-4fb9-aa48-ec1d08a86b1a-scaled.jpg",
+        "kb": 149.3
+      },
+      {
+        "url": "1719626706temp4253899590015900802.png",
+        "kb": 130.7
+      },
+      {
+        "url": "s-l1600.webp",
+        "kb": 111.3
+      },
+      {
+        "url": "1729948024_2087.jpg",
+        "kb": 84.6
+      },
+      {
+        "url": "22539_1.jpg?fit=1024%2C1024&ssl=1?v=1734171072",
+        "kb": 54.4
+      },
+      {
+        "url": "92CX8HOzd9p2vrbIrBHt6B8ndDavDPKtylvQ69Ix.png",
+        "kb": 36.7
+      },
+      {
+        "url": "whatsapp.png",
+        "kb": 30.1
+      },
+      {
+        "url": "100957-scaled.jpg",
+        "kb": 30
+      },
+      {
+        "url": "images?q=tbn:ANd9GcSNbKs8X9VqD6iSUoyzsY8pQy4EJW1hpFr_fz",
+        "kb": 27.7
+      },
+      {
+        "url": "0bfb71465e15ad46e2a01732311a0531_480x480.jpg?v=16628314",
+        "kb": 25.5
+      },
+      {
+        "url": "images?q=tbn:ANd9GcRiUwtCZtir9PO7OGhGo3nSQ5i3N9C2VtDtd_",
+        "kb": 24.9
+      },
+      {
+        "url": "images?q=tbn:ANd9GcQSYxnZP0jSRhfaXll1TzifwcRXxwqs_ttuWW",
+        "kb": 19
+      },
+      {
+        "url": "favicon.png",
+        "kb": 18.4
+      }
+    ],
+    "imageResponseTotalKB": 2144.6,
+    "decoded": {
+      "decodedKB": 126.5,
+      "transferKB": 127.7,
+      "count": 17
+    },
+    "jsHeapMB": 4.6,
+    "nodes": 1055,
+    "taskMs": 526,
+    "layoutMs": 120,
+    "styleMs": 52
+  }
+}

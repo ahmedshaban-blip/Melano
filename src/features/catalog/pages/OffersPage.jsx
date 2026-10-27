@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
-import { productCardFromRow } from '../services/productService.js'
+import { cachedProductCardFromRow } from '../utils/productCardCache.js'
 import { useCollectionData } from '../hooks/useCollectionData.js'
 import { ALL_CATEGORIES } from '../constants/constants.js'
 import { useProductListing } from '../useProductListing.js'
@@ -216,7 +216,12 @@ export default function OffersPage({ commerce = {} }) {
     handlePageChange,
   } = useProductListing(offerProducts, searchParams, setSearchParams)
 
-  const formattedProducts = pagedProducts.map(productCardFromRow)
+  const formattedProducts = pagedProducts.map(cachedProductCardFromRow)
+
+  const handleLoadMore = useCallback(
+    () => handlePageChange(currentPage + 1),
+    [handlePageChange, currentPage],
+  )
 
   return (
     <>
@@ -258,7 +263,7 @@ export default function OffersPage({ commerce = {} }) {
           onAddToCartClick={handleAddToCartClick}
           visibleCount={visibleProductCount}
           totalCount={sortedProducts.length}
-          onLoadMore={() => handlePageChange(currentPage + 1)}
+          onLoadMore={handleLoadMore}
           renderEmpty={({ hasCatalogProducts: hasOffers, onClearFilters: onClear }) => (
             <OffersEmptyState hasCatalogProducts={hasOffers} onClearFilters={onClear} />
           )}

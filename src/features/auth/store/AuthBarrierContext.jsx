@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useRef } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useRef } from 'react'
 import { useAuthSession } from '../hooks/useAuthSession.js'
 
 const AuthBarrierContext = createContext(null)
@@ -48,7 +48,11 @@ export function AuthBarrierProvider({ children, onResumePendingAction, onLoginRe
         resumeAction()
     }, [isLoadingSession, user, onResumePendingAction])
 
-    const handleAction = (type, product, onAuthenticatedCallback) => {
+    // `handleAction` is a dependency of every card's wishlist/cart/quick-buy
+    // handler, so its identity must be stable or `memo(ProductCard)` re-renders
+    // the whole grid. The context value is memoised for the same reason: an
+    // unmemoised object re-renders every consumer on each provider render.
+    const handleAction = useCallback((type, product, onAuthenticatedCallback) => {
         if (isLoadingSession) return
 
         if (user) {
@@ -61,13 +65,13 @@ export function AuthBarrierProvider({ children, onResumePendingAction, onLoginRe
             productId: product.id
         }))
         setShowLoginModal(true)
-    }
+    }, [isLoadingSession, user])
 
-    const value = {
+    const value = useMemo(() => ({
         handleAction,
         showLoginModal,
         setShowLoginModal,
-    }
+    }), [handleAction, showLoginModal])
 
     return (
         <AuthBarrierContext.Provider value={value}>

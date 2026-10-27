@@ -1,0 +1,124 @@
+{
+  "home": {
+    "layers": {
+      "total": 479,
+      "inlineTransform": 29,
+      "inlineOpacity": 26,
+      "willChange": 0,
+      "contain": 7,
+      "backface": 9,
+      "samples": [
+        "PICTURE. :: transform: scale(1.06);",
+        "H1. :: transform: none;",
+        "P. :: opacity: 1; transform: none;",
+        "DIV.home-hero__cta :: opacity: 1; transform: none;",
+        "DIV.home-section-heading :: opacity: 0; transform: translateX(120px) scale(0.97);",
+        "DIV.home-category-card-wrap :: opacity: 0; transform: translateX(140px) translateY(34px);",
+        "DIV.home-category-card-wrap :: opacity: 0; transform: translateX(-140px) translateY(34px);",
+        "DIV.home-category-card-wrap :: opacity: 0; transform: translateX(140px) translateY(34px);",
+        "DIV.home-category-card-wrap :: opacity: 0; transform: translateX(-140px) translateY(34px);",
+        "DIV.home-category-card-wrap :: opacity: 0; transform: translateX(140px) translateY(34px);",
+        "DIV.home-category-card-wrap :: opacity: 0; transform: translateX(-140px) translateY(34px);",
+        "DIV.home-centered-heading :: opacity: 0; transform: translateX(120px) scale(0.97);",
+        "DIV. :: opacity: 0; transform: translateX(140px) translateY(34px);",
+        "DIV. :: opacity: 0; transform: translateX(140px) translateY(34px);",
+        "DIV. :: opacity: 0; transform: translateX(140px) translateY(34px);"
+      ]
+    },
+    "nf": {
+      "count": 0,
+      "totalUs": 0,
+      "byStack": {}
+    },
+    "renders": false,
+    "cards": 8,
+    "priceText": 8
+  },
+  "collection": {
+    "layers": {
+      "total": 364,
+      "inlineTransform": 0,
+      "inlineOpacity": 0,
+      "willChange": 0,
+      "contain": 1,
+      "backface": 0,
+      "samples": []
+    },
+    "nf": {
+      "count": 0,
+      "totalUs": 0,
+      "byStack": {}
+    },
+    "renders": true,
+    "cards": 6,
+    "priceText": 6
+  },
+  "offers": {
+    "layers": {
+      "total": 364,
+      "inlineTransform": 0,
+      "inlineOpacity": 0,
+      "willChange": 0,
+      "contain": 1,
+      "backface": 0,
+      "samples": []
+    },
+    "nf": {
+      "count": 0,
+      "totalUs": 0,
+      "byStack": {}
+    },
+    "renders": true,
+    "cards": 6,
+    "priceText": 6
+  },
+  "collection-loadMore": {
+    "before": {
+      "cards": 6,
+      "height": 4572
+    },
+    "after": {
+      "cards": 12,
+      "height": 7889,
+      "url": "/collection?page=2",
+      "nodes": 502
+    },
+    "grew": true,
+    "wallMs": 903,
+    "cardsAdded": 6,
+    "nodesAdded": 197,
+    "taskMs": 498.9,
+    "scriptMs": 57.7,
+    "styleMs": 79.8,
+    "layoutMs": 50.4,
+    "layoutCount": 17,
+    "recalcStyleCount": 41
+  },
+  "offers-loadMore": {
+    "before": {
+      "cards": 6,
+      "height": 4572
+    },
+    "after": {
+      "cards": 12,
+      "height": 7889,
+      "url": "/offers?page=2",
+      "nodes": 502
+    },
+    "grew": true,
+    "wallMs": 942,
+    "cardsAdded": 6,
+    "nodesAdded": 197,
+    "taskMs": 484.6,
+    "scriptMs": 60.1,
+    "styleMs": 59.6,
+    "layoutMs": 46.9,
+    "layoutCount": 19,
+    "recalcStyleCount": 44
+  },
+  "intlBench": {
+    "freshUsPerCall": 33.7,
+    "cachedUsPerCall": 0.7,
+    "ratio": 48.1
+  }
+}

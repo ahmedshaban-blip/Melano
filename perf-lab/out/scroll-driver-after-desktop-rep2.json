@@ -1,0 +1,132 @@
+[
+  {
+    "page": "home",
+    "url": "/",
+    "height": 5692,
+    "nodes": 479,
+    "frames": 394,
+    "scrollMs": 7467,
+    "avgFps": 53.8,
+    "p50": 16.7,
+    "p75": 16.7,
+    "p90": 16.8,
+    "p95": 33.4,
+    "worst": 66.7,
+    "over20": 36,
+    "over25": 36,
+    "over33": 10,
+    "over50": 2,
+    "over100": 0,
+    "taskMs": 1990.1,
+    "scriptMs": 1141.3,
+    "styleMs": 120.7,
+    "layoutMs": 14.2,
+    "paintMs": 134.9,
+    "recalcStyleCount": 607,
+    "layoutCount": 36,
+    "taskPerFrameMs": 5.05,
+    "slowFrames": [
+      [
+        167,
+        50
+      ],
+      [
+        234,
+        50
+      ],
+      [
+        350,
+        66.7
+      ],
+      [
+        400,
+        50
+      ],
+      [
+        1417,
+        66.7
+      ],
+      [
+        2117,
+        50
+      ],
+      [
+        2250,
+        49.9
+      ],
+      [
+        2667,
+        50
+      ],
+      [
+        7267,
+        50
+      ],
+      [
+        7467,
+        50
+      ]
+    ]
+  },
+  {
+    "page": "collection",
+    "url": "/collection",
+    "height": 1513,
+    "nodes": 364,
+    "frames": 124,
+    "scrollMs": 2150,
+    "avgFps": 60.9,
+    "p50": 16.7,
+    "p75": 16.7,
+    "p90": 16.7,
+    "p95": 16.7,
+    "worst": 16.8,
+    "over20": 0,
+    "over25": 0,
+    "over33": 0,
+    "over50": 0,
+    "over100": 0,
+    "taskMs": 124.8,
+    "scriptMs": 32.8,
+    "styleMs": 12.4,
+    "layoutMs": 7.1,
+    "paintMs": 19.5,
+    "recalcStyleCount": 67,
+    "layoutCount": 6,
+    "taskPerFrameMs": 1.01,
+    "slowFrames": []
+  },
+  {
+    "page": "offers",
+    "url": "/offers",
+    "height": 1517,
+    "nodes": 364,
+    "frames": 124,
+    "scrollMs": 2200,
+    "avgFps": 59.6,
+    "p50": 16.7,
+    "p75": 16.7,
+    "p90": 16.7,
+    "p95": 16.8,
+    "worst": 50,
+    "over20": 1,
+    "over25": 1,
+    "over33": 1,
+    "over50": 0,
+    "over100": 0,
+    "taskMs": 213.3,
+    "scriptMs": 95.8,
+    "styleMs": 16.1,
+    "layoutMs": 9.8,
+    "paintMs": 25.9,
+    "recalcStyleCount": 72,
+    "layoutCount": 13,
+    "taskPerFrameMs": 1.72,
+    "slowFrames": [
+      [
+        333,
+        50
+      ]
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+/* Home-page scroll A/B: isolates which scroll-linked work owns the slow frames.
+ *
+ * Runs the same wheel-scroll pass over the homepage in several arms, each one
+ * disabling exactly one suspect. Alternating arms per rep so machine drift hits
+ * both arms equally (same method as perf-lab/ab-load.mjs).
+ *
+ * Usage: LAB_URL=http://127.0.0.1:4180 REPS=3 node perf-lab/home-scroll-ab.mjs
+ */
+import { chromium } from 'playwright'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const BASE = process.env.LAB_URL || 'http://127.0.0.1:4180'
+const REPS = Number(process.env.REPS || 3)
+const THROTTLE = Number(process.env.LAB_THROTTLE || 1)
+const OUT = path.resolve('perf-lab/out')
+fs.mkdirSync(OUT, { recursive: true })
+
+const ARMS = {
+  baseline: {},
+
+  // Scroll-linked parallax: Framer `useScroll()` (document) + target-scoped
+  // `useScroll({ target })` on the promo banner. Both re-measure on scroll.
+  'no-parallax': { init: () => { window.__forceNoParallax = true } },
+  'no-parallax-css': { css: '.home-hero picture,.home-promo picture{transform:scale(1.06) !important}' },
+
+  // The two infinite CSS keyframe animations on the page.
+  'no-bloom': { css: '.home-hero__gold-bloom{animation:none !important}' },
+  'no-marquee': { css: '.home-brands div{animation:none !important}' },
+  'no-css-anims': { css: '*{animation:none !important}' },
+
+  // Framer entrance/reveal layer.
+  'no-framer': { css: '.home-page [style*="opacity"]{transition:none !important;transform:none !important;opacity:1 !important}' },
+
+  // Decorative paint layers.
+  'no-hero-image': { css: '.home-hero picture{display:none !important}' },
+  'no-shadows': { css: '*{box-shadow:none !important;text-shadow:none !important}' },
+
+  // Baseline sanity floor.
+  floor: { css: '*{animation:none !important;transition:none !important}.home-hero picture,.home-promo picture{transform:scale(1.06) !important}' },
+}
+
+const INSTRUMENT = () => {
+  const L = { frames: [], frameAt: [], longTasks: [], loaf: [], running: false, rafId: null }
+  window.__lab = L
+  try {
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) L.longTasks.push([Math.round(e.startTime), Math.round(e.duration)]) })
+      .observe({ type: 'longtask', buffered: true })
+  } catch { /* ignore */ }
+  try {
+    new PerformanceObserver((l) => {
+      for (const e of l.getEntries()) L.loaf.push({
+        start: Math.round(e.startTime), dur: Math.round(e.duration),
+        blocking: Math.round(e.blockingDuration || 0),
+        styleAndLayout: e.styleAndLayoutStart ? Math.round(e.startTime + e.duration - e.styleAndLayoutStart) : 0,
+        scripts: (e.scripts || []).slice(0, 5).map((s) => ({ name: s.name, dur: Math.round(s.duration), invoker: s.invoker, type: s.invokerType, source: (s.sourceURL || '').split('/').pop() })),
+      })
+    }).observe({ type: 'long-animation-frame', buffered: true })
+  } catch { /* ignore */ }
+  let last = performance.now()
+  const tick = (t) => {
+    if (!L.running) return
+    L.frames.push(+(t - last).toFixed(2)); L.frameAt.push(Math.round(t)); last = t
+    L.rafId = requestAnimationFrame(tick)
+  }
+  window.__labStart = () => { L.running = true; last = performance.now(); L.frames = []; L.frameAt = []; L.longTasks = []; L.loaf = []; L.t0 = Math.round(performance.now()); L.rafId = requestAnimationFrame(tick) }
+  window.__labStop = () => { L.running = false; L.t1 = Math.round(performance.now()); if (L.rafId) cancelAnimationFrame(L.rafId) }
+}
+
+const q = (arr, p) => { if (!arr.length) return 0; const s = [...arr].sort((a, b) => a - b); return +s[Math.min(s.length - 1, Math.floor(s.length * p))].toFixed(1) }
+
+async function run(name, arm, rep) {
+  const browser = await chromium.launch()
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1,
+    serviceWorkers: 'block', locale: 'ar-EG',
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+  })
+  const page = await context.newPage()
+  const client = await context.newCDPSession(page)
+  await client.send('Performance.enable')
+  if (THROTTLE > 1) await client.send('Emulation.setCPUThrottlingRate', { rate: THROTTLE })
+  await page.addInitScript(INSTRUMENT)
+  if (arm.init) await page.addInitScript(arm.init)
+  if (arm.css) {
+    await page.addInitScript((rules) => {
+      const apply = () => { const s = document.createElement('style'); s.dataset.lab = '1'; s.textContent = rules; (document.head || document.documentElement).appendChild(s) }
+      if (document.head) apply(); else document.addEventListener('DOMContentLoaded', apply, { once: true })
+    }, arm.css)
+  }
+
+  await page.goto(BASE + '/', { waitUntil: 'load', timeout: 60_000 })
+  await page.waitForTimeout(6500)
+
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  const m0 = await page.evaluate(() => performance.now())
+  const before = await client.send('Performance.getMetrics')
+  await page.evaluate(() => window.__labStart())
+
+  const step = 200
+  const n = Math.ceil(height / step)
+  for (let i = 0; i < n; i++) { await page.mouse.wheel(0, step); await page.waitForTimeout(26) }
+  await page.waitForTimeout(200)
+  for (let i = 0; i < n; i++) { await page.mouse.wheel(0, -step); await page.waitForTimeout(26) }
+  await page.waitForTimeout(400)
+
+  await page.evaluate(() => window.__labStop())
+  const after = await client.send('Performance.getMetrics')
+  const lab = await page.evaluate(() => ({ frames: window.__lab.frames, frameAt: window.__lab.frameAt, longTasks: window.__lab.longTasks, loaf: window.__lab.loaf, t0: window.__lab.t0, t1: window.__lab.t1 }))
+  const M = (r) => Object.fromEntries(r.metrics.map((x) => [x.name, x.value]))
+  const a = M(before); const b = M(after)
+  const d = {}
+  for (const k of Object.keys(b)) if (typeof b[k] === 'number' && typeof a[k] === 'number') d[k] = b[k] - a[k]
+  const passes = await page.evaluate(() => ({
+    heroTransform: (() => { const e = document.querySelector('.home-hero picture'); return e ? e.getAttribute('style') : null })(),
+    promoTransform: (() => { const e = document.querySelector('.home-promo picture'); return e ? e.getAttribute('style') : null })(),
+    bloomAnim: (() => { const e = document.querySelector('.home-hero__gold-bloom'); return e ? getComputedStyle(e).animationName : 'absent' })(),
+    marqueeAnim: (() => { const e = document.querySelector('.home-brands div'); return e ? getComputedStyle(e).animationName : 'absent' })(),
+    runningAnims: document.getAnimations().filter((x) => x.playState === 'running').length,
+  }))
+  await context.close(); await browser.close()
+
+  const inW = (t) => t >= lab.t0 && t <= lab.t1
+  const lt = lab.longTasks.filter(([s, dur]) => inW(s) || inW(s + dur))
+  const lf = lab.loaf.filter((e) => inW(e.start) || inW(e.start + e.dur))
+  const inv = {}
+  for (const e of lf) for (const s of e.scripts) { const k = `${s.type} :: ${s.invoker || s.name} :: ${s.source}`; inv[k] = (inv[k] || 0) + s.dur }
+
+  return {
+    arm: name, rep, height,
+    frames: lab.frames.length,
+    durationMs: lab.t1 - lab.t0,
+    avgFps: lab.frames.length ? +(1000 / (lab.frames.reduce((x, y) => x + y, 0) / lab.frames.length)).toFixed(1) : 0,
+    p50: q(lab.frames, 0.5), p90: q(lab.frames, 0.9), p95: q(lab.frames, 0.95),
+    worst: lab.frames.length ? +Math.max(...lab.frames).toFixed(1) : 0,
+    over33: lab.frames.filter((f) => f > 33.4).length,
+    over50: lab.frames.filter((f) => f > 50).length,
+    over100: lab.frames.filter((f) => f > 100).length,
+    longTasks: lt.length, longTaskMs: lt.reduce((s, [, dur]) => s + dur, 0),
+    loafN: lf.length, loafBlocking: lf.reduce((s, e) => s + e.blocking, 0), loafStyleLayout: lf.reduce((s, e) => s + e.styleAndLayout, 0),
+    loafInvokers: Object.entries(inv).sort((x, y) => y[1] - x[1]).slice(0, 8),
+    worstFrames: lab.frames.map((f, i) => [lab.frameAt[i] - lab.t0, f]).filter((x) => x[1] > 50).sort((x, y) => y[1] - x[1]).slice(0, 10),
+    layoutMs: +(d.LayoutDuration * 1000).toFixed(1), styleMs: +(d.RecalcStyleDuration * 1000).toFixed(1),
+    scriptMs: +(d.ScriptDuration * 1000).toFixed(1), taskMs: +(d.TaskDuration * 1000).toFixed(1),
+    recalcStyleCount: d.RecalcStyleCount, layoutCount: d.LayoutCount,
+    passes,
+  }
+}
+
+const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(ARMS)
+const results = []
+for (let rep = 1; rep <= REPS; rep++) {
+  for (const name of names) {
+    if (!(name in ARMS)) { console.error('unknown arm', name); continue }
+    process.stdout.write(`rep${rep} ${name.padEnd(18)} ... `)
+    try {
+      const r = await run(name, ARMS[name], rep)
+      results.push(r)
+      console.log(`fps=${String(r.avgFps).padStart(5)} p95=${String(r.p95).padStart(6)} worst=${String(r.worst).padStart(7)} >50=${String(r.over50).padStart(2)} >100=${String(r.over100).padStart(2)} | task=${String(r.taskMs).padStart(7)} script=${String(r.scriptMs).padStart(6)} style=${String(r.styleMs).padStart(7)} layout=${String(r.layoutMs).padStart(6)} recalc=${String(r.recalcStyleCount).padStart(5)} | loafBlk=${String(r.loafBlocking).padStart(4)} loafSL=${String(r.loafStyleLayout).padStart(4)}`)
+    } catch (e) { console.log('FAILED', e.message) }
+  }
+}
+await (await import('node:fs')).promises.writeFile(path.join(OUT, 'home-scroll-ab.json'), JSON.stringify(results, null, 2))
+
+const med = (arr) => { const s = arr.filter((x) => typeof x === 'number').sort((a, b) => a - b); return s.length ? +(s[Math.floor(s.length / 2)]).toFixed(1) : null }
+const agg = {}
+for (const r of results) {
+  const a = agg[r.arm] || (agg[r.arm] = [])
+  a.push(r)
+}
+console.log('\n================ MEDIANS (desktop 1440x900, cpu ' + THROTTLE + 'x) ================')
+const rows = Object.entries(agg).map(([arm, rs]) => {
+  const p = (f) => med(rs.map(f).filter((v) => v != null))
+  return {
+    arm, fps: p((r) => r.avgFps), p95: p((r) => r.p95), worst: p((r) => r.worst),
+    over33: p((r) => r.over33), over50: p((r) => r.over50), over100: p((r) => r.over100),
+    longTasks: p((r) => r.longTasks), taskMs: p((r) => r.taskMs), scriptMs: p((r) => r.scriptMs),
+    styleMs: p((r) => r.styleMs), layoutMs: p((r) => r.layoutMs), recalcStyle: p((r) => r.recalcStyleCount),
+    loafBlocking: p((r) => r.loafBlocking), loafStyleLayout: p((r) => r.loafStyleLayout),
+  }
+})
+console.table(rows)
+const base = rows.find((r) => r.arm === 'baseline')
+console.log('\n-- delta vs baseline (fps up / ms down is better) --')
+for (const r of rows) {
+  if (r.arm === 'baseline') continue
+  console.log(`  ${r.arm.padEnd(18)} fps ${(r.fps - base.fps >= 0 ? '+' : '')}${(r.fps - base.fps).toFixed(1)}  over50 ${r.over50 - base.over50 >= 0 ? '+' : ''}${r.over50 - base.over50}  style ${(r.styleMs - base.styleMs).toFixed(1)}ms  layout ${(r.layoutMs - base.layoutMs).toFixed(1)}ms`)
+}
+console.log('\n-- baseline LoAF invokers (top) --')
+console.log(JSON.stringify(base && agg.baseline?.[0]?.loafInvokers, null, 1))
+console.log('\nwrote', path.join(OUT, 'home-scroll-ab.json'))

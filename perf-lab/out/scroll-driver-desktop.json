@@ -1,0 +1,181 @@
+[
+  {
+    "page": "home",
+    "url": "/",
+    "height": 6036,
+    "nodes": 479,
+    "frames": 394,
+    "scrollMs": 8033,
+    "avgFps": 49.9,
+    "p50": 16.7,
+    "p75": 16.7,
+    "p90": 33.3,
+    "p95": 33.4,
+    "worst": 66.7,
+    "over20": 52,
+    "over25": 52,
+    "over33": 19,
+    "over50": 10,
+    "over100": 0,
+    "taskMs": 2462.3,
+    "scriptMs": 1183,
+    "styleMs": 223.9,
+    "layoutMs": 31.6,
+    "paintMs": 255.6,
+    "recalcStyleCount": 720,
+    "layoutCount": 35,
+    "taskPerFrameMs": 6.25,
+    "slowFrames": [
+      [
+        117,
+        66.7
+      ],
+      [
+        167,
+        50
+      ],
+      [
+        383,
+        66.7
+      ],
+      [
+        450,
+        50
+      ],
+      [
+        800,
+        50
+      ],
+      [
+        1567,
+        66.7
+      ],
+      [
+        2266,
+        49.9
+      ],
+      [
+        2416,
+        66.7
+      ],
+      [
+        2650,
+        66.6
+      ],
+      [
+        2800,
+        50
+      ],
+      [
+        2883,
+        66.7
+      ],
+      [
+        2933,
+        50
+      ],
+      [
+        7616,
+        49.9
+      ],
+      [
+        7666,
+        50
+      ],
+      [
+        7750,
+        66.7
+      ],
+      [
+        7800,
+        49.9
+      ],
+      [
+        7850,
+        50.1
+      ],
+      [
+        7916,
+        66.6
+      ],
+      [
+        8000,
+        66.6
+      ]
+    ]
+  },
+  {
+    "page": "collection",
+    "url": "/collection",
+    "height": 1513,
+    "nodes": 364,
+    "frames": 124,
+    "scrollMs": 2316,
+    "avgFps": 56.8,
+    "p50": 16.7,
+    "p75": 16.7,
+    "p90": 16.7,
+    "p95": 33.2,
+    "worst": 50.1,
+    "over20": 7,
+    "over25": 7,
+    "over33": 2,
+    "over50": 1,
+    "over100": 0,
+    "taskMs": 315.2,
+    "scriptMs": 128.8,
+    "styleMs": 22.6,
+    "layoutMs": 14.8,
+    "paintMs": 37.4,
+    "recalcStyleCount": 64,
+    "layoutCount": 10,
+    "taskPerFrameMs": 2.54,
+    "slowFrames": [
+      [
+        1100,
+        50
+      ],
+      [
+        1417,
+        50.1
+      ]
+    ]
+  },
+  {
+    "page": "offers",
+    "url": "/offers",
+    "height": 1513,
+    "nodes": 364,
+    "frames": 124,
+    "scrollMs": 2316,
+    "avgFps": 56.5,
+    "p50": 16.7,
+    "p75": 16.7,
+    "p90": 16.8,
+    "p95": 33.2,
+    "worst": 50,
+    "over20": 7,
+    "over25": 7,
+    "over33": 2,
+    "over50": 0,
+    "over100": 0,
+    "taskMs": 315.8,
+    "scriptMs": 148.6,
+    "styleMs": 23.2,
+    "layoutMs": 15.4,
+    "paintMs": 38.7,
+    "recalcStyleCount": 64,
+    "layoutCount": 9,
+    "taskPerFrameMs": 2.55,
+    "slowFrames": [
+      [
+        1500,
+        49.9
+      ],
+      [
+        1800,
+        50
+      ]
+    ]
+  }
+]

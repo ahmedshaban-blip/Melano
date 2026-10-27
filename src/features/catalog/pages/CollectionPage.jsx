@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/ProductCard.jsx'
-import { productCardFromRow } from '../services/productService.js'
+import { cachedProductCardFromRow } from '../utils/productCardCache.js'
 
 import { useCollectionData } from '../hooks/useCollectionData.js'
 import { useCollectionFilters } from '../hooks/useCollectionFilters.js'
@@ -76,7 +76,12 @@ export default function CollectionPage({ commerce = {} }) {
     handlePageChange,
   } = useCollectionFilters(products, searchParams, setSearchParams)
 
-  const formattedProducts = pagedProducts.map(productCardFromRow)
+  const formattedProducts = pagedProducts.map(cachedProductCardFromRow)
+
+  const handleLoadMore = useCallback(
+    () => handlePageChange(currentPage + 1),
+    [handlePageChange, currentPage],
+  )
 
   return (
     <>
@@ -176,7 +181,7 @@ export default function CollectionPage({ commerce = {} }) {
             <InfiniteScrollPagination
               visibleCount={visibleProductCount}
               totalCount={sortedProducts.length}
-              onLoadMore={() => handlePageChange(currentPage + 1)}
+              onLoadMore={handleLoadMore}
             />
           </div>
         </div>

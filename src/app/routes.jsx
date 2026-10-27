@@ -6,6 +6,7 @@ import { StorefrontLayout } from './layouts/storefront/StorefrontLayout.jsx'
 import { AdminLayout } from './layouts/admin/AdminLayout.jsx'
 import { AdminRoute } from './routes/guards/AdminRoute.jsx'
 import { CheckoutRoute } from './routes/guards/CheckoutRoute.jsx'
+import { routeImporters } from './routePrefetch.js'
 
 const lazyRoute = (importPage) => async () => ({
   Component: (await importPage()).default,
@@ -23,9 +24,9 @@ export const router = createBrowserRouter([
         element: <StorefrontLayout />,
         children: [
           { path: '/', lazy: lazyRoute(() => import('../features/storefront/pages/HomePage.jsx')) },
-          { path: '/collection', lazy: lazyRoute(() => import('./routes/storefront/CollectionRoute.jsx')) },
+          { path: '/collection', lazy: lazyRoute(routeImporters['/collection']) },
           { path: '/search', lazy: lazyRoute(() => import('../features/search/pages/SearchResultsPage.jsx')) },
-          { path: '/offers', lazy: lazyRoute(() => import('./routes/storefront/OffersRoute.jsx')) },
+          { path: '/offers', lazy: lazyRoute(routeImporters['/offers']) },
           { path: '/categories', lazy: lazyRoute(() => import('../features/catalog/pages/CategoriesPage.jsx')) },
           { path: '/brands', lazy: lazyRoute(() => import('../features/catalog/pages/BrandsPage.jsx')) },
           { path: '/product/:productId', lazy: lazyRoute(() => import('./routes/storefront/ProductDetailsRoute.jsx')) },

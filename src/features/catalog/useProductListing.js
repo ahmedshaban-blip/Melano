@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { PRODUCTS_PER_PAGE } from './constants/constants.js'
 
 export function useProductListing(products, searchParams, setSearchParams) {
@@ -87,10 +87,10 @@ export function useProductListing(products, searchParams, setSearchParams) {
     setSearchParams({})
   }
 
-  const handlePageChange = (page) => {
+  const handlePageChange = useCallback((page) => {
     const currentParams = Object.fromEntries(searchParams.entries())
     setSearchParams({ ...currentParams, page })
-  }
+  }, [searchParams, setSearchParams])
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {

@@ -1,0 +1,1393 @@
+{
+  "tag": "after-mobile-5",
+  "rows": [
+    {
+      "hop": "home->collection",
+      "markerMs": 446,
+      "stableMs": 904,
+      "worst": 200,
+      "over50": 3,
+      "over100": 2,
+      "longTasks": 2,
+      "longTaskMs": 222,
+      "loafBlocking": 106,
+      "loafStyleLayout": 123,
+      "scriptMs": 170,
+      "styleMs": 62.5,
+      "layoutMs": 141.3,
+      "recalcStyle": 35,
+      "nodesAdded": 264,
+      "deferredMountMs": null
+    },
+    {
+      "hop": "home->offers",
+      "markerMs": 255,
+      "stableMs": 423,
+      "worst": 66.6,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "loafBlocking": 17,
+      "loafStyleLayout": 36,
+      "scriptMs": 118.1,
+      "styleMs": 34.7,
+      "layoutMs": 26.8,
+      "recalcStyle": 26,
+      "nodesAdded": 222,
+      "deferredMountMs": null
+    },
+    {
+      "hop": "collection->home",
+      "markerMs": 223,
+      "stableMs": 394,
+      "worst": 33.3,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "scriptMs": 92.7,
+      "styleMs": 29.6,
+      "layoutMs": 5.9,
+      "recalcStyle": 27,
+      "nodesAdded": 109,
+      "deferredMountMs": null
+    },
+    {
+      "hop": "collection->offers",
+      "markerMs": 231,
+      "stableMs": 452,
+      "worst": 66.6,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 1,
+      "longTaskMs": 51,
+      "loafBlocking": 15,
+      "loafStyleLayout": 1,
+      "scriptMs": 90.1,
+      "styleMs": 48.1,
+      "layoutMs": 40.3,
+      "recalcStyle": 30,
+      "nodesAdded": 506,
+      "deferredMountMs": null
+    },
+    {
+      "hop": "offers->home",
+      "markerMs": 160,
+      "stableMs": 327,
+      "worst": 33.4,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "scriptMs": 105.4,
+      "styleMs": 32.8,
+      "layoutMs": 4.6,
+      "recalcStyle": 27,
+      "nodesAdded": 109,
+      "deferredMountMs": null
+    },
+    {
+      "hop": "offers->collection",
+      "markerMs": 213,
+      "stableMs": 395,
+      "worst": 33.4,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "scriptMs": 95.6,
+      "styleMs": 41.8,
+      "layoutMs": 33.7,
+      "recalcStyle": 28,
+      "nodesAdded": 512,
+      "deferredMountMs": null
+    }
+  ],
+  "all": [
+    {
+      "label": "home->collection",
+      "from": "/",
+      "to": "/collection",
+      "rep": 1,
+      "urlAt": "/collection",
+      "markerMs": 541,
+      "stableMs": 904,
+      "windowMs": 929,
+      "frames": 38,
+      "p50": 16.7,
+      "p90": 33.2,
+      "p95": 100,
+      "worst": 116.7,
+      "over33": 3,
+      "over50": 3,
+      "over100": 1,
+      "longTasks": 2,
+      "longTaskMs": 180,
+      "worstLongTasks": [
+        [
+          539,
+          99
+        ],
+        [
+          272,
+          81
+        ]
+      ],
+      "loafBlocking": 106,
+      "loafStyleLayout": 94,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          32
+        ],
+        [
+          "event-listener :: DIV#root.onclick :: react-vendor-TI_Rb-F5.js",
+          25
+        ],
+        [
+          "event-listener :: DIV#root.onpointerover :: react-vendor-TI_Rb-F5.js",
+          21
+        ]
+      ],
+      "scriptMs": 205.4,
+      "taskMs": 900.2,
+      "styleMs": 90.5,
+      "layoutMs": 100.1,
+      "recalcStyleCount": 44,
+      "layoutCount": 20,
+      "nodes": 264,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          131,
+          100
+        ],
+        [
+          365,
+          83.4
+        ],
+        [
+          631,
+          116.7
+        ]
+      ]
+    },
+    {
+      "label": "home->offers",
+      "from": "/",
+      "to": "/offers",
+      "rep": 1,
+      "urlAt": "/offers",
+      "markerMs": 355,
+      "stableMs": 713,
+      "windowMs": 730,
+      "frames": 33,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 50,
+      "worst": 83.4,
+      "over33": 2,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 1,
+      "longTaskMs": 76,
+      "worstLongTasks": [
+        [
+          358,
+          76
+        ]
+      ],
+      "loafBlocking": 44,
+      "loafStyleLayout": 62,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          30
+        ],
+        [
+          "event-listener :: DIV#root.onclick :: react-vendor-TI_Rb-F5.js",
+          12
+        ],
+        [
+          "event-listener :: DIV#root.onpointerout :: react-vendor-TI_Rb-F5.js",
+          7
+        ]
+      ],
+      "scriptMs": 153.1,
+      "taskMs": 687.7,
+      "styleMs": 92.9,
+      "layoutMs": 49.4,
+      "recalcStyleCount": 37,
+      "layoutCount": 16,
+      "nodes": 222,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          419,
+          83.4
+        ]
+      ]
+    },
+    {
+      "label": "collection->home",
+      "from": "/collection",
+      "to": "/",
+      "rep": 1,
+      "urlAt": "/",
+      "markerMs": 206,
+      "stableMs": 369,
+      "windowMs": 372,
+      "frames": 21,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 16.7,
+      "worst": 33.5,
+      "over33": 1,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 90.5,
+      "taskMs": 276,
+      "styleMs": 25.2,
+      "layoutMs": 5.3,
+      "recalcStyleCount": 27,
+      "layoutCount": 4,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->offers",
+      "from": "/collection",
+      "to": "/offers",
+      "rep": 1,
+      "urlAt": "/offers",
+      "markerMs": 271,
+      "stableMs": 553,
+      "windowMs": 567,
+      "frames": 25,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 33.3,
+      "worst": 116.6,
+      "over33": 1,
+      "over50": 1,
+      "over100": 1,
+      "longTasks": 2,
+      "longTaskMs": 127,
+      "worstLongTasks": [
+        [
+          463,
+          72
+        ],
+        [
+          407,
+          55
+        ]
+      ],
+      "loafBlocking": 61,
+      "loafStyleLayout": 6,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          56
+        ]
+      ],
+      "scriptMs": 133.5,
+      "taskMs": 517.2,
+      "styleMs": 59.3,
+      "layoutMs": 46,
+      "recalcStyleCount": 32,
+      "layoutCount": 15,
+      "nodes": 506,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          531,
+          116.6
+        ]
+      ]
+    },
+    {
+      "label": "offers->home",
+      "from": "/offers",
+      "to": "/",
+      "rep": 1,
+      "urlAt": "/",
+      "markerMs": 306,
+      "stableMs": 466,
+      "windowMs": 475,
+      "frames": 23,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 49.9,
+      "worst": 50.1,
+      "over33": 2,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 7,
+      "loafStyleLayout": 26,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          61
+        ],
+        [
+          "user-callback :: FrameRequestCallback :: framer-motion-q_H3wBAF.js",
+          5
+        ]
+      ],
+      "scriptMs": 194.3,
+      "taskMs": 435.3,
+      "styleMs": 51.1,
+      "layoutMs": 7,
+      "recalcStyleCount": 30,
+      "layoutCount": 3,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          334,
+          50.1
+        ]
+      ]
+    },
+    {
+      "label": "offers->collection",
+      "from": "/offers",
+      "to": "/collection",
+      "rep": 1,
+      "urlAt": "/collection",
+      "markerMs": 196,
+      "stableMs": 392,
+      "windowMs": 435,
+      "frames": 23,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 16.8,
+      "worst": 33.4,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 95.6,
+      "taskMs": 425.2,
+      "styleMs": 58.2,
+      "layoutMs": 33.7,
+      "recalcStyleCount": 29,
+      "layoutCount": 15,
+      "nodes": 512,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "home->collection",
+      "from": "/",
+      "to": "/collection",
+      "rep": 2,
+      "urlAt": "/collection",
+      "markerMs": 511,
+      "stableMs": 864,
+      "windowMs": 867,
+      "frames": 31,
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 66.7,
+      "worst": 200,
+      "over33": 3,
+      "over50": 3,
+      "over100": 1,
+      "longTasks": 2,
+      "longTaskMs": 222,
+      "worstLongTasks": [
+        [
+          511,
+          171
+        ],
+        [
+          459,
+          51
+        ]
+      ],
+      "loafBlocking": 161,
+      "loafStyleLayout": 157,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          51
+        ],
+        [
+          "event-listener :: DIV#root.onpointerover :: react-vendor-TI_Rb-F5.js",
+          18
+        ],
+        [
+          "event-listener :: DIV#root.onclick :: react-vendor-TI_Rb-F5.js",
+          12
+        ]
+      ],
+      "scriptMs": 213.7,
+      "taskMs": 829.1,
+      "styleMs": 57.3,
+      "layoutMs": 141.3,
+      "recalcStyleCount": 35,
+      "layoutCount": 11,
+      "nodes": 264,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          84,
+          66.7
+        ],
+        [
+          151,
+          66.6
+        ],
+        [
+          668,
+          200
+        ]
+      ]
+    },
+    {
+      "label": "home->offers",
+      "from": "/",
+      "to": "/offers",
+      "rep": 2,
+      "urlAt": "/offers",
+      "markerMs": 266,
+      "stableMs": 423,
+      "windowMs": 425,
+      "frames": 20,
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 66.6,
+      "worst": 66.6,
+      "over33": 1,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 17,
+      "loafStyleLayout": 36,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          33
+        ]
+      ],
+      "scriptMs": 112.5,
+      "taskMs": 362.5,
+      "styleMs": 32.2,
+      "layoutMs": 26.8,
+      "recalcStyleCount": 24,
+      "layoutCount": 8,
+      "nodes": 222,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          312,
+          66.6
+        ]
+      ]
+    },
+    {
+      "label": "collection->home",
+      "from": "/collection",
+      "to": "/",
+      "rep": 2,
+      "urlAt": "/",
+      "markerMs": 231,
+      "stableMs": 394,
+      "windowMs": 399,
+      "frames": 21,
+      "p50": 16.7,
+      "p90": 33.2,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 97.4,
+      "taskMs": 313.1,
+      "styleMs": 29.6,
+      "layoutMs": 10.3,
+      "recalcStyleCount": 27,
+      "layoutCount": 4,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->offers",
+      "from": "/collection",
+      "to": "/offers",
+      "rep": 2,
+      "urlAt": "/offers",
+      "markerMs": 225,
+      "stableMs": 452,
+      "windowMs": 463,
+      "frames": 24,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 33.3,
+      "worst": 66.6,
+      "over33": 1,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 1,
+      "longTaskMs": 51,
+      "worstLongTasks": [
+        [
+          389,
+          51
+        ]
+      ],
+      "loafBlocking": 15,
+      "loafStyleLayout": 2,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          23
+        ]
+      ],
+      "scriptMs": 89.7,
+      "taskMs": 401.3,
+      "styleMs": 41.7,
+      "layoutMs": 40.3,
+      "recalcStyleCount": 30,
+      "layoutCount": 14,
+      "nodes": 506,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          437,
+          66.6
+        ]
+      ]
+    },
+    {
+      "label": "offers->home",
+      "from": "/offers",
+      "to": "/",
+      "rep": 2,
+      "urlAt": "/",
+      "markerMs": 201,
+      "stableMs": 369,
+      "windowMs": 373,
+      "frames": 19,
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 33.4,
+      "worst": 33.4,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 123.1,
+      "taskMs": 332,
+      "styleMs": 45,
+      "layoutMs": 8.2,
+      "recalcStyleCount": 26,
+      "layoutCount": 3,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "offers->collection",
+      "from": "/offers",
+      "to": "/collection",
+      "rep": 2,
+      "urlAt": "/collection",
+      "markerMs": 278,
+      "stableMs": 475,
+      "windowMs": 547,
+      "frames": 24,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 33.4,
+      "worst": 33.4,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 141.6,
+      "taskMs": 575.2,
+      "styleMs": 70.9,
+      "layoutMs": 46.9,
+      "recalcStyleCount": 30,
+      "layoutCount": 13,
+      "nodes": 512,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "home->collection",
+      "from": "/",
+      "to": "/collection",
+      "rep": 3,
+      "urlAt": "/collection",
+      "markerMs": 409,
+      "stableMs": 926,
+      "windowMs": 932,
+      "frames": 29,
+      "p50": 16.7,
+      "p90": 116.7,
+      "p95": 133.4,
+      "worst": 200.1,
+      "over33": 3,
+      "over50": 3,
+      "over100": 3,
+      "longTasks": 2,
+      "longTaskMs": 322,
+      "worstLongTasks": [
+        [
+          719,
+          198
+        ],
+        [
+          413,
+          124
+        ]
+      ],
+      "loafBlocking": 88,
+      "loafStyleLayout": 118,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          26
+        ],
+        [
+          "event-listener :: DIV#root.onclick :: react-vendor-TI_Rb-F5.js",
+          18
+        ],
+        [
+          "event-listener :: DIV#root.onpointerover :: react-vendor-TI_Rb-F5.js",
+          12
+        ]
+      ],
+      "scriptMs": 170,
+      "taskMs": 874.4,
+      "styleMs": 62.5,
+      "layoutMs": 273.1,
+      "recalcStyleCount": 34,
+      "layoutCount": 14,
+      "nodes": 514,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          148,
+          116.7
+        ],
+        [
+          531,
+          133.4
+        ],
+        [
+          898,
+          200.1
+        ]
+      ]
+    },
+    {
+      "label": "home->offers",
+      "from": "/",
+      "to": "/offers",
+      "rep": 3,
+      "urlAt": "/offers",
+      "markerMs": 255,
+      "stableMs": 421,
+      "windowMs": 425,
+      "frames": 20,
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 49.9,
+      "worst": 49.9,
+      "over33": 1,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 29,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          28
+        ]
+      ],
+      "scriptMs": 118.1,
+      "taskMs": 382.7,
+      "styleMs": 30.8,
+      "layoutMs": 22.5,
+      "recalcStyleCount": 25,
+      "layoutCount": 9,
+      "nodes": 222,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->home",
+      "from": "/collection",
+      "to": "/",
+      "rep": 3,
+      "urlAt": "/",
+      "markerMs": 280,
+      "stableMs": 439,
+      "windowMs": 443,
+      "frames": 25,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 16.7,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 128.3,
+      "taskMs": 339.1,
+      "styleMs": 35.7,
+      "layoutMs": 5.9,
+      "recalcStyleCount": 32,
+      "layoutCount": 4,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->offers",
+      "from": "/collection",
+      "to": "/offers",
+      "rep": 3,
+      "urlAt": "/offers",
+      "markerMs": 203,
+      "stableMs": 363,
+      "windowMs": 377,
+      "frames": 20,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 68.2,
+      "taskMs": 317.2,
+      "styleMs": 32.5,
+      "layoutMs": 14.3,
+      "recalcStyleCount": 25,
+      "layoutCount": 11,
+      "nodes": 222,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "offers->home",
+      "from": "/offers",
+      "to": "/",
+      "rep": 3,
+      "urlAt": "/",
+      "markerMs": 158,
+      "stableMs": 315,
+      "windowMs": 319,
+      "frames": 18,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 95.7,
+      "taskMs": 249.3,
+      "styleMs": 32.8,
+      "layoutMs": 4.6,
+      "recalcStyleCount": 27,
+      "layoutCount": 3,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "offers->collection",
+      "from": "/offers",
+      "to": "/collection",
+      "rep": 3,
+      "urlAt": "/collection",
+      "markerMs": 190,
+      "stableMs": 383,
+      "windowMs": 401,
+      "frames": 23,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 16.7,
+      "worst": 16.8,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 55,
+      "taskMs": 352.6,
+      "styleMs": 41.8,
+      "layoutMs": 18.5,
+      "recalcStyleCount": 28,
+      "layoutCount": 14,
+      "nodes": 262,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "home->collection",
+      "from": "/",
+      "to": "/collection",
+      "rep": 4,
+      "urlAt": "/collection",
+      "markerMs": 446,
+      "stableMs": 991,
+      "windowMs": 1009,
+      "frames": 29,
+      "p50": 16.7,
+      "p90": 150,
+      "p95": 166.6,
+      "worst": 216.6,
+      "over33": 3,
+      "over50": 3,
+      "over100": 3,
+      "longTasks": 2,
+      "longTaskMs": 330,
+      "worstLongTasks": [
+        [
+          783,
+          197
+        ],
+        [
+          447,
+          133
+        ]
+      ],
+      "loafBlocking": 264,
+      "loafStyleLayout": 127,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          57
+        ]
+      ],
+      "scriptMs": 166.1,
+      "taskMs": 966.1,
+      "styleMs": 70.5,
+      "layoutMs": 272.9,
+      "recalcStyleCount": 36,
+      "layoutCount": 17,
+      "nodes": 514,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          193,
+          166.6
+        ],
+        [
+          576,
+          150
+        ],
+        [
+          976,
+          216.6
+        ]
+      ]
+    },
+    {
+      "label": "home->offers",
+      "from": "/",
+      "to": "/offers",
+      "rep": 4,
+      "urlAt": "/offers",
+      "markerMs": 246,
+      "stableMs": 423,
+      "windowMs": 436,
+      "frames": 22,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 33.4,
+      "worst": 50,
+      "over33": 1,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 10,
+      "loafStyleLayout": 32,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          29
+        ]
+      ],
+      "scriptMs": 115.5,
+      "taskMs": 387,
+      "styleMs": 34.7,
+      "layoutMs": 19.6,
+      "recalcStyleCount": 26,
+      "layoutCount": 10,
+      "nodes": 222,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->home",
+      "from": "/collection",
+      "to": "/",
+      "rep": 4,
+      "urlAt": "/",
+      "markerMs": 207,
+      "stableMs": 380,
+      "windowMs": 383,
+      "frames": 21,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 92.7,
+      "taskMs": 285.1,
+      "styleMs": 25.5,
+      "layoutMs": 5.8,
+      "recalcStyleCount": 27,
+      "layoutCount": 4,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->offers",
+      "from": "/collection",
+      "to": "/offers",
+      "rep": 4,
+      "urlAt": "/offers",
+      "markerMs": 231,
+      "stableMs": 439,
+      "windowMs": 487,
+      "frames": 23,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 100.3,
+      "taskMs": 434.2,
+      "styleMs": 48.1,
+      "layoutMs": 38.1,
+      "recalcStyleCount": 30,
+      "layoutCount": 14,
+      "nodes": 506,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "offers->home",
+      "from": "/offers",
+      "to": "/",
+      "rep": 4,
+      "urlAt": "/",
+      "markerMs": 160,
+      "stableMs": 327,
+      "windowMs": 333,
+      "frames": 19,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 96.5,
+      "taskMs": 238.8,
+      "styleMs": 28.6,
+      "layoutMs": 4,
+      "recalcStyleCount": 28,
+      "layoutCount": 3,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "offers->collection",
+      "from": "/offers",
+      "to": "/collection",
+      "rep": 4,
+      "urlAt": "/collection",
+      "markerMs": 213,
+      "stableMs": 395,
+      "windowMs": 406,
+      "frames": 22,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 33.3,
+      "worst": 33.4,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 63.7,
+      "taskMs": 326.6,
+      "styleMs": 34.3,
+      "layoutMs": 16.8,
+      "recalcStyleCount": 26,
+      "layoutCount": 12,
+      "nodes": 262,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "home->collection",
+      "from": "/",
+      "to": "/collection",
+      "rep": 5,
+      "urlAt": "/collection",
+      "markerMs": 427,
+      "stableMs": 767,
+      "windowMs": 781,
+      "frames": 31,
+      "p50": 16.7,
+      "p90": 33.3,
+      "p95": 116.7,
+      "worst": 150,
+      "over33": 2,
+      "over50": 2,
+      "over100": 2,
+      "longTasks": 1,
+      "longTaskMs": 134,
+      "worstLongTasks": [
+        [
+          429,
+          134
+        ]
+      ],
+      "loafBlocking": 102,
+      "loafStyleLayout": 123,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          35
+        ],
+        [
+          "event-listener :: DIV#root.onpointerover :: react-vendor-TI_Rb-F5.js",
+          12
+        ],
+        [
+          "event-listener :: DIV#root.onclick :: react-vendor-TI_Rb-F5.js",
+          12
+        ]
+      ],
+      "scriptMs": 163.4,
+      "taskMs": 694.7,
+      "styleMs": 46.4,
+      "layoutMs": 113.4,
+      "recalcStyleCount": 35,
+      "layoutCount": 14,
+      "nodes": 264,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          135,
+          116.7
+        ],
+        [
+          551,
+          150
+        ]
+      ]
+    },
+    {
+      "label": "home->offers",
+      "from": "/",
+      "to": "/offers",
+      "rep": 5,
+      "urlAt": "/offers",
+      "markerMs": 235,
+      "stableMs": 787,
+      "windowMs": 791,
+      "frames": 35,
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 66.7,
+      "worst": 83.4,
+      "over33": 2,
+      "over50": 2,
+      "over100": 0,
+      "longTasks": 2,
+      "longTaskMs": 110,
+      "worstLongTasks": [
+        [
+          510,
+          58
+        ],
+        [
+          237,
+          52
+        ]
+      ],
+      "loafBlocking": 39,
+      "loafStyleLayout": 38,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          69
+        ]
+      ],
+      "scriptMs": 169.5,
+      "taskMs": 729.8,
+      "styleMs": 85.6,
+      "layoutMs": 70.7,
+      "recalcStyleCount": 42,
+      "layoutCount": 27,
+      "nodes": 506,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          277,
+          66.7
+        ],
+        [
+          560,
+          83.4
+        ]
+      ]
+    },
+    {
+      "label": "collection->home",
+      "from": "/collection",
+      "to": "/",
+      "rep": 5,
+      "urlAt": "/",
+      "markerMs": 223,
+      "stableMs": 397,
+      "windowMs": 401,
+      "frames": 22,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 33.3,
+      "worst": 33.3,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 85.6,
+      "taskMs": 288.3,
+      "styleMs": 30.7,
+      "layoutMs": 9.2,
+      "recalcStyleCount": 29,
+      "layoutCount": 4,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "collection->offers",
+      "from": "/collection",
+      "to": "/offers",
+      "rep": 5,
+      "urlAt": "/offers",
+      "markerMs": 233,
+      "stableMs": 479,
+      "windowMs": 486,
+      "frames": 25,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 33.4,
+      "worst": 66.7,
+      "over33": 1,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 1,
+      "longTaskMs": 54,
+      "worstLongTasks": [
+        [
+          410,
+          54
+        ]
+      ],
+      "loafBlocking": 16,
+      "loafStyleLayout": 1,
+      "loafInvokers": [
+        [
+          "event-listener :: MessagePort.onmessage :: react-vendor-TI_Rb-F5.js",
+          20
+        ]
+      ],
+      "scriptMs": 90.1,
+      "taskMs": 443.3,
+      "styleMs": 58.5,
+      "layoutMs": 49.5,
+      "recalcStyleCount": 31,
+      "layoutCount": 15,
+      "nodes": 506,
+      "deferredMountMs": null,
+      "slowFrames": [
+        [
+          456,
+          66.7
+        ]
+      ]
+    },
+    {
+      "label": "offers->home",
+      "from": "/offers",
+      "to": "/",
+      "rep": 5,
+      "urlAt": "/",
+      "markerMs": 158,
+      "stableMs": 318,
+      "windowMs": 320,
+      "frames": 17,
+      "p50": 16.7,
+      "p90": 16.8,
+      "p95": 49.9,
+      "worst": 49.9,
+      "over33": 1,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 105.4,
+      "taskMs": 237.1,
+      "styleMs": 24.2,
+      "layoutMs": 4.2,
+      "recalcStyleCount": 24,
+      "layoutCount": 3,
+      "nodes": 109,
+      "deferredMountMs": null,
+      "slowFrames": []
+    },
+    {
+      "label": "offers->collection",
+      "from": "/offers",
+      "to": "/collection",
+      "rep": 5,
+      "urlAt": "/collection",
+      "markerMs": 215,
+      "stableMs": 421,
+      "windowMs": 430,
+      "frames": 22,
+      "p50": 16.7,
+      "p90": 16.7,
+      "p95": 16.7,
+      "worst": 50,
+      "over33": 1,
+      "over50": 0,
+      "over100": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "worstLongTasks": [],
+      "loafBlocking": 0,
+      "loafStyleLayout": 0,
+      "loafInvokers": [],
+      "scriptMs": 98.9,
+      "taskMs": 386.7,
+      "styleMs": 39.8,
+      "layoutMs": 36.5,
+      "recalcStyleCount": 27,
+      "layoutCount": 12,
+      "nodes": 512,
+      "deferredMountMs": null,
+      "slowFrames": []
+    }
+  ]
+}

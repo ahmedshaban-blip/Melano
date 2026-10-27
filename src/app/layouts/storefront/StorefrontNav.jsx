@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuthSession, signOut } from '../../../features/auth/index.js'
 import { useCart } from '../../../features/cart/index.js'
 import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../../features/catalog/index.js'
+import { prefetchOnIntent } from '../../../app/routePrefetch.js'
 
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true }, { href: '/collection', label: 'المنتجات' },
@@ -102,7 +103,18 @@ export function StorefrontNav() {
     <Link className="home-logo" to="/" onClick={() => setIsMobileMenuOpen(false)}><img className="home-logo__mark" src="/favicon.png" alt="MELANO" />MELANO</Link>
     <div className={`home-nav__links ${isMobileMenuOpen ? 'home-nav__links--open' : ''}`}>
       <SearchAutocomplete instanceKey="mobile" isVisible={activeSearchSurface === 'mobile' && isMobileMenuOpen} onFocus={() => setActiveSearchSurface('mobile')} {...searchProps} />
-      {primaryNavLinks.map((navLink) => <NavLink className={navLinkClass} end={navLink.end} key={navLink.label} to={navLink.href} onClick={() => setIsMobileMenuOpen(false)}>{navLink.label}</NavLink>)}
+      {primaryNavLinks.map((navLink) => (
+        <NavLink
+          className={navLinkClass}
+          end={navLink.end}
+          key={navLink.label}
+          to={navLink.href}
+          onClick={() => setIsMobileMenuOpen(false)}
+          {...prefetchOnIntent(navLink.href)}
+        >
+          {navLink.label}
+        </NavLink>
+      ))}
       {!isLoadingSession && user ? <button className="home-nav__mobile-login" type="button" onClick={handleLogout}>تسجيل الخروج</button> : <Link className="home-nav__mobile-login" to="/login" onClick={() => setIsMobileMenuOpen(false)}>تسجيل الدخول</Link>}
     </div>
     <div className={`home-nav__actions ${!isLoadingSession && !user ? 'home-nav__actions--guest' : ''}`}>

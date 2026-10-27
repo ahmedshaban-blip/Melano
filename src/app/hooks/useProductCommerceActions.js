@@ -45,7 +45,10 @@ export function useProductCommerceActions({ statusMessageChanged } = {}) {
     }
   }, [notify, user])
 
-  const toggleWishlist = async (product, { optimistic = false } = {}) => {
+  // These four are passed straight to every `ProductCard`. They must keep a
+  // stable identity across a page-index navigation, otherwise `memo(ProductCard)`
+  // bails out on all visible cards whenever infinite scroll appends a chunk.
+  const toggleWishlist = useCallback(async (product, { optimistic = false } = {}) => {
     if (!product || isWishlistPending) return
     const isWishlisted = wishlistProductIdSet.has(product.id)
 
@@ -87,9 +90,9 @@ export function useProductCommerceActions({ statusMessageChanged } = {}) {
       }
       notify(wishlistError.message || (isWishlisted ? 'تعذر حذف المنتج من المفضلة.' : 'تعذر إضافة المنتج إلى المفضلة.'), 'error')
     }
-  }
+  }, [isWishlistPending, notify, user, wishlistProductIdSet])
 
-  const handleWishlistClick = (product, options) => {
+  const handleWishlistClick = useCallback((product, options) => {
     notify('', 'success')
     handleAction('ADD_TO_WISHLIST', product, async () => {
       setIsWishlistPending(true)
@@ -99,15 +102,15 @@ export function useProductCommerceActions({ statusMessageChanged } = {}) {
         setIsWishlistPending(false)
       }
     })
-  }
+  }, [handleAction, notify, toggleWishlist])
 
-  const handleQuickBuyClick = (product) => {
+  const handleQuickBuyClick = useCallback((product) => {
     handleAction('QUICK_BUY', product, () => {
       navigate(`/checkout/payment?quick_buy=${product.id}`)
     })
-  }
+  }, [handleAction, navigate])
 
-  const handleAddToCartClick = (product, quantity = 1, { toggleExisting = true } = {}) => {
+  const handleAddToCartClick = useCallback((product, quantity = 1, { toggleExisting = true } = {}) => {
     notify('', 'success')
     handleAction('ADD_TO_CART', product, async () => {
       const existingItem = cartItems.find((item) => item.product.id === product.id)
@@ -127,7 +130,7 @@ export function useProductCommerceActions({ statusMessageChanged } = {}) {
         }
       }
     })
-  }
+  }, [addItem, cartItems, handleAction, notify, removeItem])
 
   return {
     addingProductId,

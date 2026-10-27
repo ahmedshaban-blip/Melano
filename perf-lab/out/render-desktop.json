@@ -1,0 +1,160 @@
+{
+  "collection": {
+    "url": "/collection",
+    "name": "collection",
+    "results": [
+      {
+        "step": "viewModeToggle",
+        "ms": 824,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "filterToggle",
+        "ms": 829,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "sortChange x2",
+        "ms": 917,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "categoryToggle x2",
+        "ms": 922,
+        "nf": 0,
+        "io": 1,
+        "nfStacks": {},
+        "ioStacks": [
+          "h (InfiniteScrollPagination-CbgA8VC-.js:1:12780) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "priceSlider x3",
+        "ms": 1293,
+        "nf": 0,
+        "io": 2,
+        "nfStacks": {},
+        "ioStacks": [
+          "h (InfiniteScrollPagination-CbgA8VC-.js:1:12780) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "h (InfiniteScrollPagination-CbgA8VC-.js:1:12780) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 8
+      },
+      {
+        "step": "scrollPage",
+        "ms": 1623,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 1,
+        "gridNodes": 5
+      }
+    ]
+  },
+  "offers": {
+    "url": "/offers",
+    "name": "offers",
+    "results": [
+      {
+        "step": "viewModeToggle",
+        "ms": 827,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "filterToggle",
+        "ms": 816,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "sortChange x2",
+        "ms": 922,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "categoryToggle x2",
+        "ms": 919,
+        "nf": 0,
+        "io": 1,
+        "nfStacks": {},
+        "ioStacks": [
+          "h (InfiniteScrollPagination-CbgA8VC-.js:1:12780) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "priceSlider x3",
+        "ms": 1277,
+        "nf": 0,
+        "io": 2,
+        "nfStacks": {},
+        "ioStacks": [
+          "h (InfiniteScrollPagination-CbgA8VC-.js:1:12780) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "h (InfiniteScrollPagination-CbgA8VC-.js:1:12780) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 8
+      },
+      {
+        "step": "scrollPage",
+        "ms": 1641,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 1,
+        "gridNodes": 5
+      }
+    ]
+  },
+  "home": {
+    "url": "/",
+    "name": "home",
+    "results": [
+      {
+        "step": "scrollPage",
+        "ms": 1925,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 0,
+        "gridNodes": 0
+      }
+    ]
+  }
+}

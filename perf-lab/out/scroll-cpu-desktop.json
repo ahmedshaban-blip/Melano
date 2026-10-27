@@ -1,0 +1,518 @@
+[
+  {
+    "page": "home",
+    "frames": 394,
+    "scrollSpanMs": 8033,
+    "profileTotalMs": 8389.9,
+    "scriptMs": 1433.8,
+    "taskMs": 2771.2,
+    "styleMs": 241.6,
+    "layoutMs": 27.4,
+    "jsPerFrameMs": 3.64,
+    "stats": {
+      "rafCallbacksDuringScroll": 807,
+      "scrollListenersTotal": 3,
+      "scrollEventsDuringScroll": 394,
+      "ioObserversTotal": 11,
+      "ioCallbacksDuringScroll": 13,
+      "moObserversTotal": 0,
+      "moCallbacksDuringScroll": 0
+    },
+    "top": [
+      {
+        "fn": "(idle)  :0",
+        "ms": 5747.6,
+        "pct": 68.5
+      },
+      {
+        "fn": "scrollTo  :0",
+        "ms": 1183.7,
+        "pct": 14.1
+      },
+      {
+        "fn": "(program)  :0",
+        "ms": 1057.2,
+        "pct": 12.6
+      },
+      {
+        "fn": "tick  :43",
+        "ms": 99.6,
+        "pct": 1.2
+      },
+      {
+        "fn": "mu  framer-motion-q_H3wBAF.js:1",
+        "ms": 64.7,
+        "pct": 0.8
+      },
+      {
+        "fn": "ru  framer-motion-q_H3wBAF.js:1",
+        "ms": 29.2,
+        "pct": 0.3
+      },
+      {
+        "fn": "Qa  framer-motion-q_H3wBAF.js:1",
+        "ms": 26,
+        "pct": 0.3
+      },
+      {
+        "fn": "(anon)  framer-motion-q_H3wBAF.js:1",
+        "ms": 18,
+        "pct": 0.2
+      },
+      {
+        "fn": "queueMicrotask  :0",
+        "ms": 9.6,
+        "pct": 0.1
+      },
+      {
+        "fn": "set  framer-motion-q_H3wBAF.js:1",
+        "ms": 8.8,
+        "pct": 0.1
+      },
+      {
+        "fn": "(anon)  :17",
+        "ms": 8.4,
+        "pct": 0.1
+      },
+      {
+        "fn": "s  framer-motion-q_H3wBAF.js:1",
+        "ms": 7.5,
+        "pct": 0.1
+      },
+      {
+        "fn": "au  framer-motion-q_H3wBAF.js:1",
+        "ms": 7,
+        "pct": 0.1
+      },
+      {
+        "fn": "requestAnimationFrame  :0",
+        "ms": 6.9,
+        "pct": 0.1
+      },
+      {
+        "fn": "(garbage collector)  :0",
+        "ms": 6.5,
+        "pct": 0.1
+      },
+      {
+        "fn": "updateAndNotify  framer-motion-q_H3wBAF.js:1",
+        "ms": 6.4,
+        "pct": 0.1
+      },
+      {
+        "fn": "Za  framer-motion-q_H3wBAF.js:1",
+        "ms": 5.9,
+        "pct": 0.1
+      },
+      {
+        "fn": "pu  framer-motion-q_H3wBAF.js:1",
+        "ms": 5.8,
+        "pct": 0.1
+      },
+      {
+        "fn": "tick  framer-motion-q_H3wBAF.js:1",
+        "ms": 5.5,
+        "pct": 0.1
+      },
+      {
+        "fn": "measure  framer-motion-q_H3wBAF.js:1",
+        "ms": 4.9,
+        "pct": 0.1
+      },
+      {
+        "fn": "process  framer-motion-q_H3wBAF.js:1",
+        "ms": 4.1,
+        "pct": 0
+      },
+      {
+        "fn": "Xa  framer-motion-q_H3wBAF.js:1",
+        "ms": 3.9,
+        "pct": 0
+      },
+      {
+        "fn": "Ea.render  framer-motion-q_H3wBAF.js:1",
+        "ms": 3.6,
+        "pct": 0
+      },
+      {
+        "fn": "lu  framer-motion-q_H3wBAF.js:1",
+        "ms": 3.4,
+        "pct": 0
+      },
+      {
+        "fn": "h  framer-motion-q_H3wBAF.js:1",
+        "ms": 3.4,
+        "pct": 0
+      },
+      {
+        "fn": "iu  framer-motion-q_H3wBAF.js:1",
+        "ms": 3.1,
+        "pct": 0
+      },
+      {
+        "fn": "transform  framer-motion-q_H3wBAF.js:1",
+        "ms": 2.7,
+        "pct": 0
+      },
+      {
+        "fn": "animate  :0",
+        "ms": 2.5,
+        "pct": 0
+      },
+      {
+        "fn": "window.requestAnimationFrame  :7",
+        "ms": 2.3,
+        "pct": 0
+      },
+      {
+        "fn": "e.<computed>  framer-motion-q_H3wBAF.js:1",
+        "ms": 2.2,
+        "pct": 0
+      }
+    ]
+  },
+  {
+    "page": "collection",
+    "frames": 56,
+    "scrollSpanMs": 1033,
+    "profileTotalMs": 1330.9,
+    "scriptMs": 34.1,
+    "taskMs": 192.9,
+    "styleMs": 16.9,
+    "layoutMs": 10.6,
+    "jsPerFrameMs": 0.61,
+    "stats": {
+      "rafCallbacksDuringScroll": 56,
+      "scrollListenersTotal": 2,
+      "scrollEventsDuringScroll": 56,
+      "ioObserversTotal": 2,
+      "ioCallbacksDuringScroll": 2,
+      "moObserversTotal": 0,
+      "moCallbacksDuringScroll": 0
+    },
+    "top": [
+      {
+        "fn": "(idle)  :0",
+        "ms": 1144.4,
+        "pct": 86
+      },
+      {
+        "fn": "(program)  :0",
+        "ms": 124.6,
+        "pct": 9.4
+      },
+      {
+        "fn": "tick  :43",
+        "ms": 33.4,
+        "pct": 2.5
+      },
+      {
+        "fn": "scrollTo  :0",
+        "ms": 6.4,
+        "pct": 0.5
+      },
+      {
+        "fn": "ys  react-vendor-TI_Rb-F5.js:8",
+        "ms": 1.4,
+        "pct": 0.1
+      },
+      {
+        "fn": "setAttribute  :0",
+        "ms": 1.4,
+        "pct": 0.1
+      },
+      {
+        "fn": "w  catalog-DPj0NMTc.js:1",
+        "ms": 1.2,
+        "pct": 0.1
+      },
+      {
+        "fn": "(anon)  react-vendor-TI_Rb-F5.js:12",
+        "ms": 1.2,
+        "pct": 0.1
+      },
+      {
+        "fn": "(anon)  react-vendor-TI_Rb-F5.js:9",
+        "ms": 1.2,
+        "pct": 0.1
+      },
+      {
+        "fn": "h  react-vendor-TI_Rb-F5.js:8",
+        "ms": 1,
+        "pct": 0.1
+      },
+      {
+        "fn": "Fd  react-vendor-TI_Rb-F5.js:9",
+        "ms": 1,
+        "pct": 0.1
+      },
+      {
+        "fn": "xo  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.9,
+        "pct": 0.1
+      },
+      {
+        "fn": "wi  react-vendor-TI_Rb-F5.js:12",
+        "ms": 0.8,
+        "pct": 0.1
+      },
+      {
+        "fn": "pushState  :0",
+        "ms": 0.7,
+        "pct": 0
+      },
+      {
+        "fn": "p  InfiniteScrollPagination-bXG3JDaJ.js:1",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "createElement  :0",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "oc  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "e.useLayoutEffect  framer-motion-q_H3wBAF.js:1",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Fe  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "$  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "bl  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Lu  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "W  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Pd  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "pass  :40",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "wt  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "lr  react-vendor-TI_Rb-F5.js:10",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Ne  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Rc  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Ce  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      }
+    ]
+  },
+  {
+    "page": "offers",
+    "frames": 56,
+    "scrollSpanMs": 1033,
+    "profileTotalMs": 1326,
+    "scriptMs": 26.5,
+    "taskMs": 187.5,
+    "styleMs": 19.4,
+    "layoutMs": 8.7,
+    "jsPerFrameMs": 0.47,
+    "stats": {
+      "rafCallbacksDuringScroll": 56,
+      "scrollListenersTotal": 2,
+      "scrollEventsDuringScroll": 56,
+      "ioObserversTotal": 2,
+      "ioCallbacksDuringScroll": 2,
+      "moObserversTotal": 0,
+      "moCallbacksDuringScroll": 0
+    },
+    "top": [
+      {
+        "fn": "(idle)  :0",
+        "ms": 1150.6,
+        "pct": 86.8
+      },
+      {
+        "fn": "(program)  :0",
+        "ms": 124.1,
+        "pct": 9.4
+      },
+      {
+        "fn": "tick  :43",
+        "ms": 31.3,
+        "pct": 2.4
+      },
+      {
+        "fn": "scrollTo  :0",
+        "ms": 2.3,
+        "pct": 0.2
+      },
+      {
+        "fn": "b  react-vendor-TI_Rb-F5.js:8",
+        "ms": 1.5,
+        "pct": 0.1
+      },
+      {
+        "fn": "setAttribute  :0",
+        "ms": 1.3,
+        "pct": 0.1
+      },
+      {
+        "fn": "w  catalog-DPj0NMTc.js:1",
+        "ms": 1.2,
+        "pct": 0.1
+      },
+      {
+        "fn": "e.c  react-vendor-TI_Rb-F5.js:9",
+        "ms": 1.1,
+        "pct": 0.1
+      },
+      {
+        "fn": "Qe  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.9,
+        "pct": 0.1
+      },
+      {
+        "fn": "qc  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.8,
+        "pct": 0.1
+      },
+      {
+        "fn": "er  react-vendor-TI_Rb-F5.js:10",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Ne  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Mc  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "_l  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Ce  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "(garbage collector)  :0",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "(anon)  :0",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "So  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "(anon)  :1",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "up  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "pushState  :0",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "D  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "r  framer-motion-q_H3wBAF.js:1",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "setTimeout  :0",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "$  react-vendor-TI_Rb-F5.js:9",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "k  OffersRoute-CEWRvKfP.js:1",
+        "ms": 0.6,
+        "pct": 0
+      },
+      {
+        "fn": "Dr  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.5,
+        "pct": 0
+      },
+      {
+        "fn": "Xi  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.5,
+        "pct": 0
+      },
+      {
+        "fn": "Z  catalog-DPj0NMTc.js:1",
+        "ms": 0.2,
+        "pct": 0
+      },
+      {
+        "fn": "Lo  react-vendor-TI_Rb-F5.js:8",
+        "ms": 0.1,
+        "pct": 0
+      }
+    ]
+  }
+]

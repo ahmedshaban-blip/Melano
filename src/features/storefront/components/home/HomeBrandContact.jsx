@@ -19,6 +19,14 @@ const brandNames = [
   'لوريال',
 ]
 
+/* Four identical copies, because the keyframe shifts the track by exactly one
+   copy (25% of its width) and the copies still ahead have to cover the whole
+   viewport for the entire cycle. With two copies the track was one copy
+   (≈2400 px) wide after the shift, so on a 2560 or 3840 px display the strip
+   ran out of content and went blank before the loop restarted. Three copies
+   (≈7200 px) stay covered on anything up to 7K. */
+const marqueeBrandNames = Array.from({ length: 4 }).flatMap(() => brandNames)
+
 export function BrandsMarquee() {
   const marqueeRef = useRef(null)
   // Two observers, deliberately. `isMarqueeInView` must keep tracking live
@@ -47,7 +55,7 @@ export function BrandsMarquee() {
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       <div>
-        {[...brandNames, ...brandNames].map((brandName, index) => (
+        {marqueeBrandNames.map((brandName, index) => (
           <span key={`${brandName}-${index}`}>{brandName}</span>
         ))}
       </div>

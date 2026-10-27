@@ -1,0 +1,683 @@
+{
+  "base": "http://127.0.0.1:4180",
+  "throttle": 4,
+  "reps": 2,
+  "pageSummary": [
+    {
+      "page": "home",
+      "nodes": 479,
+      "cards": 8,
+      "pageHeight": 11371,
+      "infiniteScroll": false,
+      "scrollFps": 55.6,
+      "p50": 16.7,
+      "p95": 33.3,
+      "worst": 66.6,
+      "over50": 2,
+      "over100": 0,
+      "longTasks": 2,
+      "longTaskMs": 111,
+      "layoutMs": 149.2,
+      "styleMs": 663.6,
+      "scriptMs": 556.4,
+      "styleWrites": 0
+    },
+    {
+      "page": "collection",
+      "nodes": 364,
+      "cards": 6,
+      "pageHeight": 4572,
+      "infiniteScroll": true,
+      "scrollFps": 58.2,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 100,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 1,
+      "longTaskMs": 112,
+      "layoutMs": 76.5,
+      "styleMs": 248.7,
+      "scriptMs": 173.6,
+      "styleWrites": 0
+    },
+    {
+      "page": "offers",
+      "nodes": 364,
+      "cards": 6,
+      "pageHeight": 4572,
+      "infiniteScroll": true,
+      "scrollFps": 58.1,
+      "p50": 16.7,
+      "p95": 16.8,
+      "worst": 83.3,
+      "over50": 1,
+      "over100": 0,
+      "longTasks": 1,
+      "longTaskMs": 77,
+      "layoutMs": 83,
+      "styleMs": 258.2,
+      "scriptMs": 174.9,
+      "styleWrites": 0
+    }
+  ],
+  "navSummary": [
+    {
+      "hop": "home->collection",
+      "wallMs": 8052,
+      "worstFrame": 100,
+      "over50": 1,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "layoutMs": 0,
+      "styleMs": 527.4,
+      "scriptMs": 171.9
+    },
+    {
+      "hop": "collection->offers",
+      "wallMs": 8056,
+      "worstFrame": 16.8,
+      "over50": 0,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "layoutMs": 0,
+      "styleMs": 512.1,
+      "scriptMs": 157.2
+    },
+    {
+      "hop": "offers->home",
+      "wallMs": 3224,
+      "worstFrame": 250.1,
+      "over50": 2,
+      "longTasks": 2,
+      "longTaskMs": 254,
+      "layoutMs": 58.8,
+      "styleMs": 441.5,
+      "scriptMs": 539.5
+    },
+    {
+      "hop": "home->offers",
+      "wallMs": 8070,
+      "worstFrame": 99.9,
+      "over50": 1,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "layoutMs": 0,
+      "styleMs": 573.7,
+      "scriptMs": 159.7
+    }
+  ],
+  "pages": [
+    {
+      "page": "home",
+      "url": "/",
+      "rep": 1,
+      "settle": {
+        "nodes": 479,
+        "cards": 8,
+        "images": 22,
+        "imagesLoaded": 14,
+        "height": 11371,
+        "infinite": false
+      },
+      "scroll": {
+        "frames": 322,
+        "durationMs": 5874,
+        "avgFps": 55,
+        "p50": 16.7,
+        "p90": 16.8,
+        "p95": 33.3,
+        "worst": 50.1,
+        "over33": 4,
+        "over50": 1,
+        "over100": 0,
+        "longTasks": 1,
+        "longTaskTotalMs": 67,
+        "worstLongTasks": [
+          [
+            9737,
+            67
+          ]
+        ],
+        "styleWrites": 0,
+        "topWriters": [],
+        "slowFrames": [
+          [
+            1125,
+            50.1
+          ]
+        ],
+        "layoutMs": 119.6,
+        "styleMs": 663.6,
+        "scriptMs": 556.4,
+        "taskMs": 3849.1,
+        "layoutCount": 39,
+        "recalcStyleCount": 322
+      },
+      "consoleErrors": []
+    },
+    {
+      "page": "collection",
+      "url": "/collection",
+      "rep": 1,
+      "settle": {
+        "nodes": 364,
+        "cards": 6,
+        "images": 10,
+        "imagesLoaded": 10,
+        "height": 4572,
+        "infinite": true
+      },
+      "scroll": {
+        "frames": 167,
+        "durationMs": 2918,
+        "avgFps": 57.4,
+        "p50": 16.7,
+        "p90": 16.7,
+        "p95": 16.8,
+        "worst": 100,
+        "over33": 2,
+        "over50": 1,
+        "over100": 0,
+        "longTasks": 1,
+        "longTaskTotalMs": 112,
+        "worstLongTasks": [
+          [
+            7478,
+            112
+          ]
+        ],
+        "styleWrites": 0,
+        "topWriters": [],
+        "slowFrames": [
+          [
+            991,
+            100
+          ]
+        ],
+        "layoutMs": 75.7,
+        "styleMs": 232.1,
+        "scriptMs": 154.2,
+        "taskMs": 1309.9,
+        "layoutCount": 20,
+        "recalcStyleCount": 168
+      },
+      "consoleErrors": []
+    },
+    {
+      "page": "offers",
+      "url": "/offers",
+      "rep": 1,
+      "settle": {
+        "nodes": 364,
+        "cards": 6,
+        "images": 10,
+        "imagesLoaded": 10,
+        "height": 4572,
+        "infinite": true
+      },
+      "scroll": {
+        "frames": 164,
+        "durationMs": 2834,
+        "avgFps": 58.1,
+        "p50": 16.7,
+        "p90": 16.7,
+        "p95": 16.7,
+        "worst": 83.3,
+        "over33": 1,
+        "over50": 1,
+        "over100": 0,
+        "longTasks": 1,
+        "longTaskTotalMs": 77,
+        "worstLongTasks": [
+          [
+            7546,
+            77
+          ]
+        ],
+        "styleWrites": 0,
+        "topWriters": [],
+        "slowFrames": [
+          [
+            1038,
+            83.3
+          ]
+        ],
+        "layoutMs": 83,
+        "styleMs": 238.6,
+        "scriptMs": 174.9,
+        "taskMs": 1331.2,
+        "layoutCount": 21,
+        "recalcStyleCount": 165
+      },
+      "consoleErrors": []
+    },
+    {
+      "page": "home",
+      "url": "/",
+      "rep": 2,
+      "settle": {
+        "nodes": 479,
+        "cards": 8,
+        "images": 22,
+        "imagesLoaded": 13,
+        "height": 9790,
+        "infinite": false
+      },
+      "scroll": {
+        "frames": 287,
+        "durationMs": 5174,
+        "avgFps": 55.6,
+        "p50": 16.7,
+        "p90": 16.8,
+        "p95": 33.3,
+        "worst": 66.6,
+        "over33": 5,
+        "over50": 2,
+        "over100": 0,
+        "longTasks": 2,
+        "longTaskTotalMs": 111,
+        "worstLongTasks": [
+          [
+            7748,
+            58
+          ],
+          [
+            7827,
+            53
+          ]
+        ],
+        "styleWrites": 0,
+        "topWriters": [],
+        "slowFrames": [
+          [
+            1842,
+            66.6
+          ],
+          [
+            1259,
+            50.1
+          ]
+        ],
+        "layoutMs": 149.2,
+        "styleMs": 615.2,
+        "scriptMs": 471.7,
+        "taskMs": 3488.4,
+        "layoutCount": 40,
+        "recalcStyleCount": 288
+      },
+      "consoleErrors": []
+    },
+    {
+      "page": "collection",
+      "url": "/collection",
+      "rep": 2,
+      "settle": {
+        "nodes": 364,
+        "cards": 6,
+        "images": 10,
+        "imagesLoaded": 10,
+        "height": 4572,
+        "infinite": true
+      },
+      "scroll": {
+        "frames": 163,
+        "durationMs": 2811,
+        "avgFps": 58.2,
+        "p50": 16.7,
+        "p90": 16.7,
+        "p95": 16.8,
+        "worst": 66.7,
+        "over33": 1,
+        "over50": 1,
+        "over100": 0,
+        "longTasks": 1,
+        "longTaskTotalMs": 74,
+        "worstLongTasks": [
+          [
+            7497,
+            74
+          ]
+        ],
+        "styleWrites": 0,
+        "topWriters": [],
+        "slowFrames": [
+          [
+            1003,
+            66.7
+          ]
+        ],
+        "layoutMs": 76.5,
+        "styleMs": 248.7,
+        "scriptMs": 173.6,
+        "taskMs": 1333.9,
+        "layoutCount": 21,
+        "recalcStyleCount": 163
+      },
+      "consoleErrors": []
+    },
+    {
+      "page": "offers",
+      "url": "/offers",
+      "rep": 2,
+      "settle": {
+        "nodes": 364,
+        "cards": 6,
+        "images": 10,
+        "imagesLoaded": 10,
+        "height": 4572,
+        "infinite": true
+      },
+      "scroll": {
+        "frames": 161,
+        "durationMs": 2792,
+        "avgFps": 57.9,
+        "p50": 16.7,
+        "p90": 16.7,
+        "p95": 16.8,
+        "worst": 66.7,
+        "over33": 2,
+        "over50": 1,
+        "over100": 0,
+        "longTasks": 1,
+        "longTaskTotalMs": 68,
+        "worstLongTasks": [
+          [
+            7524,
+            68
+          ]
+        ],
+        "styleWrites": 0,
+        "topWriters": [],
+        "slowFrames": [
+          [
+            998,
+            66.7
+          ]
+        ],
+        "layoutMs": 68.4,
+        "styleMs": 258.2,
+        "scriptMs": 165,
+        "taskMs": 1381.4,
+        "layoutCount": 20,
+        "recalcStyleCount": 161
+      },
+      "consoleErrors": []
+    }
+  ],
+  "navs": [
+    {
+      "rep": 1,
+      "hops": [
+        {
+          "label": "home->collection",
+          "from": "/",
+          "to": "/collection",
+          "wallMs": 8052,
+          "frames": 474,
+          "durationMs": 8014,
+          "avgFps": 59.3,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.8,
+          "worst": 100,
+          "over33": 2,
+          "over50": 1,
+          "over100": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "worstLongTasks": [],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [
+            [
+              116,
+              100
+            ]
+          ],
+          "layoutMs": 0,
+          "styleMs": 527.4,
+          "scriptMs": 171.9,
+          "taskMs": 2785.3,
+          "settledUrl": "/"
+        },
+        {
+          "label": "collection->offers",
+          "from": "/collection",
+          "to": "/offers",
+          "wallMs": 8046,
+          "frames": 481,
+          "durationMs": 8016,
+          "avgFps": 60.1,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.7,
+          "worst": 16.8,
+          "over33": 0,
+          "over50": 0,
+          "over100": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "worstLongTasks": [],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [],
+          "layoutMs": 0,
+          "styleMs": 512.1,
+          "scriptMs": 157.2,
+          "taskMs": 2160.3,
+          "settledUrl": "/collection"
+        },
+        {
+          "label": "offers->home",
+          "from": "/offers",
+          "to": "/",
+          "wallMs": 3223,
+          "frames": 172,
+          "durationMs": 3200,
+          "avgFps": 53.9,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.8,
+          "worst": 233.3,
+          "over33": 4,
+          "over50": 2,
+          "over100": 1,
+          "longTasks": 2,
+          "longTaskTotalMs": 242,
+          "worstLongTasks": [
+            [
+              5015,
+              170
+            ],
+            [
+              5185,
+              72
+            ]
+          ],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [
+            [
+              2525,
+              233.3
+            ],
+            [
+              2609,
+              66.7
+            ]
+          ],
+          "layoutMs": 55.4,
+          "styleMs": 441.5,
+          "scriptMs": 478.3,
+          "taskMs": 2105.1,
+          "settledUrl": "/"
+        },
+        {
+          "label": "home->offers",
+          "from": "/",
+          "to": "/offers",
+          "wallMs": 8052,
+          "frames": 479,
+          "durationMs": 8029,
+          "avgFps": 59.7,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.7,
+          "worst": 66.6,
+          "over33": 1,
+          "over50": 1,
+          "over100": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "worstLongTasks": [],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [
+            [
+              6951,
+              66.6
+            ]
+          ],
+          "layoutMs": 0,
+          "styleMs": 573.7,
+          "scriptMs": 159.7,
+          "taskMs": 2811.4,
+          "settledUrl": "/"
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "hops": [
+        {
+          "label": "home->collection",
+          "from": "/",
+          "to": "/collection",
+          "wallMs": 8040,
+          "frames": 476,
+          "durationMs": 8015,
+          "avgFps": 59.5,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.7,
+          "worst": 50,
+          "over33": 1,
+          "over50": 0,
+          "over100": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "worstLongTasks": [],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [],
+          "layoutMs": 0,
+          "styleMs": 484.6,
+          "scriptMs": 159.4,
+          "taskMs": 2493.6,
+          "settledUrl": "/"
+        },
+        {
+          "label": "collection->offers",
+          "from": "/collection",
+          "to": "/offers",
+          "wallMs": 8056,
+          "frames": 481,
+          "durationMs": 8022,
+          "avgFps": 60,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.7,
+          "worst": 16.8,
+          "over33": 0,
+          "over50": 0,
+          "over100": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "worstLongTasks": [],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [],
+          "layoutMs": 0,
+          "styleMs": 494.2,
+          "scriptMs": 152.5,
+          "taskMs": 2141,
+          "settledUrl": "/collection"
+        },
+        {
+          "label": "offers->home",
+          "from": "/offers",
+          "to": "/",
+          "wallMs": 3224,
+          "frames": 167,
+          "durationMs": 3202,
+          "avgFps": 52.3,
+          "p50": 16.7,
+          "p90": 16.8,
+          "p95": 33.3,
+          "worst": 250.1,
+          "over33": 3,
+          "over50": 1,
+          "over100": 1,
+          "longTasks": 2,
+          "longTaskTotalMs": 254,
+          "worstLongTasks": [
+            [
+              5104,
+              167
+            ],
+            [
+              5282,
+              87
+            ]
+          ],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [
+            [
+              2644,
+              250.1
+            ]
+          ],
+          "layoutMs": 58.8,
+          "styleMs": 440.5,
+          "scriptMs": 539.5,
+          "taskMs": 2149,
+          "settledUrl": "/"
+        },
+        {
+          "label": "home->offers",
+          "from": "/",
+          "to": "/offers",
+          "wallMs": 8070,
+          "frames": 476,
+          "durationMs": 8025,
+          "avgFps": 59.4,
+          "p50": 16.7,
+          "p90": 16.7,
+          "p95": 16.8,
+          "worst": 99.9,
+          "over33": 1,
+          "over50": 1,
+          "over100": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "worstLongTasks": [],
+          "styleWrites": 0,
+          "topWriters": [],
+          "slowFrames": [
+            [
+              6996,
+              99.9
+            ]
+          ],
+          "layoutMs": 0,
+          "styleMs": 570.2,
+          "scriptMs": 157.5,
+          "taskMs": 2894.2,
+          "settledUrl": "/"
+        }
+      ]
+    }
+  ]
+}

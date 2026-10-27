@@ -1,0 +1,397 @@
+{
+  "desktop": {
+    "top": {
+      "scrollY": 0,
+      "height": 6036,
+      "heroClass": "home-hero home-hero--entered",
+      "brandsClass": "home-brands",
+      "css": {
+        "bloom": {
+          "name": "home-gold-bloom",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "skincare": {
+          "name": "atelier-frame-drift",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "fragrance": {
+          "name": "atelier-frame-drift-alt",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "marquee": {
+          "name": "home-brands-marquee",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaBtn": {
+          "name": "rosePulse",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaArrow": {
+          "name": "iosBounce",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "loader": null
+      },
+      "infinite": [
+        {
+          "name": "home-gold-bloom",
+          "state": "running",
+          "target": "SPAN.home-hero__gold-bloom",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "opacity",
+            "transform"
+          ]
+        },
+        {
+          "name": "atelier-frame-drift",
+          "state": "running",
+          "target": "PICTURE.home-hero__atelier-frame home-hero__atel",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "transform"
+          ]
+        },
+        {
+          "name": "atelier-frame-drift-alt",
+          "state": "running",
+          "target": "PICTURE.home-hero__atelier-frame home-hero__atel",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "transform"
+          ]
+        }
+      ],
+      "runningOffscreen": [],
+      "runningCount": 3,
+      "total": 5
+    },
+    "bottom": {
+      "scrollY": 4332,
+      "height": 5232,
+      "heroClass": "home-hero home-hero--paused home-hero--entered",
+      "brandsClass": "home-brands home-brands--in-view",
+      "css": {
+        "bloom": {
+          "name": "home-gold-bloom",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "skincare": {
+          "name": "atelier-frame-drift",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "fragrance": {
+          "name": "atelier-frame-drift-alt",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "marquee": {
+          "name": "home-brands-marquee",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "pwaBtn": {
+          "name": "rosePulse",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaArrow": {
+          "name": "iosBounce",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "loader": null
+      },
+      "infinite": [
+        {
+          "name": "home-brands-marquee",
+          "state": "running",
+          "target": "DIV.",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "transform"
+          ]
+        }
+      ],
+      "runningOffscreen": [],
+      "runningCount": 1,
+      "total": 6
+    },
+    "backTop": {
+      "scrollY": 0,
+      "height": 5232,
+      "heroClass": "home-hero home-hero--entered",
+      "brandsClass": "home-brands",
+      "css": {
+        "bloom": {
+          "name": "home-gold-bloom",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "skincare": {
+          "name": "atelier-frame-drift",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "fragrance": {
+          "name": "atelier-frame-drift-alt",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "marquee": {
+          "name": "home-brands-marquee",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaBtn": {
+          "name": "rosePulse",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaArrow": {
+          "name": "iosBounce",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "loader": null
+      },
+      "infinite": [
+        {
+          "name": "home-gold-bloom",
+          "state": "running",
+          "target": "SPAN.home-hero__gold-bloom",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "opacity",
+            "transform"
+          ]
+        },
+        {
+          "name": "atelier-frame-drift",
+          "state": "running",
+          "target": "PICTURE.home-hero__atelier-frame home-hero__atel",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "transform"
+          ]
+        },
+        {
+          "name": "atelier-frame-drift-alt",
+          "state": "running",
+          "target": "PICTURE.home-hero__atelier-frame home-hero__atel",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "transform"
+          ]
+        }
+      ],
+      "runningOffscreen": [],
+      "runningCount": 3,
+      "total": 6
+    }
+  },
+  "mobile": {
+    "top": {
+      "scrollY": 0,
+      "height": 9790,
+      "heroClass": "home-hero home-hero--entered",
+      "brandsClass": "home-brands",
+      "css": {
+        "bloom": {
+          "name": "home-gold-bloom",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "skincare": {
+          "name": "atelier-frame-drift",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "fragrance": {
+          "name": "atelier-frame-drift-alt",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "marquee": {
+          "name": "home-brands-marquee",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaBtn": {
+          "name": "rosePulse",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaArrow": {
+          "name": "iosBounce",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "loader": null
+      },
+      "infinite": [
+        {
+          "name": "home-gold-bloom",
+          "state": "running",
+          "target": "SPAN.home-hero__gold-bloom",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "opacity",
+            "transform"
+          ]
+        }
+      ],
+      "runningOffscreen": [],
+      "runningCount": 1,
+      "total": 4
+    },
+    "bottom": {
+      "scrollY": 9790,
+      "height": 10930,
+      "heroClass": "home-hero home-hero--paused home-hero--entered",
+      "brandsClass": "home-brands",
+      "css": {
+        "bloom": {
+          "name": "home-gold-bloom",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "skincare": {
+          "name": "atelier-frame-drift",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "fragrance": {
+          "name": "atelier-frame-drift-alt",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "marquee": {
+          "name": "home-brands-marquee",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaBtn": {
+          "name": "rosePulse",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "pwaArrow": {
+          "name": "iosBounce",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "loader": null
+      },
+      "infinite": [
+        {
+          "name": "rosePulse",
+          "state": "running",
+          "target": "BUTTON.pwa-btn-install",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "opacity",
+            "transform"
+          ]
+        }
+      ],
+      "runningOffscreen": [],
+      "runningCount": 1,
+      "total": 5
+    },
+    "backTop": {
+      "scrollY": 0,
+      "height": 10930,
+      "heroClass": "home-hero home-hero--entered",
+      "brandsClass": "home-brands",
+      "css": {
+        "bloom": {
+          "name": "home-gold-bloom",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "skincare": {
+          "name": "atelier-frame-drift",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "fragrance": {
+          "name": "atelier-frame-drift-alt",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "marquee": {
+          "name": "home-brands-marquee",
+          "play": "paused",
+          "iter": "infinite"
+        },
+        "pwaBtn": {
+          "name": "rosePulse",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "pwaArrow": {
+          "name": "iosBounce",
+          "play": "running",
+          "iter": "infinite"
+        },
+        "loader": null
+      },
+      "infinite": [
+        {
+          "name": "home-gold-bloom",
+          "state": "running",
+          "target": "SPAN.home-hero__gold-bloom",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "opacity",
+            "transform"
+          ]
+        },
+        {
+          "name": "rosePulse",
+          "state": "running",
+          "target": "BUTTON.pwa-btn-install",
+          "inViewport": true,
+          "iterations": null,
+          "props": [
+            "composite",
+            "opacity",
+            "transform"
+          ]
+        }
+      ],
+      "runningOffscreen": [],
+      "runningCount": 2,
+      "total": 5
+    }
+  }
+}

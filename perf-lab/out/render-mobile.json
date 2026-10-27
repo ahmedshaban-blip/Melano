@@ -1,0 +1,202 @@
+{
+  "collection": {
+    "url": "/collection",
+    "name": "collection",
+    "results": [
+      {
+        "step": "viewModeToggle",
+        "ms": 837,
+        "nf": 0,
+        "io": 1,
+        "nfStacks": {},
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "filterToggle",
+        "ms": 821,
+        "nf": 0,
+        "io": 2,
+        "nfStacks": {},
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "sortChange x2",
+        "ms": 938,
+        "nf": 12,
+        "io": 2,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 6,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 6
+        },
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "categoryToggle x2",
+        "ms": 934,
+        "nf": 12,
+        "io": 1,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 6,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 6
+        },
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "priceSlider x3",
+        "ms": 1286,
+        "nf": 8,
+        "io": 3,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 4,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 4
+        },
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 8
+      },
+      {
+        "step": "scrollPage",
+        "ms": 1630,
+        "nf": 10,
+        "io": 0,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 5,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 5
+        },
+        "ioStacks": [],
+        "commits": 1,
+        "gridNodes": 5
+      }
+    ]
+  },
+  "offers": {
+    "url": "/offers",
+    "name": "offers",
+    "results": [
+      {
+        "step": "viewModeToggle",
+        "ms": 816,
+        "nf": 0,
+        "io": 1,
+        "nfStacks": {},
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "filterToggle",
+        "ms": 815,
+        "nf": 0,
+        "io": 2,
+        "nfStacks": {},
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 0,
+        "gridNodes": 0
+      },
+      {
+        "step": "sortChange x2",
+        "ms": 926,
+        "nf": 12,
+        "io": 2,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 6,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 6
+        },
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "categoryToggle x2",
+        "ms": 912,
+        "nf": 12,
+        "io": 1,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 6,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 6
+        },
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 12
+      },
+      {
+        "step": "priceSlider x3",
+        "ms": 1304,
+        "nf": 8,
+        "io": 3,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 4,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 4
+        },
+        "ioStacks": [
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)",
+          "l (InfiniteScrollPagination-bXG3JDaJ.js:1:12285) <- Vc (react-vendor-TI_Rb-F5.js:8:91784) <- El (react-vendor-TI_Rb-F5.js:8:106907)"
+        ],
+        "commits": 2,
+        "gridNodes": 8
+      },
+      {
+        "step": "scrollPage",
+        "ms": 1648,
+        "nf": 10,
+        "io": 0,
+        "nfStacks": {
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15665": 5,
+          "w (http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:2202) <- http://127.0.0.1:4180/assets/catalog-DPj0NMTc.js:1:15855": 5
+        },
+        "ioStacks": [],
+        "commits": 1,
+        "gridNodes": 5
+      }
+    ]
+  },
+  "home": {
+    "url": "/",
+    "name": "home",
+    "results": [
+      {
+        "step": "scrollPage",
+        "ms": 1923,
+        "nf": 0,
+        "io": 0,
+        "nfStacks": {},
+        "ioStacks": [],
+        "commits": 0,
+        "gridNodes": 0
+      }
+    ]
+  }
+}
