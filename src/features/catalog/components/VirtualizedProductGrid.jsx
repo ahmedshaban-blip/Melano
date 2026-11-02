@@ -1,3 +1,18 @@
+'use no memo'
+/* React Compiler must not memoize this component.
+ *
+ * `useWindowVirtualizer` owns mutable measurement state and drives its own
+ * re-renders from that state. Under the compiler's automatic memoization the
+ * component stops re-rendering when the virtualizer reports a new visible
+ * range, so `getVirtualItems()` keeps returning the empty first result and NOT
+ * A SINGLE row (and therefore not a single product image) is mounted — the
+ * grid spacer still reports the full height, which is exactly the "images
+ * disappeared" symptom. `'use no memo'` is React's supported escape hatch for
+ * libraries that manage their own state this way.
+ *
+ * The admin search-insights table takes the same escape hatch for the same
+ * reason (see SearchInsightsVirtualTable.jsx). */
+
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useWindowVirtualizer } from '@tanstack/react-virtual'
 import { useElementDocumentOffset, useResponsiveGridColumns } from '../../../shared/hooks/useVirtualGridMetrics.js'

@@ -1,3 +1,5 @@
+'use no memo'
+
 import { memo, useEffect, useRef } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
 
