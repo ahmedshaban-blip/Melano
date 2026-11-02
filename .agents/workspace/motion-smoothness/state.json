@@ -1,0 +1,25 @@
+{
+  "feature": "motion-smoothness",
+  "title": "Smooth right/left entrance motion on mobile (no dropped frames)",
+  "path": "B",
+  "current_stage": "performance",
+  "status": "in_progress",
+  "iteration_counts": {
+    "qa_fix_loop": 0,
+    "security_fix_loop": 0,
+    "performance_fix_loop": 0,
+    "review_fix_loop": 0,
+    "refactor_rollback_loop": 0
+  },
+  "gates": {
+    "gate_1_requirements": "approved",
+    "ui_gap_decision": "none",
+    "gate_2_architecture": "approved",
+    "final_acceptance": "pending"
+  },
+  "snapshots": {
+    "pre_implementation": true,
+    "pre_refactor": false
+  },
+  "completed_stages": ["requirements"]
+}

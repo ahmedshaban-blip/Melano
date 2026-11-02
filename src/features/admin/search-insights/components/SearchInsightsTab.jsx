@@ -1,10 +1,11 @@
-function formatSearchDate(date) {
-  return new Intl.DateTimeFormat('ar-EG', {
-    day: 'numeric',
-    month: 'short',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(date))
+import { SearchInsightsVirtualTable } from './SearchInsightsVirtualTable.jsx'
+
+function SearchInsightsTableSkeleton() {
+  return (
+    <div className="search-insights-table-skeleton" aria-hidden="true">
+      {Array.from({ length: 8 }, (_, index) => <span className="skeleton-shimmer" key={index} aria-hidden="true" />)}
+    </div>
+  )
 }
 
 export function SearchInsightsTab({
@@ -93,35 +94,10 @@ export function SearchInsightsTab({
           </div>
         </div>
         {isLoading ? <p className="search-insights-state">جاري تحميل بيانات البحث...</p> : null}
+        {isLoading ? <SearchInsightsTableSkeleton /> : null}
         {errorMessage ? <p className="search-insights-state search-insights-state--error">{errorMessage}</p> : null}
         {!isLoading && !errorMessage ? (
-          <div className="table-responsive">
-            <table className="admin-data-table">
-              <thead><tr><th>الاستعلام</th><th>مرات البحث</th><th>بلا نتائج</th><th>نقرات</th><th>إضافة للسلة</th><th>آخر بحث</th></tr></thead>
-              <tbody>
-                {filteredQueries.map((insight) => (
-                  <tr key={insight.query}>
-                    <td><strong className="search-insights-query">{insight.query}</strong></td>
-                    <td>{insight.searchCount}</td>
-                    <td>
-                      {insight.zeroResultsCount > 0 ? (
-                        <span className="search-insights-zero">
-                          <span className="material-symbols-outlined" style={{ fontSize: '0.85rem' }} aria-hidden="true">error</span>
-                          {insight.zeroResultsCount}
-                        </span>
-                      ) : (
-                        <span>0</span>
-                      )}
-                    </td>
-                    <td>{insight.resultClicks}</td>
-                    <td>{insight.cartAdditions}</td>
-                    <td>{formatSearchDate(insight.lastSearchedAt)}</td>
-                  </tr>
-                ))}
-                {filteredQueries.length === 0 ? <tr><td colSpan="6" className="search-insights-empty">لا توجد استعلامات مطابقة للفلاتر المحددة.</td></tr> : null}
-              </tbody>
-            </table>
-          </div>
+          <SearchInsightsVirtualTable queries={filteredQueries} resetKey={`${queryFilter}|${statusFilter}|${sortBy}|${period}`} />
         ) : null}
       </section>
     </>

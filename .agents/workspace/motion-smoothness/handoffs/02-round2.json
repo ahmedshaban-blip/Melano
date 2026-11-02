@@ -1,0 +1,35 @@
+{
+  "agent": "orchestrator+performance+bug-fixer",
+  "feature": "motion-smoothness",
+  "path": "B",
+  "round": 2,
+  "status": "success",
+  "executive_summary": "Two findings. (1) DECISIVE: the phone was almost certainly looking at a STALE build — main.jsx registered /sw.js unconditionally, and that worker caches the shell cache-first, so a browser that installed it kept loading old CSS/JS while the dev server served new files. The inspector browser confirmed this (even round-1 CSS was absent until the worker was cleared). Fixed by registering the worker in PROD only and bumping CACHE_NAME to v3. (2) Real per-frame costs removed: a 40px-blur text-shadow was re-rastered on the moving heading layer (now held off during the arrival and restored after settle); the mobile panel was stretched to the full hero height by the round-1 rule (741px vs 625px, now content-sized and flex-centred); the hero-sized gold-bloom now starts after the entrance. Full suite 305 tests green.",
+  "artifacts": [
+    ".agents/workspace/motion-smoothness/performance-report-round2.md",
+    ".agents/workspace/motion-smoothness/evidence-round2.md",
+    ".agents/workspace/motion-smoothness/bug-fix-log.md"
+  ],
+  "files_changed": [
+    "src/main.jsx",
+    "public/sw.js",
+    "src/styles/utilities.css",
+    "src/styles/editorial-atelier.css",
+    "src/styles/heroMobileMotion.test.js"
+  ],
+  "commands_run": [
+    { "cmd": "npx vitest run", "result": "pass", "summary": "52 files, 305 tests passed." },
+    { "cmd": "npx eslint src/main.jsx src/styles/heroMobileMotion.test.js", "result": "pass", "summary": "0 problems." }
+  ],
+  "findings": [
+    { "id": "R2-ROOT", "severity": "high", "file": "src/main.jsx", "line": 35, "description": "Service worker registered in dev; cache-first shell made edits invisible on an already-installed browser.", "fix": "Register only when import.meta.env.PROD; bump sw CACHE_NAME to v3." },
+    { "id": "R2-A", "severity": "high", "file": "src/styles/utilities.css", "line": 4910, "description": "40px-blur text-shadow re-rastered on the moving heading layer every frame.", "fix": "text-shadow none during arrival, restored under .home-hero--entered after a 0.95s delay." },
+    { "id": "R2-B", "severity": "high", "file": "src/styles/editorial-atelier.css", "line": 502, "description": "Mobile panel stretched to full hero height by top:0/bottom:0.", "fix": "position: relative + content sizing + flex centring." }
+  ],
+  "open_questions": [
+    "Real per-frame timing NOT MEASURED (inspector browser is in prefers-reduced-motion and runs backgrounded). The handset is the only valid observer.",
+    "A device that already installed the old worker needs ONE hard reload / clear-site-data to receive round 1 + round 2."
+  ],
+  "next_recommended": "human",
+  "notes": "No git writes performed by this round. NOTE: several touched files were already staged by an earlier step; this round did not run any git command."
+}

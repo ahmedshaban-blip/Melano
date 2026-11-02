@@ -1300,6 +1300,61 @@
   color: var(--color-on-surface-variant);
   text-align: center;
 }
+.search-insights-virtual-viewport {
+  max-height: min(70vh, 37.5rem);
+  overflow: auto !important;
+  overscroll-behavior: contain;
+}
+
+.search-insights-table-skeleton {
+  display: grid;
+  gap: 1px;
+  min-height: 30rem;
+  padding: 0 var(--space-3) var(--space-3);
+  background: var(--color-surface-container-lowest);
+}
+
+.search-insights-table-skeleton span {
+  display: block;
+  height: 3.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+}
+
+.search-insights-virtual-table {
+  min-width: 52rem;
+  table-layout: fixed;
+}
+
+.search-insights-virtual-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.search-insights-virtual-table .search-insights-data-row {
+  height: 3.75rem;
+}
+
+.search-insights-virtual-table .search-insights-data-row td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-insights-virtual-table .search-insights-virtual-spacer,
+.search-insights-virtual-table .search-insights-virtual-spacer:hover {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+
+.search-insights-virtual-table .search-insights-virtual-spacer td {
+  border: 0;
+  padding: 0;
+}
 
 /* Custom Availability Update Modal */
 .availability-modal-overlay {

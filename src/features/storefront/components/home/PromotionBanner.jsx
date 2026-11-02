@@ -72,16 +72,16 @@ export function PromotionBanner() {
     <motion.section
       ref={bannerRef}
       className="home-promo"
-      initial={{ opacity: 0, x: -120, scale: 0.97 }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -120, scale: 0.97 }}
+      initial={{ opacity: 0, x: -120 }}
+      animate={shouldAnimate ? { opacity: 1, x: 0 } : { opacity: 0, x: -120 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <PromoPicture targetRef={bannerRef} parallaxEnabled={parallaxEnabled} />
       <span />
       <motion.div
         className="home-promo__content"
-        initial={{ opacity: 0, x: 120, scale: 0.97 }}
-        animate={shouldAnimate ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 120, scale: 0.97 }}
+        initial={{ opacity: 0, x: 120 }}
+        animate={shouldAnimate ? { opacity: 1, x: 0 } : { opacity: 0, x: 120 }}
         transition={{ duration: 0.85, delay: shouldAnimate ? 0.15 : 0, ease: [0.22, 1, 0.36, 1] }}
       >
         <h2>اختيارات ميلانو اليومية</h2>

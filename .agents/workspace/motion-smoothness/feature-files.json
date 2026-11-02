@@ -1,0 +1,13 @@
+{
+  "files": [
+    { "path": "src/features/storefront/pages/heroEntrance.js", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/features/storefront/components/home/CinematicHero.jsx", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/features/storefront/components/home/homeMotion.jsx", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/features/storefront/components/home/PromotionBanner.jsx", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/features/storefront/components/home/HomeBrandContact.jsx", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/styles/editorial-atelier.css", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/styles/utilities.css", "kind": "source", "created_by": "bug-fixer" },
+    { "path": "src/features/storefront/pages/HomePage.motion.test.jsx", "kind": "test", "created_by": "bug-fixer" },
+    { "path": "src/features/storefront/pages/homeRevealMotion.test.js", "kind": "test", "created_by": "bug-fixer" }
+  ]
+}

@@ -2470,6 +2470,50 @@
   transition: transform 300ms ease;
 }
 
+.search-results-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block-start: var(--space-5);
+}
+
+.search-results-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.search-results-pagination button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+  padding-inline: 0.75rem;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface-container-lowest);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.search-results-pagination button:hover:not(:disabled),
+.search-results-pagination button[aria-current='page'] {
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.search-results-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.search-results-pagination__ellipsis {
+  min-width: 1.5rem;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
 .brand-story__link:hover::after {
   transform: scaleX(1);
 }
@@ -4815,12 +4859,19 @@
   inset: 0;
   background: radial-gradient(circle at 2% 56%, rgba(212, 175, 55, 0.22), transparent 46%);
   pointer-events: none;
-  /* Held until the hero's entrance has finished. `inset: -30%` makes this box
-     2.56x the viewport, and the keyframes move `scale` on a radial gradient, so
-     every frame is a fresh raster of a full-viewport painted layer - on the same
-     frames the hero content is sliding in. The existing `.home-hero--paused`
-     rule already suspends it off-screen; this adds the entrance. */
+  /* Started once the reveal gate opens (`--entered`), suspended once the hero
+     scrolls away (`--paused`). The keyframes are translate + opacity only — a
+     compositor move plus a layer-alpha change, never a re-raster.
+     The `animation-delay` holds it back for the whole entrance window: it is a
+     hero-sized layer, and its `opacity 0.5 -> 1` keyframe blends the full hero
+     every frame, so starting it on the same frames the heading/body/CTA slide
+     in is one more full-area blend competing for the budget. The delay is
+     measured in running time, so it begins ~1s after the gate opens, i.e. after
+     the entrance has settled (0.02 + 2*0.09 + 0.72s). Invisible either way on a
+     7s alternate loop. */
   animation: home-gold-bloom 7s var(--motion-ease-heading) infinite alternate;
+  animation-delay: 1s;
+  animation-fill-mode: backwards;
   animation-play-state: paused;
 }
 
@@ -4863,8 +4914,21 @@
   line-height: 1.02;
   letter-spacing: -0.04em;
   text-wrap: balance;
-  text-shadow: var(--text-heading-shadow-strong);
+  /* Held off until the entrance has settled. `--text-heading-shadow-strong` is
+     a 40px-blur shadow (tokens.css), and a text shadow is painted into the
+     element's own raster — so on this, the most-promoted, most-visible layer of
+     the hero it was re-rastered on every frame of the 0.72s slide, which is the
+     one per-frame raster cost the other reveals do not share. At rest the glow
+     is restored, so the look is unchanged; during the ~0.9s arrival a 14%-alpha
+     40px blur is imperceptible. The 0.95s delay clears the whole stagger
+     (0.02 + 2*0.09 + 0.72s). */
+  text-shadow: none;
+  transition: text-shadow 0.01s linear 0.95s;
   animation: none;
+}
+
+.home-hero--entered .home-hero__content h1 {
+  text-shadow: var(--text-heading-shadow-strong);
 }
 
 .home-hero__content h1::after {
@@ -4886,8 +4950,16 @@
   font-size: var(--font-size-body-lg);
   font-weight: 500;
   line-height: 1.85;
-  text-shadow: 0 1px 8px rgba(255, 248, 240, 0.4);
+  /* Same reasoning as the h1 above, though this blur is small (8px). Held off
+     during the arrival and restored with it, so the moving layer stays free of
+     any shadow re-raster. */
+  text-shadow: none;
+  transition: text-shadow 0.01s linear 0.95s;
   animation: none;
+}
+
+.home-hero--entered .home-hero__content p {
+  text-shadow: 0 1px 8px rgba(255, 248, 240, 0.4);
 }
 
 .home-hero__cta {
@@ -5232,6 +5304,13 @@
   .home-hero__content p,
   .home-hero__cta {
     animation: none;
+  }
+
+  /* No entrance to wait for, so restore the heading/body glow immediately
+     instead of after the 0.95s motion delay. */
+  .home-hero__content h1,
+  .home-hero__content p {
+    transition: none;
   }
 
   .section-header h1,
@@ -7239,6 +7318,12 @@
   transform: scaleX(var(--load-more-progress, 0));
   transform-origin: right;
   transition: transform 300ms ease;
+}
+
+@media (max-width: 640px) {
+  .search-results-pagination {
+    gap: 0.25rem;
+  }
 }
 
 .load-more-btn {

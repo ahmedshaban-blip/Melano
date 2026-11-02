@@ -114,7 +114,7 @@ export function useCollectionFilters(products, searchParams, setSearchParams) {
 
   const handlePageChange = useCallback((page) => {
     const currentParams = Object.fromEntries(searchParams.entries())
-    setSearchParams({ ...currentParams, page })
+    setSearchParams({ ...currentParams, page }, { replace: true, preventScrollReset: true })
   }, [searchParams, setSearchParams])
 
   const filteredProducts = useMemo(() => {
@@ -143,7 +143,10 @@ export function useCollectionFilters(products, searchParams, setSearchParams) {
   const totalPages = Math.max(1, Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE))
   const safePage = Math.min(currentPage, totalPages)
   const visibleProductCount = Math.min(safePage * PRODUCTS_PER_PAGE, sortedProducts.length)
-  const pagedProducts = sortedProducts.slice(0, visibleProductCount)
+  const pagedProducts = useMemo(
+    () => sortedProducts.slice(0, visibleProductCount),
+    [sortedProducts, visibleProductCount],
+  )
 
   const activeFiltersCount = selectedCategories.length + selectedBrands.length + (priceParam ? 1 : 0)
 

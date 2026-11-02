@@ -18,11 +18,19 @@
  * the splash and has finished before the splash lifts — the user never sees it.
  */
 
-/** Start offset: a full viewport to the right, so the text enters from beyond the
- *  right edge of the screen. `.home-hero` is `overflow: hidden`, so the off-screen
- *  part is clipped and the text appears out of nowhere without needing an opacity
+/** Start offset: a short glide in from the right, not a cross-screen marathon.
+ *  A full `100vw` translate dragged a nearly full-width, bordered, shadowed box
+ *  (plus its `::before` frame and a huge Arabic heading) across the whole
+ *  viewport every frame — the single biggest source of dropped frames on a
+ *  phone, where the box is widest relative to the screen. `32vw` keeps the same
+ *  side and the same "arrives from the right" read while roughly a third of the
+ *  old painted travel. It stays a plain `vw` value on purpose: Framer Motion
+ *  interpolates `x` between two `vw` values numerically, whereas a CSS function
+ *  such as `min(...)` is not a unit it can tween against `HERO_REST_X` and the
+ *  element ends up stuck at its start offset. `.home-hero` is `overflow: hidden`,
+ *  so the clipped start still appears out of nowhere without needing an opacity
  *  fade on the heading. */
-export const HERO_SLIDE_X = '100vw'
+export const HERO_SLIDE_X = '32vw'
 
 /** Resting position. Same unit as the start so Framer interpolates directly. */
 export const HERO_REST_X = '0vw'
@@ -40,9 +48,9 @@ export const HERO_STAGGER = 0.09
 export const HERO_ENTER_DELAY = 0.02
 
 const HERO_EASE = [0.33, 1, 0.68, 1]
-// Longer than the old 0.72s: the travel is now a full viewport instead of 72px,
-// and at the old duration the text would cross the screen too fast to read as a glide.
-const HERO_DURATION = 1
+// The travel is a short glide now, so 0.72s reads as a glide at this distance
+// without holding a large layer promoted any longer than it needs to be.
+const HERO_DURATION = 0.72
 
 /**
  * @param {object} input

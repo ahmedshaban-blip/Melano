@@ -167,11 +167,11 @@ export default function SearchResultsPage() {
     const nextValues = currentValues.includes(value)
       ? currentValues.filter((item) => item !== value)
       : [...currentValues, value]
-    updateSearchParams(searchParams, setSearchParams, { [key]: nextValues.join(',') })
+    updateSearchParams(searchParams, setSearchParams, { [key]: nextValues.join(','), page: '' })
   }
 
   const clearFilters = () => updateSearchParams(searchParams, setSearchParams, {
-    category: '', brand: '', maxPrice: '', availability: '',
+    category: '', brand: '', maxPrice: '', availability: '', page: '',
   })
 
   const openAvailabilityRequest = () => {
@@ -212,20 +212,20 @@ export default function SearchResultsPage() {
   const handleSearchSubmit = (event) => {
     event.preventDefault()
     const trimmed = inputValue.trim()
-    updateSearchParams(searchParams, setSearchParams, { q: trimmed })
+    updateSearchParams(searchParams, setSearchParams, { q: trimmed, page: '' })
   }
 
   const handleTagClick = (tag) => {
     setInputValue(tag)
-    updateSearchParams(searchParams, setSearchParams, { q: tag })
+    updateSearchParams(searchParams, setSearchParams, { q: tag, page: '' })
   }
 
   const handleAvailabilityChange = (value) => {
-    updateSearchParams(searchParams, setSearchParams, { availability: value })
+    updateSearchParams(searchParams, setSearchParams, { availability: value, page: '' })
   }
 
   const handleMaxPriceChange = (value) => {
-    updateSearchParams(searchParams, setSearchParams, { maxPrice: Number(value) < priceLimit ? value : '' })
+    updateSearchParams(searchParams, setSearchParams, { maxPrice: Number(value) < priceLimit ? value : '', page: '' })
   }
 
   const handleResultClick = (productId) => {

@@ -65,6 +65,16 @@ export function CinematicHero() {
   const ready = useRevealGate()
   const entrance = heroEntrance({ ready, reduceMotion })
 
+  /* No hand-written compositor promotion here. Framer Motion already promotes
+     an element to its own layer for the duration of a `transform` animation and
+     releases it when the animation settles (`WillChangeMotionValue` in
+     framer-motion v12 writes `will-change: transform` on start and `auto` on
+     completion). A hand-written `will-change` would therefore duplicate that
+     work and — worse — its release depends on `onAnimationComplete` firing,
+     which is not guaranteed on a backgrounded tab; a leak there would hold a
+     full-size hero layer alive for the whole session, the exact GPU-memory
+     failure called out at `.home-hero>picture` in utilities.css. */
+
   // Pure Framer Motion spring values for pointer parallax — ZERO React
   // re-renders. These live here rather than in ParallaxHeroPicture because the
   // pointer handlers live here, and springs subscribe to no layout, so building

@@ -50,8 +50,8 @@ export function BrandsMarquee() {
       ref={marqueeRef}
       className={`home-brands${isMarqueeInView ? ' home-brands--in-view' : ''}`}
       aria-label="العلامات التجارية"
-      initial={{ opacity: 0, x: 80, scale: 0.96 }}
-      animate={hasEntered ? { opacity: 1, x: 0, scale: 1 } : undefined}
+      initial={{ opacity: 0, x: 80 }}
+      animate={hasEntered ? { opacity: 1, x: 0 } : undefined}
       transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       <div>
@@ -82,8 +82,8 @@ export function BeautyConsultation({ customerPhone }) {
     <motion.section
       ref={sectionRef}
       className="home-newsletter"
-      initial={{ opacity: 0, y: 55, scale: 0.97 }}
-      animate={shouldAnimate ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 55, scale: 0.97 }}
+      initial={{ opacity: 0, y: 55 }}
+      animate={shouldAnimate ? { opacity: 1, y: 0 } : { opacity: 0, y: 55 }}
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
     >
       <div style={{ position: 'relative', zIndex: 2 }}>

@@ -32,7 +32,12 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-if ('serviceWorker' in navigator) {
+// Registered in production only. In dev the service worker's cache-first rule
+// for `/assets/` and `/images/` keeps serving the shell it first cached, so a
+// CSS or component edit made on the dev server never reaches a browser that
+// already installed it — the page looks like the change "did not work". The
+// worker is still shipped and registered for real builds.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
       .catch((err) => {

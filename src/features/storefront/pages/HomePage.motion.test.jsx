@@ -488,6 +488,25 @@ describe('HomePage reveal behaviour', () => {
     expect(cta.initial.opacity).toBe(0)
   })
 
+  it('slides the hero from a plain numeric unit, not a CSS maths function', () => {
+    // Framer Motion tweens `x` numerically between two values in the same unit.
+    // A CSS maths function such as `min(18rem, 100vw)` is not a unit it can
+    // interpolate against `HERO_REST_X`, so the element gets stuck at its start
+    // offset and the entrance never plays. A JSX/`vw` length is fine; a function
+    // is not. This guards against reintroducing one.
+    expect(HERO_SLIDE_X).not.toMatch(/[()]/)
+    expect(HERO_SLIDE_X.trim()).toMatch(/^-?[\d.]+(px|vw|%|rem)$/)
+  })
+
+  it('keeps the hero slide far shorter than a full viewport, for the paint budget', () => {
+    // The old `100vw` translate dragged a nearly full-width, bordered, shadowed
+    // box across the whole viewport every frame — the dominant dropped-frame
+    // cost on a phone. Cap it well below a full viewport width.
+    const numeric = Number.parseFloat(HERO_SLIDE_X)
+    expect(Number.isFinite(numeric)).toBe(true)
+    expect(numeric).toBeLessThanOrEqual(50)
+  })
+
   it('drops the hero entrance delay to zero when reduced motion is requested', () => {
     const normal = heroEntrance({ ready: true, reduceMotion: false })
     const reduced = heroEntrance({ ready: true, reduceMotion: true })

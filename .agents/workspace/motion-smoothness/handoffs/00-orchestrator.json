@@ -1,0 +1,33 @@
+{
+  "agent": "orchestrator+bug-fixer",
+  "feature": "motion-smoothness",
+  "path": "B",
+  "status": "success",
+  "executive_summary": "Removed the mobile dropped-frame causes in the storefront entrance motion. Hero slide cut from 100vw to a plain 32vw (and the CSS min() attempt that froze Framer was caught and replaced), duration 1s->0.72s, and all large reveal entrances stopped mixing scale into opacity+translate. Mobile hero content re-centred without a transform. Regression guards added. Full suite 301 tests green, eslint clean.",
+  "artifacts": [
+    ".agents/workspace/motion-smoothness/performance-report.md",
+    ".agents/workspace/motion-smoothness/bug-fix-log.md",
+    ".agents/workspace/motion-smoothness/context-pack.md"
+  ],
+  "files_changed": [
+    "src/features/storefront/pages/heroEntrance.js",
+    "src/features/storefront/components/home/CinematicHero.jsx",
+    "src/features/storefront/components/home/homeMotion.jsx",
+    "src/features/storefront/components/home/PromotionBanner.jsx",
+    "src/features/storefront/components/home/HomeBrandContact.jsx",
+    "src/styles/editorial-atelier.css",
+    "src/styles/utilities.css",
+    "src/features/storefront/pages/HomePage.motion.test.jsx",
+    "src/features/storefront/pages/homeRevealMotion.test.js"
+  ],
+  "commands_run": [
+    { "cmd": "npx vitest run", "result": "pass", "summary": "51 files, 301 tests passed." },
+    { "cmd": "npx eslint <touched files>", "result": "pass", "summary": "0 problems." }
+  ],
+  "findings": [],
+  "open_questions": [
+    "Real-device frame timing was not measurable in the throttled in-app browser tab; the human should confirm smoothness on a physical handset."
+  ],
+  "next_recommended": "human",
+  "notes": "No git writes. Visual direction preserved (same side, same feel, shorter travel)."
+}

@@ -47,6 +47,11 @@ const cardStaggerCap = 6
 
 const REVEAL_CARD_HOVER = { y: -6, scale: 1.01 }
 
+/* ScrollReveal used to also animate `scale: 0.97 -> 1`. A scale animation
+   re-rasters the whole translated subtree at a new raster scale on every frame,
+   on top of the opacity fade and the translate — the three together are what
+   read as jank when several sections are settling at once. The arrival is
+   carried by the translate instead, exactly as `RevealGrid` already does. */
 export function ScrollReveal({ children, className, delay = 0, direction = 'right', once = true }) {
   const initialX = direction === 'right' ? 120 : direction === 'left' ? -120 : 0
   const initialY = direction === 'up' ? 70 : 0
@@ -60,8 +65,8 @@ export function ScrollReveal({ children, className, delay = 0, direction = 'righ
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, x: initialX, y: initialY, scale: 0.97 }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, x: initialX, y: initialY, scale: 0.97 }}
+      initial={{ opacity: 0, x: initialX, y: initialY }}
+      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: initialX, y: initialY }}
       transition={{ ...revealTransition, delay: shouldAnimate ? delay : 0 }}
     >
       {children}

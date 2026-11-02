@@ -1,6 +1,5 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ProductCard } from '../components/ProductCard.jsx'
 import { cachedProductCardFromRow } from '../utils/productCardCache.js'
 
 import { useCollectionData } from '../hooks/useCollectionData.js'
@@ -9,7 +8,7 @@ import { CollectionToolbar } from '../components/CollectionToolbar.jsx'
 import { CollectionSidebar } from '../components/CollectionSidebar.jsx'
 import { CollectionSkeleton } from '../components/CollectionSkeleton.jsx'
 import { CollectionEmptyState } from '../components/CollectionEmptyState.jsx'
-import { InfiniteScrollPagination } from '../components/InfiniteScrollPagination.jsx'
+import { VirtualizedProductGrid } from '../components/VirtualizedProductGrid.jsx'
 import { Toast } from '../../../shared/ui/Toast.jsx'
 export { LoginRequiredWindow } from '../components/LoginRequiredWindow.jsx'
 
@@ -66,7 +65,6 @@ export default function CollectionPage({ commerce = {} }) {
     activeFiltersCount,
     filteredProducts,
     sortedProducts,
-    visibleProductCount,
     pagedProducts,
     handleCategoryToggle,
     handleBrandToggle,
@@ -76,7 +74,10 @@ export default function CollectionPage({ commerce = {} }) {
     handlePageChange,
   } = useCollectionFilters(products, searchParams, setSearchParams)
 
-  const formattedProducts = pagedProducts.map(cachedProductCardFromRow)
+  const formattedProducts = useMemo(
+    () => pagedProducts.map(cachedProductCardFromRow),
+    [pagedProducts],
+  )
 
   const handleLoadMore = useCallback(
     () => handlePageChange(currentPage + 1),
@@ -160,29 +161,20 @@ export default function CollectionPage({ commerce = {} }) {
             ) : null}
 
             {!isLoading && !errorMessage && filteredProducts.length > 0 ? (
-              <div className={viewMode === 'list' ? 'collection-list' : 'collection-grid'}>
-                {formattedProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    layout={viewMode}
-                    isWishlisted={wishlistProductIdSet.has(product.id)}
-                    isWishlistDisabled={isLoadingSession}
-                    isInCart={cartProductIdSet.has(product.id)}
-                    isAddingToCart={addingProductId === product.id}
-                    onQuickBuyClick={handleQuickBuyClick}
-                    onWishlistClick={handleWishlistClick}
-                    onAddToCartClick={handleAddToCartClick}
-                  />
-                ))}
-              </div>
+              <VirtualizedProductGrid
+                products={formattedProducts}
+                viewMode={viewMode}
+                wishlistProductIdSet={wishlistProductIdSet}
+                cartProductIdSet={cartProductIdSet}
+                addingProductId={addingProductId}
+                isLoadingSession={isLoadingSession}
+                onQuickBuyClick={handleQuickBuyClick}
+                onWishlistClick={handleWishlistClick}
+                onAddToCartClick={handleAddToCartClick}
+                totalCount={sortedProducts.length}
+                onLoadMore={handleLoadMore}
+              />
             ) : null}
-
-            <InfiniteScrollPagination
-              visibleCount={visibleProductCount}
-              totalCount={sortedProducts.length}
-              onLoadMore={handleLoadMore}
-            />
           </div>
         </div>
       </section>
