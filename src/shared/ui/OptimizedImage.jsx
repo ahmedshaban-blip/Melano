@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { productImageFallbackUrl } from '../utils/productImageFallback.js'
 import { DEFAULT_IMAGE_QUALITY, optimizeImageUrl } from '../utils/imageOptimizer.js'
 import { buildImageSrcSet } from './imageSrcSet.js'
@@ -33,7 +33,6 @@ function OptimizedImageContent({
   )
   const [sourceStage, setSourceStage] = useState('optimized')
   const [isLoaded, setIsLoaded] = useState(false)
-  const decodeIdRef = useRef(0)
 
   const displayedSrc = sourceStage === 'optimized'
     ? optimizedSrc
@@ -51,7 +50,6 @@ function OptimizedImageContent({
     const target = event.currentTarget
     onError?.(event)
     setIsLoaded(false)
-    decodeIdRef.current += 1
 
     if (sourceStage === 'optimized' && optimizedSrc !== rawSrc) {
       setSourceStage('raw')
@@ -63,18 +61,20 @@ function OptimizedImageContent({
     }
   }
 
-  const handleLoad = async (event) => {
+  const handleLoad = (event) => {
     onLoad?.(event)
     const image = event.currentTarget
-    const decodeId = ++decodeIdRef.current
 
-    try {
-      await image.decode?.()
-    } catch {
-      // A completed network load is still displayable when decode() rejects.
-    }
+    // Reveal on `load` rather than after `await image.decode()`. Gating the fade
+    // on decode() serialised [network → decode → React state → 300ms fade]; on a
+    // mid phone that is strictly more time-to-visible than the decode itself
+    // costs, with no bandwidth benefit. `decoding="async"` (set below) already
+    // keeps decode off the main thread, and the pulse skeleton still covers the
+    // frame before the raster paints, so dropping the gate cannot flash a blank
+    // box. decode() is still *kicked off* so the browser has a head start.
+    image.decode?.().catch(() => {})
 
-    if (decodeId === decodeIdRef.current) setIsLoaded(true)
+    setIsLoaded(true)
   }
 
   const resolvedAspectRatio = aspectRatio || (Number(width) > 0 && Number(height) > 0

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'melano-pwa-v2';
+const CACHE_NAME = 'melano-pwa-v3';
 const ASSETS = [
   '/',
   '/index.html',

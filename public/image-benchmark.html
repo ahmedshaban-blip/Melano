@@ -1,0 +1,271 @@
+<!doctype html>
+<!--
+  Dev-only measurement tool (NOT part of the storefront). Open it on a real
+  phone on the same dev server, e.g. http://<your-lan-ip>:5173/image-benchmark.html
+  It imports /src/... modules, which only exist on the Vite dev server — it will
+  not work from a production build (public/ files are copied verbatim).
+  Purpose: measure real first-load time/bytes for every product image through
+  wsrv.nl, and sample the frame rate while scrolling, on the actual device.
+-->
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melano — قياس سرعة الصور</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #12100e;
+      color: #f5efe6;
+      -webkit-text-size-adjust: 100%;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+    p.hint { color: #b9ad9c; font-size: 0.85rem; margin: 0 0 1rem; line-height: 1.6; }
+    button {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a1408;
+      background: linear-gradient(180deg, #e6c766, #c9a63f);
+      border: 0;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+    button:disabled { opacity: 0.5; }
+    .dev { font-size: 0.8rem; color: #8f8577; margin: 0 0 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { text-align: right; padding: 0.35rem 0.4rem; border-bottom: 1px solid #2c2823; }
+    th { color: #b9ad9c; font-weight: 600; }
+    .ok { color: #6fd48a; }
+    .warn { color: #ffcf66; }
+    .bad { color: #ff7b7b; }
+    .summary {
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      border: 1px solid #2c2823;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+    .big { font-size: 1.4rem; font-weight: 800; color: #e6c766; }
+    code { color: #cbb; font-size: 0.7rem; word-break: break-all; }
+  </style>
+</head>
+
+<body>
+  <h1>قياس سرعة صور المنتجات</h1>
+  <p class="hint">
+    افتح الصفحة دي على الموبايل، واقف على نفس شبكة الواي فاي زي دلوقتي، ودوس الزرار.
+    هي تقيس زمن تحميل ونزول كل صورة منتج من <code>wsrv.nl</code> من أول طلب (بدون كاش).
+  </p>
+  <div class="dev" id="dev"></div>
+  <button id="run">ابدأ القياس</button>
+  <button id="fps" style="background:linear-gradient(180deg,#8fd0ff,#4aa3e0);color:#08131a">قياس سلاسة الحركة (FPS)</button>
+  <div class="summary" id="summary" hidden></div>
+  <table id="table" hidden>
+    <thead>
+      <tr><th>#</th><th>المصدر</th><th>الحالة</th><th>الحجم</th><th>الزمن</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script type="module">
+    import { optimizeImageUrl } from '/src/shared/utils/imageOptimizer.js'
+    // Reuse the app's own configured client so this page never embeds a key.
+    import { supabase } from '/src/lib/supabaseClient.js'
+
+    const dev = document.getElementById('dev')
+
+    function setDev() {
+      const conn = navigator.connection || {}
+      dev.textContent = [
+        `الشاشة: ${innerWidth}x${innerHeight}`,
+        `DPR: ${devicePixelRatio}`,
+        conn.effectiveType ? `الشبكة: ${conn.effectiveType}${conn.downlink ? ' ~' + conn.downlink + 'Mbps' : ''}${conn.rtt != null ? ' RTT ' + conn.rtt + 'ms' : ''}` : null,
+        navigator.hardwareConcurrency ? `أنوية CPU: ${navigator.hardwareConcurrency}` : null,
+      ].filter(Boolean).join(' | ')
+    }
+    setDev()
+    addEventListener('resize', setDev)
+
+    async function fetchProductUrls() {
+      try {
+        const { data, error } = await supabase
+          .from('products')
+          .select('id,title,image_urls')
+          .eq('status', 'نشط')
+          .order('created_at', { ascending: false })
+        if (error) throw error
+        return (data || [])
+          .map((row) => ({ title: row.title, raw: (row.image_urls || [])[0] }))
+          .filter((row) => typeof row.raw === 'string' && row.raw.trim())
+      } catch (e) {
+        dev.textContent += ' | فشل جلب المنتجات: ' + e.message
+        return []
+      }
+    }
+
+    const cells = (row, values) => {
+      row.innerHTML = ''
+      for (const [text, cls] of values) {
+        const td = document.createElement('td')
+        td.textContent = text
+        if (cls) td.className = cls
+        row.appendChild(td)
+      }
+    }
+
+    // Measure exactly the way the storefront loads an image: an <img> element.
+    // `fetch()` is NOT used here because it needs CORS response headers and
+    // reports an opaque failure (0 bytes, "ERR") when the proxy does not send
+    // them — which is not how the real page behaves. An <img> loads the same URL
+    // the page would, so the number reflects the real experience. Bytes come from
+    // the Resource Timing `transferSize` (exact body size for same-origin or
+    // timing-allow-origin responses; falls back to 0/‑1 when unavailable).
+    function measure(url) {
+      return new Promise((resolve) => {
+        const t0 = performance.now()
+        const img = new Image()
+        let done = false
+        const finish = (ok, note) => {
+          if (done) return
+          done = true
+          img.onload = img.onerror = null
+          let bytes = 0
+          try {
+            const entry = performance.getEntriesByName(url).pop()
+            if (entry && entry.transferSize) bytes = entry.transferSize
+            else if (entry && entry.decodedBodySize) bytes = entry.decodedBodySize
+          } catch { /* ignore */ }
+          resolve({ status: ok ? 'OK' : 'ERR', bytes, ms: Math.round(performance.now() - t0), note: note || '' })
+        }
+        img.onload = () => finish(true)
+        img.onerror = () => finish(false, 'load failed')
+        // Hard stop so a single unreachable or huge image cannot hang the whole
+        // run; 12s is far beyond a healthy image (the fast ones land in <1s).
+        setTimeout(() => finish(false, 'timeout 12s'), 12000)
+        img.decoding = 'async'
+        img.referrerPolicy = 'no-referrer'
+        img.src = url
+      })
+    }
+
+    // Diagnostic: can this device reach the proxy at all? Uses the same <img>
+    // path as the real page (an <img> on wsrv.nl that fails to load).
+    async function diagnose() {
+      const out = []
+      const checks = [
+        ['wsrv image (proxy)', 'https://wsrv.nl/?url=https%3A%2F%2Fapi.cezma.cloud%2Fstorage%2Fthumbnails%2Fproducts%2Fweb%2F1719626706temp4253899590015900802.png&w=400&output=webp&q=75&af=true'],
+        ['direct origin image', 'https://api.cezma.cloud/storage/thumbnails/products/web/1719626706temp4253899590015900802.png'],
+      ]
+      for (const [label, url] of checks) {
+        const r = await measure(url)
+        const ok = r.status === 'OK'
+        out.push(`${label}: <span class="${ok ? 'ok' : 'bad'}">${ok ? 'وصل ✅' : 'فشل ❌'}</span> في ${r.ms}ms`)
+      }
+      return out
+    }
+
+    const fmt = (n) => n >= 1024 ? (n / 1024).toFixed(1) + 'KB' : n + 'B'
+
+    document.getElementById('run').addEventListener('click', async (event) => {
+      const btn = event.currentTarget
+      btn.disabled = true
+      btn.textContent = 'جاري القياس…'
+      const body = document.getElementById('rows')
+      body.innerHTML = ''
+      document.getElementById('table').hidden = false
+      const summary = document.getElementById('summary')
+      summary.hidden = true
+
+      const products = await fetchProductUrls()
+      if (!products.length) {
+        btn.disabled = false
+        btn.textContent = 'مفيش منتجات — أعد المحاولة'
+        return
+      }
+
+      // Show the connectivity diagnostic before the per-image run.
+      const diag = await diagnose()
+      const summaryEl = document.getElementById('summary')
+      summaryEl.hidden = false
+      summaryEl.innerHTML = '<strong>تشخيص الاتصال:</strong><br>' + diag.join('<br>') + '<br><br>جاري قياس الصور…'
+
+      let totalBytes = 0, totalMs = 0, failed = 0, i = 0
+      for (const p of products) {
+        i += 1
+        const proxied = optimizeImageUrl(p.raw, { width: 600 })
+        const r = await measure(proxied || p.raw)
+        totalBytes += r.bytes
+        totalMs += r.ms
+        const ok = r.status === 'OK'
+        if (!ok) failed += 1
+        const host = (() => { try { return new URL(p.raw).hostname } catch { return p.raw.slice(0, 30) } })()
+
+        const tr = document.createElement('tr')
+        cells(tr, [
+          [String(i), ''],
+          [host, ''],
+          [ok ? 'OK' : 'فشل', ok ? 'ok' : 'bad'],
+          [r.bytes ? fmt(r.bytes) : '—', r.bytes > 80 * 1024 ? 'bad' : r.bytes > 40 * 1024 ? 'warn' : 'ok'],
+          [r.ms + 'ms', r.ms > 1500 ? 'bad' : r.ms > 700 ? 'warn' : 'ok'],
+        ])
+        body.appendChild(tr)
+      }
+
+      summary.hidden = false
+      summary.innerHTML = [
+        `<div class="big">${(totalBytes / 1024 / 1024).toFixed(2)} MB</div>`,
+        `إجمالي ${products.length} صورة — متوسط ${Math.round(totalBytes / products.length / 1024)}KB للصورة`,
+        `<br>متوسط الزمن: <strong>${Math.round(totalMs / products.length)}ms</strong> للصورة`,
+        failed ? `<br><span class="bad">فشل: ${failed} صورة</span>` : '<br><span class="ok">كل الصور نجحت ✅</span>',
+        '<br><br><strong>تشخيص الاتصال:</strong><br>' + diag.join('<br>'),
+      ].join('')
+      btn.disabled = false
+      btn.textContent = 'أعد القياس'
+    })
+
+    // Frame-rate sampler. Records rAF deltas for a few seconds while the page is
+    // scrolled by the user; reports average FPS and the count of dropped frames
+    // (delta > 1.5x the device's frame budget). This is the number that cannot be
+    // measured off-device.
+    document.getElementById('fps').addEventListener('click', (event) => {
+      const btn = event.currentTarget
+      btn.disabled = true
+      const summary = document.getElementById('summary')
+      summary.hidden = false
+      summary.innerHTML = 'حرّك الصفحة لفوق وتحت دلوقتي… جاري القياس (4 ثواني)'
+      const deltas = []
+      let last = performance.now()
+      const budget = 1000 / 60
+      const stopAt = last + 4000
+      function tick(now) {
+        const d = now - last
+        last = now
+        deltas.push(d)
+        if (now < stopAt) { requestAnimationFrame(tick); return }
+        const avg = deltas.reduce((a, b) => a + b, 0) / deltas.length
+        const fps = (1000 / avg).toFixed(1)
+        const dropped = deltas.filter((x) => x > budget * 1.5).length
+        const pct = ((dropped / deltas.length) * 100).toFixed(1)
+        const worst = Math.round(Math.max(...deltas))
+        const cls = fps >= 55 ? 'ok' : fps >= 40 ? 'warn' : 'bad'
+        summary.innerHTML = [
+          `<div class="big ${cls}">${fps} FPS</div>`,
+          `${deltas.length} فريم — أسوأ فريم ${worst}ms`,
+          `<br>فريمات متقطعة: <strong class="${cls}">${dropped} (${pct}%)</strong>`,
+          `<br><span class="hint">قياس حقيقي على الجهاز</span>`,
+        ].join('')
+        btn.disabled = false
+      }
+      requestAnimationFrame(tick)
+    })
+  </script>
+</body>
+
+</html>

@@ -26,14 +26,20 @@ describe('OptimizedImage', () => {
     expect(image).toHaveAttribute('fetchpriority', 'high')
   })
 
-  it('fades in only after decode completes', async () => {
+  it('reveals on load without waiting for decode', async () => {
+    // The fade used to be gated on `await image.decode()`, which serialised
+    // [network -> decode -> state -> 300ms fade] and delayed every image on a
+    // mid phone for no bandwidth benefit. It now reveals on `load` and kicks
+    // decode off in the background (`decoding="async"` keeps it off the main
+    // thread; the pulse skeleton covers the frame before the raster paints).
     let resolveDecode
     render(<OptimizedImage src={SOURCE} alt="Decoded" width="400" height="500" />)
     const image = screen.getByRole('img', { name: 'Decoded' })
     image.decode = vi.fn(() => new Promise((resolve) => { resolveDecode = resolve }))
 
     fireEvent.load(image)
-    expect(image.parentElement).not.toHaveClass('optimized-image--loaded')
+    expect(image.parentElement).toHaveClass('optimized-image--loaded')
+    expect(image.decode).toHaveBeenCalled()
     await act(async () => resolveDecode())
     expect(image.parentElement).toHaveClass('optimized-image--loaded')
   })

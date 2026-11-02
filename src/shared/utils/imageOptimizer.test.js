@@ -17,6 +17,26 @@ describe('optimizeImageUrl', () => {
     expect(parsed.searchParams.get('output')).toBe('webp')
     expect(parsed.searchParams.get('q')).toBe('72')
     expect(parsed.searchParams.get('af')).toBe('true')
+    // No `default=` fallback: when wsrv cannot transform a source it would proxy
+    // the full-size original through a cold proxy (measured 251KB, ~1.4s) instead
+    // of failing fast, which is worse than the fast-fail + direct fetch.
+    expect(parsed.searchParams.get('default')).toBeNull()
+  })
+
+  it('unwraps a Photon (i0.wp.com) source to its real origin before proxying', () => {
+    // wsrv refuses i0.wp.com/i1..3.wp.com outright (live HTTP 400), so those
+    // images could only ever come back as their full-size original (measured
+    // 99KB) while the real origin compresses to ~17KB. Unwrapping the host is
+    // what turns that into a normal optimized request.
+    const source = 'https://i0.wp.com/assaliyacenter.com/wp-content/uploads/2024/12/22539_1.jpg?fit=1024%2C1024&ssl=1'
+    const parsed = new URL(optimizeImageUrl(source, { width: 400 }))
+    expect(parsed.searchParams.get('url')).toBe('https://assaliyacenter.com/wp-content/uploads/2024/12/22539_1.jpg')
+  })
+
+  it('does not unwrap a Photon host whose first segment is not a real hostname', () => {
+    const source = 'https://i0.wp.com/notahost/whatever.jpg'
+    const parsed = new URL(optimizeImageUrl(source, { width: 400 }))
+    expect(parsed.searchParams.get('url')).toBe(source)
   })
 
   it('uses bounded defaults for invalid options', () => {

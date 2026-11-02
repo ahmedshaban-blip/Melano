@@ -127,6 +127,11 @@ export const VirtualizedProductGrid = memo(function VirtualizedProductGrid({
                 onQuickBuyClick={onQuickBuyClick}
                 onWishlistClick={onWishlistClick}
                 onAddToCartClick={onAddToCartClick}
+                /* The first visible row is the first screenful, so load its
+                   images eagerly and at high priority; everything else stays
+                   lazy. Without this no product image was high-priority, so the
+                   above-the-fold ones queued behind every other request. */
+                priority={virtualRow.index === 0}
               />
             ))}
           </div>

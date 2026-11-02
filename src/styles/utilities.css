@@ -5005,12 +5005,15 @@
 
 .home-section {
   padding-block: var(--space-8);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 58rem;
-  /* Chrome's invalidation tracking attributed ~2000 style recalcs to
-     `Animation` on this page, and the relayouts that followed had every object in
-     the document dirty (175/175, then 366/573). `contain` keeps a section's
-     animated contents from invalidating anything outside it. */
+  /* `content-visibility: auto` was removed here on purpose. Chrome is the only
+     engine that implements it, and with it Chrome skips layout/paint for the
+     whole off-screen subtree — which also holds back the images inside it. On a
+     phone the product grids therefore started downloading only once their
+     section reached the viewport, on top of `loading="lazy"`, so the cards sat
+     as empty frames far longer than on Safari/Firefox (which ignore
+     `content-visibility` and load the same images early). `contain` keeps the
+     invalidation benefit the comment below wants without the deferred-image
+     penalty. */
   contain: layout paint style;
 }
 
@@ -5279,8 +5282,10 @@
 
 .home-promo {
   position: relative;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 40rem;
+  /* No `content-visibility: auto` — same reason as `.home-section`: Chrome would
+     hold back this section's image until it scrolls in, while Safari/Firefox
+     ignore the property and load it early. `contain` alone already keeps its
+     contents from invalidating the rest of the page. */
   overflow: hidden;
   border-radius: var(--radius-lg, 12px);
   contain: layout paint style;
