@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import { productImageUrlFallback, handleProductImageError } from '../../../catalog/index.js'
+import { productImageUrlFallback } from '../../../catalog/index.js'
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
 
 export function InventoryTable({
   isLoading,
@@ -49,11 +50,15 @@ export function InventoryTable({
                   <tr key={prod.id}>
                     <td>
                       <div className="product-info-cell">
-                        <img
+                        <OptimizedImage
                           className="product-table-img"
                           src={prod.imageUrl || productImageUrlFallback()}
-                          onError={handleProductImageError}
                           alt={prod.title}
+                          width="48"
+                          height="60"
+                          widths={[48, 96]}
+                          sizes="48px"
+                          containerStyle={{ width: '48px', height: '60px', flexShrink: 0 }}
                         />
                         <div>
                           <p className="product-name-txt">{prod.title}</p>

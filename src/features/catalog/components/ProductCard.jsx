@@ -11,7 +11,9 @@ function ProductImage({ product }) {
         src={product.imageUrl}
         alt={product.imageAlt}
         width="600"
-        height="800"
+        height="750"
+        widths={[300, 400, 600, 800]}
+        sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 320px"
         loading="lazy"
       />
     </Link>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 
 export function AccountSidebar({ activeSection, onSectionChange, onLogout, profile }) {
   return (
@@ -7,7 +8,7 @@ export function AccountSidebar({ activeSection, onSectionChange, onLogout, profi
         <div className="account-profile-header">
           <div className="account-avatar-wrapper">
             {profile.avatar && profile.avatar.startsWith('http') ? (
-              <img src={profile.avatar} alt="الملف الشخصي" />
+              <OptimizedImage src={profile.avatar} fallbackSrc="/favicon.png" alt="الملف الشخصي" width="56" height="56" widths={[56, 112]} sizes="56px" />
             ) : (
               <div style={{
                 display: 'grid',

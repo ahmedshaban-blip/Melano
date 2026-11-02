@@ -1314,8 +1314,7 @@
 .availability-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(43, 23, 36, 0.45);
-  backdrop-filter: blur(6px);
+  background: rgba(43, 23, 36, 0.62);
   animation: modal-fade-in-backdrop 200ms ease-out;
 }
 
@@ -1940,8 +1939,7 @@
 .product-drawer-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(31, 27, 19, 0.4);
-  backdrop-filter: blur(4px);
+  background-color: rgba(31, 27, 19, 0.58);
   z-index: 100;
   opacity: 0;
   visibility: hidden;
@@ -2527,12 +2525,16 @@ select.status-dropdown-badge.status-cancelled {
   transition: all 300ms ease;
 
   .upload-overlay-img {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0.1;
     transition: transform 500ms ease;
+  }
+
+  .upload-overlay-frame {
+    position: absolute;
+    inset: 0;
   }
 
   .upload-content {
@@ -2701,8 +2703,7 @@ select.status-dropdown-badge.status-cancelled {
   .admin-sidebar-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(26, 26, 26, 0.5);
-    backdrop-filter: blur(4px);
+    background-color: rgba(26, 26, 26, 0.68);
     z-index: 45;
   }
 
@@ -2907,8 +2908,7 @@ select.status-dropdown-badge.status-cancelled {
 .availability-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.62);
   z-index: 1001;
 }
 

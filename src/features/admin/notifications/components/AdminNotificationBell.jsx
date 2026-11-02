@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchStockNotifications } from '../services/stockNotificationService.js'
-import { productImageUrlFallback, handleProductImageError } from '../../../catalog/index.js'
+import { productImageUrlFallback } from '../../../catalog/index.js'
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
 
 export function AdminNotificationBell({ onNotificationClick }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -187,11 +188,15 @@ export function AdminNotificationBell({ onNotificationClick }) {
                   onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)')}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
                 >
-                  <img
+                  <OptimizedImage
                     src={item.imageUrl || productImageUrlFallback()}
-                    onError={handleProductImageError}
                     alt={item.title}
-                    style={{ width: '40px', height: '40px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
+                    width="40"
+                    height="40"
+                    widths={[40, 80]}
+                    sizes="40px"
+                    containerStyle={{ width: '40px', height: '40px', borderRadius: '8px', flexShrink: 0 }}
+                    style={{ width: '100%', height: '100%', borderRadius: '8px', objectFit: 'cover' }}
                   />
                   <div style={{ flexGrow: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>

@@ -5,6 +5,7 @@ import { useAuthSession } from '../hooks/useAuthSession.js'
 import { isAdminUser, signInWithGoogle, signUpWithEmailPassword } from '../services/authService.js'
 import { getFriendlyAuthErrorMessage } from '../utils/authErrors.js'
 import { buildAuthRedirectDestination } from '../utils/authRedirect.js'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 
 const signupHeroImage =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuA9jovSkWbizZvMPxgAstaGENh67QqS_9Qc04BuWlUPB-oQuQzi6Qw3EMNyGNM--85KdX-C3URb3BOM3qTOIpBBHThiPu6UoMzK0QThPem6Q7rrp6kDvOQEIXUVz0GGkCfyFE85WqIm8JYx7aH1nETYFyhvQp3Ye9hc_ZlFDBOCHMoj-Uy5OiKKMGf5NVNxQ5JnUf03YcMlXn87Ias9sVEBEcvNjeT4fJqrC_FPbZGKYSmLI5TEIsgVcKpr7q05fnF4vxs5t7BFJ3k'
@@ -117,7 +118,7 @@ export default function SignUpPage() {
       </div>
 
       <section className="signup-visual" aria-label="عرض مستحضرات تجميل ميلانو الفاخرة">
-        <img src={signupHeroImage} alt="عرض مستحضرات تجميل فاخرة بزجاجات مصل وغطاء ذهبي" />
+        <OptimizedImage src={signupHeroImage} alt="عرض مستحضرات تجميل فاخرة بزجاجات مصل وغطاء ذهبي" width="1280" height="1600" widths={[640, 960, 1280, 1600]} sizes="(max-width: 899px) 0px, 50vw" loading="eager" fetchPriority="high" />
         <div className="signup-visual__overlay" />
         <Link className="signup-visual__logo" to="/">
           MELANO

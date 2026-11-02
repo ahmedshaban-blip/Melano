@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { orderStatusLabels } from '../services/orderService.js'
 import { getWhatsAppUrl } from '../../../shared/utils/whatsappTemplates.js'
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
+import { formatCurrency, productImageUrlFallback } from '../../catalog/index.js'
 import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../services/orderFinancialsService.js'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 
 function statusBadgeClass(status) {
   if (status === 'delivered') return 'badge-available'
@@ -106,7 +107,7 @@ ${itemsText}
             {selectedOrder.items.map((orderItem) => (
               <div className="drawer-item-card" key={`${selectedOrder.rowId}-${orderItem.name}`}>
                 <div className="item-img-frame">
-                  <img src={orderItem.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={orderItem.name} />
+                  <OptimizedImage src={orderItem.imageUrl || productImageUrlFallback()} alt={orderItem.name} width="80" height="96" widths={[80, 160]} sizes="80px" />
                 </div>
                 <div className="item-details">
                   <div>

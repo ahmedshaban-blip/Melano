@@ -3,8 +3,6 @@ import { ErrorBoundary } from '../shared/ui/ErrorBoundary.jsx'
 import RootLayout from './RootLayout.jsx'
 import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
 import { StorefrontLayout } from './layouts/storefront/StorefrontLayout.jsx'
-import { AdminLayout } from './layouts/admin/AdminLayout.jsx'
-import { AdminRoute } from './routes/guards/AdminRoute.jsx'
 import { CheckoutRoute } from './routes/guards/CheckoutRoute.jsx'
 import { routeImporters } from './routePrefetch.js'
 
@@ -48,10 +46,16 @@ export const router = createBrowserRouter([
       { path: '/signup', lazy: lazyRoute(() => import('../features/auth/pages/SignUpPage.jsx')) },
       { path: '/auth/callback', lazy: lazyRoute(() => import('../features/auth/pages/AuthCallbackPage.jsx')) },
       {
-        element: <AdminRoute />,
+        lazy: async () => {
+          const { AdminRoute } = await import('./routes/guards/AdminRoute.jsx')
+          return { Component: AdminRoute }
+        },
         children: [
           {
-            element: <AdminLayout />,
+            lazy: async () => {
+              const { AdminLayout } = await import('./layouts/admin/AdminLayout.jsx')
+              return { Component: AdminLayout }
+            },
             children: [
               { path: '/admin', lazy: lazyRoute(() => import('../features/admin/dashboard/pages/AdminDashboardPage.jsx')) },
               { path: '/admin/inventory', lazy: lazyRoute(() => import('../features/admin/inventory/pages/InventoryPage.jsx')) },

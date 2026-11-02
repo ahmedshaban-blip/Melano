@@ -1,3 +1,5 @@
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
+
 export function ProductImageUpload({
   imagePreviewUrl,
   imageFileSelected,
@@ -14,10 +16,16 @@ export function ProductImageUpload({
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <label className="luxury-media-upload-area" htmlFor="product-image-file" style={{ cursor: 'pointer' }}>
-          <div
+          <OptimizedImage
             className="upload-overlay-img"
-            style={{ backgroundImage: `url('${imagePreviewUrl}')` }}
-          ></div>
+            src={imagePreviewUrl}
+            alt="معاينة صورة المنتج"
+            width="400"
+            height="500"
+            widths={[240, 400, 600, 800]}
+            sizes="(max-width: 767px) 90vw, 360px"
+            containerClassName="upload-overlay-frame"
+          />
           <div className="upload-content">
             <span className="material-symbols-outlined upload-icon">cloud_upload</span>
             <p>اسحب وأفلت الصور هنا</p>

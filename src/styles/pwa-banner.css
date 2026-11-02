@@ -73,6 +73,7 @@
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translate(-50%, 140%);
+  backface-visibility: hidden;
   width: calc(100% - 2rem);
   max-width: 440px;
   background: rgba(43, 23, 36, 0.97);

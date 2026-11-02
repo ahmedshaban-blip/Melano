@@ -1,4 +1,5 @@
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../../catalog/index.js'
+import { formatCurrency, productImageUrlFallback } from '../../../catalog/index.js'
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
 
 export function OrderItemsList({ items }) {
   return (
@@ -8,7 +9,7 @@ export function OrderItemsList({ items }) {
         {items && items.length > 0 ? (
           items.map((item, idx) => (
             <article key={item.id || idx} className="order-details-item">
-              <img src={item.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={item.name} />
+              <OptimizedImage src={item.imageUrl || productImageUrlFallback()} alt={item.name} width="56" height="68" widths={[56, 112]} sizes="56px" containerStyle={{ width: '56px', height: '68px', flexShrink: 0 }} />
               <div className="order-details-item__info">
                 <h4>{item.name}</h4>
                 <p>

@@ -1,4 +1,5 @@
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../../catalog/index.js'
+import { formatCurrency, productImageUrlFallback } from '../../../catalog/index.js'
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
 
 export function AnalyticsTables({
   topProducts,
@@ -41,7 +42,7 @@ export function AnalyticsTables({
                   <tr key={idx}>
                     <td style={{ padding: '12px 24px' }}>
                       <div style={{ width: '42px', height: '50px', backgroundColor: 'var(--color-surface-container)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                        <img src={prod.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={prod.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <OptimizedImage src={prod.imageUrl || productImageUrlFallback()} alt={prod.title} width="42" height="50" widths={[42, 84]} sizes="42px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </td>
                     <td style={{ fontWeight: '600' }}>{prod.title}</td>
@@ -94,7 +95,7 @@ export function AnalyticsTables({
                   <tr key={idx}>
                     <td style={{ padding: '12px 24px' }}>
                       <div style={{ width: '42px', height: '50px', backgroundColor: 'var(--color-surface-container)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                        <img src={item.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={item.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        <OptimizedImage src={item.imageUrl || productImageUrlFallback()} alt={item.title} width="42" height="50" widths={[42, 84]} sizes="42px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </td>
                     <td style={{ fontWeight: '600' }}>{item.title}</td>

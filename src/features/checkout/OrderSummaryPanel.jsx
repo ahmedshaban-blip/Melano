@@ -1,5 +1,6 @@
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../catalog/index.js'
+import { formatCurrency, productImageUrlFallback } from '../catalog/index.js'
 import { resolvePaymentMethodLabel } from './paymentUtils.js'
+import { OptimizedImage } from '../../shared/ui/OptimizedImage.jsx'
 
 export default function OrderSummaryPanel({
   activeItems,
@@ -19,7 +20,7 @@ export default function OrderSummaryPanel({
         {activeItems.map((cartLine) => (
           <article className="payment-summary-item" key={cartLine.id}>
             <div className="payment-summary-item__image">
-              <img src={cartLine.product.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={cartLine.product.imageAlt} />
+              <OptimizedImage src={cartLine.product.imageUrl || productImageUrlFallback()} alt={cartLine.product.imageAlt} width="80" height="96" widths={[80, 160]} sizes="80px" />
             </div>
             <div>
               <h3>{cartLine.product.title}</h3>

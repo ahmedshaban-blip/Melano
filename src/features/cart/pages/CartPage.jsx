@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { QuantityStepper } from '../../../shared/ui/FormFields.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { useCart } from '../store/CartContext.jsx'
-import { formatCurrency, productImageUrlFallback, handleProductImageError } from '../../catalog/index.js'
+import { formatCurrency, productImageUrlFallback } from '../../catalog/index.js'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 
 const taxAmount = 0
 const paymentMethods = ['credit_card', 'account_balance_wallet', 'contactless']
@@ -33,7 +34,7 @@ function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }
       </label>
 
       <div className="shopping-cart-line__image-frame">
-        <img src={cartLine.product.imageUrl || productImageUrlFallback()} onError={handleProductImageError} alt={cartLine.product.imageAlt} loading="lazy" />
+        <OptimizedImage src={cartLine.product.imageUrl || productImageUrlFallback()} alt={cartLine.product.imageAlt} width="88" height="110" widths={[88, 176]} sizes="88px" />
       </div>
 
       <div className="shopping-cart-line__content">
@@ -146,7 +147,7 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
           <div className="free-shipping-progress-container" aria-hidden="true">
             <div 
               className="free-shipping-progress-bar" 
-              style={{ width: `${Math.min((subtotal / freeShippingThreshold) * 100, 100)}%` }} 
+              style={{ '--shipping-progress': Math.min(subtotal / freeShippingThreshold, 1) }}
             />
           </div>
           {subtotal >= freeShippingThreshold ? (

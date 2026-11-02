@@ -2,8 +2,9 @@ import { useDeferredValue, useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuthSession, signOut } from '../../../features/auth/index.js'
 import { useCart } from '../../../features/cart/index.js'
-import { productImageUrlFallback, handleProductImageError, searchProducts, searchSuggestionsFromProducts } from '../../../features/catalog/index.js'
+import { productImageUrlFallback, searchProducts, searchSuggestionsFromProducts } from '../../../features/catalog/index.js'
 import { prefetchOnIntent } from '../../../app/routePrefetch.js'
+import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 
 const primaryNavLinks = [
   { href: '/', label: 'الرئيسية', end: true }, { href: '/collection', label: 'المنتجات' },
@@ -27,7 +28,7 @@ function SearchAutocomplete({ instanceKey, isVisible, value, onChange, onFocus, 
         {isLoading ? <div className="home-search__status" role="status">جاري البحث...</div> : null}
         {error ? <div className="home-search__status" role="alert">{error}</div> : null}
         {!isLoading && !error ? <div id={listboxId} role="listbox" aria-label="اقتراحات البحث">
-          {suggestions.products.length > 0 ? <section className="home-search__group"><h3>منتجات</h3><ul className="home-search__results">{suggestions.products.map((product) => <li key={product.id} className="home-search__result-item"><button className="home-search__result" type="button" onClick={() => onSelectProduct(product.id)}><img src={product.image_urls?.[0] || productImageUrlFallback()} onError={handleProductImageError} alt={product.title} /><span className="home-search__result-copy"><span className="home-search__result-title">{product.title}</span><small>{product.brand}</small></span></button></li>)}</ul></section> : null}
+          {suggestions.products.length > 0 ? <section className="home-search__group"><h3>منتجات</h3><ul className="home-search__results">{suggestions.products.map((product) => <li key={product.id} className="home-search__result-item"><button className="home-search__result" type="button" onClick={() => onSelectProduct(product.id)}><OptimizedImage src={product.image_urls?.[0] || productImageUrlFallback()} alt={product.title} width="36" height="36" widths={[36, 72]} sizes="36px" containerStyle={{ width: '36px', height: '36px', flexShrink: 0 }} /><span className="home-search__result-copy"><span className="home-search__result-title">{product.title}</span><small>{product.brand}</small></span></button></li>)}</ul></section> : null}
           {suggestions.brands.length > 0 ? <SuggestionGroup title="علامات تجارية" icon="sell" values={suggestions.brands} onSelect={(brand) => onSelectFilter('brand', brand)} /> : null}
           {suggestions.categories.length > 0 ? <SuggestionGroup title="فئات" icon="category" values={suggestions.categories} onSelect={(category) => onSelectFilter('category', category)} /> : null}
           {suggestions.products.length === 0 && suggestions.brands.length === 0 && suggestions.categories.length === 0 ? <div className="home-search__status">لا توجد اقتراحات، جرّبي عرض كل النتائج.</div> : null}

@@ -1,32 +1,8 @@
-// Builds responsive `srcset` candidates for the two image hosts that can
-// actually downscale on request. Every other catalog host (media.zid.store,
-// gstatic, i.ebayimg.com, WordPress sites, ...) silently ignores width params
-// — verified with HEAD requests returning byte-identical bodies — so asking
-// them for three sizes would only fragment the cache without saving a byte.
-// Those return `undefined` and the img keeps a single `src`.
-
-const SUPABASE_PUBLIC_SEGMENT = '/storage/v1/object/public/'
-const SUPABASE_RENDER_SEGMENT = '/storage/v1/render/image/public/'
-const SHOPIFY_CDN_SEGMENT = '/cdn/shop/'
+import { DEFAULT_IMAGE_QUALITY, optimizeImageUrl } from '../utils/imageOptimizer.js'
 
 export const DEFAULT_IMAGE_WIDTHS = [400, 800, 1200]
 
-/**
- * Appends a `width` query parameter, preserving any existing query string.
- * @param {string} url
- * @param {number} width
- * @returns {string}
- */
-function withWidth(url, width) {
-  const separator = url.includes('?') ? '&' : '?'
-  return `${url}${separator}width=${width}`
-}
-
-/**
- * @param {unknown} widths
- * @returns {number[]} Positive, de-duplicated integer widths in their original order.
- */
-function normalizeWidths(widths) {
+function normalizeImageWidths(widths) {
   if (!Array.isArray(widths)) return []
   const seen = new Set()
   return widths.filter((width) => {
@@ -37,41 +13,23 @@ function normalizeWidths(widths) {
 }
 
 /**
- * Derives a `srcset` for hosts with server-side resizing.
- *
- * Supabase Storage public object URLs are rewritten onto the live image
- * transform endpoint (`/storage/v1/render/image/public/...`); Shopify's
- * `/cdn/shop/` URLs accept the same `width` parameter directly.
+ * Derives wsrv.nl `srcset` candidates for a remote raster source.
  *
  * @param {string} url Absolute `http(s)` image URL.
  * @param {number[]} [widths] Candidate widths, defaults to `[400, 800, 1200]`.
  * @returns {string|undefined} `srcset` value, or `undefined` when the URL
- *   cannot be resized (or already carries a `width` of its own).
+ *   is local, inline, SVG, malformed, or already proxied.
  */
-export function buildImageSrcSet(url, widths = DEFAULT_IMAGE_WIDTHS) {
+export function buildImageSrcSet(url, widths = DEFAULT_IMAGE_WIDTHS, quality = DEFAULT_IMAGE_QUALITY) {
   if (typeof url !== 'string') return undefined
 
   const trimmed = url.trim()
-  // Relative/local assets, inline data, and blob URLs are served as-is.
-  if (!/^https?:\/\//i.test(trimmed)) return undefined
-  // The caller already sized this URL; a second `width` would be ambiguous.
-  if (/[?&]width=\d+/.test(trimmed)) return undefined
-
-  const candidates = normalizeWidths(widths)
+  const candidates = normalizeImageWidths(widths)
   if (candidates.length === 0) return undefined
+  const firstCandidate = optimizeImageUrl(trimmed, { width: candidates[0], quality })
+  if (!firstCandidate || firstCandidate === trimmed) return undefined
 
-  const publicIndex = trimmed.indexOf(SUPABASE_PUBLIC_SEGMENT)
-  let base
-
-  if (publicIndex !== -1) {
-    base = `${trimmed.slice(0, publicIndex)}${SUPABASE_RENDER_SEGMENT}${trimmed.slice(
-      publicIndex + SUPABASE_PUBLIC_SEGMENT.length,
-    )}`
-  } else if (trimmed.includes(SHOPIFY_CDN_SEGMENT)) {
-    base = trimmed
-  } else {
-    return undefined
-  }
-
-  return candidates.map((width) => `${withWidth(base, width)} ${width}w`).join(', ')
+  return candidates
+    .map((width) => `${optimizeImageUrl(trimmed, { width, quality })} ${width}w`)
+    .join(', ')
 }

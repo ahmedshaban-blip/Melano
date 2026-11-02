@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { productImageUrlFallback, handleProductImageError } from '../../../catalog/index.js'
+import { productImageUrlFallback } from '../../../catalog/index.js'
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
 
 export function AdminSpotlightProducts({
   spotlightProducts,
@@ -23,10 +24,13 @@ export function AdminSpotlightProducts({
         {spotlightProducts.map((prod) => (
           <article className="luxury-product-spotlight-card" key={prod.id}>
             <div className="image-container">
-              <img
+              <OptimizedImage
                 src={prod.imageUrl || productImageUrlFallback()}
-                onError={handleProductImageError}
                 alt={prod.title}
+                width="400"
+                height="500"
+                widths={[240, 400, 600]}
+                sizes="(max-width: 767px) 80vw, (max-width: 1199px) 40vw, 260px"
               />
               <span className={`spotlight-stock-badge ${prod.statusClass}`}>{prod.status}</span>
             </div>

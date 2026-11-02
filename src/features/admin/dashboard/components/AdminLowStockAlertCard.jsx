@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchStockNotifications } from '../../notifications/index.js'
-import { productImageUrlFallback, handleProductImageError } from '../../../catalog/index.js'
+import { productImageUrlFallback } from '../../../catalog/index.js'
+import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
 
 export function AdminLowStockAlertCard({ onSelectProduct }) {
   const [stockData, setStockData] = useState({ notifications: [], totalAlerts: 0 })
@@ -70,11 +71,15 @@ export function AdminLowStockAlertCard({ onSelectProduct }) {
               gap: '12px'
             }}
           >
-            <img
+            <OptimizedImage
               src={item.imageUrl || productImageUrlFallback()}
-              onError={handleProductImageError}
               alt={item.title}
-              style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover' }}
+              width="44"
+              height="44"
+              widths={[44, 88]}
+              sizes="44px"
+              containerStyle={{ width: '44px', height: '44px', flexShrink: 0, borderRadius: '8px' }}
+              style={{ width: '100%', height: '100%', borderRadius: '8px', objectFit: 'cover' }}
             />
             <div style={{ flexGrow: 1, minWidth: 0 }}>
               <h4 style={{ margin: '0 0 2px 0', fontSize: '13px', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
