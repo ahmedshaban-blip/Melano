@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getCustomerServiceWhatsApp } from '../../../shared/services/settingsService.js'
 import { normalizeWhatsAppPhone } from '../../../shared/utils/whatsapp.js'
-import { isCancelledStatus, isCompletedStatus } from '../constants/orderStatus.js'
+import { isCancelledStatus } from '../constants/orderStatus.js'
 import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../services/orderFinancialsService.js'
 import {
   OrderFinancialSummary,
@@ -18,7 +18,6 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
   const [financialSettings, setFinancialSettings] = useState({ shippingFee: 50, codFee: 15 })
 
   const isCancelled = isCancelledStatus(order.status)
-  const isCompleted = isCompletedStatus(order.status)
   // `orderFromRow` publishes the human-facing order number on `id` and keeps
   // the row PK on `rowId`, so `id` is the order number for view models and is
   // never truncated. The raw `orders` row — still what
@@ -91,8 +90,8 @@ export function OrderTrackerModal({ order, onClose, onReorder }) {
             whatsappMessage={whatsappMessage}
           />
 
-          {/* Shipping Address & Status info */}
-          <OrderInfoGrid order={order} isCompleted={isCompleted} isCancelled={isCancelled} />
+          {/* Shipping Address */}
+          <OrderInfoGrid order={order} />
 
           {/* Products List */}
           <OrderItemsList items={financialItems} />

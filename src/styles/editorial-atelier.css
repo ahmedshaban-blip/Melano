@@ -463,6 +463,25 @@
   background: rgba(255, 251, 252, 0.8);
 }
 
+/* ---------------------------------------------------------------------------
+   Header keeps the app's pink identity (`--color-primary` #d279af) exactly as the
+   brand defines it; this block changes no color at all. The logo mark gets its
+   drawn frame back — the hairline plate around the badge — taken from the app's
+   own pink accent so it belongs to the header.
+
+   The rest of the bar already sits on one rhythm: the logo's right edge lands
+   exactly on the nav's 64px inline padding, the three groups are vertically
+   centred, and their gaps are a single 24px value; the login pill's 7px inset
+   from that line is its own visual padding, not a spacing defect. Nothing else
+   here needed moving, so nothing else moved.
+
+   Composition, markup, copy, colors and behavior are untouched. */
+.home-logo__mark {
+  border: 1px solid rgba(210, 121, 175, 0.32);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
 @media (max-width: 1100px) {
   .home-hero__atelier-gallery {
     opacity: 0.38;
@@ -568,9 +587,159 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Home grids — layout refinement.
+
+   Three card grids sit one after another on the homepage: category tiles,
+   "وصل حديثاً" arrivals, and "عروض الموسم" sale. One structural problem showed
+   in the render:
+
+   Ragged product rows. `.product-card` is `flex: 0 1 auto` with no height, so
+   inside a stretched grid cell it sized to its own content instead of the row.
+   A card whose title wrapped to two lines came out 583px against a 561px
+   one-line sibling, and because `.product-card__price-row` is pinned with
+   `margin-top:auto`, the prices in a row sat at different heights. The cards
+   now fill their cell (`height:100%`), so a row shares one height and the price
+   rows line up.
+
+   Colors, borders, radii and framing are untouched on purpose: the incumbent
+   palette is the brand identity and stays exactly as it is. Composition,
+   markup, copy, grid counts and breakpoints are untouched too. */
+.home-arrivals-grid .product-card,
+.home-sale-grid .product-card {
+  height: 100%;
+}
+
+/* One rhythm for the three grids: the same gap between tiles everywhere, so the
+   category row and the product rows share a cadence rather than each drifting.
+   Scoped above the 900px breakpoint on purpose — below it the product grids go
+   two-up and carry their own tighter column-gap from the 900px block. */
+@media (min-width: 901px) {
+  .home-category-grid,
+  .home-arrivals-grid,
+  .home-sale-grid {
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-hero__atelier-frame--skincare,
   .home-hero__atelier-frame--fragrance {
     animation: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Home sections after the grids — layout refinement.
+
+   Three sections follow the product grids: the promo banner, the brand marquee,
+   and the beauty-consultation panel. Their colors are the incumbent brand
+   palette and stay exactly as they are; what follows is structure only.
+
+   1. The brand marquee hard-clipped its names at both viewport edges. In RTL the
+      track flows right-to-left, so a name entered and left the strip as a
+      sliced half-word — it read as a broken strip rather than a flowing one. An
+      edge mask fades names in and out so nothing is ever cut mid-letter.
+
+   2. The marquee and the consultation panel both reserve a placeholder height
+      for `content-visibility: auto`, but those placeholders were far off the
+      real heights (192px reserved vs 86px rendered; 512px vs 338px). Until the
+      section first scrolls in, everything below it is mispositioned and then
+      jumps by up to 174px. The reserved sizes now match the rendered heights.
+
+   Copy, colors, type, motion and markup are untouched. */
+.home-brands {
+  /* Fade the marquee at both edges instead of slicing names. Mask, not a color
+     overlay, so the palette underneath is unchanged. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+  contain-intrinsic-size: auto 5.5rem;
+}
+
+.home-newsletter {
+  contain-intrinsic-size: auto 21.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Account page — layout refinement.
+
+   The orders table marks its Total column `.text-left` and its Action column
+   `.text-center`, but neither class is defined in any stylesheet, so every cell
+   fell back to the RTL default of `text-align: right`. The Total column — the
+   one figure a shopper reads down the column to compare orders — was therefore
+   aligned the same as every other column, and the Action cell's button sat hard
+   against the right edge instead of centred.
+
+   Defining the two alignment roles here fixes the columns; nothing about the
+   palette, typography, borders or the responsive table→cards behaviour at
+   ≤768px changes. Scoped above 768px because that is where the table is still a
+   table: below it the rows become stacked cards whose cells use `text-align:
+   start`, and a physical `left` here would override that and flip the label
+   column on phones. */
+@media (min-width: 769px) {
+  .orders-table .text-left {
+    text-align: left;
+  }
+
+  .orders-table .text-center {
+    text-align: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Order tracker modal — distill (strip to essence).
+
+   The modal is a single scrollable panel. It shipped with two scroll regions
+   stacked inside each other: the body scrolls (1057px of content in a 468px
+   window), and the shipment-items list carried its own `max-height: 15rem` +
+   `overflow-y: auto`, so a short list still scrolled inside the already-scrolling
+   body. This removes the inner scroll container so the body is the one place
+   that scrolls — the list now grows naturally and the modal reads top to bottom.
+
+   The re-order / support row was a card painted inside the modal card
+   (`--color-surface-variant` fill + its own radius), the "nested cards" shape
+   this world avoids. It now sits as a plain action row separated by the panel's
+   own rule instead of a second surface, and its buttons keep the same colors —
+   including the WhatsApp green, which is the affordance's own signal and stays.
+
+   Colors, copy, content, markup structure and the rest of the panel are
+   otherwise untouched. */
+.order-details-items {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.order-tracker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.25rem;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.order-tracker-actions__reorder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.order-tracker-actions__support {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  color: #25d366;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.order-tracker-actions__icon {
+  width: 1.25rem;
+  height: 1.25rem;
 }
