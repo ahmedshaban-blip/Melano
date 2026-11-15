@@ -35,19 +35,13 @@ export default function AddProductPage() {
 
   return (
     <>
-      <header className="dashboard-header" style={{ marginBottom: '40px' }}>
+      <header className="dashboard-header">
         <div>
-          <nav className="eyebrow-label" style={{ display: 'flex', gap: '8px', fontSize: '12px', marginBottom: '8px', textTransform: 'none' }}>
-            <span>المنتجات</span>
-            <span>/</span>
-            <span style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{isEditMode ? 'تعديل المنتج' : 'إضافة منتج جديد'}</span>
-          </nav>
           <h2>{isEditMode ? 'تعديل بيانات المنتج' : 'إضافة منتج جديد'}</h2>
         </div>
         <div className="header-actions">
           <button
-            className="action-btn"
-            style={{ padding: '12px 24px', backgroundColor: 'transparent', border: '1px solid var(--color-outline)' }}
+            className="action-btn action-btn--ghost"
             onClick={() => navigate('/admin/inventory')}
             disabled={saveStatus !== 'idle'}
           >

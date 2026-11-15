@@ -9,9 +9,10 @@ export function CheckoutLayout({ children, step }) {
         </Link>
         <span>{step}</span>
       </header>
-      <main className="checkout-grid app-container">
+      <main className="checkout-grid checkout-grid--single app-container">
         <section>{children}</section>
       </main>
     </div>
   )
 }
+

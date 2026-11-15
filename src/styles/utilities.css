@@ -2717,6 +2717,35 @@
   grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
 }
 
+/* The shipping step renders a single content column; without this it would
+   reserve an empty sidebar track. */
+.checkout-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-6);
+}
+
+.checkout-shipping-cta {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 34rem;
+  margin-block-start: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-low);
+
+  p {
+    margin: 0;
+    color: var(--color-on-surface-variant);
+    line-height: 1.6;
+  }
+
+  a {
+    justify-self: start;
+    text-decoration: none;
+  }
+}
+
 .field {
   display: grid;
   gap: var(--space-1);
@@ -2772,7 +2801,7 @@
 
 .payment-hero {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin-block-end: var(--space-6);
 }
 
@@ -2787,17 +2816,83 @@
   line-height: 1.6;
 }
 
+/* Checkout step rail — orientation for a multi-part task, drawn from the
+   brand palette rather than a stock progress bar. */
+.payment-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.payment-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-md);
+
+  &:not(:first-child)::before {
+    content: '';
+    width: clamp(1.5rem, 5vw, 3rem);
+    height: 1px;
+    margin-inline-end: var(--space-2);
+    background: var(--color-outline-variant);
+  }
+}
+
+.payment-step__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-lowest);
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.payment-step--done {
+  color: var(--color-primary);
+
+  .payment-step__mark {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 1rem;
+  }
+}
+
+.payment-step--current {
+  color: var(--color-on-surface);
+  font-weight: 700;
+
+  .payment-step__mark {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.14);
+  }
+}
+
 .payment-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
+  gap: var(--space-5);
   align-items: start;
 }
 
+/* Content column: address is the primary task (largest, first), payment is
+   the decision that follows it. The rhythm tightens inside each panel and
+   opens between them so the two read as distinct stages. */
 .payment-content,
 .payment-wallet-details {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
 .payment-panel,
@@ -2808,7 +2903,7 @@
 }
 
 .payment-panel {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
 }
 
 .payment-panel h2,
@@ -3041,7 +3136,7 @@
 }
 
 .payment-address {
-  padding: var(--space-3);
+  padding: var(--space-4);
   background: var(--color-surface-container-low);
 }
 
@@ -3126,11 +3221,11 @@
   position: sticky;
   top: calc(var(--space-6) + 1rem);
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .payment-summary {
-  padding: var(--space-3);
+  padding: var(--space-4);
 }
 
 .payment-summary h2 {
@@ -3323,8 +3418,14 @@
   }
 }
 
-.payment-success__dialog .payment-icon {
+.payment-success__dialog > .payment-icon {
   font-size: 4.5rem;
+}
+
+/* The dismiss control must stay small and tappable even though the dialog's
+   hero check icon is oversized. */
+.payment-success__dialog > button .payment-icon {
+  font-size: 1.5rem;
 }
 
 .payment-success__dialog h2 {
@@ -3339,6 +3440,55 @@
 
 .payment-success__dialog a {
   width: 100%;
+}
+
+/* Order-number keepsake inside the success dialog. */
+.payment-order-number {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px dashed var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-high);
+}
+
+.payment-order-number__value {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.payment-order-number__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+
+  &:hover {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .payment-icon {
+    font-size: 1.1rem;
+  }
 }
 
 @keyframes payment-spin {
@@ -5823,6 +5973,7 @@
   .collection-grid,
   .metric-grid,
   .product-detail,
+  .payment-layout,
   .checkout-grid,
   .auth-layout,
   .admin-layout {
@@ -6067,6 +6218,10 @@
   .payment-wallet-grid,
   .payment-address dl {
     grid-template-columns: 1fr;
+  }
+
+  .payment-layout {
+    gap: var(--space-4);
   }
 
   .payment-main {
@@ -6455,7 +6610,7 @@
   .payment-panel,
   .payment-address,
   .payment-summary {
-    padding: var(--space-2);
+    padding: var(--space-3);
   }
 
   .payment-summary-item {
@@ -6476,6 +6631,19 @@
 /* Account Page Redesign Styles */
 .account-page {
   padding-block: var(--space-6);
+}
+
+.account-error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  padding: 0.75rem var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-container);
+  color: var(--color-error);
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
 }
 
 .account-layout {
@@ -6559,12 +6727,16 @@
   color: var(--color-primary);
 }
 
+.account-nav-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .account-nav-item.account-nav-item--active {
   background: rgba(244, 223, 206, 0.2);
-  border-right: 4px solid var(--color-primary);
   color: var(--color-primary);
   font-weight: 700;
-  padding-right: calc(0.75rem - 4px);
+  box-shadow: inset 3px 0 0 var(--color-primary);
 }
 
 .account-nav-item.account-nav-item--logout {
@@ -6634,6 +6806,14 @@
 
 .account-edit-btn:hover {
   text-decoration: underline;
+}
+
+.account-edit-btn:focus-visible,
+.orders-view-all:focus-visible,
+.orders-table .order-action-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .account-edit-btn .material-symbols-outlined {
@@ -7038,18 +7218,46 @@
   color: var(--color-on-surface);
 }
 
-.address-card-hover-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--color-primary);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 240ms ease;
-  border-radius: var(--radius-xl);
+.address-card-actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
 }
 
-.address-card:hover .address-card-hover-overlay {
-  opacity: 0.03;
+.address-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-micro) ease, color var(--motion-duration-micro) ease;
+}
+
+.address-icon-btn:hover {
+  background: var(--color-surface-container-high);
+}
+
+.address-icon-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.address-icon-btn .material-symbols-outlined {
+  font-size: 1.2rem;
+}
+
+.address-icon-btn--danger {
+  color: var(--color-error);
+}
+
+.address-icon-btn--danger:hover {
+  background: var(--color-danger-container);
 }
 
 @media (max-width: 992px) {
@@ -7112,6 +7320,98 @@
 
   .addresses-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Below 768px the orders table stops being a grid and becomes a stack of
+     labeled rows, matching the admin data-table idiom. Each <td> carries
+     data-label="<column>"; the header stays in the a11y tree but out of the
+     visual flow. Order number reads as the card identity, the action sits on
+     its own line so "التفاصيل" is never clipped. */
+  .orders-table-wrapper {
+    overflow-x: visible;
+  }
+
+  .orders-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .orders-table tbody {
+    display: block;
+  }
+
+  .orders-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+    background: var(--color-surface-container-low);
+    border: 1px solid rgba(208, 197, 175, 0.3);
+    border-radius: var(--radius-lg);
+  }
+
+  .orders-table tbody tr:hover {
+    background: var(--color-surface-container-low);
+  }
+
+  .orders-table tr:has(> td[colspan]) {
+    padding: var(--space-4) var(--space-3);
+    background: transparent;
+    border: 0;
+  }
+
+  .orders-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(208, 197, 175, 0.4);
+    text-align: start;
+  }
+
+  .orders-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .orders-table td[data-label]:not([data-label=''])::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: var(--font-size-label-sm);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    white-space: nowrap;
+  }
+
+  .orders-table td[data-label='__identity'] {
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid rgba(208, 197, 175, 0.35);
+    font-size: var(--font-size-headline-sm);
+  }
+
+  .orders-table td[data-label='__identity']::before,
+  .orders-table td[data-label='__actions']::before {
+    display: none;
+  }
+
+  .orders-table td[data-label='__actions'] {
+    justify-content: flex-end;
+    padding-top: var(--space-2);
+    border-bottom: 0;
+  }
+
+  .orders-table td[colspan] {
+    display: block;
+    text-align: center;
+    border-bottom: 0;
   }
 
   .payment-address-grid {

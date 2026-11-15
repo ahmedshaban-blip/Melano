@@ -36,64 +36,18 @@ export function InventoryToolbar({
           />
         </div>
         <div className="action-buttons">
-          <button
-            className="action-btn"
-            onClick={onOpenBulkDiscount}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 16px',
-              borderRadius: 'var(--radius-lg)',
-              border: 'none',
-              cursor: 'pointer',
-              fontWeight: '500',
-              fontSize: '14px',
-              backgroundColor: 'var(--color-primary-container)',
-              color: 'var(--color-on-primary-container)'
-            }}
-          >
+          <button className="action-btn action-btn--accent" onClick={onOpenBulkDiscount}>
             <span className="material-symbols-outlined">percent</span>
             تخفيض موحد
           </button>
           <button
-            className={`action-btn ${isFilterOpen ? 'active' : ''}`}
+            className={`action-btn ${isFilterOpen ? 'is-active' : ''}`}
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            style={{
-              backgroundColor: isFilterOpen ? 'var(--color-primary-container)' : 'var(--color-surface-container-high)',
-              color: isFilterOpen ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 16px',
-              borderRadius: 'var(--radius-lg)',
-              border: 'none',
-              cursor: 'pointer',
-              fontWeight: '500',
-              fontSize: '14px'
-            }}
           >
             <span className="material-symbols-outlined">filter_list</span>
             تصفية
           </button>
-          <button
-            className="action-btn"
-            onClick={handleExport}
-            disabled={isExporting}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 16px',
-              borderRadius: 'var(--radius-lg)',
-              border: 'none',
-              cursor: 'pointer',
-              fontWeight: '500',
-              fontSize: '14px',
-              backgroundColor: 'var(--color-surface-container-high)',
-              color: 'var(--color-on-surface-variant)'
-            }}
-          >
+          <button className="action-btn" onClick={handleExport} disabled={isExporting}>
             <span className="material-symbols-outlined">download</span>
             {isExporting ? 'جاري التصدير...' : 'تصدير'}
           </button>
@@ -101,73 +55,41 @@ export function InventoryToolbar({
       </div>
 
       {isFilterOpen && (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: '16px',
-          padding: '20px 24px',
-          backgroundColor: 'var(--color-surface-container-low)',
-          borderBottom: '1px solid rgba(208, 197, 175, 0.15)',
-          alignItems: 'flex-end'
-        }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>الفئة</label>
+        <div className="toolbar-filter-panel">
+          <div className="toolbar-filter-field">
+            <label htmlFor="inv-filter-category">الفئة</label>
             <select
+              id="inv-filter-category"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              style={{
-                padding: '8px 12px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--color-outline-variant)',
-                background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)',
-                fontSize: '13px',
-                direction: 'rtl'
-              }}
             >
               <option value="all">كل الفئات</option>
-              {categoriesList.filter(c => c !== 'all').map(cat => (
+              {categoriesList.filter((c) => c !== 'all').map((cat) => (
                 <option key={cat} value={cat}>{cat}</option>
               ))}
             </select>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>العلامة التجارية</label>
+          <div className="toolbar-filter-field">
+            <label htmlFor="inv-filter-brand">العلامة التجارية</label>
             <select
+              id="inv-filter-brand"
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              style={{
-                padding: '8px 12px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--color-outline-variant)',
-                background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)',
-                fontSize: '13px',
-                direction: 'rtl'
-              }}
             >
               <option value="all">كل العلامات</option>
-              {brandsList.filter(b => b !== 'all').map(brd => (
+              {brandsList.filter((b) => b !== 'all').map((brd) => (
                 <option key={brd} value={brd}>{brd}</option>
               ))}
             </select>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>حالة التوفر</label>
+          <div className="toolbar-filter-field">
+            <label htmlFor="inv-filter-status">حالة التوفر</label>
             <select
+              id="inv-filter-status"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              style={{
-                padding: '8px 12px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--color-outline-variant)',
-                background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)',
-                fontSize: '13px',
-                direction: 'rtl'
-              }}
             >
               <option value="all">كل الحالات</option>
               <option value="متوفر">متوفر</option>
@@ -176,20 +98,12 @@ export function InventoryToolbar({
             </select>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>الترتيب حسب</label>
+          <div className="toolbar-filter-field">
+            <label htmlFor="inv-filter-sort">الترتيب حسب</label>
             <select
+              id="inv-filter-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              style={{
-                padding: '8px 12px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--color-outline-variant)',
-                background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)',
-                fontSize: '13px',
-                direction: 'rtl'
-              }}
             >
               <option value="none">الترتيب الافتراضي</option>
               <option value="price-asc">السعر: من الأقل للأعلى</option>
@@ -198,27 +112,9 @@ export function InventoryToolbar({
             </select>
           </div>
 
-          <div>
-            <button
-              onClick={handleResetFilters}
-              style={{
-                padding: '8px 16px',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--color-outline-variant)',
-                backgroundColor: 'transparent',
-                color: 'var(--color-on-surface-variant)',
-                cursor: 'pointer',
-                fontSize: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-                width: '100%',
-                height: '38px',
-                fontWeight: '600'
-              }}
-            >
-              <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+          <div className="toolbar-filter-field toolbar-filter-field--action">
+            <button className="action-btn action-btn--ghost" onClick={handleResetFilters}>
+              <span className="material-symbols-outlined">restart_alt</span>
               إعادة ضبط
             </button>
           </div>

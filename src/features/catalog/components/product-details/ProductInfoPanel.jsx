@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+
 export function ProductInfoPanel({
   product,
   quantity,
@@ -6,6 +8,7 @@ export function ProductInfoPanel({
   currentPriceText,
   originalPriceText,
   addingProductId,
+  cartProductIdSet,
   isLoadingSession,
   isWishlistPending,
   isMainProductWishlisted,
@@ -14,59 +17,63 @@ export function ProductInfoPanel({
   onAddToCart,
   onWishlistToggle,
 }) {
+  // Delight at the commitment moment: when an add-to-cart for this product
+  // finishes, acknowledge it on the button itself for a beat instead of only
+  // firing a page-level banner. Driven by the adding lifecycle so it stays
+  // truthful — it never celebrates before the cart write resolves.
+  const isAdding = addingProductId === product.id
+  const isInCart = cartProductIdSet?.has(product.id) ?? false
+  const [showConfirmed, setShowConfirmed] = useState(false)
+  const wasAddingRef = useRef(false)
+
+  useEffect(() => {
+    const justFinished = wasAddingRef.current && !isAdding
+    wasAddingRef.current = isAdding
+    if (!justFinished || !isInCart) return undefined
+
+    setShowConfirmed(true)
+    const timeoutId = window.setTimeout(() => setShowConfirmed(false), 1900)
+    return () => window.clearTimeout(timeoutId)
+  }, [isAdding, isInCart])
+
+  const addToCartUnavailable = product.quantity <= 0
+
   return (
     <div className="product-info">
       {product.brand && <span className="brand-eyebrow">{product.brand}</span>}
       <h1>{product.title}</h1>
 
-      <div className="product-meta" style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap', alignItems: 'center' }}>
+      <div className="product-meta">
         {product.category && (
           <span className="category-badge">الفئة: {product.category}</span>
         )}
-        {product.collection && (
-          <span className="category-badge" style={{ background: 'var(--color-surface-container-high)', border: '1px solid var(--color-outline-variant)' }}>
+        {product.collection && product.collection !== product.category && (
+          <span className="category-badge category-badge--muted">
             المجموعة: {product.collection}
           </span>
         )}
-
       </div>
 
-      <div className="price-summary">
-        <span className="current-price">{currentPriceText}</span>
-        {hasDiscount && (
-          <>
-            <span className="original-price">{originalPriceText}</span>
-            <span className="discount-badge">خصم {discountPercent}%</span>
-          </>
-        )}
-      </div>
-
-      {product.description && <p className="description-text">{product.description}</p>}
-
-      {product.tags && product.tags.length > 0 && (
-        <div className="product-tags" style={{ display: 'flex', gap: 'var(--space-1)', flexWrap: 'wrap', marginTop: 'var(--space-1)' }}>
-          {product.tags.map((tag, idx) => (
-            <span key={idx} style={{
-              fontSize: 'var(--font-size-label-sm)',
-              color: 'var(--color-primary)',
-              background: 'rgba(115, 92, 0, 0.05)',
-              padding: '0.1rem 0.5rem',
-              borderRadius: 'var(--radius-sm)'
-            }}>
-              #{tag}
-            </span>
-          ))}
+      <div className="purchase-summary">
+        <div className="price-summary">
+          <span className="current-price">{currentPriceText}</span>
+          {hasDiscount && (
+            <>
+              <span className="original-price">{originalPriceText}</span>
+              <span className="discount-badge">خصم {discountPercent}%</span>
+            </>
+          )}
         </div>
-      )}
 
-      <div className="product-stock" style={{ fontSize: 'var(--font-size-label-md)', color: product.quantity <= 0 ? 'var(--color-error, #ba1a1a)' : product.quantity < 5 ? 'var(--color-primary)' : 'var(--color-on-surface-variant)', fontWeight: 600 }}>
-        {product.quantity <= 0 ? (
-          'نفد من المخزون'
-        ) : product.quantity < 5 ? (
-          `مخزون محدود للغاية: متبقي ${product.quantity} قطع فقط!`
-        ) : (
-          'متوفر في المخزون'
-        )}
+        <div className={`product-stock${product.quantity <= 0 ? ' product-stock--out' : product.quantity < 5 ? ' product-stock--low' : ''}`}>
+          {product.quantity <= 0 ? (
+            'نفد من المخزون'
+          ) : product.quantity < 5 ? (
+            `مخزون محدود للغاية: متبقي ${product.quantity} قطع فقط!`
+          ) : (
+            'متوفر في المخزون'
+          )}
+        </div>
       </div>
 
       <div className="action-block">
@@ -90,14 +97,23 @@ export function ProductInfoPanel({
           </div>
 
           <button
-            className="add-to-cart-btn"
+            className={`add-to-cart-btn${showConfirmed ? ' add-to-cart-btn--confirmed' : ''}`}
             onClick={onAddToCart}
-            disabled={product.quantity <= 0 || addingProductId === product.id}
+            disabled={addToCartUnavailable || isAdding}
+            aria-live="polite"
           >
-            {product.quantity <= 0 ? (
+            {addToCartUnavailable ? (
               'نفد من المخزون'
-            ) : addingProductId === product.id ? (
-              'جاري الإضافة...'
+            ) : isAdding ? (
+              <>
+                <span className="btn-spinner" aria-hidden="true" />
+                جاري الإضافة...
+              </>
+            ) : showConfirmed ? (
+              <>
+                <span className="material-symbols-outlined" aria-hidden="true">check</span>
+                تمت الإضافة إلى السلة
+              </>
             ) : (
               <>
                 أضف إلى السلة
@@ -108,17 +124,9 @@ export function ProductInfoPanel({
         </div>
 
         {product.quantity > 0 && quantity >= product.quantity && (
-          <div style={{
-            fontSize: 'var(--font-size-label-sm)',
-            color: 'var(--color-primary)',
-            marginTop: '0.25rem',
-            fontWeight: 500,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px'
-          }} className="max-stock-alert">
-            <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>info</span>
-            لقد حددت أقصى كمية متوفرة في مخزوننا حالياً.
+          <div className="max-stock-alert">
+            <span className="material-symbols-outlined" aria-hidden="true">info</span>
+            <span>لقد حددت أقصى كمية متوفرة في مخزوننا حالياً.</span>
           </div>
         )}
 
@@ -134,6 +142,44 @@ export function ProductInfoPanel({
           </span>
           {isMainProductWishlisted ? 'موجود في قائمة المفضلة' : 'أضف إلى قائمة المفضلة'}
         </button>
+      </div>
+
+      {(product.description || (product.tags && product.tags.length > 0)) && (
+        <div className="product-support">
+          {product.description && <p className="description-text">{product.description}</p>}
+
+          {product.tags && product.tags.length > 0 && (
+            <div className="product-tags">
+              {product.tags.map((tag, idx) => (
+                <span key={idx}>#{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="benefits-section">
+        <div className="benefit-item">
+          <span className="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+          <div>
+            <strong>توصيل سريع</strong>
+            <span>شحن إلى جميع محافظات مصر.</span>
+          </div>
+        </div>
+        <div className="benefit-item">
+          <span className="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          <div>
+            <strong>دفع آمن</strong>
+            <span>الدفع عند الاستلام أو بالتحويل عبر المحافظ الإلكترونية.</span>
+          </div>
+        </div>
+        <div className="benefit-item">
+          <span className="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+          <div>
+            <strong>منتجات أصلية</strong>
+            <span>مستحضرات تجميل فاخرة مختارة بعناية.</span>
+          </div>
+        </div>
       </div>
     </div>
   )

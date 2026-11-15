@@ -14,7 +14,6 @@ import { AdminSettingsPanel } from '../components/AdminSettingsPanel.jsx'
 import { AdminActivityDrawer } from '../components/AdminActivityDrawer.jsx'
 import { AdminDashboardHeader } from '../components/AdminDashboardHeader.jsx'
 import { AdminPeriodDatePicker } from '../components/AdminPeriodDatePicker.jsx'
-import { AdminAudioUnlockBanner } from '../components/AdminAudioUnlockBanner.jsx'
 import { AdminLiveActivityCard } from '../components/AdminLiveActivityCard.jsx'
 import { AdminOrderDetailsModal } from '../../../orders/index.js'
 import { RestockModal } from '../components/RestockModal.jsx'
@@ -169,10 +168,6 @@ export default function AdminDashboardPage() {
             />
           )}
         </AdminDashboardHeader>
-
-        {isAudioBlocked && (
-          <AdminAudioUnlockBanner onUnlockAudio={unlockAudio} />
-        )}
 
         {dashboardError ? (
           <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>

@@ -14,36 +14,24 @@ export function AccountAddressesSection({ addresses, onAddAddress, onDeleteAddre
                 {address.isDefault && <span className="address-default-badge">افتراضي</span>}
                 <h3>{address.title}</h3>
               </div>
-              <div className="address-card-actions" style={{ display: 'flex', gap: '0.5rem' }}>
+              <div className="address-card-actions">
                 <button
+                  type="button"
+                  className="address-icon-btn"
                   onClick={() => onEditAddress(address)}
-                  style={{
-                    background: 'transparent',
-                    border: '0',
-                    color: 'var(--color-primary)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '0.25rem'
-                  }}
+                  aria-label={`تعديل عنوان ${address.title}`}
                   title="تعديل"
                 >
-                  <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>edit</span>
+                  <span className="material-symbols-outlined">edit</span>
                 </button>
                 <button
+                  type="button"
+                  className="address-icon-btn address-icon-btn--danger"
                   onClick={() => onDeleteAddress(address.id)}
-                  style={{
-                    background: 'transparent',
-                    border: '0',
-                    color: 'var(--color-error)',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '0.25rem'
-                  }}
+                  aria-label={`حذف عنوان ${address.title}`}
                   title="حذف"
                 >
-                  <span className="material-symbols-outlined" style={{ fontSize: '1.2rem' }}>delete</span>
+                  <span className="material-symbols-outlined">delete</span>
                 </button>
               </div>
             </div>
@@ -55,7 +43,6 @@ export function AccountAddressesSection({ addresses, onAddAddress, onDeleteAddre
                 {address.phone}
               </p>
             </div>
-            <div className="address-card-hover-overlay"></div>
           </div>
         ))}
       </div>

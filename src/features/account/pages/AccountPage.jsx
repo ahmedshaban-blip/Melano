@@ -111,7 +111,7 @@ export default function AccountPage() {
     <>
       <section className="account-page app-container">
         {errorMessage ? (
-          <p className="collection-status-message text-on-surface-variant font-body-md" style={{ marginBottom: 'var(--space-4)', color: 'red' }}>{errorMessage}</p>
+          <p className="account-error-message" role="alert">{errorMessage}</p>
         ) : null}
         <div className="account-layout">
           <AccountSidebar

@@ -1,5 +1,40 @@
+import { useState } from 'react'
 import { getWhatsAppPhone } from '../../paymentUtils.js'
 import { Icon } from '../../WalletProofUpload.jsx'
+
+/**
+ * The order number is the one artifact the customer must carry away from
+ * checkout (it is how they confirm the order over WhatsApp). Treat it as a
+ * keepsake: legible, selectable, and copyable, with in-place confirmation.
+ */
+function OrderNumberChip({ orderNumber }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(String(orderNumber))
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <div className="payment-order-number">
+      <span className="payment-order-number__value">{orderNumber}</span>
+      <button
+        type="button"
+        className="payment-order-number__copy"
+        onClick={handleCopy}
+        aria-label="نسخ رقم الطلب"
+      >
+        <Icon>{copied ? 'check' : 'content_copy'}</Icon>
+        <span>{copied ? 'تم النسخ' : 'نسخ'}</span>
+      </button>
+    </div>
+  )
+}
 
 function CashConfirmationNotice({ confirmedOrderNumber, customerPhone }) {
   return (
@@ -21,19 +56,7 @@ function CashConfirmationNotice({ confirmedOrderNumber, customerPhone }) {
       <p style={{ margin: 0, color: 'var(--color-on-surface)', fontSize: 'var(--font-size-body-md)', fontWeight: '600', lineHeight: 1.5 }}>
         برجاء ارسال رسالة الي خدمة العملاء لتاكيد الطلب وارسال رقم الطلب
       </p>
-      <div style={{
-        fontSize: 'var(--font-size-headline-sm)',
-        fontWeight: 'bold',
-        color: 'var(--color-primary)',
-        letterSpacing: '0.05em',
-        fontFamily: 'var(--font-heading)',
-        paddingBlock: 'var(--space-1)',
-        background: 'var(--color-surface-container-high)',
-        borderRadius: 'var(--radius-sm)',
-        border: '1px dashed var(--color-outline-variant)'
-      }}>
-        {confirmedOrderNumber}
-      </div>
+      <OrderNumberChip orderNumber={confirmedOrderNumber} />
       <p style={{ margin: 0, color: 'var(--color-on-surface-variant)', fontSize: 'var(--font-size-label-sm)' }}>
         (يرجى الاحتفاظ برقم الطلب لتأكيده مع خدمة العملاء)
       </p>
@@ -80,19 +103,7 @@ function WalletConfirmationNotice({ confirmedOrderNumber, customerPhone }) {
       <p style={{ margin: 0, color: 'var(--color-on-surface)', fontSize: 'var(--font-size-body-md)', fontWeight: '600', lineHeight: 1.5 }}>
         برجاء إرسال صورة التحويل لخدمة العملاء مع رقم الطلب لتأكيد الدفع
       </p>
-      <div style={{
-        fontSize: 'var(--font-size-headline-sm)',
-        fontWeight: 'bold',
-        color: 'var(--color-primary)',
-        letterSpacing: '0.05em',
-        fontFamily: 'var(--font-heading)',
-        paddingBlock: 'var(--space-1)',
-        background: 'var(--color-surface-container-high)',
-        borderRadius: 'var(--radius-sm)',
-        border: '1px dashed var(--color-outline-variant)'
-      }}>
-        {confirmedOrderNumber}
-      </div>
+      <OrderNumberChip orderNumber={confirmedOrderNumber} />
       <p style={{ margin: 0, color: 'var(--color-on-surface-variant)', fontSize: 'var(--font-size-label-sm)' }}>
         (يرجى إرفاق لقطة شاشة لعملية التحويل الناجحة مع رقم الطلب)
       </p>

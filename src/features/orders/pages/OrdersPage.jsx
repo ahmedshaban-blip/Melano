@@ -37,10 +37,7 @@ export default function OrdersPage() {
     <>
       <header className="dashboard-header">
         <div>
-          <h2 className="font-headline-md text-headline-md text-primary tracking-tight">إدارة الطلبات</h2>
-          <p className="text-on-surface-variant font-body-md" style={{ marginTop: '4px' }}>
-            المسؤول &gt; <span style={{ color: 'var(--color-primary)', fontWeight: '600' }}>الطلبات</span>
-          </p>
+          <h2>إدارة الطلبات</h2>
         </div>
         <div className="header-actions">
           <div className="search-input-wrapper">

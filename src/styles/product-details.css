@@ -11,6 +11,31 @@
   }
 }
 
+/* Status notice — a soft surface callout, no heavy colored edge bar. */
+.product-status-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  color: var(--color-on-surface);
+
+  .material-symbols-outlined {
+    color: var(--color-primary);
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--font-size-body-md);
+    line-height: 1.6;
+  }
+}
+
 /* Breadcrumbs */
 .product-breadcrumbs {
   display: flex;
@@ -55,6 +80,9 @@
   @media (min-width: 1024px) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-6);
+    /* start, not stretch: the info column keeps its own content height and
+       reads top-down in one rhythm, instead of being stretched to the gallery
+       and stranding the trust row at the column floor. */
     align-items: start;
     position: relative;
     z-index: 1;
@@ -117,6 +145,11 @@
 
       &:hover {
         opacity: 0.8;
+      }
+
+      &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
       }
 
       &.active {
@@ -184,9 +217,22 @@
 .product-info {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding-block: var(--space-1);
   min-width: 0;
+
+  /* Rhythm: the identity group (brand, title, meta) is tight; the purchase
+     block opens with more air so price + stock read as the decision, and the
+     supporting cluster is separated by its own hairline. */
+  .purchase-summary {
+    margin-block-start: var(--space-2);
+  }
+
+  @media (min-width: 1024px) {
+    /* The info column reads top-down at its own content height; it no longer
+       stretches to the gallery, so no artificial void opens in the middle. */
+    padding-block-end: var(--space-1);
+  }
 
   @media (max-width: 767px) {
     .brand-eyebrow {
@@ -201,24 +247,20 @@
       order: 3;
     }
 
-    .price-summary {
+    .purchase-summary {
       order: 4;
     }
 
-    .product-stock {
+    .action-block {
       order: 5;
     }
 
-    .action-block {
+    .product-support {
       order: 6;
     }
 
-    .description-text {
+    .benefits-section {
       order: 7;
-    }
-
-    .product-tags {
-      order: 8;
     }
   }
 
@@ -277,15 +319,19 @@
     }
   }
 
+  /* Purchase block: price and stock read as one unit, tight inside, and the
+     block itself is separated from the title above by the column rhythm. */
+  .purchase-summary {
+    display: grid;
+    gap: var(--space-1);
+  }
+
   /* Pricing block */
   .price-summary {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
     gap: var(--space-2);
-    padding-block: var(--space-1);
-    border-bottom: 1px solid var(--color-outline-variant);
-    padding-block-end: var(--space-3);
 
     .current-price {
       font-family: var(--font-heading);
@@ -308,12 +354,93 @@
     }
   }
 
+  /* Stock status sits with the price: a decision cue, not a separate section. */
+  .product-stock {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--font-size-label-md);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+
+    &::before {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: var(--radius-full);
+      background: var(--color-success, #1e7e34);
+      flex-shrink: 0;
+    }
+
+    &.product-stock--low {
+      color: var(--color-primary);
+
+      &::before {
+        background: var(--color-primary);
+      }
+    }
+
+    &.product-stock--out {
+      color: var(--color-error, #ba1a1a);
+
+      &::before {
+        background: var(--color-error, #ba1a1a);
+      }
+    }
+  }
+
+  /* Supporting cluster: description and tags are secondary texture, set apart
+     from the purchase block by a hairline rather than floating mid-column. */
+  .product-support {
+    display: grid;
+    gap: var(--space-2);
+    border-top: 1px solid var(--color-outline-variant);
+    padding-block-start: var(--space-3);
+  }
+
   .description-text {
     font-size: var(--font-size-body-md);
     color: var(--color-on-surface-variant);
-    line-height: 1.7;
+    line-height: 1.8;
     margin: 0;
     overflow-wrap: anywhere;
+    max-width: 62ch;
+  }
+
+  .product-tags {
+    display: flex;
+    gap: var(--space-1);
+    flex-wrap: wrap;
+
+    span {
+      font-size: var(--font-size-label-sm);
+      color: var(--color-primary);
+      background: var(--color-secondary-container);
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-full);
+    }
+  }
+
+  /* Meta chips: category and (only when distinct) collection, read as a quiet
+     inline row rather than stacked blocks. */
+  .product-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .category-badge {
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface-variant);
+    background: var(--color-secondary-container);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-full);
+
+    &.category-badge--muted {
+      background: transparent;
+      border: 1px solid var(--color-outline-variant);
+    }
   }
 
   /* Sizes Selector */
@@ -370,6 +497,13 @@
       align-items: center;
       flex-wrap: wrap;
       gap: var(--space-2);
+
+      /* Explain the focus ring once for every control in the buy row. */
+      .add-to-cart-btn:focus-visible,
+      .quantity-stepper button:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+      }
 
       /* Quantity Stepper */
       .quantity-stepper {
@@ -478,6 +612,25 @@
           cursor: not-allowed;
         }
 
+        /* Confirmed: the button keeps its gold weight and swaps the arrow for a
+           settled check — a brief, material acknowledgment at the point of
+           action rather than a distant banner. */
+        &.add-to-cart-btn--confirmed {
+          background: var(--color-gold-deep, #735c00);
+          box-shadow: 0 0 0 1px rgba(115, 92, 0, 0.35), 0 6px 18px rgba(115, 92, 0, 0.22);
+          opacity: 1;
+          cursor: default;
+        }
+
+        .btn-spinner {
+          width: 1rem;
+          height: 1rem;
+          border: 2px solid rgba(255, 255, 255, 0.4);
+          border-top-color: currentColor;
+          border-radius: var(--radius-full);
+          animation: detailsSpin 0.7s linear infinite;
+        }
+
         .material-symbols-outlined {
           font-size: 1.25rem;
           transition: transform 200ms ease;
@@ -485,6 +638,10 @@
 
         &:hover:not(:disabled) .material-symbols-outlined {
           transform: translateX(-4px);
+        }
+
+        &.add-to-cart-btn--confirmed .material-symbols-outlined {
+          transform: none;
         }
       }
 
@@ -526,6 +683,11 @@
         background: rgba(115, 92, 0, 0.04);
       }
 
+      &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+
       &:disabled {
         opacity: 0.5;
         cursor: not-allowed;
@@ -535,29 +697,51 @@
         font-size: 1.25rem;
       }
     }
+
+    /* Inline hint shown when the shopper has dialed up to the stock ceiling. */
+    .max-stock-alert {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: var(--font-size-label-sm);
+      font-weight: 500;
+      color: var(--color-primary);
+
+      .material-symbols-outlined {
+        font-size: 1rem;
+      }
+    }
   }
 
-  /* Benefits block */
+  /* Benefits block — trust cues that close the info column. */
   .benefits-section {
+    margin-block-start: var(--space-3);
     border-top: 1px solid var(--color-outline-variant);
     padding-block-start: var(--space-3);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+
+    @media (max-width: 767px) {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
 
     .benefit-item {
       display: flex;
-      align-items: start;
+      align-items: flex-start;
       gap: var(--space-1);
 
       .material-symbols-outlined {
         color: var(--color-primary);
-        font-size: 1.5rem;
+        font-size: 1.35rem;
+        line-height: 1.3;
       }
 
       div {
         display: flex;
         flex-direction: column;
+        gap: 0.1rem;
 
         strong {
           font-size: var(--font-size-label-md);
@@ -568,7 +752,7 @@
         span {
           font-size: var(--font-size-label-sm);
           color: var(--color-on-surface-variant);
-          line-height: 1.4;
+          line-height: 1.45;
         }
       }
     }
@@ -909,5 +1093,30 @@
 @keyframes detailsSpin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: drop the decorative gallery zoom, the arrow nudge and the
+   button lift — the UI state changes stay legible through color alone. The
+   loading spinners keep turning (a frozen spinner reads as a broken control),
+   so they are exempted from the global shrink of animation durations. */
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery .product-main-image:hover img {
+    transform: none;
+  }
+
+  .product-info .add-to-cart-btn:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .product-info .add-to-cart-btn:hover:not(:disabled) .material-symbols-outlined {
+    transform: none;
+  }
+
+  .product-info .add-to-cart-btn .btn-spinner,
+  .product-info .quantity-stepper .btn-spinner,
+  .spinner {
+    animation-duration: 0.8s !important;
+    animation-iteration-count: infinite !important;
   }
 }

@@ -246,6 +246,7 @@ export default function ProductDetailsPage({ commerce = {} }) {
             currentPriceText={formatCurrency(product.price)}
             originalPriceText={formatCurrency(product.original_price)}
             addingProductId={addingProductId}
+            cartProductIdSet={cartProductIdSet}
             isLoadingSession={isLoadingSession}
             isWishlistPending={isWishlistPending}
             isMainProductWishlisted={isMainProductWishlisted}

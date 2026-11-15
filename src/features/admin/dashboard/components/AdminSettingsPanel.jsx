@@ -1,3 +1,25 @@
+const CURRENCY = 'ج.م.'
+
+function SettingsRow({ title, hint, children }) {
+  return (
+    <div className="admin-setting-row">
+      <div className="admin-setting-row__copy">
+        <h4>{title}</h4>
+        {hint ? <p>{hint}</p> : null}
+      </div>
+      <div className="admin-setting-row__control">{children}</div>
+    </div>
+  )
+}
+
+function SaveButton({ onClick, disabled, children }) {
+  return (
+    <button type="button" className="admin-setting-save" onClick={onClick} disabled={disabled}>
+      {children}
+    </button>
+  )
+}
+
 export function AdminSettingsPanel({
   shippingFeeInput,
   setShippingFeeInput,
@@ -29,255 +51,139 @@ export function AdminSettingsPanel({
   onSaveInstapay,
 }) {
   return (
-    <div className="admin-settings-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px', marginBottom: '24px' }}>
-      {/* Shipping Fee Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ flex: 1, minWidth: '200px' }}>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>مصاريف الشحن الافتراضية</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل تكلفة شحن الطلبات المطبقة في صفحة الدفع للعملاء.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+    <details className="admin-settings-panel">
+      <summary className="admin-settings-panel__summary">
+        <span className="material-symbols-outlined">tune</span>
+        <span className="admin-settings-panel__summary-copy">
+          <strong>إعدادات المتجر</strong>
+          <small>الشحن، رسوم الدفع عند الاستلام، خدمة العملاء، وبيانات الدفع</small>
+        </span>
+        <span className="material-symbols-outlined admin-settings-panel__chevron">expand_more</span>
+      </summary>
+
+      <div className="admin-settings-panel__body">
+        <SettingsRow
+          title="مصاريف الشحن الافتراضية"
+          hint="تكلفة شحن الطلبات المطبقة في صفحة الدفع."
+        >
           <input
             type="number"
+            className="admin-setting-input admin-setting-input--short"
             value={shippingFeeInput}
             onChange={(e) => setShippingFeeInput(e.target.value)}
-            style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-outline-variant)',
-              borderRadius: 'var(--radius-md)',
-              width: '100px',
-              textAlign: 'center',
-              fontWeight: 'bold',
-              background: 'var(--color-surface-container-lowest)',
-              color: 'var(--color-on-surface)'
-            }}
+            aria-label="مصاريف الشحن الافتراضية"
           />
-          <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
-          <button
-            onClick={onSaveShippingFee}
-            disabled={isSavingFee}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
-          >
-            {isSavingFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
-          </button>
-        </div>
-      </section>
+          <span className="admin-setting-unit">{CURRENCY}</span>
+          <SaveButton onClick={onSaveShippingFee} disabled={isSavingFee}>
+            {isSavingFee ? 'جاري الحفظ...' : 'حفظ'}
+          </SaveButton>
+        </SettingsRow>
 
-      {/* COD Fee Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ flex: 1, minWidth: '200px' }}>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>رسوم الدفع عند الاستلام (COD)</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل الرسوم الإضافية المطبقة عند اختيار الدفع عند الاستلام.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+        <SettingsRow
+          title="رسوم الدفع عند الاستلام (COD)"
+          hint="رسوم إضافية تُطبَّق عند اختيار الدفع عند الاستلام."
+        >
           <input
             type="number"
+            className="admin-setting-input admin-setting-input--short"
             value={codFeeInput}
             onChange={(e) => setCodFeeInput(e.target.value)}
-            style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-outline-variant)',
-              borderRadius: 'var(--radius-md)',
-              width: '100px',
-              textAlign: 'center',
-              fontWeight: 'bold',
-              background: 'var(--color-surface-container-lowest)',
-              color: 'var(--color-on-surface)'
-            }}
+            aria-label="رسوم الدفع عند الاستلام"
           />
-          <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
-          <button
-            onClick={onSaveCodFee}
-            disabled={isSavingCodFee}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
-          >
-            {isSavingCodFee ? 'جاري الحفظ...' : 'حفظ التعديل'}
-          </button>
-        </div>
-      </section>
+          <span className="admin-setting-unit">{CURRENCY}</span>
+          <SaveButton onClick={onSaveCodFee} disabled={isSavingCodFee}>
+            {isSavingCodFee ? 'جاري الحفظ...' : 'حفظ'}
+          </SaveButton>
+        </SettingsRow>
 
-      {/* Customer Service Phone Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ flex: 1, minWidth: '200px' }}>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>رقم خدمة العملاء (واتساب)</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>تعديل رقم واتساب خدمة العملاء المستخدم لتأكيد الطلبات والدفع.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+        <SettingsRow
+          title="رقم خدمة العملاء (واتساب)"
+          hint="رقم واتساب المستخدم لتأكيد الطلبات والدفع."
+        >
           <input
             type="text"
+            className="admin-setting-input admin-setting-input--phone"
             value={phoneInput}
             onChange={(e) => setPhoneInput(e.target.value)}
-            style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-outline-variant)',
-              borderRadius: 'var(--radius-md)',
-              width: '130px',
-              textAlign: 'center',
-              fontWeight: 'bold',
-              background: 'var(--color-surface-container-lowest)',
-              color: 'var(--color-on-surface)',
-              direction: 'ltr'
-            }}
+            aria-label="رقم خدمة العملاء"
           />
-          <button
-            onClick={onSavePhone}
-            disabled={isSavingPhone}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
-          >
-            {isSavingPhone ? 'جاري الحفظ...' : 'حفظ التعديل'}
-          </button>
-        </div>
-      </section>
+          <SaveButton onClick={onSavePhone} disabled={isSavingPhone}>
+            {isSavingPhone ? 'جاري الحفظ...' : 'حفظ'}
+          </SaveButton>
+        </SettingsRow>
 
-      {/* Free Shipping Threshold Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ flex: 1, minWidth: '200px' }}>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>الشحن المجاني</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>التحكم في تفعيل أو تعطيل الشحن المجاني، وتحديد الحد الأدنى المطلوب.</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+        <SettingsRow
+          title="الشحن المجاني"
+          hint="تفعيل الشحن المجاني وتحديد الحد الأدنى المطلوب."
+        >
           <select
+            className="admin-setting-input"
             value={freeShippingActiveInput}
             onChange={(e) => setFreeShippingActiveInput(e.target.value)}
-            style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-outline-variant)',
-              borderRadius: 'var(--radius-md)',
-              background: 'var(--color-surface-container-lowest)',
-              color: 'var(--color-on-surface)',
-              fontWeight: 'bold',
-              cursor: 'pointer'
-            }}
+            aria-label="حالة الشحن المجاني"
           >
             <option value="true">مفعّل</option>
-            <option value="false">معطّل تماماً</option>
+            <option value="false">معطّل</option>
           </select>
-
           {freeShippingActiveInput === 'true' && (
             <>
               <input
                 type="number"
+                className="admin-setting-input admin-setting-input--short"
                 value={freeShippingThresholdInput}
                 onChange={(e) => setFreeShippingThresholdInput(e.target.value)}
-                style={{
-                  padding: '8px 12px',
-                  border: '1px solid var(--color-outline-variant)',
-                  borderRadius: 'var(--radius-md)',
-                  width: '100px',
-                  textAlign: 'center',
-                  fontWeight: 'bold',
-                  background: 'var(--color-surface-container-lowest)',
-                  color: 'var(--color-on-surface)'
-                }}
+                aria-label="الحد الأدنى للشحن المجاني"
               />
-              <span style={{ fontSize: 'var(--font-size-body-md)' }}>ج.م.</span>
+              <span className="admin-setting-unit">{CURRENCY}</span>
             </>
           )}
+          <SaveButton onClick={onSaveFreeShippingSettings} disabled={isSavingThreshold}>
+            {isSavingThreshold ? 'جاري الحفظ...' : 'حفظ'}
+          </SaveButton>
+        </SettingsRow>
 
-          <button
-            onClick={onSaveFreeShippingSettings}
-            disabled={isSavingThreshold}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
-          >
-            {isSavingThreshold ? 'جاري الحفظ...' : 'حفظ التعديلات'}
-          </button>
-        </div>
-      </section>
-
-      {/* Wallet Number Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ flex: 1, minWidth: '200px' }}>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>أرقام المحافظ الإلكترونية كاش</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>أدخل رقم محفظة واحد أو أكثر مفصولة بفاصلة (مثال: 01013857887, 01222222222).</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+        <SettingsRow
+          title="أرقام المحافظ الإلكترونية"
+          hint="رقم محفظة واحد أو أكثر مفصولة بفاصلة."
+        >
           <input
             type="text"
+            className="admin-setting-input admin-setting-input--wide"
             value={walletNumberInput}
             onChange={(e) => setWalletNumberInput(e.target.value)}
             placeholder="01013857887, 01222222222"
-            style={{
-              padding: '8px 12px',
-              border: '1px solid var(--color-outline-variant)',
-              borderRadius: 'var(--radius-md)',
-              width: '280px',
-              textAlign: 'right',
-              fontWeight: 'bold',
-              background: 'var(--color-surface-container-lowest)',
-              color: 'var(--color-on-surface)',
-              direction: 'ltr'
-            }}
+            aria-label="أرقام المحافظ الإلكترونية"
           />
-          <button
-            onClick={onSaveWalletNumber}
-            disabled={isSavingWallet}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: 0 }}
-          >
-            {isSavingWallet ? 'جاري الحفظ...' : 'حفظ التعديل'}
-          </button>
-        </div>
-      </section>
+          <SaveButton onClick={onSaveWalletNumber} disabled={isSavingWallet}>
+            {isSavingWallet ? 'جاري الحفظ...' : 'حفظ'}
+          </SaveButton>
+        </SettingsRow>
 
-      {/* InstaPay Management Panel */}
-      <section className="luxury-dashboard-card" style={{ padding: '20px', margin: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
-        <div style={{ flex: 1, minWidth: '220px' }}>
-          <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', color: 'var(--color-primary)', margin: 0 }}>بيانات إنستا باي (InstaPay)</h4>
-          <p style={{ fontSize: '0.85rem', color: 'var(--color-on-surface-variant)', margin: '4px 0 0 0' }}>أدخل عنوان إنستا باي (IPA) أو رقم الهاتف المرتبط أو كليهما (اختياري).</p>
-        </div>
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <span style={{ fontSize: '10px', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>عنوان إنستا باي (IPA)</span>
-            <input
-              type="text"
-              value={instapayAddressInput}
-              onChange={(e) => setInstapayAddressInput(e.target.value)}
-              placeholder="name@instapay"
-              style={{
-                padding: '8px 12px',
-                border: '1px solid var(--color-outline-variant)',
-                borderRadius: 'var(--radius-md)',
-                width: '150px',
-                textAlign: 'left',
-                background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)',
-                direction: 'ltr'
-              }}
-            />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <span style={{ fontSize: '10px', color: 'var(--color-on-surface-variant)', textAlign: 'right' }}>رقم هاتف إنستا باي</span>
-            <input
-              type="text"
-              value={instapayPhoneInput}
-              onChange={(e) => setInstapayPhoneInput(e.target.value)}
-              placeholder="01013857887"
-              style={{
-                padding: '8px 12px',
-                border: '1px solid var(--color-outline-variant)',
-                borderRadius: 'var(--radius-md)',
-                width: '120px',
-                textAlign: 'center',
-                background: 'var(--color-surface-container-lowest)',
-                color: 'var(--color-on-surface)',
-                direction: 'ltr'
-              }}
-            />
-          </div>
-          <button
-            onClick={onSaveInstapay}
-            disabled={isSavingInstapay}
-            className="export-btn"
-            style={{ minHeight: 'unset', padding: '8px 16px', margin: '14px 0 0 0' }}
-          >
-            {isSavingInstapay ? 'جاري الحفظ...' : 'حفظ التعديل'}
-          </button>
-        </div>
-      </section>
-    </div>
+        <SettingsRow
+          title="بيانات إنستا باي (InstaPay)"
+          hint="عنوان إنستا باي (IPA) أو رقم الهاتف المرتبط أو كليهما."
+        >
+          <input
+            type="text"
+            className="admin-setting-input admin-setting-input--wide"
+            value={instapayAddressInput}
+            onChange={(e) => setInstapayAddressInput(e.target.value)}
+            placeholder="name@instapay"
+            aria-label="عنوان إنستا باي"
+          />
+          <input
+            type="text"
+            className="admin-setting-input admin-setting-input--phone"
+            value={instapayPhoneInput}
+            onChange={(e) => setInstapayPhoneInput(e.target.value)}
+            placeholder="01013857887"
+            aria-label="رقم هاتف إنستا باي"
+          />
+          <SaveButton onClick={onSaveInstapay} disabled={isSavingInstapay}>
+            {isSavingInstapay ? 'جاري الحفظ...' : 'حفظ'}
+          </SaveButton>
+        </SettingsRow>
+      </div>
+    </details>
   )
 }

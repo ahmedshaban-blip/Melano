@@ -14,7 +14,7 @@ export function AdminDashboardHeader({
         <h2>نظرة عامة</h2>
         <p className="font-body-md text-on-surface-variant">مقاييس الأداء لشركة ميلانو لمستحضرات التجميل الفاخرة.</p>
       </div>
-      <div className="header-actions" style={{ position: 'relative' }}>
+      <div className="header-actions">
         <button
           type="button"
           className="dashboard-notification-trigger"
@@ -30,29 +30,10 @@ export function AdminDashboardHeader({
             {unreadCount}
           </span>
         </button>
-        <button
-          className="date-badge"
-          onClick={onToggleDatePicker}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            cursor: 'pointer',
-            background: 'var(--color-surface-container-low)',
-            border: '1px solid rgba(208, 197, 175, 0.3)',
-            padding: '8px 16px',
-            borderRadius: 'var(--radius-lg)',
-            color: 'var(--color-on-surface)',
-            fontFamily: 'inherit',
-            fontSize: 'inherit',
-            fontWeight: '500'
-          }}
-        >
-          <span className="material-symbols-outlined text-[20px]">calendar_today</span>
+        <button className="date-badge" onClick={onToggleDatePicker}>
+          <span className="material-symbols-outlined">calendar_today</span>
           <span>{periodLabel}</span>
-          <span className="material-symbols-outlined text-[16px]" style={{ marginRight: '4px' }}>
-            expand_more
-          </span>
+          <span className="material-symbols-outlined date-badge__chevron">expand_more</span>
         </button>
 
         {children}
