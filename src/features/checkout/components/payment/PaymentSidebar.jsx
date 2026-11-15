@@ -6,6 +6,7 @@ export default function PaymentSidebar({
   codFee,
   freeShippingThreshold,
   isConfirming,
+  onConfirm,
   paymentMethod,
   shippingFee,
   subtotal,
@@ -22,7 +23,7 @@ export default function PaymentSidebar({
         paymentMethod={paymentMethod}
         freeShippingThreshold={freeShippingThreshold}
       />
-      <button className="payment-confirm" disabled={isConfirming} type="submit">
+      <button className="payment-confirm" disabled={isConfirming} type="button" onClick={onConfirm}>
         {isConfirming ? 'جاري المعالجة...' : 'تأكيد الطلب'}
         <Icon>{isConfirming ? 'progress_activity' : 'arrow_back'}</Icon>
       </button>

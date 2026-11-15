@@ -96,7 +96,10 @@ export default function PaymentPage() {
   const { subtotal, shippingFee, total } = useCheckoutTotals({ activeItems, paymentMethod, codFee })
 
   const handleSubmit = async (event) => {
-    event.preventDefault()
+    // Invoked from a plain button click now that the layout is not a <form>
+    // (a nested <form> for the address modal is invalid HTML); guard the call
+    // so it still works if a real submit event ever reaches it.
+    event?.preventDefault?.()
     setErrorMessage('')
 
     if (isEditingAddress) {
@@ -182,7 +185,7 @@ export default function PaymentPage() {
         {isLoadingProduct ? (
           <MelanoLoader message="جاري تحميل تفاصيل المنتج..." minHeight="30vh" />
         ) : (
-          <form className="payment-layout" onSubmit={handleSubmit}>
+          <div className="payment-layout">
             <div className="payment-content">
               <ShippingForm user={user} {...shipping} />
               <PaymentMethodPanel
@@ -200,12 +203,13 @@ export default function PaymentPage() {
               codFee={codFee}
               freeShippingThreshold={freeShippingThreshold}
               isConfirming={isConfirming}
+              onConfirm={handleSubmit}
               paymentMethod={paymentMethod}
               shippingFee={shippingFee}
               subtotal={subtotal}
               total={total}
             />
-          </form>
+          </div>
         )}
       </main>
 
