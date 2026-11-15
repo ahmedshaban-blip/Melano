@@ -10,18 +10,7 @@ export function AccountSidebar({ activeSection, onSectionChange, onLogout, profi
             {profile.avatar && profile.avatar.startsWith('http') ? (
               <OptimizedImage src={profile.avatar} fallbackSrc="/favicon.png" alt="الملف الشخصي" width="56" height="56" widths={[56, 112]} sizes="56px" />
             ) : (
-              <div style={{
-                display: 'grid',
-                placeItems: 'center',
-                width: '100%',
-                height: '100%',
-                background: 'var(--color-primary-container)',
-                color: 'var(--color-on-primary-container)',
-                fontFamily: 'var(--font-heading)',
-                fontSize: 'var(--font-size-headline-sm)',
-                fontWeight: '800',
-                borderRadius: 'var(--radius-full)'
-              }}>
+              <div className="account-avatar-fallback">
                 {profile.avatar || 'M'}
               </div>
             )}
