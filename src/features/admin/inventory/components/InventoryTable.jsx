@@ -48,7 +48,7 @@ export function InventoryTable({
                 const hasDiscount = prod.originalPrice && prod.originalPrice > prod.priceRaw
                 return (
                   <tr key={prod.id}>
-                    <td>
+                    <td data-label="__identity">
                       <div className="product-info-cell">
                         <OptimizedImage
                           className="product-table-img"
@@ -65,7 +65,7 @@ export function InventoryTable({
                         </div>
                       </div>
                     </td>
-                    <td className="cell-price">
+                    <td className="cell-price" data-label="السعر">
                       {prod.price}
                       {hasDiscount && (
                         <span style={{ display: 'block', fontSize: '11px', color: 'var(--color-outline)', textDecoration: 'line-through' }}>
@@ -73,11 +73,11 @@ export function InventoryTable({
                         </span>
                       )}
                     </td>
-                    <td>{prod.discount}</td>
-                    <td>{prod.brand}</td>
-                    <td>{prod.category}</td>
-                    <td style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>{prod.quantity} قطعة</td>
-                    <td>
+                    <td data-label="الخصم">{prod.discount}</td>
+                    <td data-label="العلامة التجارية">{prod.brand}</td>
+                    <td data-label="الفئة">{prod.category}</td>
+                    <td data-label="المخزون الحالي" style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>{prod.quantity} قطعة</td>
+                    <td data-label="الحالة">
                       <span className={`status-badge-pill ${prod.status === 'متوفر'
                         ? 'badge-available'
                         : prod.status === 'مخزون منخفض'
@@ -87,7 +87,7 @@ export function InventoryTable({
                         {prod.status}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="__actions">
                       <div className="action-icons-wrapper">
                         <button
                           className="edit-btn"

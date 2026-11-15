@@ -2827,10 +2827,15 @@ select.status-dropdown-badge.status-cancelled {
         width: 100%;
         justify-content: flex-start;
         gap: 8px;
+        flex-wrap: wrap;
 
         .action-btn {
-          flex: 1;
+          flex: 1 1 auto;
+          min-width: 0;
           justify-content: center;
+          padding: 8px 10px !important;
+          font-size: var(--font-size-label-md) !important;
+          white-space: nowrap;
         }
       }
     }
@@ -2878,6 +2883,59 @@ select.status-dropdown-badge.status-cancelled {
         gap: var(--space-2) !important;
       }
     }
+  }
+}
+
+@media (max-width: 640px) {
+  /* Inline 1fr/1fr grids on the product form stack on phones so long
+     Arabic labels ("السعر قبل الخصم (ج.م)") are never truncated. */
+  .add-product-main-col .form-section-card .form-row,
+  .add-product-main-col .form-section-card .form-row--pricing {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2) !important;
+  }
+
+  .add-product-grid {
+    gap: var(--space-2) !important;
+  }
+
+  .form-section-card {
+    padding: var(--space-3) !important;
+  }
+
+  /* Dashboard store-settings panels: the 320px min track squeezes at
+     phone width, so collapse to a single column. */
+  .admin-settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2) !important;
+  }
+
+  /* Customer + payment detail pair inside the order details drawer. */
+  .order-detail-pair {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2) !important;
+  }
+
+  /* Analytics date-filter popover: never wider than the viewport. */
+  .date-picker-popover {
+    min-width: 0 !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+  }
+
+  /* Stock-alert dropdown anchors to the bell at the top-left cluster;
+     at phone width pin it to the viewport so it cannot overflow. */
+  .admin-notification-dropdown {
+    position: fixed !important;
+    top: 68px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
+
+  /* Keyboard shortcut hints and the ESC badge are pointer affordances. */
+  .command-palette__shortcuts,
+  .command-palette__esc {
+    display: none !important;
   }
 }
 
@@ -3133,6 +3191,257 @@ select.status-dropdown-badge.status-cancelled {
 
     &:hover {
       opacity: 0.9;
+    }
+  }
+}
+
+/* ============================================================
+   MOBILE ADAPTATION — admin content header
+   ------------------------------------------------------------
+   On phones the title row and the command-palette / notification
+   cluster share one narrow line. The search trigger keeps its
+   icon and drops the long label + keyboard hint, which are
+   desktop affordances a touch device has no use for.
+   ============================================================ */
+.admin-content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-content-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.admin-search-trigger__label-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .admin-content-header {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+
+  .admin-content-header h2 {
+    font-size: var(--font-size-headline-sm) !important;
+  }
+
+  .admin-content-header__actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .admin-search-trigger {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 9px 14px !important;
+    gap: 8px !important;
+  }
+
+  /* Long desktop label + Ctrl+K hint are pointer affordances: drop them. */
+  .admin-search-trigger__label,
+  .admin-search-trigger__kbd {
+    display: none;
+  }
+
+  .admin-search-trigger__label-short {
+    display: inline;
+  }
+}
+
+/* ============================================================
+   MOBILE ADAPTATION — admin data tables as cards
+   ------------------------------------------------------------
+   Below 640px every `.admin-data-table` stops being a grid and
+   becomes a stack of labeled rows. Each `<td>` carries
+   `data-label="<column>"`; the label renders as a small caption
+   above the value so operators keep full column context while
+   scanning on a phone. Header row is removed from the visual
+   flow, not from the a11y tree (it stays as a real <thead>).
+   The pagination + controls bars also reflow to a single column.
+   ============================================================ */
+@media (max-width: 640px) {
+
+  .table-controls-wrapper {
+    /* The search-insights table is virtualized (absolutely positioned rows)
+       and intentionally scrolls sideways; leave it as a real grid. */
+    .table-responsive:not(.search-insights-virtual-viewport) {
+      overflow-x: visible;
+      border: none;
+      box-shadow: none;
+      background-color: transparent;
+      margin-bottom: var(--space-3);
+    }
+
+    .admin-data-table:not(.search-insights-virtual-table) {
+      thead {
+        /* Keep the header in the accessibility tree but out of layout:
+           screen readers still announce the column names. */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      tbody {
+        display: block;
+      }
+
+      tr {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding: var(--space-3) var(--space-3);
+        margin-bottom: var(--space-2);
+        background-color: var(--color-surface-container-lowest);
+        border: 1px solid rgba(115, 92, 0, 0.1);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--admin-shadow-luxury);
+
+        /* Hover lift is a pointer affordance; keep it off on touch. */
+        &:hover {
+          transform: none;
+          box-shadow: var(--admin-shadow-luxury);
+          background-color: var(--color-surface-container-lowest);
+        }
+
+        /* Empty-state and loading rows span the width; no label scaffolding. */
+        &:has(> td[colspan]) {
+          padding: var(--space-4) var(--space-3);
+        }
+      }
+
+      td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: 6px 0 !important;
+        border: none;
+        text-align: start !important;
+        font-size: var(--font-size-body-md);
+        line-height: 1.45;
+
+        &:not(:last-child) {
+          border-bottom: 1px dashed rgba(208, 197, 175, 0.4);
+        }
+
+        /* The label. Empty data-label (spacer/empty cells) shows nothing. */
+        &[data-label]:not([data-label=''])::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          font-family: var(--font-admin-heading);
+          font-size: var(--font-size-label-sm);
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          color: var(--color-on-surface-variant);
+          text-transform: none;
+          white-space: nowrap;
+        }
+
+        /* The value column. */
+        > :last-child {
+          margin-inline-start: auto;
+          text-align: end;
+        }
+
+        /* Leading identity cell (product / client / order) reads as a header:
+           full width, no label row, content flows naturally. */
+        &[data-label='__identity'] {
+          padding-bottom: var(--space-2) !important;
+          border-bottom: 1px solid rgba(208, 197, 175, 0.35) !important;
+
+          &::before {
+            display: none;
+          }
+
+          > * {
+            margin-inline-start: 0;
+            text-align: start;
+          }
+        }
+
+        /* Action cells sit on their own line, buttons pushed to the end. */
+        &[data-label='__actions'] {
+          padding-top: var(--space-2) !important;
+
+          &::before {
+            display: none;
+          }
+
+          .action-icons-wrapper {
+            width: 100%;
+            justify-content: flex-end;
+            gap: 4px;
+          }
+        }
+
+        &[colspan] {
+          display: block;
+          text-align: center !important;
+        }
+      }
+
+      /* Multi-value cells (price + struck-through original) stack cleanly. */
+      .cell-price {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+      }
+
+      .product-info-cell {
+        gap: var(--space-3);
+      }
+    }
+
+    .pagination-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-2);
+      padding: var(--space-3);
+
+      .pagination-info {
+        text-align: center;
+        order: 2;
+      }
+
+      .pagination-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+        order: 1;
+      }
+    }
+  }
+
+  /* Standalone pagination bars (outside the wrapper in some views). */
+  .pagination-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+
+    .pagination-info {
+      text-align: center;
+      order: 2;
+    }
+
+    .pagination-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+      order: 1;
     }
   }
 }

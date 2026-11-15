@@ -2,16 +2,7 @@ import { AdminNotificationBell } from '../../../../features/admin/notifications/
 
 export function AdminContentHeader({ resolvedTitle, onOpenCommandPalette, onNotificationClick }) {
   return (
-    <header
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: '24px',
-        gap: '16px',
-        flexWrap: 'wrap'
-      }}
-    >
+    <header className="admin-content-header">
       <div>
         {resolvedTitle && (
           <>
@@ -21,10 +12,12 @@ export function AdminContentHeader({ resolvedTitle, onOpenCommandPalette, onNoti
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+      <div className="admin-content-header__actions">
         <button
           type="button"
+          className="admin-search-trigger"
           onClick={onOpenCommandPalette}
+          aria-label="البحث الشامل والتوجيه السريع"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -50,8 +43,10 @@ export function AdminContentHeader({ resolvedTitle, onOpenCommandPalette, onNoti
           }}
         >
           <span className="material-symbols-outlined" style={{ fontSize: '20px', color: '#735C00', fontWeight: '600' }}>search</span>
-          <span style={{ color: '#4D4635', fontWeight: '600' }}>البحث الشامل والتوجيه السريع...</span>
+          <span className="admin-search-trigger__label" style={{ color: '#4D4635', fontWeight: '600' }}>البحث الشامل والتوجيه السريع...</span>
+          <span className="admin-search-trigger__label-short" style={{ color: '#4D4635', fontWeight: '600' }}>البحث</span>
           <kbd
+            className="admin-search-trigger__kbd"
             style={{
               backgroundColor: '#735C00',
               color: '#FFFFFF',

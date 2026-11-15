@@ -40,19 +40,19 @@ export function AnalyticsTables({
               ) : (
                 topProducts.map((prod, idx) => (
                   <tr key={idx}>
-                    <td style={{ padding: '12px 24px' }}>
+                    <td data-label="صورة المنتج" style={{ padding: '12px 24px' }}>
                       <div style={{ width: '42px', height: '50px', backgroundColor: 'var(--color-surface-container)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                         <OptimizedImage src={prod.imageUrl || productImageUrlFallback()} alt={prod.title} width="42" height="50" widths={[42, 84]} sizes="42px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </td>
-                    <td style={{ fontWeight: '600' }}>{prod.title}</td>
-                    <td>
+                    <td data-label="__identity" style={{ fontWeight: '600' }}>{prod.title}</td>
+                    <td data-label="الفئة">
                       <span style={{ padding: '4px 8px', borderRadius: 'var(--radius-sm)', fontSize: '11px', backgroundColor: 'var(--color-secondary-container)', color: 'var(--color-on-secondary-container)' }}>
                         {prod.category}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 'bold' }}>{prod.quantity} قطعة</td>
-                    <td style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{formatCurrency(prod.revenue)}</td>
+                    <td data-label="الوحدات المباعة" style={{ fontWeight: 'bold' }}>{prod.quantity} قطعة</td>
+                    <td data-label="إجمالي المبيعات" style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{formatCurrency(prod.revenue)}</td>
                   </tr>
                 ))
               )}
@@ -93,19 +93,19 @@ export function AnalyticsTables({
               ) : (
                 wishlistInsights.map((item, idx) => (
                   <tr key={idx}>
-                    <td style={{ padding: '12px 24px' }}>
+                    <td data-label="صورة المنتج" style={{ padding: '12px 24px' }}>
                       <div style={{ width: '42px', height: '50px', backgroundColor: 'var(--color-surface-container)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                         <OptimizedImage src={item.imageUrl || productImageUrlFallback()} alt={item.title} width="42" height="50" widths={[42, 84]} sizes="42px" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       </div>
                     </td>
-                    <td style={{ fontWeight: '600' }}>{item.title}</td>
-                    <td>
+                    <td data-label="__identity" style={{ fontWeight: '600' }}>{item.title}</td>
+                    <td data-label="الفئة">
                       <span style={{ padding: '4px 8px', borderRadius: 'var(--radius-sm)', fontSize: '11px', backgroundColor: 'var(--color-surface-variant)', color: 'var(--color-on-surface-variant)' }}>
                         {item.category}
                       </span>
                     </td>
-                    <td style={{ fontWeight: '600' }}>{formatCurrency(item.price)}</td>
-                    <td style={{ fontWeight: 'bold', color: '#c2185b' }}>
+                    <td data-label="سعر القطعة" style={{ fontWeight: '600' }}>{formatCurrency(item.price)}</td>
+                    <td data-label="مرات الإضافة للمفضلة" style={{ fontWeight: 'bold', color: '#c2185b' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <span className="material-symbols-outlined text-[16px]">favorite</span>
                         {item.wishlistCount} مرة
@@ -152,10 +152,10 @@ export function AnalyticsTables({
               ) : (
                 topCustomers.map((cust, idx) => (
                   <tr key={idx}>
-                    <td style={{ fontWeight: '600' }}>{cust.name}</td>
-                    <td>{cust.email}</td>
-                    <td><span dir="ltr">{cust.phone}</span></td>
-                    <td>
+                    <td data-label="__identity" style={{ fontWeight: '600' }}>{cust.name}</td>
+                    <td data-label="البريد الإلكتروني">{cust.email}</td>
+                    <td data-label="الهاتف"><span dir="ltr">{cust.phone}</span></td>
+                    <td data-label="فئة الولاء">
                       <span style={{
                         padding: '4px 8px',
                         borderRadius: 'var(--radius-sm)',
@@ -173,8 +173,8 @@ export function AnalyticsTables({
                         {cust.loyaltyTier}
                       </span>
                     </td>
-                    <td style={{ fontWeight: 'bold' }}>{cust.ordersCount} طلبات</td>
-                    <td style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{formatCurrency(cust.totalSpent)}</td>
+                    <td data-label="عدد الطلبات" style={{ fontWeight: 'bold' }}>{cust.ordersCount} طلبات</td>
+                    <td data-label="إجمالي الإنفاق" style={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>{formatCurrency(cust.totalSpent)}</td>
                   </tr>
                 ))
               )}

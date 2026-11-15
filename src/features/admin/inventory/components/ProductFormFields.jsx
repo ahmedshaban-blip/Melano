@@ -36,8 +36,7 @@ export function ProductFormFields({
 
             <div className="form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
               <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label className="font-label-md text-on-surface-variant">القسم</label>
-                <select
+                <label className="font-label-md text-on-surface-variant">القسم</label>                <select
                   className="form-input"
                   name="category"
                   value={formData.category}
@@ -100,7 +99,7 @@ export function ProductFormFields({
             <h3 style={{ fontSize: '20px', fontWeight: '600', margin: 0 }}>التسعير والمخزون</h3>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+          <div className="form-row form-row--pricing" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
             <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <label className="font-label-md text-on-surface-variant">السعر النهائي للبيع (ج.م)</label>
               <input

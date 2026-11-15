@@ -40,6 +40,7 @@ export function AdminPeriodDatePicker({
         onClick={onClose}
       />
       <div
+        className="date-picker-popover"
         style={{
           position: 'absolute',
           top: '100%',

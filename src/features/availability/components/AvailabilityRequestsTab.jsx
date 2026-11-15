@@ -59,7 +59,7 @@ export function AvailabilityRequestsTab({
           <tbody>
             {requests.map((request) => (
               <tr key={request.id}>
-                <td>
+                <td data-label="__identity">
                   <strong className="search-insights-query">{request.search_query}</strong>
                   {request.internal_notes ? (
                     <div className="request-notes-bubble">
@@ -68,7 +68,7 @@ export function AvailabilityRequestsTab({
                     </div>
                   ) : null}
                 </td>
-                <td>
+                <td data-label="رقم التواصل">
                   <div className="phone-cell" dir="ltr">
                     <span className="material-symbols-outlined" style={{ fontSize: '1rem', color: 'var(--color-outline)' }} aria-hidden="true">phone</span>
                     <span>{request.contact_phone}</span>
@@ -84,8 +84,8 @@ export function AvailabilityRequestsTab({
                     </button>
                   </div>
                 </td>
-                <td>{formatSearchDate(request.created_at)}</td>
-                <td>
+                <td data-label="التاريخ">{formatSearchDate(request.created_at)}</td>
+                <td data-label="الحالة">
                   <span
                     className={`status-badge status-badge--${request.status} is-clickable`}
                     role="button"
@@ -111,7 +111,7 @@ export function AvailabilityRequestsTab({
                     </small>
                   )}
                 </td>
-                <td>
+                <td data-label="المنتج المرتبط">
                   {request.products?.title ? (
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--color-on-surface)', fontWeight: '500' }}>
                       <span className="material-symbols-outlined" style={{ fontSize: '0.95rem', color: 'var(--color-primary)' }} aria-hidden="true">link</span>
@@ -147,7 +147,7 @@ export function AvailabilityRequestsTab({
                     )
                   )}
                 </td>
-                <td>
+                <td data-label="__actions">
                   <div className="action-icons-wrapper">
                     <a
                       className="action-pill-btn action-pill-btn--whatsapp"

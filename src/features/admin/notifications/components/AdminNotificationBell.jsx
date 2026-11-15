@@ -120,6 +120,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
 
       {isOpen && (
         <div
+          className="admin-notification-dropdown"
           style={{
             position: 'absolute',
             top: 'calc(100% + 8px)',

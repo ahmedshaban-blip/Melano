@@ -50,6 +50,7 @@ export function AnalyticsHeader({
             />
 
             <div
+              className="date-picker-popover"
               style={{
                 position: 'absolute',
                 top: '100%',

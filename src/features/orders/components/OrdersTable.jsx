@@ -67,8 +67,8 @@ export function OrdersTable({
             ) : filteredOrders.length > 0 ? (
               filteredOrders.map((order) => (
                 <tr key={order.rowId}>
-                  <td style={{ fontWeight: 'bold', color: 'var(--color-primary)' }}>#{order.id}</td>
-                  <td>
+                  <td data-label="رقم الطلب" style={{ fontWeight: 'bold', color: 'var(--color-primary)' }}>#{order.id}</td>
+                  <td data-label="__identity">
                     <div className="product-info-cell">
                       <div className={`profile-avatar ${order.avatarClass}`} style={{ width: '32px', height: '32px', fontSize: '11px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '4px', fontWeight: 'bold' }}>
                         {order.avatar}
@@ -76,9 +76,9 @@ export function OrdersTable({
                       <span className="product-name-txt" style={{ fontSize: '14px' }}>{order.client}</span>
                     </div>
                   </td>
-                  <td>{order.date}</td>
-                  <td style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>{order.total}</td>
-                  <td>
+                  <td data-label="التاريخ">{order.date}</td>
+                  <td data-label="الإجمالي" style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>{order.total}</td>
+                  <td data-label="الحالة">
                     <select
                       className={`status-dropdown-badge status-${order.status}`}
                       value={order.status}
@@ -89,7 +89,7 @@ export function OrdersTable({
                       ))}
                     </select>
                   </td>
-                  <td>
+                  <td data-label="__actions">
                     <div className="action-icons-wrapper">
                       <button className="edit-btn" onClick={() => onRowClicked(order)} style={{ fontSize: '13px', fontWeight: '600', textDecoration: 'underline' }}>
                         عرض التفاصيل

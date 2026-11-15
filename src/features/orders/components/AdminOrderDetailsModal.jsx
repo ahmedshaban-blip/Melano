@@ -98,7 +98,7 @@ export function AdminOrderDetailsModal({
               </div>
 
               {/* Customer and Contact Details */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div className="order-detail-pair" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                   <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>بيانات العميل</h5>
                   <p style={{ margin: '0 0 4px 0', fontWeight: 'bold', fontSize: '14px' }}>{order.client}</p>

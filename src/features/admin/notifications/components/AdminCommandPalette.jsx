@@ -198,6 +198,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
             </span>
           )}
           <kbd
+            className="command-palette__esc"
             style={{
               backgroundColor: 'rgba(255, 255, 255, 0.1)',
               color: 'rgba(255, 255, 255, 0.6)',
@@ -275,6 +276,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
 
         {/* Footer shortcuts hint */}
         <div
+          className="command-palette__shortcuts"
           style={{
             padding: '10px 20px',
             borderTop: '1px solid rgba(255, 255, 255, 0.08)',

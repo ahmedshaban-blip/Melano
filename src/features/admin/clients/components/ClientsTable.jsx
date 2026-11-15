@@ -42,7 +42,7 @@ export function ClientsTable({
             ) : filteredClients.length > 0 ? (
               filteredClients.map((client) => (
                 <tr key={client.id}>
-                  <td>
+                  <td data-label="__identity">
                     <div className="product-info-cell">
                       <div className={`profile-avatar ${client.avatarClass}`} style={{
                         width: '36px', height: '36px', borderRadius: '50%',
@@ -68,15 +68,15 @@ export function ClientsTable({
                       </div>
                     </div>
                   </td>
-                  <td dir="ltr" style={{ textAlign: 'right' }}>{client.phone}</td>
-                  <td style={{ fontWeight: '600' }}>{client.orders} طلبات</td>
-                  <td style={{ fontWeight: '600', color: 'var(--color-primary)' }}>{formatSpent(client.spentRaw)}</td>
-                  <td>
+                  <td data-label="الهاتف" dir="ltr" style={{ textAlign: 'right' }}>{client.phone}</td>
+                  <td data-label="عدد الطلبات" style={{ fontWeight: '600' }}>{client.orders} طلبات</td>
+                  <td data-label="إجمالي الإنفاق" style={{ fontWeight: '600', color: 'var(--color-primary)' }}>{formatSpent(client.spentRaw)}</td>
+                  <td data-label="الحالة">
                     <span className={`status-badge-pill ${client.status === 'نشط' ? 'badge-available' : 'badge-out-of-stock'}`}>
                       {client.status}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="__actions">
                     <div className="action-icons-wrapper">
                       <button className="edit-btn" title="عرض التفاصيل" onClick={() => onOpenDetails(client)}>
                         <span className="material-symbols-outlined">visibility</span>

@@ -373,6 +373,10 @@
 
 .storefront-search-input {
   flex-grow: 1;
+  /* Without this the input's min-content width (the placeholder) plus the
+     fixed-width submit button overrun the bar at 320px; the button was pushed
+     off the left edge by 4px. */
+  min-width: 0;
   border: 0;
   background: transparent;
   padding: 10px 16px;
@@ -387,6 +391,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
   padding: 10px 24px;
   background-color: var(--color-primary);
   color: var(--color-on-primary);
@@ -6349,6 +6354,21 @@
     display: inline-flex !important;
   }
 
+  /* At ~360px and below the toggle, the two brand letters and the guest
+     "تسجيل الدخول" pill cannot all fit: the pill claimed 118px and squeezed
+     .home-logo to 74px against its 129px content, clipping the brand to "NO".
+     The mobile drawer already offers the same login entry, so drop the pill on
+     the narrowest phones and give the wordmark back its room. */
+  @media (max-width: 400px) {
+    .home-nav__actions--guest .home-login-link {
+      display: none !important;
+    }
+
+    .home-logo {
+      letter-spacing: 0.1em;
+    }
+  }
+
   .home-nav__links.home-nav__links--open .home-nav__mobile-login {
     margin-top: var(--space-4);
     display: inline-flex;
@@ -7454,13 +7474,22 @@
 
   .collection-toolbar__controls {
     flex-direction: row !important;
+    flex-wrap: wrap;
     align-items: center !important;
     justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
     width: 100%;
   }
 
+  /* A native <select> refuses to shrink below its own content width while
+     `min-width` stays `auto`, so `flex: 1` had no effect: at 320px the sort
+     control kept its ~229px intrinsic width beside the filter button and
+     overflowed the row by 48px, pushing the whole page sideways. `min-width: 0`
+     lets the flex basis actually win and the OS truncates the selected label. */
   .collection-toolbar__controls select {
-    flex: 1;
+    flex: 1 1 10rem;
+    min-width: 0;
+    max-width: 100%;
   }
 
   /* Show mobile view header */
@@ -7613,3 +7642,64 @@
     font-size: 1.9rem;
   }
 }
+
+/* Touch targets.
+   Phone-sized viewports were tuned to a 32px rhythm, which is a comfortable
+   mouse hit area and an uncomfortable thumb one: the mobile menu toggle and the
+   product-card icon buttons measured 34–36px, and the quantity steppers 32px.
+   On coarse pointers only, lift the primary controls to the 44px touch floor
+   the platform guidance asks for. Desktop keeps its denser metrics because the
+   query keys on pointer capability, not window width — a touchscreen laptop
+   still gets the larger targets, which is the right answer for it. Icons stay
+   their drawn size; only the hit area grows, so the composition does not change
+   beyond a little breathing room. */
+@media (pointer: coarse) {
+
+  .home-nav__toggle,
+  .filter-toggle-btn,
+  .view-toggle-btn,
+  .filter-drawer-close-btn,
+  .product-card__action-btn,
+  .quantity-stepper button,
+  .quantity-stepper input,
+  .shopping-cart-line__remove {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .home-nav__toggle {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .view-toggle-btn,
+  .product-card__action-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Keep the drawn glyph size stable while the pill grows around it. */
+  .product-card__action-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .quantity-stepper input {
+    min-width: 2.75rem;
+    text-align: center;
+  }
+
+  .collection-toolbar__controls select {
+    min-height: 44px;
+  }
+
+  .storefront-search-input {
+    min-height: 44px;
+  }
+
+  .storefront-search-btn {
+    min-height: 44px;
+  }
+}
+
