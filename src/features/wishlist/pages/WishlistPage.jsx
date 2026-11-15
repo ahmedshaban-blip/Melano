@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
 import { MelanoLoader } from '../../../shared/ui/MelanoLoader.jsx'
@@ -22,30 +22,30 @@ export default function WishlistPage() {
   const [isLoadingWishlist, setIsLoadingWishlist] = useState(true)
   const [wishlistErrorMessage, setWishlistErrorMessage] = useState('')
   const [wishlistToastType, setWishlistToastType] = useState('success')
-  const notifyWishlist = (message, type = 'success') => {
+  const notifyWishlist = useCallback((message, type = 'success') => {
     setWishlistToastType(type)
     setWishlistErrorMessage(message)
-  }
+  }, [])
   const { isLoadingSession, user } = useAuthSession()
   const { addItem, cartItems, addingProductId } = useCart()
   const cartProductIdSet = useCartMembership(cartItems)
 
   const { handleAction } = useAuthInterception()
 
-  const handleQuickBuyClick = (product) => {
+  const handleQuickBuyClick = useCallback((product) => {
     handleAction('QUICK_BUY', product, () => {
       navigate(`/checkout/payment?quick_buy=${product.id}`)
     })
-  }
+  }, [handleAction, navigate])
 
-  const handleAddToCartClick = (product) => {
+  const handleAddToCartClick = useCallback((product) => {
     handleAction('ADD_TO_CART', product, () => {
       addItem(product)
       notifyWishlist('تمت إضافة المنتج إلى حقيبة التسوق.', 'success')
     })
-  }
+  }, [handleAction, addItem, notifyWishlist])
 
-  const handleRemoveFromWishlist = async (product) => {
+  const handleRemoveFromWishlist = useCallback(async (product) => {
     if (!user) return
     // Optimistic remove
     setWishlistItems((prev) => prev.filter((p) => p.id !== product.id))
@@ -56,7 +56,7 @@ export default function WishlistPage() {
       setWishlistItems((prev) => [product, ...prev])
       notifyWishlist('تعذر حذف المنتج من المفضلة.', 'error')
     }
-  }
+  }, [user, notifyWishlist])
 
   useEffect(() => {
     let isMounted = true
@@ -94,7 +94,7 @@ export default function WishlistPage() {
     return () => {
       isMounted = false
     }
-  }, [isLoadingSession, user])
+  }, [isLoadingSession, user, notifyWishlist])
 
   useEffect(() => {
     if (wishlistErrorMessage) {
@@ -123,22 +123,33 @@ export default function WishlistPage() {
           />
         ) : null}
         {!isLoadingSession && !isLoadingWishlist && user && wishlistItems.length > 0 ? (
-          <div className="product-grid">
-            {wishlistItems.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                isInCart={cartProductIdSet.has(product.id)}
-                isAddingToCart={addingProductId === product.id}
-                onQuickBuyClick={handleQuickBuyClick}
-                onAddToCartClick={handleAddToCartClick}
-                onRemoveFromWishlistClick={handleRemoveFromWishlist}
-              />
-            ))}
-          </div>
+          <>
+            <div className="wishlist-view-header">
+              <span className="products-count-text">{wishlistItems.length} منتج</span>
+            </div>
+            <div className="product-grid">
+              {wishlistItems.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isInCart={cartProductIdSet.has(product.id)}
+                  isAddingToCart={addingProductId === product.id}
+                  onQuickBuyClick={handleQuickBuyClick}
+                  onAddToCartClick={handleAddToCartClick}
+                  onRemoveFromWishlistClick={handleRemoveFromWishlist}
+                />
+              ))}
+            </div>
+          </>
         ) : null}
         {!isLoadingSession && !isLoadingWishlist && user && wishlistItems.length === 0 ? (
-          <EmptyState icon="✧" title="لا توجد منتجات" description="أضيفي منتجاتك المفضلة من صفحة المنتجات." />
+          <EmptyState
+            icon="♡"
+            title="قائمتك فارغة"
+            description="أضيفي منتجاتك المفضلة من المجموعة وستظهر هنا للعودة إليها في أي وقت."
+            ctaText="تصفح المجموعة"
+            ctaLink="/collection"
+          />
         ) : null}
       </section>
     </>

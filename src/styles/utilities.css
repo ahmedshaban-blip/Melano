@@ -306,6 +306,17 @@
   gap: var(--space-3);
 }
 
+/* Wishlist count row: mirrors the collection products header (count on one
+   side, divider beneath) so the saved-item surface reads like its sibling. */
+.wishlist-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: var(--space-4) var(--space-3);
+  padding-block-end: var(--space-3);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
 @media (min-width: 769px) and (max-width: 1024px) {
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
