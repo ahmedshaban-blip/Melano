@@ -2,6 +2,14 @@ import { useCallback, useSyncExternalStore } from 'react'
 
 const MOBILE_QUERY = '(max-width: 640px)'
 const TABLET_QUERY = '(max-width: 1100px)'
+/* Mobile keeps two cards per row rather than one. A single column made the
+   collection read as a list of near-full-screen tiles, so a shopper could
+   compare only one product per screenful. The count here MUST stay in step
+   with `.virtual-product-row` in editorial-atelier.css: the virtualizer
+   derives `rowCount = ceil(products / columnCount)` and re-anchors scroll by
+   `productIndex / columnCount`, so a CSS-only change would compose rows of
+   two while the windowing maths still sliced them by one. */
+const MOBILE_COLUMNS = 2
 
 function subscribeToGridBreakpoints(onChange) {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => {}
@@ -12,7 +20,7 @@ function subscribeToGridBreakpoints(onChange) {
 
 function gridColumnSnapshot() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 4
-  if (window.matchMedia(MOBILE_QUERY).matches) return 1
+  if (window.matchMedia(MOBILE_QUERY).matches) return MOBILE_COLUMNS
   if (window.matchMedia(TABLET_QUERY).matches) return 2
   return 4
 }

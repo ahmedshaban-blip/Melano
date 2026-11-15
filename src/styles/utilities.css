@@ -6436,11 +6436,12 @@
 }
 
 @media (max-width: 560px) {
-  .collection-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-    /* slightly smaller gap on very narrow screens */
-  }
+  /* `.collection-grid` is only the virtualizer's height spacer (display:
+     block); the real product columns live on `.virtual-product-row`, which
+     goes two-up from 640px with its own tightened column-gap. A
+     `grid-template-columns` here was inert — it looked like the two-up rule
+     but never applied to the rendered cards — so it was removed rather than
+     left to mislead the next reader. */
 
   .shopping-cart-summary__grand-total {
     align-items: flex-start;

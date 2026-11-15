@@ -13,7 +13,7 @@ function ProductImage({ product, priority = false }) {
         width="600"
         height="750"
         widths={[300, 400, 600, 800]}
-        sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+        sizes="(max-width: 1100px) 50vw, 25vw"
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
       />

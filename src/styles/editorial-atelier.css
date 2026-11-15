@@ -536,11 +536,26 @@
   .home-sale-grid,
   .collection-grid,
   .search-results-grid {
+    /* Products sit two-up on phones so a shopper can compare a screenful at
+       once; at 1fr each card consumed nearly a whole viewport. Category tiles
+       are intentionally excluded and stay full-bleed — they are navigation
+       imagery, not comparable products. The old `home-sale-grid` 2-up rule in
+       the 400px block contradicted this 1fr, so the sale rail was two-up below
+       400px and one-up between 401–640px. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(0.6rem, 3vw, 1rem);
+  }
+
+  .home-category-grid {
     grid-template-columns: 1fr;
   }
 
   .virtual-product-row:not(.virtual-product-row--list) {
-    grid-template-columns: 1fr;
+    /* Two-up, matching MOBILE_COLUMNS in useVirtualGridMetrics.js. The
+       column-gap also tightens so the smaller cards keep their image area
+       instead of paying desktop spacing. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(0.6rem, 3vw, 1rem);
   }
 
   .home-category-card-wrap:nth-child(n) .home-category-card {
