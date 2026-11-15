@@ -18,19 +18,32 @@
  * the splash and has finished before the splash lifts — the user never sees it.
  */
 
-/** Start offset: a short glide in from the right, not a cross-screen marathon.
- *  A full `100vw` translate dragged a nearly full-width, bordered, shadowed box
- *  (plus its `::before` frame and a huge Arabic heading) across the whole
- *  viewport every frame — the single biggest source of dropped frames on a
- *  phone, where the box is widest relative to the screen. `32vw` keeps the same
- *  side and the same "arrives from the right" read while roughly a third of the
- *  old painted travel. It stays a plain `vw` value on purpose: Framer Motion
- *  interpolates `x` between two `vw` values numerically, whereas a CSS function
- *  such as `min(...)` is not a unit it can tween against `HERO_REST_X` and the
- *  element ends up stuck at its start offset. `.home-hero` is `overflow: hidden`,
- *  so the clipped start still appears out of nowhere without needing an opacity
- *  fade on the heading. */
-export const HERO_SLIDE_X = '32vw'
+/** Start offset: a full viewport, so each line genuinely enters from off-screen.
+ *
+ *  Why `100vw` and not the old `32vw`
+ *  ---------------------------------
+ *  `32vw` was chosen when the entrance translated the whole hero panel — a
+ *  nearly full-width box carrying a border, a box-shadow and a `::before`
+ *  frame. Moving that much painted area is what made a wide slide the dominant
+ *  dropped-frame cost on a phone, so the travel was cut to a short glide.
+ *
+ *  The panel no longer moves. Only its three text children (`h1`, `p`, `.cta`)
+ *  translate now, and the 40px-blur heading shadow is held off while they move
+ *  (see `.home-hero__content h1` in utilities.css). A `100vw` translate of a few
+ *  text layers is a fraction of the old per-frame paint, so the entrance can
+ *  afford the distance the design actually wants: the content arrives from
+ *  beyond the screen edge instead of materialising partway across it.
+ *
+ *  It has to be a full viewport, not a smaller fraction: the panel is anchored
+ *  to the right edge, so the distance a line must travel to clear the screen is
+ *  (viewport width − its left offset), which peaks near the tablet breakpoint at
+ *  ~94vw. Anything less leaves the leading edge of the first line visible at
+ *  load. A plain `vw` value is required — Framer Motion interpolates `x` between
+ *  two `vw` values numerically, whereas a CSS function such as `min(...)` is not
+ *  a unit it can tween against `HERO_REST_X`, and the element ends up stuck at
+ *  its start offset. `.home-hero` is `overflow: hidden`, so the clipped start
+ *  appears out of nowhere without an opacity fade on the heading. */
+export const HERO_SLIDE_X = '100vw'
 
 /** Resting position. Same unit as the start so Framer interpolates directly. */
 export const HERO_REST_X = '0vw'
@@ -48,9 +61,9 @@ export const HERO_STAGGER = 0.09
 export const HERO_ENTER_DELAY = 0.02
 
 const HERO_EASE = [0.33, 1, 0.68, 1]
-// The travel is a short glide now, so 0.72s reads as a glide at this distance
-// without holding a large layer promoted any longer than it needs to be.
-const HERO_DURATION = 0.72
+// A full-viewport travel needs more time than the old 32vw glide or it reads as
+// a snap. 1s keeps the same decelerating arrival across the longer distance.
+const HERO_DURATION = 1
 
 /**
  * @param {object} input

@@ -498,13 +498,17 @@ describe('HomePage reveal behaviour', () => {
     expect(HERO_SLIDE_X.trim()).toMatch(/^-?[\d.]+(px|vw|%|rem)$/)
   })
 
-  it('keeps the hero slide far shorter than a full viewport, for the paint budget', () => {
-    // The old `100vw` translate dragged a nearly full-width, bordered, shadowed
-    // box across the whole viewport every frame — the dominant dropped-frame
-    // cost on a phone. Cap it well below a full viewport width.
+  it('slides the hero a full viewport so each line starts off-screen', () => {
+    // The entrance moves only the text children (`h1`, `p`, `.cta`) now — the
+    // bordered, shadowed panel no longer translates. The panel is anchored to
+    // the right edge, so the distance a line must travel to clear the screen is
+    // (viewport width − its left offset), which peaks near the tablet breakpoint
+    // at ~94vw. A full viewport clears it at every width; anything less leaves
+    // the leading edge of the first line visible at load.
     const numeric = Number.parseFloat(HERO_SLIDE_X)
     expect(Number.isFinite(numeric)).toBe(true)
-    expect(numeric).toBeLessThanOrEqual(50)
+    expect(HERO_SLIDE_X).toMatch(/vw$/)
+    expect(numeric).toBeGreaterThanOrEqual(100)
   })
 
   it('drops the hero entrance delay to zero when reduced motion is requested', () => {

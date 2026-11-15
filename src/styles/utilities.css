@@ -5032,11 +5032,11 @@
      hero-sized layer, and its `opacity 0.5 -> 1` keyframe blends the full hero
      every frame, so starting it on the same frames the heading/body/CTA slide
      in is one more full-area blend competing for the budget. The delay is
-     measured in running time, so it begins ~1s after the gate opens, i.e. after
-     the entrance has settled (0.02 + 2*0.09 + 0.72s). Invisible either way on a
-     7s alternate loop. */
+     measured in running time, so it begins ~1.3s after the gate opens, i.e.
+     after the entrance has settled (0.02 + 2*0.09 + 1s). Invisible either way
+     on a 7s alternate loop. */
   animation: home-gold-bloom 7s var(--motion-ease-heading) infinite alternate;
-  animation-delay: 1s;
+  animation-delay: 1.3s;
   animation-fill-mode: backwards;
   animation-play-state: paused;
 }
@@ -5083,13 +5083,13 @@
   /* Held off until the entrance has settled. `--text-heading-shadow-strong` is
      a 40px-blur shadow (tokens.css), and a text shadow is painted into the
      element's own raster — so on this, the most-promoted, most-visible layer of
-     the hero it was re-rastered on every frame of the 0.72s slide, which is the
+     the hero it was re-rastered on every frame of the 1s slide, which is the
      one per-frame raster cost the other reveals do not share. At rest the glow
-     is restored, so the look is unchanged; during the ~0.9s arrival a 14%-alpha
-     40px blur is imperceptible. The 0.95s delay clears the whole stagger
-     (0.02 + 2*0.09 + 0.72s). */
+     is restored, so the look is unchanged; during the ~1.2s arrival a 14%-alpha
+     40px blur is imperceptible. The 1.25s delay clears the whole stagger
+     (0.02 + 2*0.09 + 1s). */
   text-shadow: none;
-  transition: text-shadow 0.01s linear 0.95s;
+  transition: text-shadow 0.01s linear 1.25s;
   animation: none;
 }
 
@@ -5120,7 +5120,7 @@
      during the arrival and restored with it, so the moving layer stays free of
      any shadow re-raster. */
   text-shadow: none;
-  transition: text-shadow 0.01s linear 0.95s;
+  transition: text-shadow 0.01s linear 1.25s;
   animation: none;
 }
 
