@@ -165,7 +165,12 @@ h3 {
 
 .pwa-install-banner.pwa-visible ~ .floating-whatsapp-button {
   z-index: 1000;
-  bottom: calc(12rem + env(safe-area-inset-bottom, 0px));
+  /* The banner's height varies with its message and font, so it is measured in
+     JS and published as --pwa-banner-clearance (see FloatingWhatsAppButton).
+     Add the banner's own bottom offset, which the button must clear too. The
+     fallback keeps the button clear of the tallest banner we ship if the
+     measurement has not run yet. */
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--pwa-banner-clearance, 9rem));
 }
 
 @media (max-width: 767px) {
@@ -177,7 +182,7 @@ h3 {
   }
 
   .pwa-install-banner.pwa-visible~.floating-whatsapp-button {
-    bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--pwa-banner-clearance, 9rem));
   }
 }
 

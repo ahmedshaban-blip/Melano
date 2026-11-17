@@ -70,7 +70,10 @@
   position: fixed;
   /* A fixed overlay must not be able to invalidate the document under it. */
   contain: layout paint style;
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  /* Shared with .floating-whatsapp-button so the button clears the banner by
+     the banner's real height (published as --pwa-banner-clearance in JS). */
+  --pwa-banner-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  bottom: var(--pwa-banner-bottom);
   left: 50%;
   transform: translate(-50%, 140%);
   backface-visibility: hidden;

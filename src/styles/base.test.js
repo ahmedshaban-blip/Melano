@@ -5,9 +5,12 @@ import { describe, expect, it } from 'vitest'
 const baseStyles = await readFile(resolve(process.cwd(), 'src/styles/base.css'), 'utf8')
 
 describe('floating WhatsApp button styles', () => {
-  it('lifts the button above a visible PWA install banner while keeping it on the right', () => {
+  it('lifts the button above a visible PWA install banner using the measured clearance', () => {
     expect(baseStyles).toContain('.pwa-install-banner.pwa-visible ~ .floating-whatsapp-button')
-    expect(baseStyles).toContain('bottom: calc(12rem + env(safe-area-inset-bottom, 0px));')
+    // The offset is the banner's measured height (--pwa-banner-clearance),
+    // published in JS, not a fixed constant — the banner's height varies with
+    // its message and font, and a fixed value under-cleared it.
+    expect(baseStyles).toContain('var(--pwa-banner-clearance')
   })
 
   it('respects the global reduced-motion preference', () => {
