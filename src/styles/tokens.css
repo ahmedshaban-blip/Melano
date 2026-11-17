@@ -1,4 +1,36 @@
 :root {
+  /* ==========================================================================
+     Melano brand color system
+     --------------------------------------------------------------------------
+     The brand is PINK. Everything customer-facing resolves to the pink family
+     below, with the berry-plum neutrals for text and structure. Gold is a
+     deliberate secondary accent only (see --gold-* further down) and is no
+     longer aliased onto interactive surfaces.
+
+     Pink family — 5 ordered steps plus the deep berry used for contrast.
+     Steps must stay in this order; components reference them by role, not by
+     the raw surface tokens, so the whole family can be retuned in one place.
+     ========================================================================== */
+  --pink-50: #fdf0f7;   /* page washes, section tints */
+  --pink-100: #fae4f1;  /* raised surfaces, chips */
+  --pink-300: #E7B7D5;  /* primary fills, borders */
+  --pink-500: #d279af;  /* links, active markers, primary buttons */
+  --pink-700: #b04b86;  /* hover / pressed on pink-500 */
+  --pink-900: #471936;  /* high-contrast pink text on light pinks */
+
+  /* Berry-plum neutrals — text, outlines, and dark surfaces. */
+  --plum-900: #2b1724;  /* primary text (soft off-black) */
+  --plum-700: #594151;  /* secondary text */
+  --plum-500: #8c7383;  /* muted text, icon strokes */
+  --plum-200: #dfc8d7;  /* hairline borders */
+
+  /* Gold — secondary accent, declared on purpose, never used as a UI fill.
+     Reserved for icon glyphs, badges, and the hero's ambient bloom. */
+  --gold-400: #d4af37;
+  --gold-600: #735c00;
+  --gold-100: rgba(212, 175, 55, 0.15);
+  --gold-gradient: linear-gradient(135deg, rgba(210, 121, 175, 0.14) 0%, rgba(231, 183, 213, 0.10) 100%);
+
   --color-surface: #ffffff;
   --color-surface-container-lowest: #ffffff;
   --color-surface-container-low: #fffbfc;
@@ -12,6 +44,8 @@
   --color-primary: #d279af;
   --color-on-primary: #ffffff;
   --color-primary-container: #E7B7D5;
+  --color-primary-hover: #b04b86;
+  --color-tertiary: #b04b86;
   --color-secondary: #7c5d6e;
   --color-secondary-container: #f9e2ef;
   --color-error: #ba1a1a;
@@ -53,6 +87,11 @@
   --shadow-ambient: 0 0.25rem 1.25rem rgba(26, 26, 26, 0.05);
   --text-accent-warm: rgba(210, 121, 175, 0.78);
   --text-accent-soft: rgba(231, 183, 213, 0.18);
+  /* Soft pink icon/illustration wash — replaces the old gold rgba(115,92,0)
+     gradient that was hardcoded across the empty states. */
+  --accent-soft-gradient: linear-gradient(135deg, rgba(210, 121, 175, 0.14) 0%, rgba(231, 183, 213, 0.10) 100%);
+  --accent-soft-border: rgba(210, 121, 175, 0.20);
+  --divider-soft: rgba(210, 121, 175, 0.18);
   --text-heading-shadow-soft: 0 0.625rem 1.875rem rgba(210, 121, 175, 0.08);
   --text-heading-shadow-strong: 0 0.875rem 2.5rem rgba(210, 121, 175, 0.14);
   --color-primary-rgb: 210, 121, 175;
@@ -74,10 +113,20 @@
   --z-overlay: 40;
 
   /* Phase 3 extended scale — additive only, no existing token changed. */
-  /* Brand metallics (Modern Italian Opulence) for accents and badges. */
-  --color-gold: #d4af37;
-  --color-gold-deep: #735c00;
-  --color-gold-soft: rgba(212, 175, 55, 0.15);
+  /* Brand metallic accent. Gold is a SECONDARY accent in this system: it is
+     allowed on icon glyphs, premium badges, and the hero bloom, but never on
+     buttons, inputs, or hover fills — those resolve to the pink family
+     (--pink-*, --color-primary-hover). Kept so the admin surfaces that use it
+     keep working; new code should reach for --gold-400 rather than a literal. */
+  --color-gold: var(--gold-400);
+  --color-gold-deep: var(--gold-600);
+  --color-gold-soft: var(--gold-100);
+  /* Loyalty tiers — semantic, not decorative: a "Gold" member must read gold.
+     These are the one place gold/neutral metals are allowed as a fill. */
+  --tier-gold: #735c00;
+  --tier-silver: #524438;
+  --tier-bronze: #7f7663;
+
   /* Status colors shared by storefront + admin (single source). */
   --color-success: #1e7e34;
   --color-success-container: #dff0e2;

@@ -105,7 +105,7 @@ export function AnalyticsTables({
                       </span>
                     </td>
                     <td data-label="سعر القطعة" style={{ fontWeight: '600' }}>{formatCurrency(item.price)}</td>
-                    <td data-label="مرات الإضافة للمفضلة" style={{ fontWeight: 'bold', color: '#c2185b' }}>
+                    <td data-label="مرات الإضافة للمفضلة" style={{ fontWeight: 'bold', color: 'var(--pink-700, #b04b86)' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <span className="material-symbols-outlined text-[16px]">favorite</span>
                         {item.wishlistCount} مرة
@@ -167,8 +167,8 @@ export function AnalyticsTables({
                               cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? 'rgba(192, 192, 192, 0.2)' : 'rgba(205, 127, 50, 0.15)',
                         color:
                           cust.loyaltyTier === 'ذهبي' || cust.loyaltyTier === 'Gold' ? 'var(--color-primary)' :
-                            cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? '#4d4635' :
-                              cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? '#524438' : '#7f7663'
+                            cust.loyaltyTier === 'بلاتيني' || cust.loyaltyTier === 'Platinum' ? 'var(--tier-gold, #735c00)' :
+                              cust.loyaltyTier === 'فضي' || cust.loyaltyTier === 'Silver' ? 'var(--tier-silver, #524438)' : 'var(--tier-bronze, #7f7663)'
                       }}>
                         {cust.loyaltyTier}
                       </span>

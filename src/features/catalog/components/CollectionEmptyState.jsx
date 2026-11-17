@@ -7,7 +7,7 @@ export function CollectionEmptyState({ hasCatalogProducts, onClearFilters }) {
         textAlign: 'center',
         padding: 'var(--space-12) var(--space-6)',
         background: 'linear-gradient(135deg, var(--color-surface-container-low) 0%, var(--color-surface-container) 100%)',
-        border: '1px solid rgba(208, 197, 175, 0.25)',
+        border: '1px solid var(--accent-soft-border)',
         borderRadius: 'var(--radius-lg)',
         gap: 'var(--space-4)',
         marginBlock: 'var(--space-6)',
@@ -17,11 +17,11 @@ export function CollectionEmptyState({ hasCatalogProducts, onClearFilters }) {
           width: '5rem',
           height: '5rem',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, rgba(115,92,0,0.12) 0%, rgba(212,175,55,0.08) 100%)',
+          background: 'var(--accent-soft-gradient)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          border: '1px solid rgba(212,175,55,0.2)',
+          border: '1px solid var(--accent-soft-border)',
         }}>
           <span className="material-symbols-outlined" style={{ fontSize: '2.25rem', color: 'var(--color-primary)' }}>
             storefront
@@ -63,7 +63,7 @@ export function CollectionEmptyState({ hasCatalogProducts, onClearFilters }) {
       textAlign: 'center',
       padding: 'var(--space-10) var(--space-6)',
       background: 'var(--color-surface-container-low)',
-      border: '1px dashed rgba(208, 197, 175, 0.35)',
+      border: '1px dashed var(--accent-soft-border)',
       borderRadius: 'var(--radius-lg)',
       gap: 'var(--space-3)',
       marginBlock: 'var(--space-6)',
@@ -73,11 +73,11 @@ export function CollectionEmptyState({ hasCatalogProducts, onClearFilters }) {
         width: '4.5rem',
         height: '4.5rem',
         borderRadius: '50%',
-        background: 'rgba(115,92,0,0.08)',
+        background: 'var(--accent-soft-gradient)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        border: '1px dashed rgba(212,175,55,0.3)',
+        border: '1px dashed var(--accent-soft-border)',
       }}>
         <span className="material-symbols-outlined" style={{ fontSize: '2rem', color: 'var(--color-primary)' }}>
           filter_alt_off

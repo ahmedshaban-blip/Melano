@@ -16,7 +16,7 @@ export function AddClientModal({
     }}>
       <div style={{
         backgroundColor: 'var(--color-surface-container-lowest, #ffffff)',
-        borderRadius: '16px', border: '1px solid rgba(208, 197, 175, 0.3)',
+        borderRadius: '16px', border: '1px solid rgba(210, 121, 175, 0.3)',
         width: '100%', maxWidth: '520px', padding: '24px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>

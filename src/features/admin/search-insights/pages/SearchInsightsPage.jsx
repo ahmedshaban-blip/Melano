@@ -96,7 +96,7 @@ export default function SearchInsightsPage() {
 
       {toastMessage && (
         <div className="admin-toast-notification" role="status" aria-live="polite">
-          <span className="material-symbols-outlined" style={{ color: '#059669', fontSize: '1.25rem' }} aria-hidden="true">check_circle</span>
+          <span className="material-symbols-outlined" style={{ color: 'var(--color-success, #1e7e34)', fontSize: '1.25rem' }} aria-hidden="true">check_circle</span>
           <span>{toastMessage}</span>
         </div>
       )}

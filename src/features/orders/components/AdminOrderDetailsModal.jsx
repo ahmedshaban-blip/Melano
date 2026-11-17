@@ -99,12 +99,12 @@ export function AdminOrderDetailsModal({
 
               {/* Customer and Contact Details */}
               <div className="order-detail-pair" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
+                <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                   <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>بيانات العميل</h5>
                   <p style={{ margin: '0 0 4px 0', fontWeight: 'bold', fontSize: '14px' }}>{order.client}</p>
                   <p style={{ margin: 0, fontSize: '13px', color: 'var(--color-on-surface-variant)', direction: 'ltr', textAlign: 'right' }}>{order.phone}</p>
                 </div>
-                <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
+                <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                   <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>تاريخ وحالة الدفع</h5>
                   <p style={{ margin: '0 0 4px 0', fontSize: '13px' }}>التاريخ: <strong>{order.createdAt ? formatPreciseArabicDate(order.createdAt) : order.date}</strong></p>
                   <p style={{ margin: 0, fontSize: '13px' }}>
@@ -114,7 +114,7 @@ export function AdminOrderDetailsModal({
               </div>
 
               {/* Shipping Address */}
-              <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
+              <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
                 <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>عنوان الشحن والتسليم</h5>
                 <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.6' }}>{order.address || 'غير محدد'}</p>
                 {order.notes && (
@@ -127,7 +127,7 @@ export function AdminOrderDetailsModal({
               {/* Order Items Table */}
               <div>
                 <h5 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 'bold' }}>عناصر الطلب ({order.items ? order.items.length : 0})</h5>
-                <div style={{ border: '1px solid rgba(208, 197, 175, 0.2)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                     <thead>
                       <tr style={{ backgroundColor: 'var(--color-surface-container-low)', textAlign: 'right' }}>
@@ -138,7 +138,7 @@ export function AdminOrderDetailsModal({
                     </thead>
                     <tbody>
                       {order.items && order.items.map((item, idx) => (
-                        <tr key={idx} style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.1)' }}>
+                        <tr key={idx} style={{ borderBottom: '1px solid rgba(210, 121, 175, 0.1)' }}>
                           <td style={{ padding: '10px 12px', fontWeight: 'bold' }}>{item.name}</td>
                           <td style={{ padding: '10px 12px', textAlign: 'center' }}>{item.quantity}</td>
                           <td style={{ padding: '10px 12px', textAlign: 'left' }}>{item.price}</td>
@@ -158,7 +158,7 @@ export function AdminOrderDetailsModal({
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
                   <span>الشحن</span>
-                  <span style={shippingFee === 0 ? { color: '#065f46', fontWeight: '600' } : { color: 'inherit' }}>
+                  <span style={shippingFee === 0 ? { color: 'var(--color-success, #1e7e34)', fontWeight: '600' } : { color: 'inherit' }}>
                     {shippingFee > 0 ? formatCurrency(shippingFee) : 'مجاني'}
                   </span>
                 </div>
@@ -169,7 +169,7 @@ export function AdminOrderDetailsModal({
                   </div>
                 )}
                 {discount > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: '#065f46' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-success, #1e7e34)' }}>
                     <span>خصم العروض</span>
                     <span>-{formatCurrency(discount)}</span>
                   </div>
@@ -183,7 +183,7 @@ export function AdminOrderDetailsModal({
           ) : null}
         </div>
 
-        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)', padding: '16px 24px', display: 'flex', justifyContent: 'flex-end', gap: '12px', backgroundColor: 'var(--color-surface-container-low)' }}>
+        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(210, 121, 175, 0.25)', padding: '16px 24px', display: 'flex', justifyContent: 'flex-end', gap: '12px', backgroundColor: 'var(--color-surface-container-low)' }}>
           <button
             className="submit-btn"
             onClick={onClose}

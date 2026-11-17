@@ -81,14 +81,14 @@ export function RestockModal({
             </div>
           </div>
 
-          <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
+          <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(210, 121, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
             خيارات تعديل المخزون المباشر
           </h5>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '24px' }}>
 
             {/* Option 1: Direct Total Target Quantity */}
-            <div style={{ backgroundColor: 'rgba(212, 175, 55, 0.08)', border: '1px solid rgba(212, 175, 55, 0.25)', borderRadius: '12px', padding: '14px' }}>
+            <div style={{ backgroundColor: 'rgba(210, 121, 175, 0.08)', border: '1px solid rgba(210, 121, 175, 0.25)', borderRadius: '12px', padding: '14px' }}>
               <label style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--color-primary)', display: 'block', marginBottom: '8px' }}>
                 ✏️ إجمالي كمية المخزون الجديدة المباشرة:
               </label>
@@ -203,7 +203,7 @@ export function RestockModal({
           </div>
         </div>
 
-        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)' }}>
+        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(210, 121, 175, 0.25)' }}>
           <button className="cancel-btn" onClick={onClose} disabled={isUpdatingStock}>
             إلغاء
           </button>

@@ -54,7 +54,7 @@ export default function AddProductPage() {
             disabled={saveStatus !== 'idle'}
             style={
               saveStatus === 'success'
-                ? { backgroundColor: '#15803d', color: '#ffffff' }
+                ? { backgroundColor: 'var(--color-success, #1e7e34)', color: '#ffffff' }
                 : {}
             }
           >

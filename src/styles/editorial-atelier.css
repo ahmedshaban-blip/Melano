@@ -4,7 +4,7 @@
 
 .page-shell--storefront {
   background:
-    radial-gradient(circle at 8% 12%, rgba(212, 175, 55, 0.10), transparent 28rem),
+    radial-gradient(circle at 8% 12%, rgba(210, 121, 175, 0.10), transparent 28rem),
     linear-gradient(180deg, var(--color-surface-container-low) 0, var(--color-surface) 34rem);
 }
 
@@ -16,7 +16,7 @@
   min-height: 760px;
   background:
     linear-gradient(90deg, var(--color-surface-container-high) 0 46%, rgba(255, 255, 255, 0) 46%),
-    #d8c0a4;
+    var(--pink-100);
 }
 
 .home-hero>picture {
@@ -39,7 +39,7 @@
   width: min(100%, 43rem);
   margin-inline: 0;
   padding: clamp(2rem, 4vw, 4rem);
-  border: 1px solid rgba(212, 175, 55, 0.22);
+  border: 1px solid rgba(210, 121, 175, 0.22);
   background: rgba(255, 251, 252, 0.82);
   box-shadow: 0 1.5rem 4rem rgba(43, 23, 36, 0.08);
 }
@@ -76,17 +76,17 @@
 }
 
 .home-hero__cta>a+a {
-  color: var(--color-gold-deep);
+  color: var(--pink-700);
   background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(115, 92, 0, 0.28);
+  border-color: rgba(176, 75, 134, 0.28);
   box-shadow: none;
 }
 
 .home-hero__cta>a+a:hover,
 .home-hero__cta>a+a:focus-visible {
   color: var(--color-on-primary);
-  background: var(--color-gold-deep);
-  border-color: var(--color-gold-deep);
+  background: var(--pink-700);
+  border-color: var(--pink-700);
 }
 
 .home-hero__atelier-gallery {
@@ -101,7 +101,7 @@
 .home-hero__atelier-frame {
   position: absolute;
   overflow: hidden;
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(210, 121, 175, 0.28);
   background: var(--color-surface-container-lowest);
   box-shadow: 0 1.4rem 3rem rgba(43, 23, 36, 0.14);
 }
@@ -170,7 +170,7 @@
   display: block;
   width: min(8rem, 30vw);
   height: 1px;
-  background: linear-gradient(90deg, rgba(115, 92, 0, 0), rgba(115, 92, 0, 0.72), rgba(212, 175, 55, 0.22));
+  background: linear-gradient(90deg, rgba(176, 75, 134, 0), rgba(176, 75, 134, 0.72), rgba(210, 121, 175, 0.22));
 }
 
 .home-centered-heading::after {
@@ -197,7 +197,7 @@
   flex-direction: column;
   height: auto;
   overflow: hidden;
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(210, 121, 175, 0.18);
   background: var(--color-surface-container-lowest);
 }
 
@@ -234,7 +234,7 @@
   justify-items: start;
   gap: 0.3rem;
   padding: 1rem 1.25rem 1.15rem;
-  border-block-start: 1px solid rgba(212, 175, 55, 0.28);
+  border-block-start: 1px solid rgba(210, 121, 175, 0.28);
   color: var(--color-on-surface);
   background: var(--color-surface-container-lowest);
   box-shadow: none;
@@ -259,7 +259,7 @@
   max-width: 100%;
   margin-block-start: 0;
   padding-block-end: 0.25rem;
-  border-bottom: 1px solid rgba(115, 92, 0, 0.5);
+  border-bottom: 1px solid rgba(176, 75, 134, 0.5);
   color: var(--color-on-surface-variant);
   line-height: 1.7;
   text-shadow: none;
@@ -314,7 +314,7 @@
 .shopping-cart-summary,
 .collection-sidebar,
 .auth-panel {
-  border: 1px solid rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(210, 121, 175, 0.16);
   border-radius: 0;
   box-shadow: 0 0.8rem 2.5rem rgba(43, 23, 36, 0.06);
 }
@@ -331,7 +331,7 @@
 
 .collection-editorial-header p {
   margin: 0 0 var(--space-1);
-  color: var(--color-gold-deep);
+  color: var(--pink-700);
   font-size: var(--font-size-label-sm);
   font-weight: 900;
   letter-spacing: 0.16em;
@@ -398,7 +398,7 @@
 }
 
 .shopping-cart-line {
-  border-inline-start: 3px solid rgba(212, 175, 55, 0.32);
+  border-inline-start: 3px solid rgba(210, 121, 175, 0.32);
 }
 
 .shopping-cart-summary {
@@ -407,7 +407,7 @@
 }
 
 .shopping-cart-summary h2 {
-  color: var(--color-gold-deep);
+  color: var(--pink-700);
 }
 
 .auth-layout {
@@ -415,14 +415,14 @@
   gap: clamp(1.5rem, 5vw, 4rem);
   align-items: stretch;
   background:
-    radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.12), transparent 30rem),
+    radial-gradient(circle at 12% 18%, rgba(210, 121, 175, 0.12), transparent 30rem),
     var(--color-surface-container-low);
 }
 
 .auth-editorial {
   position: relative;
   padding: clamp(2rem, 6vw, 5rem);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(210, 121, 175, 0.2);
   background: var(--color-surface-container-lowest);
   overflow: hidden;
 }
@@ -433,7 +433,7 @@
   inset: auto 8% 8% auto;
   width: min(18rem, 52vw);
   aspect-ratio: 4 / 5;
-  border: 1px solid rgba(115, 92, 0, 0.18);
+  border: 1px solid rgba(176, 75, 134, 0.18);
   background:
     linear-gradient(180deg, rgba(255, 251, 252, 0.2), rgba(255, 251, 252, 0.86)),
     url('/images/hero_pink_cosmetics.webp') center / cover;

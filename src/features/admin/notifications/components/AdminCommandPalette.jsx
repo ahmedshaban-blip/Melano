@@ -173,7 +173,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
             backgroundColor: 'rgba(255, 255, 255, 0.03)'
           }}
         >
-          <span className="material-symbols-outlined" style={{ color: '#d4af37', fontSize: '24px' }}>search</span>
+          <span className="material-symbols-outlined" style={{ color: 'var(--gold-400, #d4af37)', fontSize: '24px' }}>search</span>
           <input
             ref={inputRef}
             type="text"
@@ -232,8 +232,8 @@ export function AdminCommandPalette({ isOpen, onClose }) {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    backgroundColor: isSelected ? 'rgba(212, 175, 55, 0.15)' : 'transparent',
-                    borderRight: isSelected ? '3px solid #d4af37' : '3px solid transparent',
+                    backgroundColor: isSelected ? 'rgba(210, 121, 175, 0.15)' : 'transparent',
+                    borderRight: isSelected ? '3px solid var(--gold-400, #d4af37)' : '3px solid transparent',
                     transition: 'all 120ms ease'
                   }}
                 >
@@ -241,7 +241,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
                     <span
                       className="material-symbols-outlined"
                       style={{
-                        color: isSelected ? '#d4af37' : 'rgba(255, 255, 255, 0.6)',
+                        color: isSelected ? 'var(--gold-400, #d4af37)' : 'rgba(255, 255, 255, 0.6)',
                         fontSize: '22px'
                       }}
                     >
@@ -263,7 +263,7 @@ export function AdminCommandPalette({ isOpen, onClose }) {
                     className="material-symbols-outlined"
                     style={{
                       fontSize: '18px',
-                      color: isSelected ? '#d4af37' : 'transparent'
+                      color: isSelected ? 'var(--gold-400, #d4af37)' : 'transparent'
                     }}
                   >
                     subdirectory_arrow_left

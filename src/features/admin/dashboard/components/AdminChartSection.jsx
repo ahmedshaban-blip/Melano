@@ -74,9 +74,9 @@ export function AdminChartSection({ chartData, timePeriod, onPeriodChange }) {
       </div>
       <div className="chart-canvas" style={{ position: 'relative' }}>
         <svg preserveAspectRatio="none" viewBox="0 0 1000 200" style={{ display: 'block', width: '100%', height: '100%' }}>
-          <line x1="0" y1="30" x2="1000" y2="30" stroke="rgba(208, 197, 175, 0.08)" strokeWidth="1" />
-          <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(208, 197, 175, 0.08)" strokeWidth="1" />
-          <line x1="0" y1="170" x2="1000" y2="170" stroke="rgba(208, 197, 175, 0.08)" strokeWidth="1" />
+          <line x1="0" y1="30" x2="1000" y2="30" stroke="rgba(210, 121, 175, 0.08)" strokeWidth="1" />
+          <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(210, 121, 175, 0.08)" strokeWidth="1" />
+          <line x1="0" y1="170" x2="1000" y2="170" stroke="rgba(210, 121, 175, 0.08)" strokeWidth="1" />
 
           {chartPoints.length > 0 && maxVal > 0 ? (
             <>

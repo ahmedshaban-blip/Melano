@@ -13,7 +13,7 @@ export default function SavedAddressCard({
         borderRadius: 'var(--radius-md)',
         padding: '1rem',
         cursor: 'pointer',
-        background: isSelected ? 'rgba(212, 175, 55, 0.05)' : 'var(--color-surface)',
+        background: isSelected ? 'var(--pink-50, #fdf0f7)' : 'var(--color-surface)',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',

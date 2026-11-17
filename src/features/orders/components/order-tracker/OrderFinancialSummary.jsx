@@ -9,7 +9,7 @@ export function OrderFinancialSummary({ codFee, discount, grandTotal, isCashOnDe
       <dl className="payment-totals">
         <div style={{ paddingBottom: '0.5rem', borderBottom: '1px solid var(--color-outline-variant)' }}>
           <dt style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>طريقة الدفع</dt>
-          <dd style={{ fontWeight: '700', color: isCashOnDelivery ? 'var(--color-primary)' : '#065f46' }}>
+          <dd style={{ fontWeight: '700', color: isCashOnDelivery ? 'var(--color-primary)' : 'var(--color-success, #1e7e34)' }}>
             {paymentMethodLabel}
           </dd>
         </div>
@@ -19,7 +19,7 @@ export function OrderFinancialSummary({ codFee, discount, grandTotal, isCashOnDe
         </div>
         <div>
           <dt>الشحن</dt>
-          <dd style={shippingFee === 0 ? { color: '#065f46', fontWeight: 'bold' } : {}}>
+          <dd style={shippingFee === 0 ? { color: 'var(--color-success, #1e7e34)', fontWeight: 'bold' } : {}}>
             {shippingFee === 0 ? 'مجاني' : formatCurrency(shippingFee)}
           </dd>
         </div>
@@ -31,8 +31,8 @@ export function OrderFinancialSummary({ codFee, discount, grandTotal, isCashOnDe
         )}
         {discount > 0 && (
           <div>
-            <dt style={{ color: '#065f46' }}>خصم العروض</dt>
-            <dd style={{ color: '#065f46' }}>-{formatCurrency(discount)}</dd>
+            <dt style={{ color: 'var(--color-success, #1e7e34)' }}>خصم العروض</dt>
+            <dd style={{ color: 'var(--color-success, #1e7e34)' }}>-{formatCurrency(discount)}</dd>
           </div>
         )}
         <div className="payment-totals__grand">

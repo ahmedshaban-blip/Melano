@@ -14,7 +14,7 @@ export function ConfirmModal({
 
   const getHeaderIconColor = () => {
     if (confirmVariant === 'danger') return 'var(--color-error)'
-    if (confirmVariant === 'warning') return '#d97706'
+    if (confirmVariant === 'warning') return 'var(--color-warning, #9a6b00)'
     return 'var(--color-primary)'
   }
 
@@ -23,7 +23,7 @@ export function ConfirmModal({
       return { backgroundColor: 'var(--color-error)', color: '#ffffff' }
     }
     if (confirmVariant === 'warning') {
-      return { backgroundColor: '#d97706', color: '#ffffff' }
+      return { backgroundColor: 'var(--color-warning, #9a6b00)', color: '#ffffff' }
     }
     return { backgroundColor: 'var(--color-primary)', color: '#ffffff' }
   }
@@ -44,7 +44,7 @@ export function ConfirmModal({
       <div style={{
         backgroundColor: 'var(--color-surface-container-lowest, #ffffff)',
         borderRadius: 'var(--radius-xl, 20px)',
-        border: '1px solid rgba(208, 197, 175, 0.35)',
+        border: '1px solid var(--divider-soft, rgba(210, 121, 175, 0.28))',
         width: '100%',
         maxWidth: '440px',
         padding: '28px',
@@ -81,7 +81,7 @@ export function ConfirmModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          border: '1px solid rgba(208, 197, 175, 0.25)',
+          border: '1px solid var(--divider-soft, rgba(210, 121, 175, 0.18))',
           color: getHeaderIconColor()
         }}>
           <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>{icon}</span>

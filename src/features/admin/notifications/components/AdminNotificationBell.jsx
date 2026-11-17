@@ -73,26 +73,26 @@ export function AdminNotificationBell({ onNotificationClick }) {
         aria-label="تنبيهات المخزون"
         style={{
           position: 'relative',
-          background: 'linear-gradient(135deg, #FAF4EB 0%, #F3E8D8 100%)',
-          border: '1px solid rgba(115, 92, 0, 0.22)',
+          background: 'linear-gradient(135deg, var(--pink-50, #fdf0f7) 0%, var(--pink-100, #fae4f1) 100%)',
+          border: '1px solid var(--accent-soft-border, rgba(210, 121, 175, 0.20))',
           borderRadius: '50%',
           width: '42px',
           height: '42px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#735C00',
+          color: 'var(--color-primary, #d279af)',
           cursor: 'pointer',
-          boxShadow: '0 2px 8px rgba(115, 92, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+          boxShadow: '0 2px 8px rgba(176, 75, 134, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
           transition: 'all 150ms ease',
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = '#735C00'
-          e.currentTarget.style.boxShadow = '0 4px 12px rgba(115, 92, 0, 0.18)'
+          e.currentTarget.style.borderColor = 'var(--color-primary, #d279af)'
+          e.currentTarget.style.boxShadow = '0 4px 12px rgba(176, 75, 134, 0.18)'
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = 'rgba(115, 92, 0, 0.22)'
-          e.currentTarget.style.boxShadow = '0 2px 8px rgba(115, 92, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)'
+          e.currentTarget.style.borderColor = 'var(--accent-soft-border, rgba(176, 75, 134, 0.22))'
+          e.currentTarget.style.boxShadow = '0 2px 8px rgba(176, 75, 134, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)'
         }}
       >
         <span className="material-symbols-outlined" style={{ fontSize: '22px', fontWeight: '600' }}>notifications</span>
@@ -102,7 +102,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
               position: 'absolute',
               top: '-3px',
               right: '-3px',
-              backgroundColor: '#e11d48',
+              backgroundColor: 'var(--pink-700, #b04b86)',
               color: '#ffffff',
               fontSize: '11px',
               fontWeight: '800',
@@ -126,13 +126,13 @@ export function AdminNotificationBell({ onNotificationClick }) {
             top: 'calc(100% + 8px)',
             left: 0,
             width: '340px',
-            backgroundColor: '#1f1b24',
+            backgroundColor: 'var(--plum-900, #2b1724)',
             border: '1px solid rgba(255, 255, 255, 0.12)',
             borderRadius: '12px',
             boxShadow: '0 12px 32px rgba(0, 0, 0, 0.5)',
             zIndex: 1000,
             overflow: 'hidden',
-            color: '#f8f0f2',
+            color: 'var(--pink-50, #fdf0f7)',
             direction: 'rtl'
           }}
         >
@@ -148,7 +148,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span className="material-symbols-outlined" style={{ color: '#d4af37', fontSize: '20px' }}>notifications_active</span>
+              <span className="material-symbols-outlined" style={{ color: 'var(--gold-600, #735c00)', fontSize: '20px' }}>notifications_active</span>
               <span style={{ fontWeight: '700', fontSize: '14px' }}>تنبيهات المخزون</span>
             </div>
             <button
@@ -171,7 +171,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
           <div style={{ maxHeight: '320px', overflowY: 'auto', padding: '8px 0' }}>
             {data.notifications.length === 0 ? (
               <div style={{ padding: '24px 16px', textAlign: 'center', color: 'rgba(255,255,255,0.6)', fontSize: '13px' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '32px', color: '#10b981', display: 'block', marginBottom: '8px' }}>check_circle</span>
+                <span className="material-symbols-outlined" style={{ fontSize: '32px', color: 'var(--color-success, #1e7e34)', display: 'block', marginBottom: '8px' }}>check_circle</span>
                 جميع المنتجات في مستويات آمنة بالمخزون!
               </div>
             ) : (
@@ -207,7 +207,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
                           width: '8px',
                           height: '8px',
                           borderRadius: '50%',
-                          backgroundColor: item.severity === 'danger' ? '#ef4444' : '#f59e0b',
+                          backgroundColor: item.severity === 'danger' ? 'var(--color-danger, #ba1a1a)' : 'var(--color-warning, #9a6b00)',
                         }}
                       />
                       <span style={{ fontWeight: '600', fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -223,9 +223,9 @@ export function AdminNotificationBell({ onNotificationClick }) {
                     onClick={() => handleItemClick(item)}
                     style={{
                       padding: '4px 10px',
-                      backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                      color: '#d4af37',
-                      border: '1px solid rgba(212, 175, 55, 0.3)',
+                      backgroundColor: 'var(--gold-100, rgba(210, 121, 175, 0.15))',
+                      color: 'var(--gold-600, #735c00)',
+                      border: '1px solid var(--gold-600, #735c00)',
                       borderRadius: '6px',
                       fontSize: '11px',
                       fontWeight: '600',
@@ -253,7 +253,7 @@ export function AdminNotificationBell({ onNotificationClick }) {
               to="/admin/inventory"
               onClick={() => setIsOpen(false)}
               style={{
-                color: '#d4af37',
+                color: 'var(--gold-600, #735c00)',
                 fontSize: '12px',
                 fontWeight: '600',
                 textDecoration: 'none',

@@ -93,7 +93,7 @@ export function InventoryTable({
                           className="edit-btn"
                           title="خصم سريع / تعديل السعر"
                           onClick={() => onOpenQuickDiscount(prod)}
-                          style={{ color: '#0369a1', backgroundColor: '#e0f2fe' }}
+                          style={{ color: 'var(--color-primary)', backgroundColor: 'var(--color-primary-container)' }}
                         >
                           <span className="material-symbols-outlined">sell</span>
                         </button>
@@ -113,7 +113,7 @@ export function InventoryTable({
                             title={`إعادة تطبيق الخصم السابق (${prod.previousDiscountPriceFormatted})`}
                             onClick={() => onReapplyProductDiscount(prod.id, prod.title, prod.previousDiscountPrice, prod.previousDiscountPriceFormatted, prod.price, prod.priceRaw)}
                             disabled={resettingProductId === prod.id}
-                            style={{ color: '#047857', backgroundColor: '#d1fae5' }}
+                            style={{ color: 'var(--color-success, #1e7e34)', backgroundColor: 'var(--color-success-container, #dff0e2)' }}
                           >
                             <span className="material-symbols-outlined">{resettingProductId === prod.id ? 'hourglass_empty' : 'redo'}</span>
                           </button>

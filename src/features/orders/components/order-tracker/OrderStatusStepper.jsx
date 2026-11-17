@@ -115,7 +115,7 @@ export function OrderStatusStepper({ status, isCancelled }) {
                     ? '2px solid var(--color-primary)'
                     : '2px solid var(--color-outline-variant)',
                   color: isReached ? '#ffffff' : 'var(--color-on-surface-variant)',
-                  boxShadow: isCurrent ? '0 0 0 4px rgba(115, 92, 0, 0.2)' : 'none',
+                  boxShadow: isCurrent ? '0 0 0 4px rgba(210, 121, 175, 0.28)' : 'none',
                   transition: 'all 0.3s ease',
                 }}
               >

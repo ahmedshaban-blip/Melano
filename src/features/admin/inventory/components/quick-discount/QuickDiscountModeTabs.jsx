@@ -1,8 +1,8 @@
 export function QuickDiscountModeTabs({ mode, onSelectMode }) {
   return (
     <div style={{
-      display: 'flex', backgroundColor: 'var(--color-surface-container-low, #f7f5f0)',
-      padding: '4px', borderRadius: '12px', gap: '4px', border: '1px solid rgba(208, 197, 175, 0.2)'
+      display: 'flex', backgroundColor: 'var(--color-surface-container-low, #fffbfc)',
+      padding: '4px', borderRadius: '12px', gap: '4px', border: '1px solid rgba(210, 121, 175, 0.2)'
     }}>
       <button
         type="button"

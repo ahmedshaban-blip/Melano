@@ -22,9 +22,9 @@ function renderClientAddress(addressJson) {
       <div style={{
         marginTop: '6px',
         padding: '12px',
-        background: 'var(--color-surface-container-low, #f7f5f0)',
+        background: 'var(--color-surface-container-low, #fffbfc)',
         borderRadius: '8px',
-        border: '1px solid rgba(208, 197, 175, 0.2)',
+        border: '1px solid rgba(210, 121, 175, 0.2)',
         fontSize: '13px',
         lineHeight: '1.6'
       }}>

@@ -118,7 +118,7 @@
       color: var(--admin-color-primary-fixed);
       letter-spacing: 0.05em;
       margin: 0;
-      text-shadow: 0 0.5rem 1.5rem rgba(212, 175, 55, 0.14);
+      text-shadow: 0 0.5rem 1.5rem rgba(210, 121, 175, 0.14);
     }
 
     p {
@@ -176,7 +176,7 @@
       }
 
       &:hover {
-        background-color: rgba(212, 175, 55, 0.18);
+        background-color: rgba(210, 121, 175, 0.18);
         color: rgba(248, 240, 242, 0.95);
         transform: translateX(-4px);
       }
@@ -356,7 +356,7 @@
       min-height: 44px;
       background: transparent;
       border: none;
-      color: #f87171;
+      color: var(--color-danger, #ba1a1a);
       text-align: right;
       font: inherit;
       font-size: 13px;
@@ -369,7 +369,7 @@
       }
 
       &:hover {
-        background-color: rgba(220, 38, 38, 0.1);
+        background-color: rgba(186, 26, 26, 0.1);
       }
 
       &:focus-visible {
@@ -427,7 +427,7 @@
         width: clamp(3rem, 24%, 4.5rem);
         height: 1px;
         border-radius: var(--radius-full);
-        background: linear-gradient(90deg, rgba(115, 92, 0, 0.6), rgba(212, 175, 55, 0.28));
+        background: linear-gradient(90deg, rgba(176, 75, 134, 0.6), rgba(210, 121, 175, 0.28));
       }
     }
 
@@ -450,7 +450,7 @@
         gap: 8px;
         padding: 8px 16px;
         background-color: var(--color-surface-container-low);
-        border: 1px solid rgba(208, 197, 175, 0.3);
+        border: 1px solid rgba(210, 121, 175, 0.3);
         border-radius: var(--radius-lg);
         font-size: var(--font-size-label-sm);
         color: var(--color-on-surface);
@@ -479,18 +479,18 @@
         gap: 12px;
         min-height: 56px;
         padding: 10px 14px;
-        border: 1px solid rgba(115, 92, 0, 0.18);
+        border: 1px solid rgba(176, 75, 134, 0.18);
         border-radius: 20px;
-        background: linear-gradient(135deg, rgba(255, 248, 240, 0.98), rgba(251, 243, 229, 0.92));
+        background: linear-gradient(135deg, rgba(253, 240, 247, 0.98), rgba(251, 243, 229, 0.92));
         color: var(--color-on-surface);
-        box-shadow: 0 18px 40px rgba(115, 92, 0, 0.08);
+        box-shadow: 0 18px 40px rgba(176, 75, 134, 0.08);
         cursor: pointer;
         transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 
         &:hover {
           transform: translateY(-1px);
-          box-shadow: 0 22px 44px rgba(115, 92, 0, 0.12);
-          border-color: rgba(115, 92, 0, 0.28);
+          box-shadow: 0 22px 44px rgba(176, 75, 134, 0.12);
+          border-color: rgba(176, 75, 134, 0.28);
         }
 
         .dashboard-notification-trigger__icon {
@@ -500,7 +500,7 @@
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          background: rgba(212, 175, 55, 0.18);
+          background: rgba(210, 121, 175, 0.18);
           color: var(--color-primary);
         }
 
@@ -532,7 +532,7 @@
           justify-content: center;
           font-size: 12px;
           font-weight: 700;
-          background: rgba(115, 92, 0, 0.08);
+          background: rgba(176, 75, 134, 0.08);
           color: var(--color-primary);
 
           &.has-unread {
@@ -598,7 +598,7 @@
   /* stack-md */
   border-radius: var(--radius-xl);
   box-shadow: var(--admin-shadow-luxury);
-  border: 1px solid rgba(208, 197, 175, 0.15);
+  border: 1px solid rgba(210, 121, 175, 0.15);
   box-sizing: border-box;
 
   .card-top {
@@ -636,7 +636,7 @@
       }
 
       &.sales-icon {
-        background-color: rgba(212, 175, 55, 0.15);
+        background-color: rgba(210, 121, 175, 0.15);
         color: var(--color-primary);
       }
 
@@ -651,7 +651,7 @@
       }
 
       &.best-icon {
-        background-color: rgba(115, 92, 0, 0.1);
+        background-color: rgba(176, 75, 134, 0.1);
         color: var(--color-primary);
       }
     }
@@ -666,7 +666,7 @@
 
       &.highlight-badge {
         padding: 2px 8px;
-        background-color: rgba(115, 92, 0, 0.1);
+        background-color: rgba(176, 75, 134, 0.1);
         border-radius: var(--radius-sm);
       }
     }
@@ -733,7 +733,7 @@
   padding: 24px;
   border-radius: var(--radius-xl);
   box-shadow: var(--admin-shadow-luxury);
-  border: 1px solid rgba(208, 197, 175, 0.15);
+  border: 1px solid rgba(210, 121, 175, 0.15);
 
   .chart-header {
     display: flex;
@@ -768,9 +768,9 @@
     width: 100%;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 248, 240, 0) 100%);
-    border-bottom: 1px solid rgba(208, 197, 175, 0.2);
-    border-right: 1px solid rgba(208, 197, 175, 0.2);
+    background: linear-gradient(180deg, rgba(210, 121, 175, 0.1) 0%, rgba(253, 240, 247, 0) 100%);
+    border-bottom: 1px solid rgba(210, 121, 175, 0.2);
+    border-right: 1px solid rgba(210, 121, 175, 0.2);
     display: flex;
     align-items: flex-end;
 
@@ -873,7 +873,7 @@
   letter-spacing: 0.02em;
 
   &.is-live {
-    background: rgba(115, 92, 0, 0.12);
+    background: rgba(176, 75, 134, 0.12);
     color: var(--color-primary);
   }
 
@@ -898,7 +898,7 @@
   padding: 24px;
   border-radius: var(--radius-xl);
   box-shadow: var(--admin-shadow-luxury);
-  border: 1px solid rgba(208, 197, 175, 0.15);
+  border: 1px solid rgba(210, 121, 175, 0.15);
   display: flex;
   flex-direction: column;
 
@@ -928,7 +928,7 @@
       letter-spacing: 0.06em;
 
       &.is-live {
-        background: rgba(115, 92, 0, 0.1);
+        background: rgba(176, 75, 134, 0.1);
         color: var(--color-primary);
       }
 
@@ -959,8 +959,8 @@
       transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 
       &.is-new {
-        background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(255, 255, 255, 0.88));
-        box-shadow: 0 16px 34px rgba(115, 92, 0, 0.08);
+        background: linear-gradient(135deg, rgba(210, 121, 175, 0.12), rgba(255, 255, 255, 0.88));
+        box-shadow: 0 16px 34px rgba(176, 75, 134, 0.08);
       }
 
       &:hover {
@@ -995,7 +995,7 @@
         .line {
           width: 2px;
           flex-grow: 1;
-          background-color: rgba(208, 197, 175, 0.3);
+          background-color: rgba(210, 121, 175, 0.3);
           margin-top: 4px;
         }
       }
@@ -1026,7 +1026,7 @@
         .timeline-live-chip {
           padding: 5px 10px;
           border-radius: 999px;
-          background: rgba(115, 92, 0, 0.12);
+          background: rgba(176, 75, 134, 0.12);
           color: var(--color-primary);
           font-size: 10px;
           font-weight: 800;
@@ -1070,7 +1070,7 @@
     padding: 8px 0;
     text-align: center;
     background-color: transparent;
-    border: 1px solid rgba(115, 92, 0, 0.2);
+    border: 1px solid rgba(176, 75, 134, 0.2);
     color: var(--color-primary);
     font-size: var(--font-size-label-md);
     font-weight: 600;
@@ -1078,7 +1078,7 @@
     transition: all 150ms ease;
 
     &:hover {
-      background-color: rgba(115, 92, 0, 0.05);
+      background-color: rgba(176, 75, 134, 0.05);
     }
   }
 }
@@ -1117,7 +1117,7 @@
 
 .luxury-product-spotlight-card {
   background-color: var(--color-surface-container-lowest);
-  border: 1px solid rgba(208, 197, 175, 0.15);
+  border: 1px solid rgba(210, 121, 175, 0.15);
   box-shadow: var(--admin-shadow-luxury);
   display: flex;
   flex-direction: column;
@@ -1253,7 +1253,7 @@
     width: 100%;
     padding: 12px 48px 12px 16px;
     background-color: var(--color-surface-container-low);
-    border: 1px solid rgba(208, 197, 175, 0.25);
+    border: 1px solid rgba(210, 121, 175, 0.25);
     border-radius: var(--radius-xl);
     font-size: var(--font-size-body-md);
     color: var(--color-on-surface);
@@ -1269,7 +1269,7 @@
       outline: none;
       background-color: var(--color-surface);
       border-color: var(--color-primary);
-      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
+      box-shadow: 0 0 0 4px rgba(210, 121, 175, 0.12);
     }
   }
 
@@ -1304,7 +1304,7 @@
 
 .search-insights-metrics article {
   background-color: var(--color-surface-container-low);
-  border: 1px solid rgba(115, 92, 0, 0.12);
+  border: 1px solid rgba(176, 75, 134, 0.12);
   border-radius: var(--radius-xl);
   padding: var(--space-3) var(--space-4);
   display: flex;
@@ -1574,7 +1574,7 @@
   flex-direction: column;
   width: min(100%, 32rem);
   max-height: 85vh;
-  border: 1px solid rgba(115, 92, 0, 0.15);
+  border: 1px solid rgba(176, 75, 134, 0.15);
   border-radius: var(--radius-xl);
   background: var(--color-surface);
   box-shadow: var(--admin-shadow-luxury), 0 10px 40px rgba(43, 23, 36, 0.12);
@@ -1605,7 +1605,7 @@
   justify-content: space-between;
   align-items: center;
   padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid rgba(208, 197, 175, 0.15);
+  border-bottom: 1px solid rgba(210, 121, 175, 0.15);
   background: var(--color-surface-container-low);
 
   h3 {
@@ -1687,7 +1687,7 @@
   justify-content: flex-end;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  border-top: 1px solid rgba(208, 197, 175, 0.15);
+  border-top: 1px solid rgba(210, 121, 175, 0.15);
   background: var(--color-surface-container-low);
 }
 
@@ -1723,7 +1723,7 @@
 
 .availability-modal-summary-card {
   background-color: var(--color-surface-container-low);
-  border: 1px solid rgba(208, 197, 175, 0.25);
+  border: 1px solid rgba(210, 121, 175, 0.25);
   border-radius: var(--radius-lg);
   padding: var(--space-3);
   margin-bottom: var(--space-2);
@@ -1766,10 +1766,10 @@
 }
 
 .status-badge--new {
-  background-color: rgba(212, 175, 55, 0.08);
-  color: #735c00;
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.05);
+  background-color: var(--pink-100, #fae4f1);
+  color: var(--pink-700, #b04b86);
+  border: 1px solid var(--accent-soft-border, rgba(210, 121, 175, 0.20));
+  box-shadow: 0 2px 8px rgba(210, 121, 175, 0.08);
 }
 
 .status-badge--contacted {
@@ -1779,8 +1779,8 @@
 }
 
 .status-badge--available {
-  background-color: rgba(16, 185, 129, 0.08);
-  color: rgb(6, 95, 70);
+  background-color: var(--color-success-container, #dff0e2);
+  color: var(--color-success, #1e7e34);
   border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
@@ -1800,7 +1800,7 @@
   font-size: 0.75rem;
   color: var(--color-on-surface-variant);
   margin-top: 6px;
-  border: 1px solid rgba(208, 197, 175, 0.15);
+  border: 1px solid rgba(210, 121, 175, 0.15);
   width: fit-content;
   max-width: 250px;
   line-height: 1.4;
@@ -1906,7 +1906,7 @@
 }
 
 .action-pill-btn--available {
-  color: rgb(6, 95, 70);
+  color: var(--color-success, #1e7e34);
   border-color: rgba(16, 185, 129, 0.25);
   background-color: rgba(16, 185, 129, 0.06);
 }
@@ -1930,12 +1930,12 @@
   background-color: var(--color-surface-container-lowest);
   border-radius: var(--radius-xl);
   box-shadow: var(--admin-shadow-luxury);
-  border: 1px solid rgba(208, 197, 175, 0.15);
+  border: 1px solid rgba(210, 121, 175, 0.15);
   overflow: hidden;
 
   .controls-bar {
     padding: 24px;
-    border-bottom: 1px solid rgba(208, 197, 175, 0.15);
+    border-bottom: 1px solid rgba(210, 121, 175, 0.15);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1963,10 +1963,10 @@
   .table-responsive {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid rgba(115, 92, 0, 0.08);
+    border: 1px solid rgba(176, 75, 134, 0.08);
     border-radius: var(--radius-xl);
     background-color: var(--color-surface-container-lowest);
-    box-shadow: 0 4px 24px rgba(115, 92, 0, 0.03);
+    box-shadow: 0 4px 24px rgba(176, 75, 134, 0.03);
     margin-bottom: var(--space-4);
   }
 
@@ -1976,8 +1976,8 @@
     border-collapse: collapse;
 
     thead {
-      background: linear-gradient(180deg, rgba(115, 92, 0, 0.06) 0%, rgba(115, 92, 0, 0.02) 100%);
-      border-bottom: 2px solid rgba(115, 92, 0, 0.12);
+      background: linear-gradient(180deg, rgba(176, 75, 134, 0.06) 0%, rgba(176, 75, 134, 0.02) 100%);
+      border-bottom: 2px solid rgba(176, 75, 134, 0.12);
 
       th {
         padding: 18px 24px;
@@ -1991,13 +1991,13 @@
 
     tbody {
       tr {
-        border-bottom: 1px solid rgba(208, 197, 175, 0.08);
+        border-bottom: 1px solid rgba(210, 121, 175, 0.08);
         transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
 
         &:hover {
           transform: translateY(-2px);
-          background-color: rgba(212, 175, 55, 0.03);
-          box-shadow: 0 4px 12px rgba(115, 92, 0, 0.04);
+          background-color: rgba(210, 121, 175, 0.03);
+          box-shadow: 0 4px 12px rgba(176, 75, 134, 0.04);
         }
 
         td {
@@ -2067,7 +2067,7 @@
 
   .pagination-bar {
     padding: 24px;
-    border-top: 1px solid rgba(208, 197, 175, 0.15);
+    border-top: 1px solid rgba(210, 121, 175, 0.15);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2142,19 +2142,19 @@
   &.badge-available {
     background-color: rgba(16, 185, 129, 0.08);
     border-color: rgba(16, 185, 129, 0.25);
-    color: #059669;
+    color: var(--color-success, #1e7e34);
   }
 
   &.badge-low-stock {
     background-color: rgba(245, 158, 11, 0.08);
     border-color: rgba(245, 158, 11, 0.25);
-    color: #d97706;
+    color: var(--color-warning, #9a6b00);
   }
 
   &.badge-out-of-stock {
     background-color: rgba(239, 68, 68, 0.08);
     border-color: rgba(239, 68, 68, 0.25);
-    color: #dc2626;
+    color: var(--color-danger, #ba1a1a);
   }
 }
 
@@ -2213,7 +2213,7 @@
 
   .drawer-header {
     padding: 24px;
-    border-bottom: 1px solid rgba(208, 197, 175, 0.2);
+    border-bottom: 1px solid rgba(210, 121, 175, 0.2);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2250,7 +2250,7 @@
 
   .drawer-footer {
     padding: 24px;
-    border-top: 1px solid rgba(208, 197, 175, 0.2);
+    border-top: 1px solid rgba(210, 121, 175, 0.2);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -2572,28 +2572,28 @@ select.status-dropdown-badge {
 }
 
 select.status-dropdown-badge.status-new {
-  background-color: #eff6ff;
-  color: #1d4ed8;
+  background-color: var(--pink-100, #fae4f1);
+  color: var(--pink-700, #b04b86);
 }
 
 select.status-dropdown-badge.status-processing {
-  background-color: #fff7ed;
-  color: #c2410c;
+  background-color: var(--color-warning-container, #ffefc2);
+  color: var(--color-warning, #9a6b00);
 }
 
 select.status-dropdown-badge.status-shipped {
-  background-color: #eef2ff;
-  color: #4338ca;
+  background-color: var(--pink-300, #e7b7d5);
+  color: var(--pink-900, #471936);
 }
 
 select.status-dropdown-badge.status-delivered {
-  background-color: #f0fdf4;
-  color: #15803d;
+  background-color: var(--color-success-container, #dff0e2);
+  color: var(--color-success, #1e7e34);
 }
 
 select.status-dropdown-badge.status-cancelled {
-  background-color: #fef2f2;
-  color: #b91c1c;
+  background-color: var(--color-danger-container, #ffdad6);
+  color: var(--color-danger, #ba1a1a);
 }
 
 /* Detailed Drawer Custom Layouts */
@@ -2602,7 +2602,7 @@ select.status-dropdown-badge.status-cancelled {
   padding: 16px;
   margin-bottom: 24px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(208, 197, 175, 0.25);
+  border: 1px solid rgba(210, 121, 175, 0.25);
 }
 
 .drawer-detail-row {
@@ -2697,7 +2697,7 @@ select.status-dropdown-badge.status-cancelled {
 }
 
 .drawer-totals-block {
-  border-top: 1px solid rgba(208, 197, 175, 0.3);
+  border-top: 1px solid rgba(210, 121, 175, 0.3);
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -2749,13 +2749,13 @@ select.status-dropdown-badge.status-cancelled {
   padding: 32px;
   border-radius: var(--radius-xl);
   box-shadow: var(--admin-shadow-luxury);
-  border: 1px solid rgba(208, 197, 175, 0.2);
+  border: 1px solid rgba(210, 121, 175, 0.2);
 }
 
 .luxury-media-upload-area {
   position: relative;
   aspect-ratio: 4 / 5;
-  border: 2px dashed rgba(208, 197, 175, 0.5);
+  border: 2px dashed rgba(210, 121, 175, 0.5);
   border-radius: var(--radius-xl);
   overflow: hidden;
   background-color: var(--color-surface);
@@ -2808,7 +2808,7 @@ select.status-dropdown-badge.status-cancelled {
 .thumbnail-slot {
   aspect-ratio: 1;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(208, 197, 175, 0.3);
+  border: 1px solid rgba(210, 121, 175, 0.3);
   background-color: var(--color-surface-container);
   display: flex;
   align-items: center;
@@ -2854,7 +2854,7 @@ select.status-dropdown-badge.status-cancelled {
   font-size: var(--font-size-label-md);
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 4px 12px rgba(210, 121, 175, 0.2);
   transition: all 150ms ease;
 
   &:hover {
@@ -3178,7 +3178,7 @@ select.status-dropdown-badge.status-cancelled {
 /* Copied Phone state styling */
 .phone-cell .phone-copy-btn.copied {
   background-color: rgba(5, 150, 105, 0.12) !important;
-  color: #059669 !important;
+  color: var(--color-success, #1e7e34) !important;
   border-radius: var(--radius-sm);
 }
 
@@ -3236,7 +3236,7 @@ select.status-dropdown-badge.status-cancelled {
   background-color: var(--color-surface-container-lowest, #ffffff);
   border-radius: var(--radius-xl, 16px);
   box-shadow: var(--admin-shadow-luxury, 0 20px 40px rgba(0, 0, 0, 0.2));
-  border: 1px solid var(--color-outline-variant, rgba(208, 197, 175, 0.3));
+  border: 1px solid var(--color-outline-variant, rgba(210, 121, 175, 0.3));
   overflow: hidden;
   animation: availability-modal-pop 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -3257,7 +3257,7 @@ select.status-dropdown-badge.status-cancelled {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--color-outline-variant, rgba(208, 197, 175, 0.2));
+  border-bottom: 1px solid var(--color-outline-variant, rgba(210, 121, 175, 0.2));
 
   h3 {
     display: flex;
@@ -3294,7 +3294,7 @@ select.status-dropdown-badge.status-cancelled {
 }
 
 .availability-modal-summary-card {
-  background-color: var(--color-surface-container-low, #f9f6f0);
+  background-color: var(--color-surface-container-low, #fffbfc);
   border-radius: var(--radius-md, 8px);
   padding: 12px 16px;
   display: flex;
@@ -3334,7 +3334,7 @@ select.status-dropdown-badge.status-cancelled {
     width: 100%;
     padding: 10px 12px;
     border-radius: var(--radius-md, 8px);
-    border: 1px solid var(--color-outline-variant, #ccc);
+    border: 1px solid var(--color-outline-variant, #dfc8d7);
     background-color: var(--color-surface);
     color: var(--color-on-surface);
     font-size: 0.875rem;
@@ -3366,7 +3366,7 @@ select.status-dropdown-badge.status-cancelled {
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 20px;
-  border-top: 1px solid var(--color-outline-variant, rgba(208, 197, 175, 0.2));
+  border-top: 1px solid var(--color-outline-variant, rgba(210, 121, 175, 0.2));
   background-color: var(--color-surface-container-lowest);
 }
 
@@ -3437,7 +3437,7 @@ select.status-dropdown-badge.status-cancelled {
   gap: 10px;
   padding: 9px 16px;
   background-color: var(--color-surface-container-low);
-  border: 1px solid rgba(115, 92, 0, 0.18);
+  border: 1px solid rgba(176, 75, 134, 0.18);
   border-radius: var(--radius-full);
   color: var(--color-on-surface-variant);
   font: inherit;
@@ -3448,7 +3448,7 @@ select.status-dropdown-badge.status-cancelled {
 }
 
 .admin-search-trigger:hover {
-  border-color: rgba(115, 92, 0, 0.34);
+  border-color: rgba(176, 75, 134, 0.34);
   background-color: var(--color-surface-container);
 }
 
@@ -3561,7 +3561,7 @@ select.status-dropdown-badge.status-cancelled {
         padding: var(--space-3) var(--space-3);
         margin-bottom: var(--space-2);
         background-color: var(--color-surface-container-lowest);
-        border: 1px solid rgba(115, 92, 0, 0.1);
+        border: 1px solid rgba(176, 75, 134, 0.1);
         border-radius: var(--radius-lg);
         box-shadow: var(--admin-shadow-luxury);
 
@@ -3590,7 +3590,7 @@ select.status-dropdown-badge.status-cancelled {
         line-height: 1.45;
 
         &:not(:last-child) {
-          border-bottom: 1px dashed rgba(208, 197, 175, 0.4);
+          border-bottom: 1px dashed rgba(210, 121, 175, 0.4);
         }
 
         /* The label. Empty data-label (spacer/empty cells) shows nothing. */
@@ -3616,7 +3616,7 @@ select.status-dropdown-badge.status-cancelled {
            full width, no label row, content flows naturally. */
         &[data-label='__identity'] {
           padding-bottom: var(--space-2) !important;
-          border-bottom: 1px solid rgba(208, 197, 175, 0.35) !important;
+          border-bottom: 1px solid rgba(210, 121, 175, 0.35) !important;
 
           &::before {
             display: none;

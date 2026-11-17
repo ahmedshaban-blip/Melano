@@ -275,7 +275,7 @@ input[type="number"] {
   padding: var(--space-8) var(--space-4);
   background: linear-gradient(180deg, var(--color-surface-container-low) 0%, var(--color-surface-container) 100%);
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(115, 92, 0, 0.08);
+  border: 1px solid rgba(176, 75, 134, 0.08);
   box-shadow: var(--shadow-ambient);
 
   h1 {
@@ -479,7 +479,7 @@ input[type="number"] {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--color-surface-container-low, #f3f0e8);
+  background: var(--color-surface-container-low, #fffbfc);
 }
 
 .optimized-image::before {
@@ -487,7 +487,7 @@ input[type="number"] {
   inset: 0;
   z-index: 0;
   content: '';
-  background: var(--color-surface-container, #ebe6da);
+  background: var(--color-surface-container, #fff6fb);
   animation: optimized-image-pulse 1.4s ease-in-out infinite;
   transition: opacity 180ms ease;
 }

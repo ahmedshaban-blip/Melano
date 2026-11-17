@@ -40,14 +40,14 @@ export function AdminClientDetailsModal({
                 width: '56px',
                 height: '56px',
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg, #d4af37 0%, #735c00 100%)',
+                background: 'linear-gradient(135deg, var(--pink-500, #d279af) 0%, var(--pink-700, #b04b86) 100%)',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 'bold',
                 fontSize: '22px',
-                boxShadow: '0 4px 12px rgba(115, 92, 0, 0.2)',
+                boxShadow: '0 4px 12px rgba(210, 121, 175, 0.28)',
                 flexShrink: 0
               }}
             >
@@ -101,7 +101,7 @@ export function AdminClientDetailsModal({
           </div>
         </div>
 
-        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)' }}>
+        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(210, 121, 175, 0.25)' }}>
           <button className="cancel-btn" onClick={onClose} style={{ width: '100%' }}>
             إغلاق
           </button>

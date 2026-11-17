@@ -108,14 +108,14 @@ export function BeautyConsultation({ customerPhone }) {
             rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.88 }}
             animate={shouldAnimate ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.88 }}
-            whileHover={{ scale: 1.05, boxShadow: '0 12px 30px rgba(115, 92, 0, 0.4)' }}
+            whileHover={{ scale: 1.05, boxShadow: '0 12px 30px rgba(210, 121, 175, 0.4)' }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.6, delay: shouldAnimate ? 0.3 : 0 }}
             style={{
               padding: '1rem 2.5rem',
-              border: '1px solid var(--color-primary, #735c00)',
+              border: '1px solid var(--color-primary, #d279af)',
               color: '#ffffff',
-              background: 'var(--color-primary, #735c00)',
+              background: 'var(--color-primary, #d279af)',
               fontSize: 'var(--font-size-label-md)',
               fontWeight: '700',
               letterSpacing: '0.12em',
@@ -123,7 +123,7 @@ export function BeautyConsultation({ customerPhone }) {
               transition: 'background-color 180ms ease, border-color 180ms ease',
               display: 'inline-block'
             }}
-            onMouseOver={(e) => e.currentTarget.style.background = '#c55f98'}
+            onMouseOver={(e) => e.currentTarget.style.background = 'var(--color-primary-hover, #b04b86)'}
             onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-primary, #d279af)'}
           >
             اطلب الاستشارة الآن عبر واتساب

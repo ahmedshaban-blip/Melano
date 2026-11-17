@@ -151,7 +151,7 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
             />
           </div>
           {subtotal >= freeShippingThreshold ? (
-            <span style={{ color: '#065f46', fontWeight: 'bold' }}>لقد حصلت على شحن مجاني لطلبك! 🎉</span>
+            <span style={{ color: 'var(--color-success, #1e7e34)', fontWeight: 'bold' }}>لقد حصلت على شحن مجاني لطلبك! 🎉</span>
           ) : (
             <span>استمتع بشحن مجاني على جميع الطلبات التي تزيد عن {freeShippingThreshold} جنيه. بقي لك {freeShippingThreshold - subtotal} جنيه للحصول على شحن مجاني.</span>
           )}
@@ -206,7 +206,7 @@ export default function CartPage() {
             placeItems: 'center',
             textAlign: 'center',
             padding: 'var(--space-8) var(--space-4)',
-            border: '1px dashed rgba(208, 197, 175, 0.4)',
+            border: '1px dashed var(--divider-soft, rgba(210, 121, 175, 0.28))',
             background: 'var(--color-surface-container-low)',
             borderRadius: 'var(--radius-lg)',
             gap: 'var(--space-2)',

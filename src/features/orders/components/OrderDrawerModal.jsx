@@ -100,7 +100,7 @@ ${itemsText}
             </div>
           </div>
 
-          <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
+          <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(210, 121, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
             المنتجات المشتراة
           </h5>
           <div className="drawer-items-list">
@@ -120,7 +120,7 @@ ${itemsText}
             ))}
           </div>
 
-          <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(208, 197, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
+          <h5 className="font-label-md text-on-surface" style={{ borderBottom: '1px solid rgba(210, 121, 175, 0.25)', paddingBottom: '8px', marginBottom: '16px', fontSize: '14px', fontWeight: 'bold' }}>
             معلومات الشحن
           </h5>
           <div className="drawer-address-block" style={{ marginBottom: '24px' }}>
@@ -135,7 +135,7 @@ ${itemsText}
             </h5>
             <div className="totals-row" style={{ paddingBottom: '6px', borderBottom: '1px solid var(--color-outline-variant)', marginBottom: '6px' }}>
               <span style={{ fontWeight: 'bold' }}>طريقة الدفع</span>
-              <span style={{ fontWeight: 'bold', color: isCashOnDelivery ? 'var(--color-primary)' : '#065f46' }}>{paymentMethodLabel}</span>
+              <span style={{ fontWeight: 'bold', color: isCashOnDelivery ? 'var(--color-primary)' : 'var(--color-success, #1e7e34)' }}>{paymentMethodLabel}</span>
             </div>
             <div className="totals-row">
               <span>المجموع الفرعي</span>
@@ -143,7 +143,7 @@ ${itemsText}
             </div>
             <div className="totals-row">
               <span>الشحن</span>
-              <span style={shippingFee > 0 ? { color: 'inherit' } : { color: '#065f46', fontWeight: '600' }}>
+              <span style={shippingFee > 0 ? { color: 'inherit' } : { color: 'var(--color-success, #1e7e34)', fontWeight: '600' }}>
                 {shippingFee > 0 ? formatCurrency(shippingFee) : 'مجاني'}
               </span>
             </div>
@@ -154,7 +154,7 @@ ${itemsText}
               </div>
             )}
             {discount > 0 && (
-              <div className="totals-row" style={{ color: '#065f46' }}>
+              <div className="totals-row" style={{ color: 'var(--color-success, #1e7e34)' }}>
                 <span>خصم العروض</span>
                 <span>-{formatCurrency(discount)}</span>
               </div>
@@ -166,7 +166,7 @@ ${itemsText}
           </div>
         </div>
 
-        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(208, 197, 175, 0.25)' }}>
+        <div className="drawer-footer" style={{ borderTop: '1px solid rgba(210, 121, 175, 0.25)' }}>
           <div className="footer-actions-row">
             <a
               href={whatsappUrl}

@@ -30,7 +30,7 @@ export function BulkDiscountModal({
     }}>
       <div style={{
         backgroundColor: 'var(--color-surface-container-lowest, #ffffff)',
-        borderRadius: '16px', border: '1px solid rgba(208, 197, 175, 0.3)',
+        borderRadius: '16px', border: '1px solid rgba(210, 121, 175, 0.3)',
         width: '100%', maxWidth: '480px', padding: '24px', boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
         display: 'flex', flexDirection: 'column', gap: '20px'
       }}>
@@ -45,9 +45,9 @@ export function BulkDiscountModal({
         </div>
 
         <div style={{
-          backgroundColor: 'var(--color-surface-container-low, #f7f5f0)',
+          backgroundColor: 'var(--color-surface-container-low, #fffbfc)',
           padding: '12px 16px', borderRadius: '8px', fontSize: '13px',
-          border: '1px solid rgba(208, 197, 175, 0.2)'
+          border: '1px solid rgba(210, 121, 175, 0.2)'
         }}>
           المنتجات المستهدفة حالياً: <strong style={{ color: 'var(--color-primary)' }}>{targetCount} منتج</strong> (وفقاً للفلترة والبحث الحاليين).
         </div>

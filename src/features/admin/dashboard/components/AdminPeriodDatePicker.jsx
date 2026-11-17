@@ -47,7 +47,7 @@ export function AdminPeriodDatePicker({
           left: 0,
           marginTop: '8px',
           backgroundColor: 'var(--color-surface-container-lowest)',
-          border: '1px solid rgba(208, 197, 175, 0.25)',
+          border: '1px solid rgba(210, 121, 175, 0.25)',
           borderRadius: 'var(--radius-xl)',
           boxShadow: 'var(--admin-shadow-luxury)',
           padding: '20px',
@@ -68,7 +68,7 @@ export function AdminPeriodDatePicker({
                 padding: '8px 12px',
                 background: timePeriod === p.id ? 'var(--color-primary-container)' : 'transparent',
                 color: timePeriod === p.id ? 'var(--color-on-primary-container)' : 'var(--color-on-surface-variant)',
-                border: '1px solid rgba(208, 197, 175, 0.2)',
+                border: '1px solid rgba(210, 121, 175, 0.2)',
                 borderRadius: 'var(--radius-md)',
                 cursor: 'pointer',
                 fontSize: '12px',
@@ -79,7 +79,7 @@ export function AdminPeriodDatePicker({
             </button>
           ))}
         </div>
-        <div style={{ borderTop: '1px solid rgba(208, 197, 175, 0.15)', paddingTop: '16px' }}>
+        <div style={{ borderTop: '1px solid rgba(210, 121, 175, 0.15)', paddingTop: '16px' }}>
           <p style={{ margin: '0 0 8px 0', fontSize: '12px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)' }}>أو اختر فترة مخصصة:</p>
           <div style={{ display: 'flex', gap: '8px', flexDirection: 'column' }}>
             <div style={fieldRowStyle}>

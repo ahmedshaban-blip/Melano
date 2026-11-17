@@ -114,16 +114,50 @@ spacing:
 
 The design system is anchored in the concept of "Modern Italian Opulence." It targets a discerning audience seeking high-performance beauty products within a sophisticated digital environment. The brand personality is feminine, confident, and authoritative, striking a balance between heritage luxury and contemporary minimalism.
 
+**The palette is pink-first.** Pink is the business identity: every customer-facing surface, button, link, badge, and interactive state resolves to the pink family. Gold is a deliberate secondary accent — reserved for icon glyphs, premium badges, and the hero's ambient bloom — and never used as a button fill, input border, or hover state.
+
 The visual style follows a **Modern/Minimalist** approach with **Tactile** accents. It prioritizes expansive whitespace and a rigorous grid to allow high-fidelity product photography to serve as the primary visual driver. The interface should feel "breathable," avoiding clutter to evoke the calm, exclusive atmosphere of a high-end atelier. Interactions should be fluid and intentional, mirroring the smooth application of luxury cosmetics.
 
 ## Colors
 
 The palette is rooted in a fresh white and premium pink foundation to convey modern luxury and warmth.
 
-- **Primary (Luxurious Pink):** The brand pink `#E7B7D5` is used for primary button surfaces, highlight containers, and card accents, paired with a deeper, high-contrast rose `#d279af` for links, text, and active visual markers.
-- **Secondary (Plum Gray):** Applied to secondary interactive elements and background washes to add structure and luxury.
-- **Background & Surface:** A tiered approach using pure white for the primary canvas and soft pink-tinted white washes for section differentiation and card surfaces.
-- **Text:** A deep berry-plum off-black (`#2b1724`) is used to maintain high contrast while appearing softer and more tailored than pure hex black.
+### Pink family (the identity)
+
+Five ordered steps, defined once in `tokens.css` and referenced by role.
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--pink-50` | `#fdf0f7` | Page washes, section tints |
+| `--pink-100` | `#fae4f1` | Raised surfaces, chips |
+| `--pink-300` | `#E7B7D5` | Primary fills, borders |
+| `--pink-500` | `#d279af` | Links, active markers, primary buttons |
+| `--pink-700` | `#b04b86` | Hover / pressed on pink-500 |
+| `--pink-900` | `#471936` | High-contrast pink text on light pinks |
+
+### Berry-plum neutrals (text and structure)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--plum-900` | `#2b1724` | Primary text (soft off-black) |
+| `--plum-700` | `#594151` | Secondary text |
+| `--plum-500` | `#8c7383` | Muted text, icon strokes |
+| `--plum-200` | `#dfc8d7` | Hairline borders |
+
+### Gold (secondary accent — used sparingly)
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| `--gold-400` | `#d4af37` | Icon glyphs, premium badges |
+| `--gold-600` | `#735c00` | Deep gold text where contrast needs it |
+
+Gold on a button or an interactive hover is a bug, not a style. If a component needs a "warmer" interactive state, use `--pink-700` (hover on `--pink-500`).
+
+### Backgrounds
+
+- **Canvas:** Pure white for the primary surface.
+- **Washes:** `--pink-50` / `--pink-100` for section differentiation and card surfaces.
+- **Empty states:** `--accent-soft-gradient` (pink, not gold) inside the icon medallion; text stays `--color-primary` / `--color-on-surface-variant`.
 
 ## Typography
 
@@ -160,12 +194,13 @@ The shape language is "Soft-Modern." Elements use subtle 4px corner radii to app
 ## Components
 
 ### Buttons
-- **Primary:** Solid Gold background with white text. Transition to a slightly darker gold on hover.
-- **Secondary:** Transparent background with a 1px Gold border.
-- **Ghost:** Pure text with a gold underline that expands on hover.
+- **Primary:** Solid `--pink-500` background with white text. Hover darkens to `--pink-700` — never a gold fill.
+- **Secondary:** Transparent background with a 1px `--pink-500` border.
+- **Ghost:** Pure text with a pink underline that expands on hover.
+- **Gold is not a button color.** If a call-to-action needs emphasis, increase weight or size rather than switching hue.
 
 ### Input Fields
-- Underlined-only or very light-bordered styles. Focus state should highlight the border in Gold with a subtle glow.
+- Underlined-only or very light-bordered styles. Focus state highlights the border in `--pink-500` with a subtle pink glow.
 
 ### Cards
 - Product cards should feature an "Aspect Ratio 4:5" for images. On hover, the image should subtly scale (1.05x) and display a "Quick Buy" button as an overlay.
@@ -174,4 +209,4 @@ The shape language is "Soft-Modern." Elements use subtle 4px corner radii to app
 - A centered logo with thin-weight navigation links. The "Cart" and "Account" icons should be minimalist.
 
 ### Chips/Tags
-- Used for "New Arrival" or "Limited Edition." Use the Secondary Nude color with `label-sm` typography. Avoid harsh colors like red for "Sale" tags; use a refined gold-tinted tan instead.
+- Used for "New Arrival" or "Limited Edition." Use `--pink-100` with `label-sm` typography. Sale tags use `--pink-700` text on a `--pink-100` field — never a harsh red.

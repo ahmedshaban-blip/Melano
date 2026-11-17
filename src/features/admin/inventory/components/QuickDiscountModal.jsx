@@ -78,7 +78,7 @@ export function QuickDiscountModal({
     }}>
       <div style={{
         backgroundColor: 'var(--color-surface-container-lowest, #ffffff)',
-        borderRadius: '20px', border: '1px solid rgba(208, 197, 175, 0.35)',
+        borderRadius: '20px', border: '1px solid rgba(210, 121, 175, 0.35)',
         width: '100%', maxWidth: '500px', padding: '24px', boxShadow: '0 25px 50px rgba(0,0,0,0.2)',
         display: 'flex', flexDirection: 'column', gap: '20px'
       }}>

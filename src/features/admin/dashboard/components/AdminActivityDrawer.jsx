@@ -75,8 +75,8 @@ export function AdminActivityDrawer({
           {permissionStatus !== 'granted' && permissionStatus !== 'unsupported' && (
             <div
               style={{
-                backgroundColor: 'rgba(115, 92, 0, 0.08)',
-                border: '1px solid rgba(115, 92, 0, 0.2)',
+                backgroundColor: 'rgba(176, 75, 134, 0.08)',
+                border: '1px solid rgba(176, 75, 134, 0.2)',
                 borderRadius: '12px',
                 padding: '12px 16px',
                 display: 'flex',
@@ -117,7 +117,7 @@ export function AdminActivityDrawer({
           )}
 
           {/* Filters */}
-          <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '12px', direction: 'rtl', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(210, 121, 175, 0.15)', paddingBottom: '12px', direction: 'rtl', flexWrap: 'wrap' }}>
             {[
               { id: 'all', label: 'الكل' },
               { id: 'unread', label: 'غير المقروءة', badge: unreadCount },
@@ -190,7 +190,7 @@ export function AdminActivityDrawer({
                   borderRadius: 'var(--radius-sm)',
                   transition: 'background-color 0.2s'
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(115, 92, 0, 0.05)'}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(176, 75, 134, 0.05)'}
                 onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               >
                 <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>done_all</span>
@@ -218,8 +218,8 @@ export function AdminActivityDrawer({
                     cursor: 'pointer',
                     borderRadius: '14px',
                     padding: '12px 16px',
-                    border: isUnread ? '1px solid rgba(212, 175, 55, 0.35)' : '1px solid rgba(0, 0, 0, 0.05)',
-                    backgroundColor: isUnread ? 'rgba(212, 175, 55, 0.08)' : 'rgba(255, 255, 255, 0.03)'
+                    border: isUnread ? '1px solid rgba(210, 121, 175, 0.35)' : '1px solid rgba(0, 0, 0, 0.05)',
+                    backgroundColor: isUnread ? 'rgba(210, 121, 175, 0.08)' : 'rgba(255, 255, 255, 0.03)'
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-2px)'
@@ -234,7 +234,7 @@ export function AdminActivityDrawer({
                     <span className={`badge-dot dot-${event.type}`} style={{
                       ...(isUnread && {
                         backgroundColor: 'var(--color-primary)',
-                        boxShadow: '0 0 0 4px rgba(115, 92, 0, 0.2)'
+                        boxShadow: '0 0 0 4px rgba(176, 75, 134, 0.2)'
                       })
                     }}></span>
                     <span className="line"></span>

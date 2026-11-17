@@ -23,27 +23,27 @@ export function AdminLowStockAlertCard({ onSelectProduct }) {
   return (
     <div
       style={{
-        backgroundColor: '#271d1b',
+        backgroundColor: 'var(--pink-900, #471936)',
         border: '1px solid rgba(239, 68, 68, 0.3)',
         borderRadius: '16px',
         padding: '20px',
         marginBottom: '24px',
-        color: '#f8f0f2',
+        color: 'var(--pink-50, #fdf0f7)',
         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.2)',
         direction: 'rtl'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span className="material-symbols-outlined" style={{ color: '#ef4444', fontSize: '24px' }}>warning</span>
-          <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: '#fca5a5' }}>
+          <span className="material-symbols-outlined" style={{ color: 'var(--color-danger, #ba1a1a)', fontSize: '24px' }}>warning</span>
+          <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 'bold', color: 'var(--color-danger-container, #ffdad6)' }}>
             تنبيه حرج للمخزون ({stockData.totalAlerts} منتج يحتاج انتباهك)
           </h3>
         </div>
         <Link
           to="/admin/inventory"
           style={{
-            color: '#d4af37',
+            color: 'var(--gold-600, #735c00)',
             fontSize: '13px',
             fontWeight: '600',
             textDecoration: 'none',
@@ -85,7 +85,7 @@ export function AdminLowStockAlertCard({ onSelectProduct }) {
               <h4 style={{ margin: '0 0 2px 0', fontSize: '13px', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {item.title}
               </h4>
-              <p style={{ margin: 0, fontSize: '11px', color: item.severity === 'danger' ? '#f87171' : '#fbbf24' }}>
+              <p style={{ margin: 0, fontSize: '11px', color: item.severity === 'danger' ? 'var(--color-danger, #ba1a1a)' : 'var(--color-warning, #9a6b00)' }}>
                 {item.message}
               </p>
             </div>
@@ -95,9 +95,9 @@ export function AdminLowStockAlertCard({ onSelectProduct }) {
                 onClick={() => onSelectProduct(item)}
                 style={{
                   padding: '4px 10px',
-                  backgroundColor: 'rgba(212, 175, 55, 0.2)',
-                  color: '#d4af37',
-                  border: '1px solid rgba(212, 175, 55, 0.3)',
+                  backgroundColor: 'var(--gold-100, rgba(210, 121, 175, 0.15))',
+                  color: 'var(--gold-600, #735c00)',
+                  border: '1px solid var(--gold-600, #735c00)',
                   borderRadius: '6px',
                   fontSize: '11px',
                   fontWeight: '600',
@@ -112,8 +112,8 @@ export function AdminLowStockAlertCard({ onSelectProduct }) {
                 to={`/admin/inventory/${item.productId}/edit`}
                 style={{
                   padding: '4px 10px',
-                  backgroundColor: 'rgba(212, 175, 55, 0.2)',
-                  color: '#d4af37',
+                  backgroundColor: 'var(--gold-100, rgba(210, 121, 175, 0.15))',
+                  color: 'var(--gold-600, #735c00)',
                   borderRadius: '6px',
                   fontSize: '11px',
                   fontWeight: '600',

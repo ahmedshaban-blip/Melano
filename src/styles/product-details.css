@@ -479,7 +479,7 @@
           border-color: var(--color-primary);
           border-width: 2px;
           color: var(--color-primary);
-          background: rgba(115, 92, 0, 0.03);
+          background: rgba(210, 121, 175, 0.03);
         }
       }
     }
@@ -534,7 +534,7 @@
           transition: background-color 180ms ease, color 180ms ease;
 
           &:hover:not(:disabled) {
-            background-color: rgba(115, 92, 0, 0.08);
+            background-color: rgba(210, 121, 175, 0.08);
             /* Gold-tinted hover */
           }
 
@@ -590,7 +590,7 @@
         align-items: center;
         justify-content: center;
         gap: var(--space-1);
-        box-shadow: 0 4px 12px rgba(115, 92, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(210, 121, 175, 0.15);
         transition: all 180ms ease;
 
         @media (max-width: 479px) {
@@ -603,7 +603,7 @@
         }
 
         &:hover:not(:disabled) {
-          background: #5e4b00;
+          background: var(--pink-700, #b04b86);
           transform: translateY(-1px);
         }
 
@@ -616,8 +616,8 @@
            settled check — a brief, material acknowledgment at the point of
            action rather than a distant banner. */
         &.add-to-cart-btn--confirmed {
-          background: var(--color-gold-deep, #735c00);
-          box-shadow: 0 0 0 1px rgba(115, 92, 0, 0.35), 0 6px 18px rgba(115, 92, 0, 0.22);
+          background: var(--pink-700, #b04b86);
+          box-shadow: 0 0 0 1px rgba(210, 121, 175, 0.35), 0 6px 18px rgba(210, 121, 175, 0.22);
           opacity: 1;
           cursor: default;
         }
@@ -680,7 +680,7 @@
       }
 
       &:hover:not(:disabled) {
-        background: rgba(115, 92, 0, 0.04);
+        background: rgba(210, 121, 175, 0.04);
       }
 
       &:focus-visible {
@@ -768,7 +768,7 @@
   .tabs-nav {
     display: flex;
     gap: var(--space-4);
-    border-bottom: 1px solid rgba(208, 197, 175, 0.3);
+    border-bottom: 1px solid rgba(210, 121, 175, 0.3);
     margin-block-end: var(--space-4);
     overflow-x: auto;
     scrollbar-width: none;
@@ -964,7 +964,7 @@
 
     .review-card {
       background: var(--color-surface-container-low);
-      border: 1px solid rgba(208, 197, 175, 0.2);
+      border: 1px solid rgba(210, 121, 175, 0.2);
       padding: var(--space-3);
       border-radius: var(--radius-sm);
       display: flex;
@@ -1077,14 +1077,14 @@
   transition: background-color 180ms ease;
 
   &:hover {
-    background-color: #5e4b00;
+    background-color: var(--pink-700, #b04b86);
   }
 }
 
 .spinner {
   width: 2.5rem;
   height: 2.5rem;
-  border: 3px solid rgba(115, 92, 0, 0.1);
+  border: 3px solid rgba(210, 121, 175, 0.1);
   border-top-color: var(--color-primary);
   border-radius: var(--radius-full);
   animation: detailsSpin 0.8s linear infinite;

@@ -7,8 +7,8 @@ export function QuickDiscountPricePreview({
 }) {
   return (
     <div style={{
-      backgroundColor: 'var(--color-surface-container-low, #f9f8f4)',
-      border: '1px solid rgba(208, 197, 175, 0.3)', borderRadius: '12px', padding: '14px 18px',
+      backgroundColor: 'var(--color-surface-container-low, #fffbfc)',
+      border: '1px solid rgba(210, 121, 175, 0.3)', borderRadius: '12px', padding: '14px 18px',
       display: 'flex', justifyContent: 'space-between', alignItems: 'center'
     }}>
       <div>
@@ -33,7 +33,7 @@ export function QuickDiscountPricePreview({
           }}>
             خصم {discountPercent}%
           </span>
-          <span style={{ display: 'block', fontSize: '11px', color: '#047857', marginTop: '4px', fontWeight: '500' }}>
+          <span style={{ display: 'block', fontSize: '11px', color: 'var(--color-success, #1e7e34)', marginTop: '4px', fontWeight: '500' }}>
             توفير {savingsAmount} ج.م
           </span>
         </div>

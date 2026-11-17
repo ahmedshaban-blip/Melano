@@ -72,7 +72,7 @@ export function AnalyticsChartSection({
               لا توجد بيانات متاحة لعرض الرسم البياني.
             </div>
           ) : (
-            <div className="chart-canvas" style={{ height: '220px', borderBottom: '1px solid rgba(208, 197, 175, 0.25)', position: 'relative' }}>
+            <div className="chart-canvas" style={{ height: '220px', borderBottom: '1px solid rgba(210, 121, 175, 0.25)', position: 'relative' }}>
               <svg preserveAspectRatio="none" viewBox="0 0 1000 220" style={{ width: '100%', height: '100%' }}>
                 <defs>
                   <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
@@ -90,7 +90,7 @@ export function AnalyticsChartSection({
                       y1={y}
                       x2="960"
                       y2={y}
-                      stroke="rgba(208, 197, 175, 0.12)"
+                      stroke="rgba(210, 121, 175, 0.12)"
                       strokeWidth="1"
                     />
                   )

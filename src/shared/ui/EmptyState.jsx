@@ -7,7 +7,7 @@ export function EmptyState({ title, description, icon = '✧', ctaText, ctaLink 
       placeItems: 'center',
       textAlign: 'center',
       padding: 'var(--space-8) var(--space-4)',
-      border: '1px dashed rgba(208, 197, 175, 0.4)',
+      border: '1px dashed var(--accent-soft-border, rgba(210, 121, 175, 0.28))',
       background: 'var(--color-surface-container-low)',
       borderRadius: 'var(--radius-lg)',
       gap: 'var(--space-2)',

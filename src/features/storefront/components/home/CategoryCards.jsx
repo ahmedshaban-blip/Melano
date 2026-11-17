@@ -19,7 +19,7 @@ export function CategoryCards({ categories, isLoading }) {
             textAlign: 'center',
             padding: 'var(--space-10) var(--space-6)',
             background: 'linear-gradient(135deg, var(--color-surface-container-low) 0%, var(--color-surface-container) 100%)',
-            border: '1px solid rgba(208, 197, 175, 0.2)',
+            border: '1px solid var(--accent-soft-border)',
             borderRadius: 'var(--radius-lg)',
             gap: 'var(--space-3)',
             marginBlock: 'var(--space-4)',
@@ -28,11 +28,11 @@ export function CategoryCards({ categories, isLoading }) {
               width: '4.5rem',
               height: '4.5rem',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, rgba(115,92,0,0.12) 0%, rgba(212,175,55,0.08) 100%)',
+              background: 'var(--accent-soft-gradient)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px solid rgba(212,175,55,0.18)',
+              border: '1px solid var(--accent-soft-border)',
             }}>
               <span className="material-symbols-outlined" style={{ fontSize: '2rem', color: 'var(--color-primary)' }}>
                 explore

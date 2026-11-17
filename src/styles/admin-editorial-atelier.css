@@ -4,17 +4,17 @@
 
 .admin-layout-root {
   background:
-    radial-gradient(circle at 10% 8%, rgba(212, 175, 55, 0.08), transparent 30rem),
+    radial-gradient(circle at 10% 8%, rgba(210, 121, 175, 0.08), transparent 30rem),
     linear-gradient(180deg, var(--color-surface-container-low) 0, var(--color-surface) 28rem);
 }
 
 .admin-sidebar {
-  border-left-color: rgba(212, 175, 55, 0.26);
+  border-left-color: rgba(210, 121, 175, 0.26);
   box-shadow: -0.8rem 0 2rem rgba(43, 23, 36, 0.08);
 }
 
 .admin-sidebar .sidebar-brand {
-  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  border-bottom: 1px solid rgba(210, 121, 175, 0.16);
   margin-inline: 0.75rem;
   padding-inline: 0.75rem;
 }
@@ -25,7 +25,7 @@
 }
 
 .admin-sidebar .sidebar-nav .sidebar-link.active {
-  border-color: rgba(212, 175, 55, 0.24);
+  border-color: rgba(210, 121, 175, 0.24);
   border-radius: 0;
 }
 
@@ -70,7 +70,7 @@
 .orders-table-wrapper,
 .clients-table-wrapper,
 .admin-settings-panel {
-  border-color: rgba(212, 175, 55, 0.18) !important;
+  border-color: rgba(210, 121, 175, 0.18) !important;
   border-radius: 0 !important;
   box-shadow: 0 0.8rem 2.5rem rgba(43, 23, 36, 0.055) !important;
   background-color: rgba(255, 255, 255, 0.86) !important;
@@ -117,7 +117,7 @@
    operational data, and configuration opens on demand. */
 .admin-settings-panel {
   margin-bottom: var(--space-4);
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(210, 121, 175, 0.18);
   background-color: rgba(255, 255, 255, 0.86);
 }
 
@@ -170,7 +170,7 @@
 .admin-settings-panel__body {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(212, 175, 55, 0.14);
+  border-top: 1px solid rgba(210, 121, 175, 0.14);
 }
 
 .admin-setting-row {
@@ -316,7 +316,7 @@
 }
 
 .action-btn:hover:not(:disabled) {
-  border-color: rgba(115, 92, 0, 0.24);
+  border-color: rgba(176, 75, 134, 0.24);
   color: var(--color-on-surface);
 }
 
@@ -347,7 +347,7 @@
   gap: var(--space-2);
   padding: var(--space-3);
   background-color: var(--color-surface-container-low);
-  border-bottom: 1px solid rgba(208, 197, 175, 0.15);
+  border-bottom: 1px solid rgba(210, 121, 175, 0.15);
   align-items: end;
 }
 
@@ -390,7 +390,7 @@
   gap: var(--space-1);
   padding: 8px 16px;
   background-color: var(--color-surface-container-low);
-  border: 1px solid rgba(208, 197, 175, 0.3);
+  border: 1px solid rgba(210, 121, 175, 0.3);
   border-radius: var(--radius-lg);
   color: var(--color-on-surface);
   font: inherit;
@@ -401,7 +401,7 @@
 }
 
 .date-badge:hover {
-  border-color: rgba(208, 197, 175, 0.6);
+  border-color: rgba(210, 121, 175, 0.6);
 }
 
 .date-badge .material-symbols-outlined {
@@ -431,7 +431,7 @@
   flex-direction: column;
   gap: var(--space-3);
   background-color: var(--color-surface-container-lowest);
-  border: 1px solid rgba(208, 197, 175, 0.25);
+  border: 1px solid rgba(210, 121, 175, 0.25);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-raised);
 
@@ -452,7 +452,7 @@
 .date-preset {
   padding: 8px 12px;
   background-color: transparent;
-  border: 1px solid rgba(208, 197, 175, 0.3);
+  border: 1px solid rgba(210, 121, 175, 0.3);
   border-radius: var(--radius-md);
   color: var(--color-on-surface-variant);
   font: inherit;
@@ -477,7 +477,7 @@
   flex-direction: column;
   gap: var(--space-1);
   padding-top: var(--space-2);
-  border-top: 1px solid rgba(208, 197, 175, 0.2);
+  border-top: 1px solid rgba(210, 121, 175, 0.2);
 
   p {
     margin: 0 0 var(--space-half) 0;

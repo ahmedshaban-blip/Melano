@@ -9,7 +9,7 @@ export function AdminLiveActivityCard({
 }) {
   return (
     <div className="live-activity-card-wrapper">
-      <div className="live-activity-card-header" style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderBottom: '1px solid rgba(208, 197, 175, 0.15)', paddingBottom: '16px', marginBottom: '16px' }}>
+      <div className="live-activity-card-header" style={{ display: 'flex', flexDirection: 'column', gap: '12px', borderBottom: '1px solid rgba(210, 121, 175, 0.15)', paddingBottom: '16px', marginBottom: '16px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', gap: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className={`dashboard-live-pill ${isRealtimeConnected ? 'is-live' : 'is-pending'}`} style={{ padding: '6px 12px 7px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', lineHeight: '1' }}>
@@ -25,7 +25,7 @@ export function AdminLiveActivityCard({
             padding: '6px 12px 7px',
             borderRadius: '999px',
             fontWeight: '700',
-            background: unreadCount > 0 ? 'var(--color-primary)' : 'rgba(115, 92, 0, 0.08)',
+            background: unreadCount > 0 ? 'var(--color-primary)' : 'rgba(176, 75, 134, 0.08)',
             color: unreadCount > 0 ? 'var(--color-on-primary)' : 'var(--color-primary)',
             display: 'inline-flex',
             alignItems: 'center',
@@ -49,11 +49,11 @@ export function AdminLiveActivityCard({
               cursor: 'pointer',
               padding: '4px 8px',
               borderRadius: '6px',
-              backgroundColor: isAudioBlocked ? 'rgba(212, 175, 55, 0.12)' : 'transparent',
+              backgroundColor: isAudioBlocked ? 'rgba(210, 121, 175, 0.12)' : 'transparent',
               color: isAudioBlocked ? 'var(--color-primary)' : 'inherit',
               fontWeight: isAudioBlocked ? '600' : 'normal',
               transition: 'all 0.2s ease',
-              border: isAudioBlocked ? '1px dashed rgba(212, 175, 55, 0.3)' : '1px solid transparent'
+              border: isAudioBlocked ? '1px dashed rgba(210, 121, 175, 0.3)' : '1px solid transparent'
             }}
             title={isAudioBlocked ? "اضغط هنا لتفعيل واختبار صوت التنبيهات" : "صوت التنبيه مفعّل ونشط"}
           >
