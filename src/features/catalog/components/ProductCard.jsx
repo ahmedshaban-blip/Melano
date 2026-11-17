@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
 import { formatCurrency } from '../services/productService.js'
 
-function ProductImage({ product, priority = false }) {
+function ProductImage({ product, priority = false, eager = false }) {
   return (
     <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
       <OptimizedImage
@@ -14,8 +14,8 @@ function ProductImage({ product, priority = false }) {
         height="750"
         widths={[300, 400, 600, 800]}
         sizes="(max-width: 1100px) 50vw, 25vw"
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
+        loading={priority || eager ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : eager ? 'low' : undefined}
       />
     </Link>
   )
@@ -33,6 +33,7 @@ export const ProductCard = memo(function ProductCard({
   onRemoveFromWishlistClick,
   layout = 'grid',
   priority = false,
+  eager = false,
 }) {
   const navigate = useNavigate()
   const wishlistLabel = isWishlisted
@@ -52,7 +53,7 @@ export const ProductCard = memo(function ProductCard({
   return (
     <article className={`product-card${layout === 'list' ? ' product-card--list' : ''}`} onClick={handleCardClick}>
       <div className="product-card__media">
-        <ProductImage product={product} priority={priority} />
+        <ProductImage product={product} priority={priority} eager={eager} />
         
         {layout === 'grid' && (
           <>

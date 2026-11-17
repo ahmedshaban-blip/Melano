@@ -435,6 +435,56 @@ describe('HomePage reveal behaviour', () => {
     expect(useScrollSpy).toHaveBeenCalled()
   })
 
+  /* The two home grids are the only place on the homepage where the photos
+     entered the viewport still on the network, and the network wait landed
+     inside the reveal (perf-lab/arrivals-sale-jank.mjs on a cold cache: 17
+     frames >33ms / 28 fps versus 1 frame / 56 fps once fetched). Each grid
+     renders 4 cards; all load eagerly — the first two high priority, the rest
+     low — so no card's photo waits for `loading="lazy"` to trigger. */
+  it('loads every home grid card eagerly, never lazily', async () => {
+    activeProductRows.mockResolvedValue(
+      Array.from({ length: 6 }, (_, i) => ({
+        id: `prod-${i + 1}`,
+        title: `منتج ${i + 1}`,
+        category: 'العناية بالبشرة',
+        brand: 'ميلانو',
+        price: 300 + i,
+        original_price: 400 + i,
+        status: 'نشط',
+        image_urls: [`img-${i + 1}.png`],
+      }))
+    )
+
+    const { container, unmount } = renderHomePage()
+    act(() => {
+      forceRevealGateOpen()
+    })
+
+    await waitFor(
+      () => {
+        expect(container.querySelectorAll('.home-arrivals-grid .product-card').length).toBe(4)
+      },
+      { timeout: 5000 }
+    )
+
+    // Each grid slices to 4 cards; none may be lazy, or the photo download is
+    // deferred to the moment the card enters the viewport — the exact bug.
+    for (const sel of ['.home-arrivals-grid', '.home-sale-grid']) {
+      const imgs = [...container.querySelectorAll(`${sel} .product-card__image`)]
+      expect(imgs).toHaveLength(4)
+      expect(imgs.every((img) => img.getAttribute('loading') === 'eager')).toBe(true)
+      // First two carry high priority (above the fold of the grid), the rest low.
+      expect(imgs.slice(0, 2).every((img) => img.getAttribute('fetchpriority') === 'high')).toBe(true)
+      expect(imgs.slice(2).every((img) => img.getAttribute('fetchpriority') === 'low')).toBe(true)
+    }
+
+    // Unmount before the next test: the reveal gate and the intersection
+    // observers are module globals, and a mounted page leaves the deferred
+    // sections' timers armed against the next test's DOM.
+    unmount()
+    installIntersectionObserverMock()
+  })
+
   it('holds the hero entrance shut while the reveal gate is closed', () => {
     installMatchMedia({ width: 1366 })
     const { container } = renderHomePage()
