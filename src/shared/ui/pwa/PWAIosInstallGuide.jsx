@@ -76,10 +76,6 @@ export function PWAIosInstallGuide({ guideMode, onClose }) {
         </div>
 
         {guideMode === GUIDE_MODE_IOS_NON_SAFARI ? <OpenInSafariSteps /> : <IosShareStep />}
-
-        <div className="pwa-ios-arrow">
-          <span className="material-symbols-outlined">keyboard_double_arrow_down</span>
-        </div>
       </div>
     </div>
   )

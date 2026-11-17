@@ -1,21 +1,10 @@
 /* PWA Install Banner & iOS instructions styling */
 
 /* Animations */
-@keyframes iosBounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-10px);
-  }
-  60% {
-    transform: translateY(-5px);
-  }
-}
-
 /* roseGlow is gone: it animated box-shadow, which the compositor cannot do, so
    every frame was a repaint. rosePulse keeps the same 3s rhythm using transform
-   and opacity only. */
+   and opacity only. Disabled under prefers-reduced-motion (see the media query
+   at the end of this file). */
 @keyframes rosePulse {
   0%, 100% {
     transform: scale(1);
@@ -82,7 +71,7 @@
   background: rgba(43, 23, 36, 0.97);
   border: 1px solid rgba(210, 121, 175, 0.25);
   border-radius: 20px;
-  padding: 14px;
+  padding: 12px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(210, 121, 175, 0.12) inset;
   z-index: 999;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
@@ -106,10 +95,35 @@
   pointer-events: auto;
 }
 
+/* Two tiers: the message owns the full width on top, actions sit below it.
+   A single row could not hold a 56px logo, the 254px default message, the
+   install pill and a 44px dismiss button inside a 343px banner, so it crushed
+   the message into a two-line clamp and collided the two buttons. */
 .pwa-install-banner .pwa-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Top tier: logo + message. */
+.pwa-install-banner .pwa-info {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The banner's logo is a smaller sibling of the iOS guide's 4.5rem squircle. */
+.pwa-install-banner .pwa-info .pwa-logo-container {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 11px;
+}
+
+.pwa-install-banner .pwa-copy {
+  flex: 1;
+  min-width: 0;
 }
 
 /* App Logo in Squircle Shape with Metallic Rose Border */
@@ -119,7 +133,7 @@
   height: 3.5rem;
   padding: 2px;
   border-radius: 14px; /* iOS-like squircle */
-  background: linear-gradient(135deg, #7c5d6e 0%, #d279af 30%, #E7B7D5 50%, #d279af 70%, #7c5d6e 100%);
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--pink-500) 30%, var(--pink-300) 50%, var(--pink-500) 70%, var(--color-secondary) 100%);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
   overflow: hidden;
@@ -134,22 +148,17 @@
 .pwa-install-banner .pwa-logo {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: 9px;
   background: var(--color-surface);
   object-fit: cover;
   display: block;
 }
 
-.pwa-install-banner .pwa-info {
-  flex: 1;
-  min-width: 0;
-}
-
 .pwa-install-banner .pwa-info h3 {
   font-family: var(--font-heading);
   font-size: 1.05rem;
-  color: #d279af; /* Primary rose heading */
-  margin: 0 0 4px 0;
+  color: var(--pink-500); /* Primary rose heading */
+  margin: 0 0 2px 0;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
@@ -161,9 +170,6 @@
   margin: 0;
   line-height: 1.4;
   white-space: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
@@ -171,17 +177,17 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  flex-shrink: 0;
 }
 
 .pwa-install-banner .pwa-btn-install {
-  background: linear-gradient(135deg, #d279af 0%, #a85d8a 100%);
+  flex: 1;
+  background: linear-gradient(135deg, var(--pink-500) 0%, #a85d8a 100%);
   color: #ffffff;
   border: none;
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 700;
-  padding: 0.55rem 1.35rem;
+  padding: 0.6rem 1.35rem;
   border-radius: 10px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(210, 121, 175, 0.3);
@@ -198,12 +204,21 @@
   filter: brightness(0.9);
 }
 
+.pwa-install-banner .pwa-btn-install:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
+}
+
 .pwa-install-banner .pwa-btn-close {
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #e8d5df;
   cursor: pointer;
   padding: var(--space-1);
+  /* 44px minimum touch target; the icon keeps its size, the hit area grows. */
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -214,8 +229,13 @@
 .pwa-install-banner .pwa-btn-close:hover,
 .pwa-install-banner .pwa-btn-close:active {
   background-color: rgba(210, 121, 175, 0.15);
-  color: #d279af;
+  color: var(--pink-500);
   border-color: rgba(210, 121, 175, 0.3);
+}
+
+.pwa-install-banner .pwa-btn-close:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
 }
 
 .pwa-install-banner .pwa-btn-close .material-symbols-outlined {
@@ -226,11 +246,11 @@
 /* `display: none` — not `opacity: 0` — is what takes this overlay out of the
    compositor tree. It stays mounted for the whole session, so `display: flex`
    kept a full-viewport fixed layer with a `backdrop-filter` blur alive even
-   when closed, and its `.pwa-ios-arrow` child kept `iosBounce` running while
-   invisible (measured `running` with `inViewport=false` at both scrollY=0 and
-   the page bottom). Only `display` removes the subtree from layout, paint and
-   composite. The entrance therefore cannot be a `transition` any more; it is
-   the `pwaIosOverlayFade` / `pwaIosSheetSlide` animations declared below. */
+   when closed (measured `running` animations on its children with
+   `inViewport=false` at both scrollY=0 and the page bottom). Only `display`
+   removes the subtree from layout, paint and composite. The entrance therefore
+   cannot be a `transition` any more; it is the `pwaIosOverlayFade` /
+   `pwaIosSheetSlide` animations declared below. */
 .pwa-ios-overlay {
   position: fixed;
   inset: 0;
@@ -285,7 +305,7 @@
 .pwa-ios-header h3 {
   font-family: var(--font-heading);
   font-size: 1.2rem;
-  color: #d279af;
+  color: var(--pink-500);
   margin: 0;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -297,6 +317,8 @@
   color: #e8d5df;
   cursor: pointer;
   padding: var(--space-1);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -304,10 +326,15 @@
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
+.pwa-ios-header .pwa-ios-close:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
+}
+
 .pwa-ios-header .pwa-ios-close:hover,
 .pwa-ios-header .pwa-ios-close:active {
   background-color: rgba(210, 121, 175, 0.15);
-  color: #d279af;
+  color: var(--pink-500);
   border-color: rgba(210, 121, 175, 0.3);
 }
 
@@ -352,7 +379,6 @@
   flex-direction: column;
   gap: 12px;
   text-align: right;
-  margin-bottom: var(--space-4);
   padding: 0 var(--space-1);
 }
 
@@ -385,7 +411,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, #d279af 0%, #a85d8a 100%);
+  background: linear-gradient(135deg, var(--pink-500) 0%, #a85d8a 100%);
   color: #ffffff;
   font-weight: 800;
   font-size: 0.85rem;
@@ -419,24 +445,7 @@
 
 .pwa-ios-step .ios-icon-inline .material-symbols-outlined {
   font-size: 1.15rem;
-  color: #d279af;
-}
-
-/* Animated bounce indicators for safari share button. `iosBounce` needs no
-   pause rule of its own: the ancestor overlay is `display: none` while the
-   guide is closed, which already stops this animation and the whole subtree. */
-.pwa-ios-arrow {
-  margin-top: var(--space-3);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: iosBounce 2s infinite ease-in-out;
-  color: #d279af;
-}
-
-.pwa-ios-arrow .material-symbols-outlined {
-  font-size: 2.2rem;
-  filter: drop-shadow(0 2px 8px rgba(210, 121, 175, 0.4));
+  color: var(--pink-500);
 }
 
 /* Responsive Hidden on Desktop screen sizes */
@@ -451,10 +460,15 @@
 
 /* The entrance is opacity/transform only, but it is still motion: drop both
    animations here while keeping the overlay and sheet fully visible and
-   interactive (the `ios-visible` rules carry the end state). */
+   interactive (the `ios-visible` rules carry the end state). The banner's
+   infinite install pulse also stops. */
 @media (prefers-reduced-motion: reduce) {
   .pwa-ios-overlay.ios-visible,
   .pwa-ios-overlay.ios-visible .pwa-ios-sheet {
+    animation: none;
+  }
+
+  .pwa-install-banner .pwa-btn-install {
     animation: none;
   }
 }
