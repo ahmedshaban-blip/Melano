@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تشخيص صور المنتجات — Melano</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: #faf7f2;
+    color: #2a2118;
+    padding: 16px;
+    line-height: 1.7;
+  }
+  h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #7a6a58; font-size: .9rem; }
+  .card { background: #fff; border: 1px solid #e7ddcf; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  button {
+    font: inherit; padding: 10px 18px; border-radius: 10px; border: 0;
+    background: #735c00; color: #fff; cursor: pointer; font-weight: 600;
+  }
+  button:disabled { opacity: .5; cursor: default; }
+  button.secondary { background: #efe7d8; color: #4a3c22; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat { background: #f7f1e6; border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 1.6rem; }
+  .stat.ok b { color: #1a7f37; }
+  .stat.bad b { color: #c0271c; }
+  .stat.slow b { color: #a86a00; }
+  .stat.wait b { color: #6a6a6a; }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; direction: ltr; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee3d2; vertical-align: top; }
+  td.url { word-break: break-all; max-width: 420px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .72rem; white-space: nowrap; }
+  .pill.ok { background: #e6f4ea; color: #1a7f37; }
+  .pill.bad { background: #fdecea; color: #c0271c; }
+  .pill.slow { background: #fff4e0; color: #a86a00; }
+  .pill.wait { background: #eee; color: #555; }
+  textarea { width: 100%; height: 140px; font-family: ui-monospace, monospace; font-size: .72rem; direction: ltr; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hint { font-size: .85rem; color: #7a6a58; }
+  #progress { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <h1>تشخيص صور المنتجات</h1>
+  <p class="sub">افتح هذه الصفحة من الجهاز والشبكة اللذين تظهر فيهما المشكلة، <b>بدون VPN</b>. تقوم الصفحة بتحميل كل صور المنتجات الحقيقية من المتجر وقياس أيّها يظهر فعلاً.</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="run">ابدأ التشخيص</button>
+      <span id="progress" class="hint"></span>
+    </div>
+    <div id="summary" class="summary" hidden>
+      <div class="stat ok"><b id="n-ok">0</b> ظهرت</div>
+      <div class="stat bad"><b id="n-bad">0</b> فشلت</div>
+      <div class="stat slow"><b id="n-slow">0</b> بطيئة (&gt;4ث)</div>
+      <div class="stat wait"><b id="n-wait">0</b> معلّقة</div>
+    </div>
+  </div>
+
+  <div id="report-card" class="card" hidden>
+    <div class="row" style="margin-bottom:10px">
+      <button id="copy" class="secondary">نسخ التقرير</button>
+      <button id="download" class="secondary">تنزيل ملف</button>
+      <span id="copy-state" class="hint"></span>
+    </div>
+    <textarea id="report" readonly></textarea>
+  </div>
+
+  <div id="table-card" class="card" hidden>
+    <table id="table">
+      <thead><tr><th>الحالة</th><th>الزمن</th><th>نوع الاستجابة</th><th>الرابط</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<script type="module">
+const SUPABASE_URL = new URLSearchParams(location.search).get('url')
+const SUPABASE_KEY = new URLSearchParams(location.search).get('key')
+const HARD_TIMEOUT_MS = 20000
+const SLOW_MS = 4000
+
+const $ = (id) => document.getElementById(id)
+
+function setProgress(text) { $('progress').textContent = text }
+
+async function loadProductImages() {
+  const endpoint = `${SUPABASE_URL}/rest/v1/products?select=id,title,status,image_urls`
+  const res = await fetch(endpoint, { headers: { apikey: SUPABASE_KEY, authorization: `Bearer ${SUPABASE_KEY}` } })
+  if (!res.ok) throw new Error(`Supabase ${res.status}`)
+  const rows = await res.json()
+  const out = []
+  for (const row of rows) {
+    const src = Array.isArray(row.image_urls) ? row.image_urls[0] : null
+    if (src) out.push({ id: row.id, title: row.title, src })
+  }
+  return out
+}
+
+// Mirrors what OptimizedImage does: an <img> on the page. This is the only
+// measurement that reflects the real user-visible symptom.
+function measureImage(url) {
+  return new Promise((resolve) => {
+    const started = performance.now()
+    const img = new Image()
+    // Some hosts only serve the bytes to a no-referrer request; the site sends a
+    // referer, so we do too, unless the page is opened from file://.
+    if (location.protocol.startsWith('http')) img.referrerPolicy = 'strict-origin-when-cross-origin'
+    let settled = false
+    const finish = (state, extra = {}) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      resolve({ url, state, ms: Math.round(performance.now() - started), ...extra })
+    }
+    const timer = setTimeout(() => finish('hang'), HARD_TIMEOUT_MS)
+    img.onload = () => finish(img.naturalWidth > 0 ? 'ok' : 'zero', { w: img.naturalWidth, h: img.naturalHeight })
+    img.onerror = () => finish('error')
+    img.src = url
+  })
+}
+
+function classify(r) {
+  if (r.state === 'ok') return r.ms > SLOW_MS ? 'slow' : 'ok'
+  if (r.state === 'hang') return 'hang'
+  return 'bad'
+}
+
+async function run() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    alert('رابط الصفحة ينقصه إعدادات الاتصال (url/key). افتح الرابط الكامل الذي أُرسل إليك.')
+    return
+  }
+  $('run').disabled = true
+  setProgress('جلب قائمة المنتجات…')
+  let items
+  try {
+    items = await loadProductImages()
+  } catch (e) {
+    setProgress('فشل جلب المنتجات: ' + e.message)
+    $('run').disabled = false
+    return
+  }
+
+  const results = []
+  const CONCURRENCY = 6
+  let index = 0
+  setProgress(`قياس الصور… 0/${items.length}`)
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (index < items.length) {
+      const item = items[index]
+      index += 1
+      const r = await measureImage(item.src)
+      r.title = item.title
+      r.id = item.id
+      results.push(r)
+      setProgress(`قياس الصور… ${results.length}/${items.length}`)
+    }
+  }))
+
+  render(items.length, results)
+  $('run').disabled = false
+}
+
+function render(total, results) {
+  const counts = { ok: 0, slow: 0, bad: 0, hang: 0 }
+  for (const r of results) counts[classify(r)] += 1
+  $('n-ok').textContent = counts.ok + counts.slow
+  $('n-bad').textContent = counts.bad
+  $('n-slow').textContent = counts.slow
+  $('n-wait').textContent = counts.hang
+  $('summary').hidden = false
+
+  const tbody = $('table').querySelector('tbody')
+  tbody.innerHTML = ''
+  const ordered = [...results].sort((a, b) => {
+    const rank = { bad: 0, hang: 1, slow: 2, ok: 3 }
+    return rank[classify(a)] - rank[classify(b)] || b.ms - a.ms
+  })
+  for (const r of ordered) {
+    const cls = classify(r)
+    const tr = document.createElement('tr')
+    const label = { ok: 'تعمل', slow: 'بطيئة', bad: 'فشلت', hang: 'معلّقة' }[cls]
+    tr.innerHTML = `<td><span class="pill ${cls}">${label}</span></td><td>${r.ms}ms</td><td>${r.state}</td>`
+    const td = document.createElement('td')
+    td.className = 'url'
+    td.textContent = r.url
+    tr.appendChild(td)
+    tbody.appendChild(tr)
+  }
+  $('table-card').hidden = false
+
+  const report = buildReport(total, results, counts)
+  $('report').value = report
+  $('report-card').hidden = false
+
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(report)
+      $('copy-state').textContent = 'تم النسخ ✓'
+    } catch {
+      $('report').select()
+      document.execCommand('copy')
+      $('copy-state').textContent = 'تم النسخ (احتياطي) ✓'
+    }
+    setTimeout(() => { $('copy-state').textContent = '' }, 3000)
+  }
+  $('download').onclick = () => {
+    const blob = new Blob([report], { type: 'text/plain;charset=utf-8' })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = 'melano-image-diagnosis.txt'
+    a.click()
+    URL.revokeObjectURL(a.href)
+  }
+}
+
+function buildReport(total, results, counts) {
+  const lines = []
+  lines.push('# Melano image diagnosis')
+  lines.push(`date: ${new Date().toISOString()}`)
+  lines.push(`userAgent: ${navigator.userAgent}`)
+  lines.push(`connection: ${navigator.connection ? JSON.stringify({ type: navigator.connection.effectiveType, downlink: navigator.connection.downlink }) : 'n/a'}`)
+  lines.push(`origin: ${location.origin}`)
+  lines.push('')
+  lines.push(`total: ${total}`)
+  lines.push(`ok: ${counts.ok + counts.slow}`)
+  lines.push(`slow(>4s): ${counts.slow}`)
+  lines.push(`failed: ${counts.bad}`)
+  lines.push(`hanging: ${counts.hang}`)
+  lines.push('')
+  const problems = results.filter((r) => classify(r) !== 'ok')
+  lines.push(`## problems (${problems.length})`)
+  for (const r of problems.sort((a, b) => classify(a).localeCompare(classify(b)) || b.ms - a.ms)) {
+    lines.push(`${classify(r)}\t${r.state}\t${r.ms}ms\t${r.title}\t${r.url}`)
+  }
+  return lines.join('\n')
+}
+
+$('run').onclick = run
+</script>
+</body>
+</html>

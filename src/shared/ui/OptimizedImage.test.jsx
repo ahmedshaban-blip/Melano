@@ -1,20 +1,37 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import '@testing-library/jest-dom/vitest'
 import { optimizeImageUrl } from '../utils/imageOptimizer.js'
+import { isProxyHostDown, resetProxyHosts } from '../utils/imageProxyBreaker.js'
 import { OptimizedImage } from './OptimizedImage.jsx'
 
 const SOURCE = 'https://images.example.com/rose cream.jpg?v=2'
+const PROXIED_SOURCE = optimizeImageUrl(SOURCE, { width: 400, proxy: true })
 
 describe('OptimizedImage', () => {
-  it('renders an optimized responsive image with reserved geometry', () => {
+  beforeEach(() => {
+    // The proxy circuit breaker is session-scoped module state; keep tests
+    // independent of each other and of ordering.
+    resetProxyHosts()
+  })
+
+  it('renders the source directly when the proxy is off (default)', () => {
     render(<OptimizedImage src={SOURCE} alt="Rose cream" width="400" height="500" widths={[200, 400]} />)
 
     const image = screen.getByRole('img', { name: 'Rose cream' })
-    expect(image).toHaveAttribute('src', optimizeImageUrl(SOURCE, { width: 400 }))
+    expect(image).toHaveAttribute('src', SOURCE)
     expect(image).toHaveAttribute('loading', 'lazy')
     expect(image).toHaveAttribute('decoding', 'async')
     expect(image.parentElement).toHaveStyle({ aspectRatio: '400 / 500' })
+    // No proxy means no resizable variants.
+    expect(image).not.toHaveAttribute('srcset')
+  })
+
+  it('renders responsive srcset when the proxy is on', () => {
+    render(<OptimizedImage src={SOURCE} alt="Proxied" width="400" height="500" widths={[200, 400]} proxy />)
+
+    const image = screen.getByRole('img', { name: 'Proxied' })
+    expect(image).toHaveAttribute('src', PROXIED_SOURCE)
     expect(image.getAttribute('srcset')).toContain(' 200w')
     expect(image.getAttribute('srcset')).toContain(' 400w')
   })
@@ -52,9 +69,19 @@ describe('OptimizedImage', () => {
     await waitFor(() => expect(image.parentElement).toHaveClass('optimized-image--loaded'))
   })
 
-  it('tries the raw source and then a local fallback without retaining srcset', () => {
+  it('falls back to the placeholder when a direct source errors', () => {
     render(<OptimizedImage src={SOURCE} alt="Fallback" width="400" height="500" />)
     const image = screen.getByRole('img', { name: 'Fallback' })
+
+    fireEvent.error(image)
+    expect(image).toHaveAttribute('src', '/images/product-unavailable.jpeg')
+    expect(image).toHaveAttribute('data-melano-fallback', 'true')
+  })
+
+  it('walks proxy -> raw -> placeholder when the proxy errors', () => {
+    render(<OptimizedImage src={SOURCE} alt="Proxied fallback" width="400" height="500" proxy />)
+    const image = screen.getByRole('img', { name: 'Proxied fallback' })
+    expect(image).toHaveAttribute('src', PROXIED_SOURCE)
 
     fireEvent.error(image)
     expect(image).toHaveAttribute('src', SOURCE)
@@ -62,6 +89,72 @@ describe('OptimizedImage', () => {
 
     fireEvent.error(image)
     expect(image).toHaveAttribute('src', '/images/product-unavailable.jpeg')
-    expect(image).toHaveAttribute('data-melano-fallback', 'true')
+  })
+
+  it('does not arm the watchdog when the source is served directly', () => {
+    // With the proxy off there is no intermediary to give up on: a slow origin
+    // must be allowed to finish rather than be replaced by the placeholder.
+    vi.useFakeTimers()
+    try {
+      render(<OptimizedImage src={SOURCE} alt="Direct" width="400" height="500" loadTimeoutMs={3000} />)
+      const image = screen.getByRole('img', { name: 'Direct' })
+
+      act(() => {
+        vi.advanceTimersByTime(20_000)
+      })
+      expect(image).toHaveAttribute('src', SOURCE)
+      expect(image).not.toHaveAttribute('data-melano-fallback')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('degrades to the raw origin when the proxied source hangs', () => {
+    // A blocked image proxy blackholes the request: no load, no error. The
+    // watchdog must swap to the raw origin before the user sees a blank card.
+    vi.useFakeTimers()
+    try {
+      render(<OptimizedImage src={SOURCE} alt="Hung proxy" width="400" height="500" loadTimeoutMs={3000} proxy />)
+      const image = screen.getByRole('img', { name: 'Hung proxy' })
+      expect(image).toHaveAttribute('src', PROXIED_SOURCE)
+
+      act(() => {
+        vi.advanceTimersByTime(3000)
+      })
+      expect(image).toHaveAttribute('src', SOURCE)
+      expect(isProxyHostDown('images.example.com')).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('cancels the watchdog once the image loads', () => {
+    vi.useFakeTimers()
+    try {
+      render(<OptimizedImage src={SOURCE} alt="Loaded" width="400" height="500" loadTimeoutMs={3000} proxy />)
+      const image = screen.getByRole('img', { name: 'Loaded' })
+
+      fireEvent.load(image)
+
+      act(() => {
+        vi.advanceTimersByTime(10_000)
+      })
+      expect(image).toHaveAttribute('src', PROXIED_SOURCE)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('skips the proxy for later images on a host whose proxy failed', () => {
+    // First card: the proxy errors. That records the origin host.
+    const first = render(<OptimizedImage src={SOURCE} alt="First" width="400" height="500" proxy />)
+    fireEvent.error(screen.getByRole('img', { name: 'First' }))
+    first.unmount()
+
+    // Second card, same origin host, different file: must go straight to the
+    // origin rather than pay another failed proxy round trip.
+    const sibling = 'https://images.example.com/another.jpg'
+    render(<OptimizedImage src={sibling} alt="Second" width="400" height="500" proxy />)
+    expect(screen.getByRole('img', { name: 'Second' })).toHaveAttribute('src', sibling)
   })
 })
