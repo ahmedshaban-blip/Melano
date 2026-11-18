@@ -2,6 +2,21 @@
 
 This file provides guidance to agents when working with code in this repository.
 
+## Strict rules — production-critical
+
+The code in this repository ships to production: **this is essential and very risky (أمر ضروري وخطير جداً).**
+
+- **No file may exceed 80 lines.** This applies to every source file, including CSS partials and barrels. Measure with the editor line count — `(Get-Content -LiteralPath $f).Count`, not `Measure-Object -Line`, which undercounts. Exactly 80 is allowed.
+- **Use component decomposition** to stay within that budget. Keep the original file at its existing path exporting the exact same names (turn it into a barrel/composition) and extract focused modules/hooks/components under sensible subfolders. Never rename or delete an existing file.
+- **Never break or change logic.** Only move code: preserve conditions, values, ordering, timing, props, default props, `useCallback`/`useMemo`/effect dependency arrays, and every DOM detail (classNames, aria, styles, text). Keep the "why" comments — condense wording if needed, never delete the rationale.
+
+### How to comply
+
+- Verify before committing: `npm run test`, `npm run build`, `npm run lint`, plus a repo-wide scan showing no non-test `src`/CSS file over 80 lines.
+- Follow the reference pattern in `src/features/cart/**`: page kept as composition + `components/<area>/*`, store context + focused hooks, service barrel re-exporting split modules.
+- CSS is split into `@import` barrels over partials; cut only at rule boundaries, preserve cascade order, and check semantic equivalence (same selectors + declarations, same order) before and after.
+- Test files are exempt from the 80-line rule and must not be split. If a stylesheet moves behind a barrel, update only that test's stylesheet loader (assertions stay unchanged).
+
 - This is a React 19 + Vite 8 storefront/admin app with Supabase integration, Vitest, and Playwright; available scripts are `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`, `npm run test`, and `npm run test:e2e`. `npm run build` also runs `scripts/generate-sitemap.js`.
 - App entry is `src/main.jsx`, which mounts the router-driven app from `src/app/App.jsx`; route definitions live in `src/app/routes.jsx`, so new pages should be wired there instead of reintroducing the old Vite template structure.
 - The current route map already covers storefront, checkout, auth, account, and admin flows; keep naming and URL patterns consistent with the existing routes such as `/collection`, `/checkout/shipping`, `/auth/callback`, and `/admin/inventory/:productId/edit`.
