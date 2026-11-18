@@ -1,183 +1,41 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { cachedProductCardFromRow } from '../utils/productCardCache.js'
-
-import { useCollectionData } from '../hooks/useCollectionData.js'
-import { useCollectionFilters } from '../hooks/useCollectionFilters.js'
-import { CollectionToolbar } from '../components/CollectionToolbar.jsx'
-import { CollectionSidebar } from '../components/CollectionSidebar.jsx'
-import { CollectionSkeleton } from '../components/CollectionSkeleton.jsx'
-import { CollectionEmptyState } from '../components/CollectionEmptyState.jsx'
-import { VirtualizedProductGrid } from '../components/VirtualizedProductGrid.jsx'
-import { Toast } from '../../../shared/ui/Toast.jsx'
+import { useStoredViewMode } from '../hooks/useStoredViewMode.js'
+import { useCollectionPageData } from './collection/useCollectionPageData.js'
+import { CollectionPageLayout } from '../components/collection-page/CollectionPageLayout.jsx'
 export { LoginRequiredWindow } from '../components/LoginRequiredWindow.jsx'
-
-const EMPTY_PRODUCT_ID_SET = new Set()
 
 export default function CollectionPage({ commerce = {} }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const [showMobileFilters, setShowMobileFilters] = useState(false)
-
-  const [viewMode, setViewMode] = useState(() => {
-    try {
-      return localStorage.getItem('melano_view_mode') || 'grid'
-    } catch {
-      return 'grid'
-    }
-  })
-
-  const handleViewModeChange = (mode) => {
-    setViewMode(mode)
-    try {
-      localStorage.setItem('melano_view_mode', mode)
-    } catch (e) {
-      console.error(e)
-    }
-  }
-
+  const { viewMode, handleViewModeChange } = useStoredViewMode()
   const {
     products,
     allBrands,
     isLoading,
     errorMessage,
-  } = useCollectionData()
-
-  const {
-    wishlistMessage = '',
-    wishlistToastType = 'success',
-    wishlistProductIdSet = EMPTY_PRODUCT_ID_SET,
-    cartProductIdSet = EMPTY_PRODUCT_ID_SET,
-    addingProductId = null,
-    isLoadingSession = false,
-    handleWishlistClick,
-    handleQuickBuyClick,
-    handleAddToCartClick,
-  } = commerce
-
-  const {
-    selectedCategories,
-    selectedBrands,
-    maxLimit,
-    maxPrice,
-    sortBy,
-    currentPage,
-    dynamicSeoTitle,
-    activeFiltersCount,
-    filteredProducts,
-    sortedProducts,
-    pagedProducts,
-    handleCategoryToggle,
-    handleBrandToggle,
-    handlePriceChange,
-    handleSortChange,
-    handleClearFilters,
-    handlePageChange,
-  } = useCollectionFilters(products, searchParams, setSearchParams)
-
-  const formattedProducts = useMemo(
-    () => pagedProducts.map(cachedProductCardFromRow),
-    [pagedProducts],
-  )
-
-  const handleLoadMore = useCallback(
-    () => handlePageChange(currentPage + 1),
-    [handlePageChange, currentPage],
-  )
+    commerce: resolvedCommerce,
+    filters,
+    formattedProducts,
+    handleLoadMore,
+  } = useCollectionPageData(searchParams, setSearchParams, commerce)
 
   return (
-    <>
-      <section className="collection-page app-container">
-        <h1 className="visually-hidden">{dynamicSeoTitle}</h1>
-
-        {showMobileFilters && (
-          <div className="filter-drawer-backdrop" onClick={() => setShowMobileFilters(false)} />
-        )}
-
-        <CollectionToolbar
-          visibleProductCount={filteredProducts.length}
-          sortBy={sortBy}
-          onSortChange={handleSortChange}
-          viewMode={viewMode}
-          onViewModeChange={handleViewModeChange}
-          activeFiltersCount={activeFiltersCount}
-          onFilterToggle={() => setShowMobileFilters(true)}
-        />
-
-        <div className="collection-layout">
-          <CollectionSidebar
-            selectedCategories={selectedCategories}
-            onCategoryToggle={handleCategoryToggle}
-            allBrands={allBrands}
-            selectedBrands={selectedBrands}
-            onBrandToggle={handleBrandToggle}
-            onClearFilters={handleClearFilters}
-            maxPrice={maxPrice}
-            maxLimit={maxLimit}
-            onPriceChange={handlePriceChange}
-            isOpen={showMobileFilters}
-            onClose={() => setShowMobileFilters(false)}
-          />
-
-          <div className="collection-products">
-            <div className="products-view-header">
-              <span className="products-count-text">
-                {filteredProducts.length} منتج
-              </span>
-              <div className="collection-view-toggle" role="group" aria-label="طريقة عرض المنتجات">
-                <button
-                  type="button"
-                  className={`view-toggle-btn ${viewMode === 'grid' ? 'view-toggle-btn--active' : ''}`}
-                  onClick={() => handleViewModeChange('grid')}
-                  aria-label="عرض شبكة"
-                  aria-pressed={viewMode === 'grid'}
-                >
-                  <span className="material-symbols-outlined">grid_view</span>
-                </button>
-                <button
-                  type="button"
-                  className={`view-toggle-btn ${viewMode === 'list' ? 'view-toggle-btn--active' : ''}`}
-                  onClick={() => handleViewModeChange('list')}
-                  aria-label="عرض قائمة"
-                  aria-pressed={viewMode === 'list'}
-                >
-                  <span className="material-symbols-outlined">view_list</span>
-                </button>
-              </div>
-            </div>
-
-            <Toast type={wishlistToastType} message={wishlistMessage} />
-
-            {isLoading ? <CollectionSkeleton viewMode={viewMode} /> : null}
-
-            {errorMessage ? (
-              <p className="text-on-surface-variant font-body-md">{errorMessage}</p>
-            ) : null}
-
-            {!isLoading && !errorMessage && filteredProducts.length === 0 ? (
-              <CollectionEmptyState
-                hasCatalogProducts={products.length > 0}
-                onClearFilters={handleClearFilters}
-              />
-            ) : null}
-
-            {!isLoading && !errorMessage && filteredProducts.length > 0 ? (
-              <VirtualizedProductGrid
-                products={formattedProducts}
-                viewMode={viewMode}
-                wishlistProductIdSet={wishlistProductIdSet}
-                cartProductIdSet={cartProductIdSet}
-                addingProductId={addingProductId}
-                isLoadingSession={isLoadingSession}
-                onQuickBuyClick={handleQuickBuyClick}
-                onWishlistClick={handleWishlistClick}
-                onAddToCartClick={handleAddToCartClick}
-                totalCount={sortedProducts.length}
-                onLoadMore={handleLoadMore}
-              />
-            ) : null}
-          </div>
-        </div>
-      </section>
-    </>
+    <CollectionPageLayout
+      dynamicSeoTitle={filters.dynamicSeoTitle}
+      viewMode={viewMode}
+      onViewModeChange={handleViewModeChange}
+      showMobileFilters={showMobileFilters}
+      onFilterToggle={() => setShowMobileFilters(true)}
+      onCloseFilters={() => setShowMobileFilters(false)}
+      filters={filters}
+      commerce={resolvedCommerce}
+      products={products}
+      allBrands={allBrands}
+      isLoading={isLoading}
+      errorMessage={errorMessage}
+      formattedProducts={formattedProducts}
+      handleLoadMore={handleLoadMore}
+    />
   )
 }

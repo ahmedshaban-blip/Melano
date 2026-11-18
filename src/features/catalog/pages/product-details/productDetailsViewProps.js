@@ -1,0 +1,41 @@
+import { formatCurrency } from '../../services/productService.js'
+
+export function buildProductDetailsViewProps({
+  details,
+  product,
+  commerce,
+  images,
+  formattedRelated,
+  hasDiscount,
+  discountPercent,
+  isMainProductWishlisted,
+  actions,
+}) {
+  return {
+    product,
+    images,
+    activeImageIndex: details.activeImageIndex,
+    onActiveImageChange: details.setActiveImageIndex,
+    quantity: details.quantity,
+    hasDiscount,
+    discountPercent,
+    currentPriceText: product ? formatCurrency(product.price) : undefined,
+    originalPriceText: product ? formatCurrency(product.original_price) : undefined,
+    addingProductId: commerce.addingProductId,
+    cartProductIdSet: commerce.cartProductIdSet,
+    isLoadingSession: commerce.isLoadingSession,
+    isWishlistPending: commerce.isWishlistPending,
+    isMainProductWishlisted,
+    onQuantityChange: details.handleQuantityChange,
+    onQuantityAdjust: details.adjustQuantity,
+    onAddToCart: actions.handleMainAddToCart,
+    onWishlistToggle: actions.handleMainWishlistToggle,
+    displayedStatusMessage: details.statusMessage || commerce.commerceStatusMessage,
+    stockNoticeKey: details.stockNoticeKey,
+    formattedRelated,
+    wishlistProductIdSet: commerce.wishlistProductIdSet,
+    onQuickBuyClick: actions.handleRelatedQuickBuy,
+    onWishlistClick: actions.handleRelatedWishlistToggle,
+    onAddToCartClick: actions.handleRelatedAddToCart,
+  }
+}
