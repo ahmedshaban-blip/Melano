@@ -175,6 +175,17 @@
         flex-shrink: 0;
       }
 
+      /* Label is a real flex item so long two-word names (فحص الصور، بحث العملاء)
+         stay on one line instead of wrapping under the icon. */
+      .sidebar-link__label {
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+      }
+
       &:hover {
         background-color: rgba(210, 121, 175, 0.18);
         color: rgba(248, 240, 242, 0.95);

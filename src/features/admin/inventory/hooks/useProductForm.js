@@ -8,6 +8,12 @@ import {
   updateProduct,
   uploadedProductImageUrl,
 } from '../../../catalog/index.js'
+import {
+  IMAGE_UNREACHABLE_MESSAGE,
+  PRODUCT_IMAGE_FIXED_CHANNEL,
+  verifyImageDisplays,
+} from '../services/imageUrlVerification.js'
+import { publishToChannel } from '../../../../shared/utils/crossTabSync.js'
 
 export const defaultBrandOptions = [
   'شيجلام',
@@ -55,6 +61,9 @@ export function useProductForm() {
   const [isLoadingProduct, setIsLoadingProduct] = useState(isEditMode)
   const [isCustomBrand, setIsCustomBrand] = useState(false)
   const [saveStatus, setSaveStatus] = useState('idle')
+  // Result of the async display-probe for the CURRENT url, tagged with the url
+  // it belongs to so a stale result can never describe a newer link.
+  const [imageCheckResult, setImageCheckResult] = useState(null)
 
   useEffect(() => {
     let isMounted = true
@@ -138,6 +147,38 @@ export function useProductForm() {
     }
   }
 
+  // Debounced verification: once the admin stops typing a remote URL, load it
+  // exactly as the storefront would and flag a host that refuses to serve it
+  // (hotlink protection / ORB). Only async work lives here — the displayed
+  // status is derived during render from the url + this result, so there is no
+  // synchronous setState in the effect body.
+  useEffect(() => {
+    const url = externalImageUrl.trim()
+    const shouldCheck = !uploadedImageFile && url && isValidHttpUrl(url)
+    if (!shouldCheck) return undefined
+
+    let cancelled = false
+    const timer = setTimeout(async () => {
+      const result = await verifyImageDisplays(url)
+      if (!cancelled) setImageCheckResult({ url, ok: result.ok })
+    }, 600)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [externalImageUrl, uploadedImageFile])
+
+  // 'idle' | 'checking' | 'valid' | 'invalid' — drives the inline hint next to
+  // the URL field so the admin learns a link is unusable before saving.
+  const imageCheckStatus = (() => {
+    if (uploadedImageFile) return 'idle'
+    const url = externalImageUrl.trim()
+    if (!url || !isValidHttpUrl(url)) return 'idle'
+    if (imageCheckResult?.url === url) return imageCheckResult.ok ? 'valid' : 'invalid'
+    return 'checking'
+  })()
+
   const imageFileSelected = (e) => {
     const selectedFile = e.target.files?.[0]
 
@@ -182,6 +223,19 @@ export function useProductForm() {
       return
     }
 
+    // Final, authoritative check for a remote link: an uploaded file replaces
+    // the URL, so it is exempt. Verified at save time because the debounced
+    // check may not have finished, and because the admin may submit quickly.
+    if (!uploadedImageFile && externalImageUrl.trim()) {
+      const verification = await verifyImageDisplays(externalImageUrl)
+      if (!verification.ok) {
+        setImageCheckResult({ url: externalImageUrl.trim(), ok: false })
+        setErrorMessage(IMAGE_UNREACHABLE_MESSAGE)
+        return
+      }
+      setImageCheckResult({ url: externalImageUrl.trim(), ok: true })
+    }
+
     setSaveStatus('saving')
 
     try {
@@ -201,6 +255,10 @@ export function useProductForm() {
 
       if (isEditMode) {
         await updateProduct(productId, fullProductForm)
+        // Tell any open audit tab this product is fixed, so it drops the row
+        // without re-scanning. The save path already refused a hostile link, so
+        // reaching here means the saved image displays.
+        publishToChannel(PRODUCT_IMAGE_FIXED_CHANNEL, { productId })
       } else {
         await createProduct(fullProductForm)
       }
@@ -225,6 +283,7 @@ export function useProductForm() {
     externalImageUrl,
     uploadedImageFile,
     imagePreviewUrl,
+    imageCheckStatus,
     errorMessage,
     isLoadingProduct,
     isCustomBrand,

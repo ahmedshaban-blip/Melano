@@ -48,16 +48,26 @@ export function AdminSidebar({
           onClick={onCloseSidebar}
         >
           <span className="material-symbols-outlined">dashboard</span>
-          لوحة القيادة
+          <span className="sidebar-link__label">لوحة القيادة</span>
         </NavLink>
 
         <NavLink
           to="/admin/inventory"
+          end
           className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
           onClick={onCloseSidebar}
         >
           <span className="material-symbols-outlined">inventory_2</span>
-          المخزون
+          <span className="sidebar-link__label">المخزون</span>
+        </NavLink>
+
+        <NavLink
+          to="/admin/inventory/image-audit"
+          className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
+          onClick={onCloseSidebar}
+        >
+          <span className="material-symbols-outlined">image_search</span>
+          <span className="sidebar-link__label">فحص الصور</span>
         </NavLink>
 
         <NavLink
@@ -66,7 +76,7 @@ export function AdminSidebar({
           onClick={onCloseSidebar}
         >
           <span className="material-symbols-outlined">receipt_long</span>
-          الطلبات
+          <span className="sidebar-link__label">الطلبات</span>
         </NavLink>
 
         <NavLink
@@ -75,7 +85,7 @@ export function AdminSidebar({
           onClick={onCloseSidebar}
         >
           <span className="material-symbols-outlined">group</span>
-          العملاء
+          <span className="sidebar-link__label">العملاء</span>
         </NavLink>
 
         <NavLink
@@ -84,7 +94,7 @@ export function AdminSidebar({
           onClick={onCloseSidebar}
         >
           <span className="material-symbols-outlined">trending_up</span>
-          التحليلات
+          <span className="sidebar-link__label">التحليلات</span>
         </NavLink>
 
         <NavLink
@@ -93,7 +103,7 @@ export function AdminSidebar({
           onClick={onCloseSidebar}
         >
           <span className="material-symbols-outlined">manage_search</span>
-          بحث العملاء
+          <span className="sidebar-link__label">بحث العملاء</span>
         </NavLink>
       </nav>
 

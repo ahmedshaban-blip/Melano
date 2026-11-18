@@ -8,6 +8,7 @@ export function InventoryToolbar({
   isExporting,
   handleExport,
   onOpenBulkDiscount,
+  onOpenImageAudit,
   selectedCategory,
   setSelectedCategory,
   categoriesList,
@@ -40,6 +41,12 @@ export function InventoryToolbar({
             <span className="material-symbols-outlined">percent</span>
             تخفيض موحد
           </button>
+          {onOpenImageAudit ? (
+            <button className="action-btn" onClick={onOpenImageAudit}>
+              <span className="material-symbols-outlined">image_search</span>
+              فحص الصور
+            </button>
+          ) : null}
           <button
             className={`action-btn ${isFilterOpen ? 'is-active' : ''}`}
             onClick={() => setIsFilterOpen(!isFilterOpen)}

@@ -20,6 +20,7 @@ export default function AddProductPage() {
     externalImageUrl,
     uploadedImageFile,
     imagePreviewUrl,
+    imageCheckStatus,
     errorMessage,
     isLoadingProduct,
     isCustomBrand,
@@ -70,7 +71,7 @@ export default function AddProductPage() {
       ) : null}
 
       {errorMessage ? (
-        <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
+        <div role="alert" className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
           {errorMessage}
         </div>
       ) : null}
@@ -95,6 +96,7 @@ export default function AddProductPage() {
             externalImageUrl={externalImageUrl}
             externalImageChanged={externalImageChanged}
             uploadedImageFile={uploadedImageFile}
+            imageCheckStatus={imageCheckStatus}
           />
         </div>
       </form>

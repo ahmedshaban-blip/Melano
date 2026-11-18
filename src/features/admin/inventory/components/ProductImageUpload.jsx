@@ -1,4 +1,5 @@
 import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
+import { IMAGE_UNREACHABLE_MESSAGE } from '../services/imageUrlVerification.js'
 
 export function ProductImageUpload({
   imagePreviewUrl,
@@ -6,7 +7,13 @@ export function ProductImageUpload({
   externalImageUrl,
   externalImageChanged,
   uploadedImageFile,
+  imageCheckStatus = 'idle',
 }) {
+  const urlHint = {
+    checking: { text: 'جاري التحقق من إمكانية عرض الصورة…', color: 'var(--color-on-surface-variant)' },
+    invalid: { text: IMAGE_UNREACHABLE_MESSAGE, color: '#b3261e' },
+  }[imageCheckStatus]
+
   return (
     <section className="form-section-card" style={{ padding: '24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
@@ -52,6 +59,14 @@ export function ProductImageUpload({
             value={externalImageUrl}
             onChange={externalImageChanged}
           />
+          {urlHint ? (
+            <p
+              role={imageCheckStatus === 'invalid' ? 'alert' : 'status'}
+              style={{ margin: 0, fontSize: '0.875rem', color: urlHint.color }}
+            >
+              {urlHint.text}
+            </p>
+          ) : null}
         </div>
 
         {uploadedImageFile ? (

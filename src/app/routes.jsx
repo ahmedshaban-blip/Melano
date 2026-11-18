@@ -59,6 +59,7 @@ export const router = createBrowserRouter([
             children: [
               { path: '/admin', lazy: lazyRoute(() => import('../features/admin/dashboard/pages/AdminDashboardPage.jsx')) },
               { path: '/admin/inventory', lazy: lazyRoute(() => import('../features/admin/inventory/pages/InventoryPage.jsx')) },
+              { path: '/admin/inventory/image-audit', lazy: lazyRoute(() => import('../features/admin/inventory/pages/ImageAuditPage.jsx')) },
               { path: '/admin/inventory/add', lazy: lazyRoute(() => import('../features/admin/inventory/pages/AddProductPage.jsx')) },
               { path: '/admin/inventory/:productId/edit', lazy: lazyRoute(() => import('../features/admin/inventory/pages/AddProductPage.jsx')) },
               { path: '/admin/orders', lazy: lazyRoute(() => import('../features/orders/pages/OrdersPage.jsx')) },
