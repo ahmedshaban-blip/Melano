@@ -36,7 +36,7 @@ export default function OrderSummaryPanel({
           <dd>{formatCurrency(subtotal)}</dd>
         </div>
         <div>
-          <dt>الشحن</dt>
+          <dt>مصاريف الشحن</dt>
           <dd style={shippingFee === 0 ? { color: 'var(--color-success, #1e7e34)', fontWeight: 'bold' } : {}}>
             {shippingFee === 0 ? 'مجاني' : formatCurrency(shippingFee)}
           </dd>

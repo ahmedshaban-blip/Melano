@@ -115,6 +115,42 @@ describe('CartPage Redesign', () => {
     expect(mockRemoveItem).toHaveBeenCalledWith('1')
   })
 
+  it('links each cart line to its product details page', () => {
+    render(
+      <MemoryRouter>
+        <CartPage />
+      </MemoryRouter>
+    )
+
+    // Image wrapper and title both point at the product, matching the
+    // catalogue card.
+    const productLinks = screen
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('href') === '/product/p1')
+
+    expect(productLinks.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('surfaces a stock error as a toast that is visible from any scroll position', () => {
+    useCart.mockReturnValue({
+      ...defaultCartContext,
+      cartError: 'العدد المطلوب اكبر من المتوفر حاليا',
+    })
+
+    render(
+      <MemoryRouter>
+        <CartPage />
+      </MemoryRouter>
+    )
+
+    // The shared Toast is fixed-position (and an aria `alert`), so a quantity
+    // error raised from a card further down the list is actually seen. A plain
+    // paragraph at the top of the page was previously scrolled out of view.
+    const alert = screen.getByRole('alert')
+    expect(alert).toHaveTextContent('العدد المطلوب اكبر من المتوفر حاليا')
+    expect(alert).toHaveClass('melano-toast--error')
+  })
+
   it('renders the shipping progress bar and displays remaining amount correctly', () => {
     render(
       <MemoryRouter>

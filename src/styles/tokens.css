@@ -111,6 +111,10 @@
   --motion-glow-primary: 0 0.75rem 1.75rem rgba(var(--color-primary-rgb), 0.16);
   --z-header: 20;
   --z-overlay: 40;
+  /* Height of the fixed storefront bar (`.home-nav`). Shared so fixed-position
+     overlays like the toast can clear the nav instead of hard-coding 80px in a
+     second place. */
+  --site-nav-height: 80px;
 
   /* Phase 3 extended scale — additive only, no existing token changed. */
   /* Brand metallic accent. Gold is a SECONDARY accent in this system: it is

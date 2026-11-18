@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { QuantityStepper } from '../../../shared/ui/FormFields.jsx'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
 import { useCart } from '../store/CartContext.jsx'
 import { formatCurrency, productImageUrlFallback } from '../../catalog/index.js'
 import { OptimizedImage } from '../../../shared/ui/OptimizedImage.jsx'
+import { Toast } from '../../../shared/ui/Toast.jsx'
 
 const taxAmount = 0
 const paymentMethods = ['credit_card', 'account_balance_wallet', 'contactless']
@@ -22,8 +23,28 @@ function CartTableHeader() {
 }
 
 function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }) {
+  const { product, quantity } = cartLine
+  const lineTotal = product.price * quantity
+  const secondaryText = product.brand || cartLine.detail
+  const navigate = useNavigate()
+
+  // Tapping the tile opens the product, matching the catalogue card. The guard
+  // is what makes that safe here: this tile is full of controls (the selection
+  // checkbox, the quantity stepper, the remove button), so a click that landed
+  // on any button, link or input must not also navigate — otherwise ticking a
+  // line, or nudging its quantity, would throw the shopper into a product page.
+  const handleCardClick = (event) => {
+    if (event.target.closest('button') || event.target.closest('a') || event.target.closest('input')) {
+      return
+    }
+    navigate(`/product/${product.id}`)
+  }
+
   return (
-    <article className="shopping-cart-line">
+    <article
+      className={`shopping-cart-line${isSelected ? ' shopping-cart-line--selected' : ''}`}
+      onClick={handleCardClick}
+    >
       <label className="shopping-cart-line__select">
         <input
           type="checkbox"
@@ -31,27 +52,41 @@ function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }
           onChange={() => onSelect(cartLine.id)}
         />
         <span className="shopping-cart-line__checkbox" aria-hidden="true" />
+        <span className="visually-hidden">{`تحديد ${product.title}`}</span>
       </label>
 
       <div className="shopping-cart-line__image-frame">
-        <OptimizedImage src={cartLine.product.imageUrl || productImageUrlFallback()} alt={cartLine.product.imageAlt} width="88" height="110" widths={[88, 176]} sizes="88px" />
+        <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
+          <OptimizedImage className="shopping-cart-line__image" src={product.imageUrl || productImageUrlFallback()} alt={product.imageAlt} width="88" height="110" widths={[88, 176]} sizes="(max-width: 640px) 45vw, 88px" />
+        </Link>
       </div>
 
       <div className="shopping-cart-line__content">
         <div className="shopping-cart-line__details">
-          <h2>{cartLine.product.title}</h2>
-          <p className="shopping-cart-line__detail-text">{cartLine.detail}</p>
+          <h2>
+            <Link to={`/product/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+              {product.title}
+            </Link>
+          </h2>
+          {secondaryText ? (
+            <p className="shopping-cart-line__detail-text">{secondaryText}</p>
+          ) : null}
         </div>
 
         <div className="shopping-cart-line__actions">
           <QuantityStepper
-            quantity={cartLine.quantity}
-            onDecrease={() => onQuantityChange(cartLine.id, cartLine.quantity - 1)}
-            onIncrease={() => onQuantityChange(cartLine.id, cartLine.quantity + 1)}
+            quantity={quantity}
+            onDecrease={() => onQuantityChange(cartLine.id, quantity - 1)}
+            onIncrease={() => onQuantityChange(cartLine.id, quantity + 1)}
             onChange={(val) => onQuantityChange(cartLine.id, val)}
           />
           <div className="shopping-cart-line__prices-block">
-            <span className="shopping-cart-line__unit-price">{formatCurrency(cartLine.product.price)}</span>
+            <span className="shopping-cart-line__unit-price">{formatCurrency(product.price)}</span>
+            {quantity > 1 ? (
+              <small className="shopping-cart-line__line-total">
+                {`الإجمالي ${formatCurrency(lineTotal)}`}
+              </small>
+            ) : null}
           </div>
         </div>
       </div>
@@ -60,7 +95,7 @@ function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityChange }
         type="button"
         className="shopping-cart-line__remove"
         onClick={() => onRemove(cartLine.id)}
-        aria-label={`حذف ${cartLine.product.title} من السلة`}
+        aria-label={`حذف ${product.title} من السلة`}
         title="حذف المنتج"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -93,11 +128,21 @@ function CartActions({ selectedCount, onSelectAll, onClearSelection }) {
   )
 }
 
-function SummaryRow({ label, amount }) {
+function SummaryRow({ label, amount, freeWhenZero = false }) {
+  // A zero shipping fee means two different things and they must not look the
+  // same. When the free-shipping rule waived the fee, say "مجاني" — it is good
+  // news and matches the celebratory note beneath the summary. When nothing is
+  // selected there is simply no order yet, so the row keeps the ordinary money
+  // figure ("٠٫٠٠ ج.م.") rather than claiming a benefit that was not earned.
+  const isFree = freeWhenZero && amount === 0
   return (
     <div className="shopping-cart-summary__row">
       <span>{label}</span>
-      <span>{formatCurrency(amount)}</span>
+      {isFree ? (
+        <span style={{ color: 'var(--color-success, #1e7e34)', fontWeight: 'bold' }}>مجاني</span>
+      ) : (
+        <span>{formatCurrency(amount)}</span>
+      )}
     </div>
   )
 }
@@ -106,6 +151,9 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
   const { freeShippingThreshold, freeShippingActive } = useCart()
   const subtotal = selectedItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
   const orderTotal = subtotal + shippingCost + taxAmount
+  // Only a real selection can earn free shipping; an empty cart shows a plain
+  // zero instead of "مجاني".
+  const hasSelection = selectedCount > 0
 
   return (
     <aside className="shopping-cart-summary" aria-label="ملخص الطلب">
@@ -116,7 +164,7 @@ function CartSummary({ selectedItems, selectedCount, shippingCost }) {
           <span>{selectedCount} منتج</span>
         </div>
         <SummaryRow label="المجموع الفرعي" amount={subtotal} />
-        <SummaryRow label="الشحن المقدر" amount={shippingCost} />
+        <SummaryRow label="مصاريف الشحن" amount={shippingCost} freeWhenZero={hasSelection} />
         <SummaryRow label="الضريبة" amount={taxAmount} />
         <div className="shopping-cart-summary__grand-total">
           <span>الإجمالي</span>
@@ -182,6 +230,7 @@ export default function CartPage() {
     selectedItems,
     isLoadingCart,
     cartError,
+    cartErrorKey,
     shippingFee,
     updateQuantity,
     removeItem,
@@ -197,9 +246,13 @@ export default function CartPage() {
         {isLoadingCart ? (
           <p className="text-on-surface-variant font-body-md">جاري تحميل حقيبة التسوق...</p>
         ) : null}
-        {cartError ? (
-          <p style={{ color: 'var(--color-error)', marginBottom: 'var(--space-3)' }}>{cartError}</p>
-        ) : null}
+        {/* A stock/quantity error has to be seen from wherever the shopper is
+            looking. This used to be a plain paragraph at the TOP of the page,
+            so on a phone the `+` button on a card further down raised a message
+            that rendered off-screen above it — the tap looked like it did
+            nothing. The shared Toast is fixed-position, so the message is
+            visible regardless of scroll. */}
+        <Toast type="error" message={cartError} showKey={cartErrorKey} />
         {!isLoadingCart && cartItems.length === 0 ? (
           <div className="cart-empty-state" style={{
             display: 'grid',

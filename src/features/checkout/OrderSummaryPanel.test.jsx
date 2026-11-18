@@ -33,7 +33,7 @@ describe('OrderSummaryPanel', () => {
         renderPanel()
 
         expect(screen.getByText('المجموع الفرعي')).toBeInTheDocument()
-        expect(screen.getByText('الشحن')).toBeInTheDocument()
+        expect(screen.getByText('مصاريف الشحن')).toBeInTheDocument()
         expect(screen.getByText('رسوم الدفع عند الاستلام')).toBeInTheDocument()
         expect(screen.getByText('الإجمالي')).toBeInTheDocument()
         expect(screen.getByText('طريقة الدفع')).toBeInTheDocument()

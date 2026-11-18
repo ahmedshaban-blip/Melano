@@ -7,6 +7,7 @@ import { ProductBreadcrumbs } from '../components/product-details/ProductBreadcr
 import { ProductGallery } from '../components/product-details/ProductGallery.jsx'
 import { ProductInfoPanel } from '../components/product-details/ProductInfoPanel.jsx'
 import { ProductStatusMessage } from '../components/product-details/ProductStatusMessage.jsx'
+import { Toast, STOCK_EXCEEDED_MESSAGE } from '../../../shared/ui/Toast.jsx'
 import { RelatedProductsSection } from '../components/product-details/RelatedProductsSection.jsx'
 import {
   activeProductRows,
@@ -29,6 +30,9 @@ export default function ProductDetailsPage({ commerce = {} }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
   const [statusMessage, setStatusMessage] = useState('')
+  // Ticks each time the stock limit is hit, so the toast re-shows even when the
+  // message text is identical to the previous one.
+  const [stockNoticeKey, setStockNoticeKey] = useState(0)
   const {
     addingProductId = null,
     cartProductIdSet = EMPTY_PRODUCT_ID_SET,
@@ -143,6 +147,11 @@ export default function ProductDetailsPage({ commerce = {} }) {
   }, [productId])
 
   // Stepper functions
+  //
+  // Both clamp to `maxStock`. That clamp used to be silent, so tapping `+` at
+  // the ceiling simply stopped with no explanation. It now raises the same
+  // toast the cart does (shared message, shared component), which keeps the two
+  // surfaces consistent and tells the shopper why the control stopped.
   const handleQuantityChange = (val) => {
     const maxStock = product?.quantity ?? 0
     if (maxStock <= 0) {
@@ -151,6 +160,12 @@ export default function ProductDetailsPage({ commerce = {} }) {
     }
     const parsed = parseInt(val, 10)
     if (!isNaN(parsed)) {
+      if (parsed > maxStock) {
+        setStatusMessage(STOCK_EXCEEDED_MESSAGE)
+        setStockNoticeKey((n) => n + 1)
+      } else {
+        setStatusMessage('')
+      }
       const constrained = Math.max(1, Math.min(maxStock, parsed))
       setQuantity(constrained)
     }
@@ -159,10 +174,19 @@ export default function ProductDetailsPage({ commerce = {} }) {
   const adjustQuantity = (amount) => {
     const maxStock = product?.quantity ?? 0
     if (maxStock <= 0) return
-    setQuantity((prev) => {
-      const next = prev + amount
-      return Math.max(1, Math.min(maxStock, next))
-    })
+    // Decide against the current quantity rather than calling setState from
+    // inside updater form, which would run a side effect during render.
+    const next = quantity + amount
+    if (next > maxStock) {
+      setStatusMessage(STOCK_EXCEEDED_MESSAGE)
+      setStockNoticeKey((n) => n + 1)
+      setQuantity(maxStock)
+      return
+    }
+    // A normal step clears a stale warning so the notice does not outlive the
+    // condition that raised it.
+    setStatusMessage('')
+    setQuantity(Math.max(1, next))
   }
 
   // Action handlers
@@ -225,7 +249,20 @@ export default function ProductDetailsPage({ commerce = {} }) {
         <ProductBreadcrumbs productTitle={product.title} />
 
         {/* Status Message Alert */}
-        <ProductStatusMessage message={displayedStatusMessage} />
+        <ProductStatusMessage
+          message={displayedStatusMessage === STOCK_EXCEEDED_MESSAGE ? '' : displayedStatusMessage}
+        />
+
+        {/* Stock ceiling notice — the same transient toast the cart raises, so a
+            limit is reported identically wherever the shopper meets it. The
+            error styling is reserved for the stock message; `displayedStatusMessage`
+            also carries the add-to-cart confirmation, which is not an error and
+            stays as the inline callout above. */}
+        <Toast
+          type="error"
+          message={displayedStatusMessage === STOCK_EXCEEDED_MESSAGE ? displayedStatusMessage : ''}
+          showKey={stockNoticeKey}
+        />
 
         {/* Product Details Section */}
         <div className="product-detail-layout" data-testid="product-details-section">

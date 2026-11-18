@@ -27,12 +27,14 @@
     color: var(--color-primary);
     font-size: 1.35rem;
     line-height: 1.4;
+    flex: none;
   }
 
   p {
     margin: 0;
     font-size: var(--font-size-body-md);
     line-height: 1.6;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -693,22 +695,43 @@
         cursor: not-allowed;
       }
 
+      /* At the stock ceiling the `+` button used to be `disabled`, so tapping it
+         did nothing and said nothing. It now stays clickable and reports the
+         limit through the toast; this class keeps the dimmed, not-allowed look
+         so it still reads as "no more to give". */
+      &.quantity-stepper__ceiling {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
       .material-symbols-outlined {
         font-size: 1.25rem;
       }
     }
 
-    /* Inline hint shown when the shopper has dialed up to the stock ceiling. */
+    /* Inline hint shown when the shopper has dialed up to the stock ceiling.
+       It shipped as a faint `label-sm` line in the primary color, which read as
+       decorative copy rather than a limit notice — and on a phone it sat in a
+       narrow column where it was easy to miss entirely. It is now a real
+       callout: labelled color, a tinted surface and a full-strength border, so
+       tapping `+` at the ceiling visibly explains itself. */
     .max-stock-alert {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      font-size: var(--font-size-label-sm);
-      font-weight: 500;
+      gap: var(--space-1);
+      margin-block-start: var(--space-1);
+      padding: var(--space-2) var(--space-3);
+      background: var(--color-surface-container-low);
+      border: 1px solid var(--color-primary-container);
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-label-md, var(--font-size-label-sm));
+      font-weight: 600;
       color: var(--color-primary);
+      line-height: 1.5;
 
       .material-symbols-outlined {
-        font-size: 1rem;
+        font-size: 1.15rem;
+        flex: none;
       }
     }
   }

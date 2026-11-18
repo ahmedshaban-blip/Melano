@@ -1970,8 +1970,22 @@
 /* Glassmorphic Toast Notification */
 .melano-toast {
   position: fixed;
-  top: 24px;
-  left: 50%;
+  /* Cleared below the fixed storefront nav (`.home-nav` is `position: fixed;
+     top: 0` and `--site-nav-height` tall). The toast previously sat at 24px and
+     covered the shop name and the nav controls, which is the worst place to
+     hide chrome — the notice is raised BY the page, so it must not obscure the
+     page. Falls back to the old 24px if the token is ever undefined. */
+  top: calc(var(--site-nav-height, 0px) + 1.5rem);
+  /* Centred against the VISUAL viewport, not the scrollbar-reduced client box.
+     A `position: fixed` box centres on the document client width, which
+     EXCLUDES the vertical scrollbar, so on a 15px scrollbar the usual
+     `left: 50%` + `translateX(-50%)` puts the pill ~7.5px left of the true
+     screen centre. The `(100vw - 100%) / 2` term is half that scrollbar, added
+     so the pill lands on the real centre. Physical `left`/`translateX` (not
+     inset-inline) so RTL cannot flip which edge the 50% resolves against.
+     The base transform owns the centring, so the entrance animation below
+     must not touch `transform` — it animates `opacity` and `margin-top`. */
+  left: calc(50% + (100vw - 100%) / 2);
   transform: translateX(-50%);
   z-index: 1200;
   display: flex;
@@ -1988,6 +2002,12 @@
   animation: melano-toast-slide-in 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   direction: rtl;
   pointer-events: none;
+  /* Keep the pill inside the viewport on a narrow phone. Without this a long
+     message (the stock messages carry two numbers and run 58+ characters) laid
+     out wider than the screen and was clipped off BOTH edges — the start and
+     end of the sentence, i.e. exactly the numbers. `nowrap` on the text below
+     was the reason it could not shrink. */
+  max-width: calc(100vw - 2 * var(--container-margin-mobile, 1rem));
 }
 
 .melano-toast__icon {
@@ -1996,13 +2016,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  /* The icon must keep its size while the text wraps beside it. */
+  flex: none;
 }
 
 .melano-toast__text {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  white-space: nowrap;
+  /* Wrap rather than overflow: a long stock message has to stay readable in
+     full on a phone, and `nowrap` clipped the leading and trailing digits. */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Error State Toast */
@@ -2017,15 +2042,51 @@
   color: #ba1a1a;
 }
 
+/* The centring is done by `left` + `transform: translateX(-50%)` on the toast,
+   so these keyframes deliberately do NOT touch `transform` — an animated
+   transform would replace the centring one and shove the pill sideways. The
+   entrance is a fade plus a small downward settle instead. */
 @keyframes melano-toast-slide-in {
   from {
     opacity: 0;
-    transform: translate(-50%, -24px);
+    margin-top: -24px;
   }
 
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    margin-top: 0;
+  }
+}
+
+/* Leave animation. Held only long enough to read the message, then faded out
+   and lifted away rather than blinking off the screen. Shares the `margin-top`
+   trick with the entrance so `transform` stays free for the centring. */
+@keyframes melano-toast-slide-out {
+  from {
+    opacity: 1;
+    margin-top: 0;
+  }
+
+  to {
+    opacity: 0;
+    margin-top: -16px;
+  }
+}
+
+.melano-toast--leaving {
+  animation: melano-toast-slide-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Motion is decoration here: the message is what matters, so the notice still
+   appears and still dismisses on schedule, just without the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .melano-toast,
+  .melano-toast--leaving {
+    animation: none;
+  }
+
+  .melano-toast--leaving {
+    opacity: 0;
   }
 }
 
@@ -3686,6 +3747,14 @@
   font-size: var(--font-size-body-lg);
   font-weight: 700;
   color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.shopping-cart-line__line-total {
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
 }
 
 .shopping-cart-line .quantity-stepper {
@@ -4650,7 +4719,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   width: min(100%, var(--container-max));
-  height: 80px;
+  height: var(--site-nav-height);
   margin-inline: auto;
   padding-inline: var(--container-margin-desktop);
   box-sizing: border-box;

@@ -140,17 +140,44 @@ describe('ProductDetailsPage', () => {
     // Change input value directly to max stock (15)
     fireEvent.change(input, { target: { value: '15' } })
     expect(input.value).toBe('15')
-    expect(addButton).toBeDisabled()
+    // At the ceiling the `+` is aria-disabled (it stays clickable so it can
+    // explain the limit via the toast instead of doing nothing silently).
+    expect(addButton).toHaveAttribute('aria-disabled', 'true')
     expect(screen.getByText('لقد حددت أقصى كمية متوفرة في مخزوننا حالياً.')).toBeInTheDocument()
 
     // Change input value directly above stock
     fireEvent.change(input, { target: { value: '20' } })
     expect(input.value).toBe('15')
-    expect(addButton).toBeDisabled()
+    expect(addButton).toHaveAttribute('aria-disabled', 'true')
   })
 
-  it('handles out of stock product correctly', async () => {
-    productRow.mockResolvedValue({ ...mockProduct, quantity: 0 })
+  it('raises a transient stock toast when the stepper exceeds the stock', async () => {
+    // Stock is 15 in the shared fixture; drive to the ceiling and one past it.
+    render(
+      <MemoryRouter>
+        <ProductDetailsPage />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'سيروم الذهب الفاخر', level: 1 })).toBeInTheDocument()
+    })
+
+    const input = screen.getByLabelText('الكمية المطلوب شراؤها')
+    fireEvent.change(input, { target: { value: '15' } })
+    expect(input.value).toBe('15')
+
+    // At the ceiling, pushing one more raises the shared stock toast — the same
+    // component and message the cart uses — rather than only the quiet inline
+    // hint, which never disappeared and was easy to miss on a phone.
+    const addButton = screen.getByLabelText('زيادة الكمية')
+    fireEvent.click(addButton)
+
+    expect(input.value).toBe('15')
+    expect(screen.getByRole('alert')).toHaveTextContent('العدد المطلوب اكبر من المتوفر حاليا')
+  })
+
+  it('handles out of stock product correctly', async () => {    productRow.mockResolvedValue({ ...mockProduct, quantity: 0 })
 
     render(
       <MemoryRouter>

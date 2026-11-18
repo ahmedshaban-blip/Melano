@@ -398,7 +398,17 @@
 }
 
 .shopping-cart-line {
-  border-inline-start: 3px solid rgba(210, 121, 175, 0.32);
+  /* A single inline accent (3px on the start edge) read as a stray stripe once
+     the line became a two-up tile, and an asymmetric colored border above 1px
+     is the wrong depth cue for a card. A symmetric hairline in the accent tone
+     keeps the atelier's pink thread without the costume. */
+  border-color: rgba(210, 121, 175, 0.28);
+}
+
+/* Declared after the hairline so a selected line still reads as chosen; equal
+   specificity means source order decides, and this stylesheet loads last. */
+.shopping-cart-line--selected {
+  border-color: var(--color-primary-container);
 }
 
 .shopping-cart-summary {
@@ -554,13 +564,16 @@
   .home-arrivals-grid,
   .home-sale-grid,
   .collection-grid,
+  .product-grid,
   .search-results-grid {
     /* Products sit two-up on phones so a shopper can compare a screenful at
        once; at 1fr each card consumed nearly a whole viewport. Category tiles
        are intentionally excluded and stay full-bleed — they are navigation
        imagery, not comparable products. The old `home-sale-grid` 2-up rule in
        the 400px block contradicted this 1fr, so the sale rail was two-up below
-       400px and one-up between 401–640px. */
+       400px and one-up between 401–640px. `.product-grid` (wishlist) joins at
+       the same breakpoint so saved items match the collection listing instead
+       of falling back to the single-column rule in utilities.css. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(0.6rem, 3vw, 1rem);
   }
@@ -575,6 +588,144 @@
        instead of paying desktop spacing. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(0.6rem, 3vw, 1rem);
+  }
+
+  /* Cart lines follow the collection listing: two products per row on phones
+     so a shopper can review the whole bag without a long scroll, instead of
+     one full-width card at a time. The line becomes a compact vertical tile —
+     image on top, details and controls stacked below — matching the product
+     card the item was added from. utilities.css still stacks the line at
+     ≤900px; this later stylesheet re-columns it at the same breakpoint the
+     product grids switch, so the whole storefront agrees on two-up. */
+  .shopping-cart-lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(0.6rem, 3vw, 1rem);
+    row-gap: clamp(0.6rem, 3vw, 1rem);
+  }
+
+  .shopping-cart-line {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .shopping-cart-line__image-frame {
+    flex: none;
+    width: 100%;
+    /* Square on phones, matching `.product-card__media`, so the two surfaces
+       present the same crop. The wrapper inside carries an INLINE
+       `aspect-ratio: 88 / 110` (from OptimizedImage's width/height props), which
+       only `!important` can override — without clearing it the wrapper stays
+       portrait, `overflow: hidden` clips an off-centre slice, and the frame's
+       own square is ignored. `object-fit: cover` keeps the crop centred. */
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .shopping-cart-line__image-frame .optimized-image {
+    aspect-ratio: 1 / 1 !important;
+    height: 100%;
+  }
+
+  .shopping-cart-line__content {
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    gap: var(--space-1);
+    width: 100%;
+    padding: 0.5rem 0.55rem 0.6rem;
+  }
+
+  .shopping-cart-line__details h2 {
+    /* Clamp the title to two lines: a longer name let one tile outgrow its
+       neighbour, and the two cards in a row then ended at different heights. */
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .shopping-cart-line__detail-text {
+    font-size: 0.62rem;
+  }
+
+  .shopping-cart-line__actions {
+    /* Anchor the controls to the tile's bottom edge instead of letting the
+       group float up under the title. The details above can be one or two
+       lines, so pinning the controls here lines the quantity steppers and the
+       price rows up across every card in the row. */
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    width: 100%;
+    margin-block-start: auto;
+  }
+
+  .shopping-cart-line .quantity-stepper {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .shopping-cart-line__prices-block {
+    /* Stack the two figures and pin them to the tile's inline-end. As a row
+       with `space-between`, a card with only a unit price right-aligned it,
+       while a card with a line total split the two to opposite edges — so the
+       same row of tiles showed two different price alignments. Stacked and
+       end-aligned, every card reads the same.
+
+       The block reserves the height of both rows whether or not the line total
+       is present (`quantity > 1`). Because the controls are bottom-anchored,
+       that reserved space is what keeps the quantity steppers level between a
+       single-unit card and a multi-unit one. */
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: end;
+    width: 100%;
+    gap: 2px;
+    min-block-size: calc(var(--font-size-body-lg) * 1.34 + 2px + var(--font-size-label-sm) * 1.34);
+  }
+
+  .shopping-cart-line__select {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    padding: 0.2rem;
+    border-radius: var(--radius-full);
+    background: rgba(255, 251, 252, 0.94);
+  }
+
+  .shopping-cart-line__remove {
+    left: auto;
+    right: 0.5rem;
+    top: 0.5rem;
+    background: rgba(255, 251, 252, 0.94);
+  }
+
+  .shopping-cart-line__remove:hover {
+    /* The frosted chip is already on the image; keep the hover fill but skip
+       the scale so the 44px coarse-pointer target does not jump under the
+       finger. */
+    transform: none;
+  }
+
+  /* Touch has no hover, so tapping a tile previously gave no feedback until the
+     product page swapped in — which reads as "the tap did nothing". A short
+     tint confirms the tap landed, using the tile's own hairline rather than a
+     new color. Mirrors `.product-card:active`. */
+  .shopping-cart-line:active {
+    border-color: var(--color-primary-container);
+    background: var(--color-surface-container-low);
+  }
+
+  .shopping-cart-line:active .shopping-cart-line__image {
+    transform: scale(0.995);
   }
 
   .home-category-card-wrap:nth-child(n) .home-category-card {
@@ -742,4 +893,80 @@
 .order-tracker-actions__icon {
   width: 1.25rem;
   height: 1.25rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Product card — shorter on phones.
+
+   Measured on a 403px phone viewport, two-up collection grid: the card came out
+   395px tall, of which the 4:5 photo was 208px and the body 185px (12px padding,
+   a 3-line title clamp, and a price row pushed down by its own `margin-top:
+   auto`). Two shoppers-worth of card is a long scroll on a phone.
+
+   Two changes, both phone-only, both keeping the brand's own 4:5 catalogue
+   crop on every larger screen:
+
+   1. The photo is a square on phones. `.product-card__media` is 4:5, but the
+      `optimized-image` wrapper inside it carries an INLINE `aspect-ratio: 600 / 750`
+      (set from OptimizedImage's width/height props), which an inline style can
+      only be beaten by `!important` — so the ratio is cleared on the wrapper
+      too, not just the frame, otherwise the wrapper stays portrait and
+      `overflow: hidden` clips an off-centre slice instead of a centred square.
+      The photo keeps `object-fit: cover`, so the square is a centred crop.
+
+   2. The body tightens: 8px horizontal padding, a 1px gap rhythm, the title
+      clamped to two lines, and the quick-buy button's `margin-top` halved. The
+      action buttons and the quick-buy button are untouched.
+
+   Colors, type, borders, the quick-buy control and the tap-to-details wiring are
+   unchanged. The body/type rules are scoped to the GRID card
+   (`:not(.product-card--list)`) because the mobile list row already has its own
+   measured geometry in utilities.css — a 100px thumbnail, a 1.1rem title — and
+   this refinement has no business there. */
+@media (max-width: 640px) {
+  .product-card:not(.product-card--list) .product-card__media,
+  .product-card:not(.product-card--list) .product-card__media .optimized-image {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .product-card:not(.product-card--list) .product-card__media .optimized-image {
+    height: 100%;
+  }
+
+  .product-card:not(.product-card--list) .product-card__body {
+    gap: 1px;
+    padding: 0.5rem 0.55rem 0.6rem;
+  }
+
+  .product-card:not(.product-card--list) .product-card__body h3 {
+    -webkit-line-clamp: 2;
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .product-card:not(.product-card--list) .product-card__body .eyebrow-label {
+    font-size: 0.62rem;
+  }
+
+  .product-card:not(.product-card--list) .product-card__price-row {
+    font-size: 0.88rem;
+  }
+
+  .product-card:not(.product-card--list) .product-card__mobile-quick-buy {
+    height: 32px;
+    margin-top: 0.35rem;
+  }
+
+  /* Touch has no hover, so a tap on the card gave no feedback at all until the
+     route swapped — which reads as "the tap did nothing". A short scale + tint
+     on :active confirms the tap landed before navigation, using the card's own
+     pink hairline rather than a new color. */
+  .product-card:active {
+    border-color: var(--color-primary-container);
+    background: var(--color-surface-container-low);
+  }
+
+  .product-card:active .product-card__image {
+    transform: scale(0.995);
+  }
 }

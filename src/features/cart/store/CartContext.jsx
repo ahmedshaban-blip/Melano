@@ -9,6 +9,7 @@ import {
     setCartItemSelection,
     updateCartItemQuantity,
 } from '../services/cartService.js'
+import { STOCK_EXCEEDED_MESSAGE } from '../../../shared/ui/Toast.jsx'
 
 const CartContext = createContext(null)
 
@@ -18,6 +19,10 @@ export function CartProvider({ children }) {
     const [selectedIds, setSelectedIds] = useState(() => new Set())
     const [isLoadingCart, setIsLoadingCart] = useState(false)
     const [cartError, setCartError] = useState('')
+    // Ticks on every error raised, so a REPEATED identical error (tapping `+` at
+    // the ceiling more than once) still re-shows the toast instead of being
+    // swallowed as an unchanged value.
+    const [cartErrorKey, setCartErrorKey] = useState(0)
     const [shippingFee, setShippingFee] = useState(0)
     const [freeShippingThreshold, setFreeShippingThreshold] = useState(250)
     const [freeShippingActive, setFreeShippingActive] = useState(true)
@@ -40,7 +45,12 @@ export function CartProvider({ children }) {
             .then((items) => {
                 if (!isMounted) return
                 setCartItems(items)
-                setSelectedIds(new Set(items.map((item) => item.id)))
+                // Honour the persisted `selected` flag. This used to select every
+                // line unconditionally, which meant a shopper who unchecked lines
+                // (writing `selected: false` through `setCartItemSelection`) got
+                // them all silently re-selected on the next load — and the cart
+                // would then price shipping for lines they had deselected.
+                setSelectedIds(new Set(items.filter((item) => item.selected).map((item) => item.id)))
             })
             .catch((err) => {
                 if (isMounted) {
@@ -130,7 +140,8 @@ export function CartProvider({ children }) {
         let targetQuantity = quantity
 
         if (targetQuantity > maxStock) {
-            setCartError('العدد المطلوب اكبر من المتوفر حاليا')
+            setCartError(STOCK_EXCEEDED_MESSAGE)
+            setCartErrorKey((n) => n + 1)
             targetQuantity = maxStock
         } else {
             setCartError('')
@@ -213,11 +224,19 @@ export function CartProvider({ children }) {
     }, [selectedItems])
 
     const finalShippingFee = useMemo(() => {
+        // Nothing selected means nothing is being shipped. Without this guard
+        // `selectedSubtotal` is 0, which fails the free-shipping test above and
+        // fell straight through to the flat fee — so an empty selection showed
+        // the full 35 EGP shipping line (and a 35 EGP order total) next to a
+        // 0 EGP subtotal.
+        if (selectedItems.length === 0) {
+            return 0
+        }
         if (freeShippingActive && selectedSubtotal >= freeShippingThreshold) {
             return 0
         }
         return shippingFee
-    }, [freeShippingActive, selectedSubtotal, freeShippingThreshold, shippingFee])
+    }, [freeShippingActive, selectedItems, selectedSubtotal, freeShippingThreshold, shippingFee])
 
     const cartCount = useMemo(
         () => cartItems.reduce((sum, item) => sum + Number(item?.quantity || 1), 0),
@@ -231,6 +250,7 @@ export function CartProvider({ children }) {
         selectedItems,
         isLoadingCart,
         cartError,
+        cartErrorKey,
         shippingFee: finalShippingFee,
         baseShippingFee: shippingFee,
         freeShippingThreshold,
@@ -250,6 +270,7 @@ export function CartProvider({ children }) {
         selectedItems,
         isLoadingCart,
         cartError,
+        cartErrorKey,
         finalShippingFee,
         shippingFee,
         freeShippingThreshold,
