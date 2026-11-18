@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
+import { BASE_TITLE, applySeoMetaTags, updateMetaTag } from './seoMetaTags.js'
 
 /**
  * Custom hook to dynamically manage page-level technical SEO metadata.
  * Useful for single page applications to update tags for search engine bots.
- * 
+ *
  * @param {Object} seoOptions
  * @param {string} [seoOptions.title] - The page title.
  * @param {string} [seoOptions.description] - The meta description.
@@ -22,74 +23,15 @@ export function useSeo({
 }) {
   useEffect(() => {
     // 1. Manage Document Title
-    const baseTitle = 'ميلانو لمستحضرات التجميل'
-    const fullTitle = title ? `${title} | ${baseTitle}` : baseTitle
+    const fullTitle = title ? `${title} | ${BASE_TITLE}` : BASE_TITLE
     document.title = fullTitle
 
-    // Helper to upsert meta tags
-    const updateMetaTag = (attributeValue, contentValue, contentAttrName = 'name') => {
-      if (contentValue === undefined || contentValue === null) {
-        // If content is null/undefined, clean up any existing tag of this type
-        const existing = document.querySelector(`meta[${contentAttrName}="${attributeValue}"]`)
-        if (existing) {
-          existing.remove()
-        }
-        return
-      }
+    applySeoMetaTags({ fullTitle, description, canonicalUrl, ogType, ogImage, noindex })
 
-      let element = document.querySelector(`meta[${contentAttrName}="${attributeValue}"]`)
-      if (!element) {
-        element = document.createElement('meta')
-        element.setAttribute(contentAttrName, attributeValue)
-        document.head.appendChild(element)
-      }
-      element.setAttribute('content', contentValue)
-    }
-
-    // 2. Manage Page Description (Description & Social tags)
-    updateMetaTag('description', description)
-    updateMetaTag('og:description', description, 'property')
-    updateMetaTag('twitter:description', description)
-
-    // 3. Manage Title Social Tags
-    updateMetaTag('og:title', fullTitle, 'property')
-    updateMetaTag('twitter:title', fullTitle)
-
-    // 4. Manage Open Graph Type & Twitter Card
-    updateMetaTag('og:type', ogType, 'property')
-    updateMetaTag('twitter:card', ogImage ? 'summary_large_image' : 'summary')
-
-    // 5. Manage Image Social Tags
-    updateMetaTag('og:image', ogImage, 'property')
-    updateMetaTag('twitter:image', ogImage)
-
-    // 6. Manage Canonical URL
-    let canonicalLink = document.querySelector('link[rel="canonical"]')
-    if (canonicalUrl) {
-      if (!canonicalLink) {
-        canonicalLink = document.createElement('link')
-        canonicalLink.setAttribute('rel', 'canonical')
-        document.head.appendChild(canonicalLink)
-      }
-      canonicalLink.setAttribute('href', canonicalUrl)
-    } else {
-      if (canonicalLink) {
-        canonicalLink.remove()
-      }
-    }
-
-    // 7. Manage Robots Indexing
-    if (noindex) {
-      updateMetaTag('robots', 'noindex, nofollow')
-    } else {
-      updateMetaTag('robots', 'index, follow')
-    }
-
-    // Optional clean up
+    // Optional clean up. Tags are not all stripped on unmount (the next page
+    // mounts and immediately runs its own useSeo), but noindex is reset so it
+    // cannot leak across a transition.
     return () => {
-      // If we are unmounting, we don't necessarily have to strip all tags immediately
-      // because the next page will mount and immediately run its own useSeo useEffect.
-      // However, resetting noindex on transition is good to prevent leakage.
       if (noindex) {
         updateMetaTag('robots', 'index, follow')
       }

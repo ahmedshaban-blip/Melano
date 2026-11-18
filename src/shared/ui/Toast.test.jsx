@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { act } from 'react'
-import fs from 'node:fs'
 import path from 'node:path'
 import { Toast, TOAST_VISIBLE_MS, TOAST_EXIT_MS, STOCK_EXCEEDED_MESSAGE } from './Toast.jsx'
+import { readStylesheetSync } from '../../test/readStylesheet.js'
 import '@testing-library/jest-dom'
 
 // The toast is the only channel for stock/progress errors raised from deep in a
@@ -21,13 +21,11 @@ import '@testing-library/jest-dom'
 // jsdom applies no layout, so this cannot measure geometry; it guards the
 // declarations that produce it.
 
-const utilitiesCss = fs.readFileSync(
+const utilitiesCss = readStylesheetSync(
   path.resolve(process.cwd(), 'src/styles/utilities.css'),
-  'utf8',
 )
-const tokensCss = fs.readFileSync(
+const tokensCss = readStylesheetSync(
   path.resolve(process.cwd(), 'src/styles/tokens.css'),
-  'utf8',
 )
 
 function blockBody(selector, css = utilitiesCss) {
