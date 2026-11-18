@@ -19,7 +19,7 @@ import {
 const DEFAULT_ORDERS_ERROR = 'تعذر تحميل الطلبات من قاعدة البيانات.'
 const DEFAULT_STATUS_ERROR = 'تعذر تحديث حالة الطلب.'
 
-export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
+export function useOrdersData({ pageSize: initialPageSize = 10 } = {}) {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [orders, setOrders] = useState([])
@@ -66,7 +66,9 @@ export function useOrdersData({ pageSize: initialPageSize = 20 } = {}) {
         // Backward compatible: paginated shape { rows, totalCount, hasMore } or legacy array
         const rows = Array.isArray(result) ? result : (result.rows || [])
         const mapped = rows.map(orderFromRow)
-        setOrders(mapped)
+        // Incremental loading: append each server page to the already-loaded rows
+        // so the table grows as the user scrolls. Page 0 replaces the list.
+        setOrders((prev) => (page === 0 ? mapped : [...prev, ...mapped]))
         setTotalCount(Array.isArray(result) ? mapped.length : (result.totalCount ?? mapped.length))
         setHasMore(Array.isArray(result) ? false : Boolean(result.hasMore))
       } catch (ordersLoadError) {

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { productImageUrlFallback } from '../../../catalog/index.js'
 import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
+import { InfiniteScrollPagination } from '../../../../shared/ui/InfiniteScrollPagination.jsx'
 
 export function InventoryTable({
   isLoading,
@@ -12,13 +13,12 @@ export function InventoryTable({
   onReapplyProductDiscount,
   onOpenQuickDiscount,
   sortedProductsCount,
-  startIndex,
-  endIndex,
-  currentPage,
-  setCurrentPage,
-  totalPages,
+  visibleCount,
+  onLoadMore,
 }) {
   const navigate = useNavigate()
+  const from = sortedProductsCount === 0 ? 0 : 1
+  const to = Math.min(visibleCount, sortedProductsCount)
 
   return (
     <>
@@ -151,38 +151,13 @@ export function InventoryTable({
       {sortedProductsCount > 0 && (
         <div className="pagination-bar">
           <p className="pagination-info">
-            عرض {startIndex + 1} إلى {Math.min(endIndex, sortedProductsCount)} من إجمالي {sortedProductsCount} منتج
+            عرض {from} إلى {to} من إجمالي {sortedProductsCount} منتج
           </p>
-          <div className="pagination-controls">
-            <button
-              className="page-btn"
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage(prev => prev - 1)}
-            >
-              السابق
-            </button>
-
-            {Array.from({ length: totalPages }, (_, index) => {
-              const pageNum = index + 1
-              return (
-                <button
-                  key={pageNum}
-                  className={`page-btn ${currentPage === pageNum ? 'active-page' : ''}`}
-                  onClick={() => setCurrentPage(pageNum)}
-                >
-                  {pageNum}
-                </button>
-              )
-            })}
-
-            <button
-              className="page-btn"
-              disabled={currentPage === totalPages || totalPages === 0}
-              onClick={() => setCurrentPage(prev => prev + 1)}
-            >
-              التالي
-            </button>
-          </div>
+          <InfiniteScrollPagination
+            visibleCount={visibleCount}
+            totalCount={sortedProductsCount}
+            onLoadMore={onLoadMore}
+          />
         </div>
       )}
     </>

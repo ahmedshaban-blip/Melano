@@ -71,6 +71,7 @@ describe('useInventoryData hook - Effect & Pagination Refactoring', () => {
       'handleResetFilters',
       'handleResetProductDiscount',
       'handleSaveQuickDiscount',
+      'hasMoreProducts',
       'isApplyingDiscount',
       'isBulkDiscountOpen',
       'isExporting',
@@ -103,6 +104,8 @@ describe('useInventoryData hook - Effect & Pagination Refactoring', () => {
       'totalInventoryValue',
       'totalPages',
       'totalProductsCount',
+      'visibleCount',
+      'visibleProducts',
     ])
   })
 
@@ -124,6 +127,49 @@ describe('useInventoryData hook - Effect & Pagination Refactoring', () => {
       result.current.setSearchTerm('سيروم')
     })
     expect(result.current.currentPage).toBe(1)
+  })
+
+  it('reveals products incrementally as currentPage grows', async () => {
+    // 25 products => 10 per batch => 3 batches of incremental loading.
+    productRows.mockResolvedValue(
+      Array.from({ length: 25 }, (_, index) => ({
+        id: String(index + 1),
+        title: `منتج ${index + 1}`,
+        category: 'العناية بالبشرة',
+        brand: 'ميلانو',
+        price: 100 + index,
+        quantity: 5,
+        status: 'متوفر',
+      })),
+    )
+
+    const { result } = renderHook(() => useInventoryData())
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    // First batch is visible on mount; more rows remain to load.
+    expect(result.current.visibleCount).toBe(10)
+    expect(result.current.visibleProducts).toHaveLength(10)
+    expect(result.current.hasMoreProducts).toBe(true)
+    expect(result.current.visibleProducts.map(p => p.id)).toEqual(
+      Array.from({ length: 10 }, (_, index) => String(index + 1)),
+    )
+
+    // Advancing the page accumulates the already-loaded rows instead of replacing them.
+    act(() => {
+      result.current.setCurrentPage(2)
+    })
+    expect(result.current.visibleProducts).toHaveLength(20)
+    expect(result.current.hasMoreProducts).toBe(true)
+
+    // Last batch exhausts the list and disarms the loader.
+    act(() => {
+      result.current.setCurrentPage(3)
+    })
+    expect(result.current.visibleProducts).toHaveLength(25)
+    expect(result.current.hasMoreProducts).toBe(false)
   })
 
   it('drops the row from the table only after the delete mutation resolves', async () => {

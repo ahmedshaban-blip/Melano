@@ -1,4 +1,5 @@
 import { orderStatusLabels } from '../services/orderService.js'
+import { InfiniteScrollPagination } from '../../../shared/ui/InfiniteScrollPagination.jsx'
 
 export function OrdersTable({
   isLoading,
@@ -9,11 +10,11 @@ export function OrdersTable({
   statusChanged,
   onRowClicked,
   page = 0,
-  pageSize = 20,
+  pageSize = 10,
   hasMore = false,
   onPageChange,
 }) {
-  const from = totalOrders === 0 ? 0 : page * pageSize + 1
+  const from = totalOrders === 0 ? 0 : 1
   const to = page * pageSize + filteredOrders.length
   return (
     <section className="table-controls-wrapper">
@@ -111,11 +112,11 @@ export function OrdersTable({
 
       <div className="pagination-bar">
         <p className="pagination-info">عرض {from} إلى {to} من {totalOrders} طلباً</p>
-        <div className="pagination-controls">
-          <button className="page-btn" disabled={page === 0} onClick={() => onPageChange && onPageChange(page - 1)}>السابق</button>
-          <button className="page-btn active-page">{page + 1}</button>
-          <button className="page-btn" disabled={!hasMore} onClick={() => onPageChange && onPageChange(page + 1)}>التالي</button>
-        </div>
+        <InfiniteScrollPagination
+          visibleCount={filteredOrders.length}
+          totalCount={totalOrders}
+          onLoadMore={() => onPageChange && hasMore && onPageChange(page + 1)}
+        />
       </div>
     </section>
   )

@@ -7,6 +7,7 @@ export * from './EmptyState.jsx';
 export * from './ErrorBoundary.jsx';
 export { default as FloatingWhatsAppButton } from './FloatingWhatsAppButton.jsx';
 export * from './FormFields.jsx';
+export * from './InfiniteScrollPagination.jsx';
 export * from './MelanoLoader.jsx';
 export * from './OptimizedImage.jsx';
 export { default as PWAInstallBanner } from './PWAInstallBanner.jsx';

@@ -36,7 +36,6 @@ export default function InventoryPage() {
     isSavingQuickDiscount,
     confirmModal,
     closeConfirmModal,
-    currentPage,
     setCurrentPage,
     totalProductsCount,
     activeBrandsCount,
@@ -45,8 +44,9 @@ export default function InventoryPage() {
     categoriesList,
     brandsList,
     sortedProducts,
-    totalPages,
-    paginatedProducts,
+    visibleProducts,
+    visibleCount,
+    hasMoreProducts,
     handleExport,
     handleResetFilters,
     productDeleted,
@@ -58,9 +58,10 @@ export default function InventoryPage() {
     isLoading,
   } = useInventoryData()
 
-  const itemsPerPage = 10
-  const startIndex = (currentPage - 1) * itemsPerPage
-  const endIndex = startIndex + itemsPerPage
+  const handleLoadMoreProducts = () => {
+    if (!hasMoreProducts) return
+    setCurrentPage((prev) => prev + 1)
+  }
 
   return (
     <>
@@ -101,6 +102,7 @@ export default function InventoryPage() {
           isExporting={isExporting}
           handleExport={handleExport}
           onOpenBulkDiscount={() => setIsBulkDiscountOpen(true)}
+          onOpenImageAudit={() => navigate('/admin/inventory/image-audit')}
           selectedCategory={selectedCategory}
           setSelectedCategory={setSelectedCategory}
           categoriesList={categoriesList}
@@ -116,7 +118,7 @@ export default function InventoryPage() {
 
         <InventoryTable
           isLoading={isLoading}
-          paginatedProducts={paginatedProducts}
+          paginatedProducts={visibleProducts}
           deletingProductId={deletingProductId}
           resettingProductId={resettingProductId}
           onDeleteProduct={productDeleted}
@@ -124,11 +126,8 @@ export default function InventoryPage() {
           onReapplyProductDiscount={handleReapplyProductDiscount}
           onOpenQuickDiscount={(prod) => setQuickDiscountProduct(prod)}
           sortedProductsCount={sortedProducts.length}
-          startIndex={startIndex}
-          endIndex={endIndex}
-          currentPage={currentPage}
-          setCurrentPage={setCurrentPage}
-          totalPages={totalPages}
+          visibleCount={visibleCount}
+          onLoadMore={handleLoadMoreProducts}
         />
       </section>
 

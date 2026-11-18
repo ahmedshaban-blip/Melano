@@ -60,6 +60,14 @@ export function useInventoryData() {
   const sortedProducts = sortProducts(filteredProducts, sortBy)
   const { totalPages, paginatedProducts } = paginateProducts(sortedProducts, currentPage, itemsPerPage)
 
+  // Incremental loading UI: `currentPage` still drives how many batches are
+  // revealed, but instead of slicing a single page we accumulate every loaded
+  // batch from the start. The original paginated slice is kept untouched so the
+  // existing pagination logic (and its consumers) keep working unchanged.
+  const visibleCount = currentPage * itemsPerPage
+  const visibleProducts = sortedProducts.slice(0, visibleCount)
+  const hasMoreProducts = visibleCount < sortedProducts.length
+
   const { isExporting, handleExport } = useInventoryExport(sortedProducts)
 
   const discounts = useInventoryDiscounts({ removeProduct, sortedProducts, loadProducts })
@@ -103,6 +111,9 @@ export function useInventoryData() {
     sortedProducts,
     totalPages,
     paginatedProducts,
+    visibleProducts,
+    visibleCount,
+    hasMoreProducts,
     handleExport,
     handleResetFilters,
     ...discounts,

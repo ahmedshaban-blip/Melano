@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { customerRows, customerFromRow, createCustomer, deleteCustomer, createAdminUser } from '../../../account/index.js'
 
-export function useClientsData({ pageSize: initialPageSize = 20 } = {}) {
+export function useClientsData({ pageSize: initialPageSize = 10 } = {}) {
   const [clients, setClients] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -33,7 +33,10 @@ export function useClientsData({ pageSize: initialPageSize = 20 } = {}) {
       const result = await customerRows({ page, pageSize })
       const rows = Array.isArray(result) ? result : (result.rows || [])
       const mapped = rows.map((row, idx) => customerFromRow(row, page * pageSize + idx))
-      setClients(mapped)
+      // Incremental loading: append each server page to the already-loaded rows
+      // so the table grows as the user scrolls. Page 0 (or any refetch after a
+      // reset) replaces the list to avoid duplicating rows.
+      setClients((prev) => (page === 0 ? mapped : [...prev, ...mapped]))
       setTotalCount(Array.isArray(result) ? mapped.length : (result.totalCount ?? mapped.length))
       setHasMore(Array.isArray(result) ? false : Boolean(result.hasMore))
     } catch (err) {

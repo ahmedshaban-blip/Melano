@@ -1,3 +1,5 @@
+import { InfiniteScrollPagination } from '../../../../shared/ui/InfiniteScrollPagination.jsx'
+
 export function ClientsTable({
   loading,
   filteredClients,
@@ -6,11 +8,11 @@ export function ClientsTable({
   onOpenDetails,
   onDeleteClient,
   page = 0,
-  pageSize = 20,
+  pageSize = 10,
   hasMore = false,
   onPageChange,
 }) {
-  const from = totalClients === 0 ? 0 : page * pageSize + 1
+  const from = totalClients === 0 ? 0 : 1
   const to = page * pageSize + filteredClients.length
   return (
     <section className="table-controls-wrapper">
@@ -101,11 +103,11 @@ export function ClientsTable({
 
       <div className="pagination-bar">
         <p className="pagination-info">عرض {from} إلى {to} من {totalClients} عميل</p>
-        <div className="pagination-controls">
-          <button className="page-btn" disabled={page === 0} onClick={() => onPageChange && onPageChange(page - 1)}>السابق</button>
-          <button className="page-btn active-page">{page + 1}</button>
-          <button className="page-btn" disabled={!hasMore} onClick={() => onPageChange && onPageChange(page + 1)}>التالي</button>
-        </div>
+        <InfiniteScrollPagination
+          visibleCount={filteredClients.length}
+          totalCount={totalClients}
+          onLoadMore={() => onPageChange && hasMore && onPageChange(page + 1)}
+        />
       </div>
     </section>
   )
