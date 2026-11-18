@@ -2,13 +2,16 @@
    viewport. A `position: sticky` box taller than the scrollport can only pin its
    top, so its lower filters stay cut off below the fold, and once the sticky
    range ends the whole box releases and scrolls away — which reads as the
-   sidebar "moving / flickering" while scrolling. Capping the box to the space
-   below its sticky offset and letting the filters scroll inside keeps it fully
-   pinned and every filter reachable. Mobile (<=900px) uses the fixed drawer and
-   is untouched. */
+   sidebar "moving / flickering" while scrolling. Capping the box and letting the
+   filters scroll inside keeps it fully reachable.
+
+   The 8rem allowance covers the collection header stack (breadcrumbs, title and
+   toolbar) that sits above the grid, so the box is fully visible even before it
+   sticks instead of being clipped ~128px until the first scroll. Mobile
+   (<=900px) uses the fixed drawer and is untouched. */
 @media (min-width: 901px) {
   .collection-sidebar {
-    max-height: calc(100dvh - 6.5rem - var(--space-2));
+    max-height: calc(100dvh - 6.5rem - var(--space-2) - 8rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;

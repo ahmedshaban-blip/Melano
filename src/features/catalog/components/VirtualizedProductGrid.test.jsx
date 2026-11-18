@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom/vitest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { VirtualizedProductGrid } from './VirtualizedProductGrid.jsx'
@@ -31,25 +31,6 @@ vi.mock('./ProductCard.jsx', () => ({
   ProductCard: ({ product }) => <article data-testid="virtual-product-card">{product.title}</article>,
 }))
 
-class MockIntersectionObserver {
-  static instances = []
-
-  constructor(callback) {
-    this.callback = callback
-    MockIntersectionObserver.instances.push(this)
-  }
-
-  observe(target) {
-    this.target = target
-  }
-
-  disconnect() {
-    this.disconnected = true
-  }
-
-  unobserve() {}
-}
-
 const products = Array.from({ length: 100 }, (_, index) => ({ id: `p-${index}`, title: `Product ${index}` }))
 
 function gridProps(overrides = {}) {
@@ -80,29 +61,27 @@ describe('VirtualizedProductGrid', () => {
     expect(screen.getByTestId('virtual-product-grid')).toHaveStyle({ height: '20000px' })
   })
 
-  it('loads the next batch exactly once via the sentinel observer', () => {
-    vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
+  it('requests the next batch once when the visible range reaches the loaded rows', () => {
     const onLoadMore = vi.fn()
-    const { unmount } = render(<VirtualizedProductGrid {...gridProps({ onLoadMore })} />)
-
-    expect(document.querySelector('.load-more-container .product-card__spinner')).not.toBeNull()
-    const observer = MockIntersectionObserver.instances.at(-1)
-    act(() => {
-      observer.callback([{ isIntersecting: true, intersectionRatio: 1 }])
-    })
-    act(() => {
-      observer.callback([{ isIntersecting: true, intersectionRatio: 1 }])
-    })
+    // 8 loaded products = 2 rows; the mocked virtual range runs to row 6.
+    const few = products.slice(0, 8)
+    const { rerender } = render(
+      <VirtualizedProductGrid {...gridProps({ products: few, totalCount: 160, onLoadMore })} />
+    )
 
     expect(onLoadMore).toHaveBeenCalledTimes(1)
+    expect(document.querySelector('.load-more-container .product-card__spinner')).not.toBeNull()
 
-    unmount()
-    expect(observer.disconnected).toBe(true)
+    // Re-rendering without more loaded products must not request again.
+    rerender(<VirtualizedProductGrid {...gridProps({ products: few, totalCount: 160, onLoadMore })} />)
+    expect(onLoadMore).toHaveBeenCalledTimes(1)
   })
 
-  it('hides the load-more sentinel when every product is mounted', () => {
-    render(<VirtualizedProductGrid {...gridProps({ totalCount: products.length })} />)
-    expect(document.querySelector('.load-more-container .product-card__spinner')).toBeNull()
+  it('does not request more once every product is loaded', () => {
+    const onLoadMore = vi.fn()
+    render(<VirtualizedProductGrid {...gridProps({ totalCount: products.length, onLoadMore })} />)
+    expect(onLoadMore).not.toHaveBeenCalled()
+    expect(document.querySelector('.load-more-container')).toBeNull()
   })
 
   it('re-anchors the first visible product across a grid-to-list switch', async () => {
