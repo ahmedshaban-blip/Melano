@@ -1,9 +1,4 @@
-const PERIOD_PRESETS = [
-  { key: 'all', label: 'جميع الأوقات' },
-  { key: '7-days', label: 'آخر 7 أيام' },
-  { key: '30-days', label: 'آخر 30 يوماً' },
-  { key: 'year', label: 'السنة الحالية' },
-]
+import { DatePickerPopover } from './analytics-header/DatePickerPopover.jsx'
 
 export function AnalyticsHeader({
   getPeriodLabel,
@@ -31,73 +26,17 @@ export function AnalyticsHeader({
         </button>
 
         {isDatePickerOpen && (
-          <>
-            <div className="date-picker-scrim" onClick={() => setIsDatePickerOpen(false)} />
-
-            <div className="date-picker-popover">
-              <h4>تصفية حسب التاريخ</h4>
-
-              <div className="date-picker-presets">
-                {PERIOD_PRESETS.map((p) => (
-                  <button
-                    key={p.key}
-                    className={`date-preset ${timePeriod === p.key ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setTimePeriod(p.key)
-                      setAppliedCustomStart(null)
-                      setAppliedCustomEnd(null)
-                      setIsDatePickerOpen(false)
-                    }}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="date-picker-custom">
-                <p>أو اختر فترة مخصصة:</p>
-                <label className="date-picker-custom__field">
-                  <span>من:</span>
-                  <input type="date" value={customStart} onChange={(e) => setCustomStart(e.target.value)} />
-                </label>
-                <label className="date-picker-custom__field">
-                  <span>إلى:</span>
-                  <input type="date" value={customEnd} onChange={(e) => setCustomEnd(e.target.value)} />
-                </label>
-              </div>
-
-              <div className="date-picker-actions">
-                <button
-                  className="date-picker-actions__apply"
-                  onClick={() => {
-                    if (!customStart) {
-                      alert('يرجى تحديد تاريخ البدء للفترة المخصصة.')
-                      return
-                    }
-                    setTimePeriod('custom')
-                    setAppliedCustomStart(customStart)
-                    setAppliedCustomEnd(customEnd)
-                    setIsDatePickerOpen(false)
-                  }}
-                >
-                  تطبيق مخصص
-                </button>
-                <button
-                  className="date-picker-actions__reset"
-                  onClick={() => {
-                    setCustomStart('')
-                    setCustomEnd('')
-                    setAppliedCustomStart(null)
-                    setAppliedCustomEnd(null)
-                    setTimePeriod('30-days')
-                    setIsDatePickerOpen(false)
-                  }}
-                >
-                  إعادة تعيين
-                </button>
-              </div>
-            </div>
-          </>
+          <DatePickerPopover
+            timePeriod={timePeriod}
+            setTimePeriod={setTimePeriod}
+            customStart={customStart}
+            setCustomStart={setCustomStart}
+            customEnd={customEnd}
+            setCustomEnd={setCustomEnd}
+            setAppliedCustomStart={setAppliedCustomStart}
+            setAppliedCustomEnd={setAppliedCustomEnd}
+            setIsDatePickerOpen={setIsDatePickerOpen}
+          />
         )}
       </div>
     </header>

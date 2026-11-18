@@ -5,38 +5,13 @@ import { AvailabilityModal } from '../../../availability/index.js'
 
 export default function SearchInsightsPage() {
   const {
-    insights,
-    isLoading,
-    errorMessage,
-    period,
-    setPeriod,
-    queryFilter,
-    setQueryFilter,
-    statusFilter,
-    setStatusFilter,
-    sortBy,
-    setSortBy,
-    activeTab,
-    requests,
-    requestStatus,
-    setRequestStatus,
-    requestError,
-    products,
-    linkedProductIds,
-    setLinkedProductIds,
-    modalData,
-    setModalData,
-    modalProductSearch,
-    setModalProductSearch,
-    tableProductSearches,
-    setTableProductSearches,
-    copiedRequestId,
-    toastMessage,
-    handleCopyPhone,
-    openUpdateModal,
-    handleModalSubmit,
-    selectTab,
-    filteredQueries,
+    insights, isLoading, errorMessage, period, setPeriod,
+    queryFilter, setQueryFilter, statusFilter, setStatusFilter, sortBy, setSortBy,
+    activeTab, requests, requestStatus, setRequestStatus, requestError,
+    products, linkedProductIds, setLinkedProductIds, modalData, setModalData,
+    modalProductSearch, setModalProductSearch, tableProductSearches, setTableProductSearches,
+    copiedRequestId, toastMessage, handleCopyPhone, openUpdateModal, handleModalSubmit,
+    selectTab, filteredQueries,
   } = useSearchInsightsData()
 
   return (
@@ -55,43 +30,27 @@ export default function SearchInsightsPage() {
 
       {activeTab === 'insights' ? (
         <SearchInsightsTab
-          insights={insights}
-          isLoading={isLoading}
-          errorMessage={errorMessage}
-          period={period}
-          setPeriod={setPeriod}
-          queryFilter={queryFilter}
-          setQueryFilter={setQueryFilter}
-          statusFilter={statusFilter}
-          setStatusFilter={setStatusFilter}
-          sortBy={sortBy}
-          setSortBy={setSortBy}
+          insights={insights} isLoading={isLoading} errorMessage={errorMessage}
+          period={period} setPeriod={setPeriod} queryFilter={queryFilter}
+          setQueryFilter={setQueryFilter} statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter} sortBy={sortBy} setSortBy={setSortBy}
           filteredQueries={filteredQueries}
         />
       ) : (
         <AvailabilityRequestsTab
-          requestStatus={requestStatus}
-          setRequestStatus={setRequestStatus}
-          requestError={requestError}
-          requests={requests}
-          copiedRequestId={copiedRequestId}
-          handleCopyPhone={handleCopyPhone}
-          tableProductSearches={tableProductSearches}
-          setTableProductSearches={setTableProductSearches}
-          linkedProductIds={linkedProductIds}
-          setLinkedProductIds={setLinkedProductIds}
-          products={products}
-          openUpdateModal={openUpdateModal}
+          requestStatus={requestStatus} setRequestStatus={setRequestStatus}
+          requestError={requestError} requests={requests}
+          copiedRequestId={copiedRequestId} handleCopyPhone={handleCopyPhone}
+          tableProductSearches={tableProductSearches} setTableProductSearches={setTableProductSearches}
+          linkedProductIds={linkedProductIds} setLinkedProductIds={setLinkedProductIds}
+          products={products} openUpdateModal={openUpdateModal}
         />
       )}
 
       <AvailabilityModal
-        modalData={modalData}
-        setModalData={setModalData}
-        handleModalSubmit={handleModalSubmit}
-        modalProductSearch={modalProductSearch}
-        setModalProductSearch={setModalProductSearch}
-        products={products}
+        modalData={modalData} setModalData={setModalData}
+        handleModalSubmit={handleModalSubmit} modalProductSearch={modalProductSearch}
+        setModalProductSearch={setModalProductSearch} products={products}
       />
 
       {toastMessage && (

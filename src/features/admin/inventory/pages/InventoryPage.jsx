@@ -1,164 +1,34 @@
 import { useNavigate } from 'react-router-dom'
 import { useInventoryData } from '../hooks/useInventoryData.js'
 import { InventoryMetrics } from '../components/InventoryMetrics.jsx'
-import { InventoryToolbar } from '../components/InventoryToolbar.jsx'
-import { InventoryTable } from '../components/InventoryTable.jsx'
-import { BulkDiscountModal } from '../components/BulkDiscountModal.jsx'
-import { QuickDiscountModal } from '../components/QuickDiscountModal.jsx'
-import { ConfirmModal } from '../../../../shared/ui/ConfirmModal.jsx'
+import { InventoryPageHeader } from './inventory-page/InventoryPageHeader.jsx'
+import { InventoryPageControls } from './inventory-page/InventoryPageControls.jsx'
+import { InventoryPageModals } from './inventory-page/InventoryPageModals.jsx'
 
 export default function InventoryPage() {
   const navigate = useNavigate()
-  const {
-    errorMessage,
-    searchTerm,
-    setSearchTerm,
-    searchFocused,
-    setSearchFocused,
-    deletingProductId,
-    resettingProductId,
-    isFilterOpen,
-    setIsFilterOpen,
-    selectedCategory,
-    setSelectedCategory,
-    selectedStatus,
-    setSelectedStatus,
-    selectedBrand,
-    setSelectedBrand,
-    sortBy,
-    setSortBy,
-    isExporting,
-    isBulkDiscountOpen,
-    setIsBulkDiscountOpen,
-    isApplyingDiscount,
-    quickDiscountProduct,
-    setQuickDiscountProduct,
-    isSavingQuickDiscount,
-    confirmModal,
-    closeConfirmModal,
-    setCurrentPage,
-    totalProductsCount,
-    activeBrandsCount,
-    lowStockCount,
-    totalInventoryValue,
-    categoriesList,
-    brandsList,
-    sortedProducts,
-    visibleProducts,
-    visibleCount,
-    hasMoreProducts,
-    handleExport,
-    handleResetFilters,
-    productDeleted,
-    handleResetProductDiscount,
-    handleReapplyProductDiscount,
-    handleApplyBulkDiscount,
-    handleClearBulkDiscounts,
-    handleSaveQuickDiscount,
-    isLoading,
-  } = useInventoryData()
-
-  const handleLoadMoreProducts = () => {
-    if (!hasMoreProducts) return
-    setCurrentPage((prev) => prev + 1)
-  }
+  const inventory = useInventoryData()
 
   return (
     <>
-      <header className="dashboard-header">
-        <div>
-          <h2>مخزون المنتجات</h2>
-          <p className="text-on-surface-variant font-body-md">إدارة كتالوج المنتجات الفاخرة ومستويات المخزون.</p>
-        </div>
-        <div className="header-actions">
-          <button className="add-product-btn" onClick={() => navigate('/admin/inventory/add')}>
-            <span className="material-symbols-outlined">add</span>
-            إضافة منتج
-          </button>
-        </div>
-      </header>
-
-      {errorMessage ? (
-        <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
-          {errorMessage}
-        </div>
-      ) : null}
+      <InventoryPageHeader
+        errorMessage={inventory.errorMessage}
+        onAddProduct={() => navigate('/admin/inventory/add')}
+      />
 
       <InventoryMetrics
-        totalProductsCount={totalProductsCount}
-        activeBrandsCount={activeBrandsCount}
-        lowStockCount={lowStockCount}
-        totalInventoryValue={totalInventoryValue}
+        totalProductsCount={inventory.totalProductsCount}
+        activeBrandsCount={inventory.activeBrandsCount}
+        lowStockCount={inventory.lowStockCount}
+        totalInventoryValue={inventory.totalInventoryValue}
       />
 
-      <section className="table-controls-wrapper">
-        <InventoryToolbar
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-          searchFocused={searchFocused}
-          setSearchFocused={setSearchFocused}
-          isFilterOpen={isFilterOpen}
-          setIsFilterOpen={setIsFilterOpen}
-          isExporting={isExporting}
-          handleExport={handleExport}
-          onOpenBulkDiscount={() => setIsBulkDiscountOpen(true)}
-          onOpenImageAudit={() => navigate('/admin/inventory/image-audit')}
-          selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
-          categoriesList={categoriesList}
-          selectedBrand={selectedBrand}
-          setSelectedBrand={setSelectedBrand}
-          brandsList={brandsList}
-          selectedStatus={selectedStatus}
-          setSelectedStatus={setSelectedStatus}
-          sortBy={sortBy}
-          setSortBy={setSortBy}
-          handleResetFilters={handleResetFilters}
-        />
-
-        <InventoryTable
-          isLoading={isLoading}
-          paginatedProducts={visibleProducts}
-          deletingProductId={deletingProductId}
-          resettingProductId={resettingProductId}
-          onDeleteProduct={productDeleted}
-          onResetProductDiscount={handleResetProductDiscount}
-          onReapplyProductDiscount={handleReapplyProductDiscount}
-          onOpenQuickDiscount={(prod) => setQuickDiscountProduct(prod)}
-          sortedProductsCount={sortedProducts.length}
-          visibleCount={visibleCount}
-          onLoadMore={handleLoadMoreProducts}
-        />
-      </section>
-
-      <BulkDiscountModal
-        isOpen={isBulkDiscountOpen}
-        onClose={() => setIsBulkDiscountOpen(false)}
-        targetCount={sortedProducts.length}
-        onApplyDiscount={handleApplyBulkDiscount}
-        onClearDiscounts={handleClearBulkDiscounts}
-        isProcessing={isApplyingDiscount}
+      <InventoryPageControls
+        inventory={inventory}
+        onOpenImageAudit={() => navigate('/admin/inventory/image-audit')}
       />
 
-      <QuickDiscountModal
-        isOpen={Boolean(quickDiscountProduct)}
-        onClose={() => setQuickDiscountProduct(null)}
-        product={quickDiscountProduct}
-        onSave={handleSaveQuickDiscount}
-        isSaving={isSavingQuickDiscount}
-      />
-
-      <ConfirmModal
-        isOpen={confirmModal.isOpen}
-        onClose={closeConfirmModal}
-        onConfirm={confirmModal.onConfirm}
-        title={confirmModal.title}
-        message={confirmModal.message}
-        confirmText={confirmModal.confirmText}
-        confirmVariant={confirmModal.confirmVariant}
-        icon={confirmModal.icon}
-        isLoading={confirmModal.isLoading}
-      />
+      <InventoryPageModals inventory={inventory} />
     </>
   )
 }

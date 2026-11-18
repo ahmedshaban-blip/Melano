@@ -2,12 +2,8 @@ import { useNavigate } from 'react-router-dom'
 import { useProductForm } from '../hooks/useProductForm.js'
 import { ProductFormFields } from '../components/ProductFormFields.jsx'
 import { ProductImageUpload } from '../components/ProductImageUpload.jsx'
-
-const saveMessages = {
-  idle: 'حفظ المنتج',
-  saving: 'جاري الحفظ...',
-  success: 'تم الحفظ بنجاح',
-}
+import { AddProductPageHeader } from './add-product/AddProductPageHeader.jsx'
+import { AddProductPageBanners } from './add-product/AddProductPageBanners.jsx'
 
 export default function AddProductPage() {
   const navigate = useNavigate()
@@ -36,45 +32,14 @@ export default function AddProductPage() {
 
   return (
     <>
-      <header className="dashboard-header">
-        <div>
-          <h2>{isEditMode ? 'تعديل بيانات المنتج' : 'إضافة منتج جديد'}</h2>
-        </div>
-        <div className="header-actions">
-          <button
-            className="action-btn action-btn--ghost"
-            onClick={() => navigate('/admin/inventory')}
-            disabled={saveStatus !== 'idle'}
-          >
-            إلغاء
-          </button>
+      <AddProductPageHeader
+        isEditMode={isEditMode}
+        saveStatus={saveStatus}
+        onCancel={() => navigate('/admin/inventory')}
+        onSubmit={productFormSubmitted}
+      />
 
-          <button
-            className="save-product-btn"
-            onClick={productFormSubmitted}
-            disabled={saveStatus !== 'idle'}
-            style={
-              saveStatus === 'success'
-                ? { backgroundColor: 'var(--color-success, #1e7e34)', color: '#ffffff' }
-                : {}
-            }
-          >
-            {isEditMode && saveStatus === 'idle' ? 'تحديث المنتج' : saveMessages[saveStatus]}
-          </button>
-        </div>
-      </header>
-
-      {isLoadingProduct ? (
-        <div className="luxury-dashboard-card" style={{ marginBottom: '24px', padding: '16px' }}>
-          جاري تحميل بيانات المنتج من قاعدة البيانات...
-        </div>
-      ) : null}
-
-      {errorMessage ? (
-        <div role="alert" className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
-          {errorMessage}
-        </div>
-      ) : null}
+      <AddProductPageBanners isLoadingProduct={isLoadingProduct} errorMessage={errorMessage} />
 
       <form onSubmit={productFormSubmitted} className="add-product-grid" style={isLoadingProduct ? { opacity: 0.6, pointerEvents: 'none' } : undefined}>
         <ProductFormFields

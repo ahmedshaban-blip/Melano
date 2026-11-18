@@ -6,31 +6,11 @@ import { ClientDetailsDrawer } from '../components/ClientDetailsDrawer.jsx'
 
 export default function ClientsPage() {
   const {
-    loading,
-    error,
-    searchTerm,
-    setSearchTerm,
-    isAddOpen,
-    setIsAddOpen,
-    selectedClient,
-    isDetailsOpen,
-    setIsDetailsOpen,
-    isSubmitting,
-    formData,
-    totalClients,
-    activeClients,
-    newClients,
-    vipClients,
-    filteredClients,
-    handleDeleteClient,
-    handleInputChange,
-    handleAddSubmit,
-    openDetails,
-    formatSpent,
-    page,
-    setPage,
-    pageSize,
-    hasMore,
+    loading, error, searchTerm, setSearchTerm, isAddOpen, setIsAddOpen,
+    selectedClient, isDetailsOpen, setIsDetailsOpen, isSubmitting, formData,
+    totalClients, activeClients, newClients, vipClients, filteredClients,
+    handleDeleteClient, handleInputChange, handleAddSubmit, openDetails, formatSpent,
+    page, setPage, pageSize, hasMore,
   } = useClientsData()
 
   return (
@@ -64,41 +44,24 @@ export default function ClientsPage() {
       ) : null}
 
       <ClientsMetrics
-        loading={loading}
-        totalClients={totalClients}
-        activeClients={activeClients}
-        newClients={newClients}
-        vipClients={vipClients}
+        loading={loading} totalClients={totalClients} activeClients={activeClients}
+        newClients={newClients} vipClients={vipClients}
       />
 
       <ClientsTable
-        loading={loading}
-        filteredClients={filteredClients}
-        totalClients={totalClients}
-        formatSpent={formatSpent}
-        onOpenDetails={openDetails}
-        onDeleteClient={handleDeleteClient}
-        page={page}
-        pageSize={pageSize}
-        hasMore={hasMore}
-        onPageChange={setPage}
+        loading={loading} filteredClients={filteredClients} totalClients={totalClients}
+        formatSpent={formatSpent} onOpenDetails={openDetails} onDeleteClient={handleDeleteClient}
+        page={page} pageSize={pageSize} hasMore={hasMore} onPageChange={setPage}
       />
 
       <AddClientModal
-        isAddOpen={isAddOpen}
-        setIsAddOpen={setIsAddOpen}
-        formData={formData}
-        handleInputChange={handleInputChange}
-        handleAddSubmit={handleAddSubmit}
-        isSubmitting={isSubmitting}
+        isAddOpen={isAddOpen} setIsAddOpen={setIsAddOpen} formData={formData}
+        handleInputChange={handleInputChange} handleAddSubmit={handleAddSubmit} isSubmitting={isSubmitting}
       />
 
       <ClientDetailsDrawer
-        isDetailsOpen={isDetailsOpen}
-        setIsDetailsOpen={setIsDetailsOpen}
-        selectedClient={selectedClient}
-        formatSpent={formatSpent}
-        onDeleteClient={handleDeleteClient}
+        isDetailsOpen={isDetailsOpen} setIsDetailsOpen={setIsDetailsOpen}
+        selectedClient={selectedClient} formatSpent={formatSpent} onDeleteClient={handleDeleteClient}
       />
     </>
   )

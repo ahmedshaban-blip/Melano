@@ -1,51 +1,10 @@
 'use no memo'
 
-import { memo, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-
-const ROW_HEIGHT = 60
-const ROW_OVERSCAN = 8
-const DATE_FORMATTER = new Intl.DateTimeFormat('ar-EG', {
-  day: 'numeric',
-  month: 'short',
-  hour: 'numeric',
-  minute: '2-digit',
-})
-
-const SearchInsightRow = memo(function SearchInsightRow({ insight, rowIndex, measureRef }) {
-  return (
-    <tr
-      ref={measureRef}
-      data-index={rowIndex}
-      className="search-insights-data-row"
-      aria-rowindex={rowIndex + 2}
-      data-testid="search-insight-row"
-    >
-      <td><strong className="search-insights-query" title={insight.query}>{insight.query}</strong></td>
-      <td>{insight.searchCount}</td>
-      <td>
-        {insight.zeroResultsCount > 0 ? (
-          <span className="search-insights-zero">
-            <span className="material-symbols-outlined" style={{ fontSize: '0.85rem' }} aria-hidden="true">error</span>
-            {insight.zeroResultsCount}
-          </span>
-        ) : <span>0</span>}
-      </td>
-      <td>{insight.resultClicks}</td>
-      <td>{insight.cartAdditions}</td>
-      <td>{DATE_FORMATTER.format(new Date(insight.lastSearchedAt))}</td>
-    </tr>
-  )
-})
-
-function SpacerRow({ height }) {
-  if (height <= 0) return null
-  return (
-    <tr className="search-insights-virtual-spacer" aria-hidden="true">
-      <td colSpan="6" style={{ height }} />
-    </tr>
-  )
-}
+import { ROW_HEIGHT, ROW_OVERSCAN } from './search-insights-table/searchInsightsTableConstants.js'
+import { SearchInsightRow } from './search-insights-table/SearchInsightRow.jsx'
+import { SpacerRow } from './search-insights-table/SpacerRow.jsx'
 
 export function SearchInsightsVirtualTable({ queries, resetKey }) {
   const viewportRef = useRef(null)

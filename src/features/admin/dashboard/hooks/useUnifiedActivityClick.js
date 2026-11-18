@@ -1,56 +1,16 @@
 import { useState } from 'react'
 import { fetchCustomerById } from '../../../account/index.js'
-import { productRow, dashboardProductFromRow, productImageUrlFallback } from '../../../catalog/index.js'
+import { productRow, dashboardProductFromRow } from '../../../catalog/index.js'
+import { CUSTOMER_ID_PREFIX, PRODUCT_ID_PREFIX, fallbackRestockProduct, isCustomerEvent, isOrderEvent, isStockEvent } from './unifiedActivityHelpers.js'
 
-const CUSTOMER_ID_PREFIX = /^customer-/
-const PRODUCT_ID_PREFIX = /^(stock|product)-/
-
-const ORDER_EVENT_TYPES = ['orders', 'order']
-const STOCK_EVENT_TYPES = ['stock', 'products']
-const CUSTOMER_EVENT_TYPES = ['customers', 'customer']
-
-const FALLBACK_STOCK_STATUS = 'مخزون منخفض'
-const FALLBACK_STOCK_STATUS_CLASS = 'status-low'
-const FALLBACK_STOCK_QUANTITY = 5
-
-function isOrderEvent(event, eventId) {
-  return eventId.startsWith('order-') || ORDER_EVENT_TYPES.includes(event.type)
-}
-
-function isStockEvent(event, eventId) {
-  return (
-    eventId.startsWith('stock-') ||
-    eventId.startsWith('product-') ||
-    Boolean(event.productId) ||
-    STOCK_EVENT_TYPES.includes(event.type)
-  )
-}
-
-function isCustomerEvent(event, eventId) {
-  return eventId.startsWith('customer-') || CUSTOMER_EVENT_TYPES.includes(event.type)
-}
-
-function fallbackRestockProduct(rawProductId, title) {
-  return {
-    id: rawProductId || 'prod-1',
-    title: title || 'منتج ميلانو',
-    status: FALLBACK_STOCK_STATUS,
-    statusClass: FALLBACK_STOCK_STATUS_CLASS,
-    quantity: FALLBACK_STOCK_QUANTITY,
-    imageUrl: productImageUrlFallback(),
-  }
-}
-
-/**
- * Routes a realtime activity event to the modal it belongs to: orders open the
- * order tracker, stock events open the restock modal, and customer events open
- * the client card.
- *
- * Stock events are the soft one — the event may reference a product that is not
- * in the current spotlight window, so it falls back to the loaded product, then
- * to a synthetic low-stock row when the database is unreachable, keeping the
- * restock flow reachable instead of dropping the click.
- */
+// Routes a realtime activity event to the modal it belongs to: orders open the
+// order tracker, stock events open the restock modal, and customer events open
+// the client card.
+//
+// Stock events are the soft one — the event may reference a product that is not
+// in the current spotlight window, so it falls back to the loaded product, then
+// to a synthetic low-stock row when the database is unreachable, keeping the
+// restock flow reachable instead of dropping the click.
 export function useUnifiedActivityClick({
   spotlightProducts,
   markAsRead,

@@ -8,44 +8,20 @@ import { AnalyticsTables } from '../components/AnalyticsTables.jsx'
 
 export default function AnalyticsPage() {
   const {
-    timePeriod,
-    setTimePeriod,
-    customStart,
-    setCustomStart,
-    customEnd,
-    setCustomEnd,
-    setAppliedCustomStart,
-    setAppliedCustomEnd,
-    isDatePickerOpen,
-    setIsDatePickerOpen,
-    chartMode,
-    setChartMode,
-    hoveredPointIndex,
-    setHoveredPointIndex,
-    isLoading,
-    errorMsg,
-    data,
-    getPeriodLabel,
-    trends,
-    chartPoints,
-    linePath,
-    areaPath,
+    timePeriod, setTimePeriod, customStart, setCustomStart, customEnd, setCustomEnd,
+    setAppliedCustomStart, setAppliedCustomEnd, isDatePickerOpen, setIsDatePickerOpen,
+    chartMode, setChartMode, hoveredPointIndex, setHoveredPointIndex,
+    isLoading, errorMsg, data, getPeriodLabel, trends, chartPoints, linePath, areaPath,
   } = useAnalyticsData()
 
   return (
     <>
       <AnalyticsHeader
-        getPeriodLabel={getPeriodLabel}
-        isDatePickerOpen={isDatePickerOpen}
-        setIsDatePickerOpen={setIsDatePickerOpen}
-        timePeriod={timePeriod}
-        setTimePeriod={setTimePeriod}
-        customStart={customStart}
-        setCustomStart={setCustomStart}
-        customEnd={customEnd}
-        setCustomEnd={setCustomEnd}
-        setAppliedCustomStart={setAppliedCustomStart}
-        setAppliedCustomEnd={setAppliedCustomEnd}
+        getPeriodLabel={getPeriodLabel} isDatePickerOpen={isDatePickerOpen}
+        setIsDatePickerOpen={setIsDatePickerOpen} timePeriod={timePeriod}
+        setTimePeriod={setTimePeriod} customStart={customStart} setCustomStart={setCustomStart}
+        customEnd={customEnd} setCustomEnd={setCustomEnd}
+        setAppliedCustomStart={setAppliedCustomStart} setAppliedCustomEnd={setAppliedCustomEnd}
       />
 
       {errorMsg && (
@@ -54,35 +30,23 @@ export default function AnalyticsPage() {
         </div>
       )}
 
-      <AnalyticsMetricsGrid
-        metrics={data.metrics}
-        isLoading={isLoading}
-      />
+      <AnalyticsMetricsGrid metrics={data.metrics} isLoading={isLoading} />
 
       <AnalyticsChartSection
-        chartMode={chartMode}
-        setChartMode={setChartMode}
-        isLoading={isLoading}
-        trends={trends}
-        areaPath={areaPath}
-        linePath={linePath}
-        chartPoints={chartPoints}
-        hoveredPointIndex={hoveredPointIndex}
-        setHoveredPointIndex={setHoveredPointIndex}
+        chartMode={chartMode} setChartMode={setChartMode} isLoading={isLoading}
+        trends={trends} areaPath={areaPath} linePath={linePath} chartPoints={chartPoints}
+        hoveredPointIndex={hoveredPointIndex} setHoveredPointIndex={setHoveredPointIndex}
         categorySales={data.categorySales}
       />
 
       <AnalyticsBreakdownCards
         orderStatusDistribution={data.orderStatusDistribution}
-        brandSales={data.brandSales}
-        isLoading={isLoading}
+        brandSales={data.brandSales} isLoading={isLoading}
       />
 
       <AnalyticsTables
-        topProducts={data.topProducts}
-        wishlistInsights={data.wishlistInsights}
-        topCustomers={data.topCustomers}
-        isLoading={isLoading}
+        topProducts={data.topProducts} wishlistInsights={data.wishlistInsights}
+        topCustomers={data.topCustomers} isLoading={isLoading}
       />
 
       <footer className="admin-footer-copyright">

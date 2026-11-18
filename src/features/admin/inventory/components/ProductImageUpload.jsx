@@ -1,5 +1,6 @@
 import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
-import { IMAGE_UNREACHABLE_MESSAGE } from '../services/imageUrlVerification.js'
+import { ProductImageUrlField } from './product-image-upload/ProductImageUrlField.jsx'
+import { ProductThumbnailSlots } from './product-image-upload/ProductThumbnailSlots.jsx'
 
 export function ProductImageUpload({
   imagePreviewUrl,
@@ -9,11 +10,6 @@ export function ProductImageUpload({
   uploadedImageFile,
   imageCheckStatus = 'idle',
 }) {
-  const urlHint = {
-    checking: { text: 'جاري التحقق من إمكانية عرض الصورة…', color: 'var(--color-on-surface-variant)' },
-    invalid: { text: IMAGE_UNREACHABLE_MESSAGE, color: '#b3261e' },
-  }[imageCheckStatus]
-
   return (
     <section className="form-section-card" style={{ padding: '24px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
@@ -50,24 +46,11 @@ export function ProductImageUpload({
           style={{ display: 'none' }}
         />
 
-        <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label className="font-label-md text-on-surface-variant">رابط صورة من الإنترنت</label>
-          <input
-            className="form-input"
-            placeholder="https://example.com/product.jpg"
-            type="url"
-            value={externalImageUrl}
-            onChange={externalImageChanged}
-          />
-          {urlHint ? (
-            <p
-              role={imageCheckStatus === 'invalid' ? 'alert' : 'status'}
-              style={{ margin: 0, fontSize: '0.875rem', color: urlHint.color }}
-            >
-              {urlHint.text}
-            </p>
-          ) : null}
-        </div>
+        <ProductImageUrlField
+          externalImageUrl={externalImageUrl}
+          externalImageChanged={externalImageChanged}
+          imageCheckStatus={imageCheckStatus}
+        />
 
         {uploadedImageFile ? (
           <p className="text-on-surface-variant font-body-md" style={{ margin: 0 }}>
@@ -75,17 +58,7 @@ export function ProductImageUpload({
           </p>
         ) : null}
 
-        <div className="thumbnails-grid">
-          <div className="thumbnail-slot">
-            <span className="material-symbols-outlined">add</span>
-          </div>
-          <div className="thumbnail-slot">
-            <span className="material-symbols-outlined">add</span>
-          </div>
-          <div className="thumbnail-slot">
-            <span className="material-symbols-outlined">add</span>
-          </div>
-        </div>
+        <ProductThumbnailSlots />
       </div>
     </section>
   )

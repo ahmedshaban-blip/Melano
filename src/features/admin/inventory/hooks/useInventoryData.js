@@ -1,17 +1,8 @@
-import { useState } from 'react'
-import {
-  INVENTORY_ITEMS_PER_PAGE,
-  createFilterParams,
-  didFilterParamsChange,
-  filterProducts,
-  getInventoryMetrics,
-  getInventoryOptions,
-  paginateProducts,
-  sortProducts,
-} from './inventoryDataTransforms.js'
+import { useInventoryFilters } from './useInventoryFilters.js'
 import { useInventoryProducts } from './useInventoryProducts.js'
 import { useInventoryExport } from './useInventoryExport.js'
 import { useInventoryDiscounts } from './useInventoryDiscounts.js'
+import { INVENTORY_ITEMS_PER_PAGE, filterProducts, getInventoryMetrics, getInventoryOptions, paginateProducts, sortProducts } from './inventoryDataTransforms.js'
 
 /**
  * Composes the inventory admin state from three concerns — product loading,
@@ -19,33 +10,10 @@ import { useInventoryDiscounts } from './useInventoryDiscounts.js'
  * state that the table UI drives.
  */
 export function useInventoryData() {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [searchFocused, setSearchFocused] = useState(false)
-
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [selectedStatus, setSelectedStatus] = useState('all')
-  const [selectedBrand, setSelectedBrand] = useState('all')
-  const [sortBy, setSortBy] = useState('none')
-
-  const [currentPage, setCurrentPage] = useState(1)
+  const filters = useInventoryFilters()
   const itemsPerPage = INVENTORY_ITEMS_PER_PAGE
 
   const { products, isLoading, errorMessage, loadProducts, removeProduct } = useInventoryProducts()
-
-  const [prevFilterParams, setPrevFilterParams] = useState({
-    searchTerm,
-    selectedCategory,
-    selectedStatus,
-    selectedBrand,
-    sortBy,
-  })
-  const filterParams = createFilterParams({ searchTerm, selectedCategory, selectedStatus, selectedBrand, sortBy })
-
-  if (didFilterParamsChange(prevFilterParams, filterParams)) {
-    setPrevFilterParams(filterParams)
-    setCurrentPage(1)
-  }
 
   const {
     totalProductsCount,
@@ -56,51 +24,42 @@ export function useInventoryData() {
 
   const { categoriesList, brandsList } = getInventoryOptions(products)
 
-  const filteredProducts = filterProducts(products, filterParams)
-  const sortedProducts = sortProducts(filteredProducts, sortBy)
-  const { totalPages, paginatedProducts } = paginateProducts(sortedProducts, currentPage, itemsPerPage)
+  const filteredProducts = filterProducts(products, filters.filterParams)
+  const sortedProducts = sortProducts(filteredProducts, filters.sortBy)
+  const { totalPages, paginatedProducts } = paginateProducts(sortedProducts, filters.currentPage, itemsPerPage)
 
   // Incremental loading UI: `currentPage` still drives how many batches are
   // revealed, but instead of slicing a single page we accumulate every loaded
   // batch from the start. The original paginated slice is kept untouched so the
   // existing pagination logic (and its consumers) keep working unchanged.
-  const visibleCount = currentPage * itemsPerPage
+  const visibleCount = filters.currentPage * itemsPerPage
   const visibleProducts = sortedProducts.slice(0, visibleCount)
   const hasMoreProducts = visibleCount < sortedProducts.length
 
   const { isExporting, handleExport } = useInventoryExport(sortedProducts)
-
   const discounts = useInventoryDiscounts({ removeProduct, sortedProducts, loadProducts })
-
-  const handleResetFilters = () => {
-    setSelectedCategory('all')
-    setSelectedBrand('all')
-    setSelectedStatus('all')
-    setSortBy('none')
-    setSearchTerm('')
-  }
 
   return {
     products,
     isLoading,
     errorMessage,
-    searchTerm,
-    setSearchTerm,
-    searchFocused,
-    setSearchFocused,
-    isFilterOpen,
-    setIsFilterOpen,
-    selectedCategory,
-    setSelectedCategory,
-    selectedStatus,
-    setSelectedStatus,
-    selectedBrand,
-    setSelectedBrand,
-    sortBy,
-    setSortBy,
+    searchTerm: filters.searchTerm,
+    setSearchTerm: filters.setSearchTerm,
+    searchFocused: filters.searchFocused,
+    setSearchFocused: filters.setSearchFocused,
+    isFilterOpen: filters.isFilterOpen,
+    setIsFilterOpen: filters.setIsFilterOpen,
+    selectedCategory: filters.selectedCategory,
+    setSelectedCategory: filters.setSelectedCategory,
+    selectedStatus: filters.selectedStatus,
+    setSelectedStatus: filters.setSelectedStatus,
+    selectedBrand: filters.selectedBrand,
+    setSelectedBrand: filters.setSelectedBrand,
+    sortBy: filters.sortBy,
+    setSortBy: filters.setSortBy,
     isExporting,
-    currentPage,
-    setCurrentPage,
+    currentPage: filters.currentPage,
+    setCurrentPage: filters.setCurrentPage,
     totalProductsCount,
     activeBrandsCount,
     lowStockCount,
@@ -115,7 +74,7 @@ export function useInventoryData() {
     visibleCount,
     hasMoreProducts,
     handleExport,
-    handleResetFilters,
+    handleResetFilters: filters.handleResetFilters,
     ...discounts,
   }
 }
