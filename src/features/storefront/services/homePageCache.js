@@ -1,61 +1,15 @@
-import { activeProductRows } from '../../catalog/index.js'
-
-const CACHE_TTL_MS = 5 * 60 * 1000
-
-function readCache(key) {
-    try {
-        const cachedValue = window.localStorage.getItem(key)
-        if (!cachedValue) return null
-
-        const entry = JSON.parse(cachedValue)
-        if (!entry || !('value' in entry) || typeof entry.cachedAt !== 'number') return null
-
-        return entry
-    } catch {
-        return null
-    }
-}
-
-function writeCache(key, cachedPayload) {
-    try {
-        window.localStorage.setItem(key, JSON.stringify({ value: cachedPayload, cachedAt: Date.now() }))
-    } catch {
-        // The home page remains functional when browser storage is unavailable.
-    }
-}
-
-export async function staleWhileRevalidate({ key, fetcher, onUpdate }) {
-    const cachedEntry = readCache(key)
-    const isFresh = Boolean(cachedEntry) && Date.now() - cachedEntry.cachedAt < CACHE_TTL_MS
-
-    if (cachedEntry) {
-        onUpdate(cachedEntry.value, { isFresh })
-    }
-
-    /* Fresh data is final. Revalidating it anyway was a second identical request
-       whose response re-rendered every product grid in the middle of the home
-       page's entrance animation (measured: long tasks of 239ms and 255ms plus a
-       182ms relayout inside the animation window). */
-    if (isFresh) return cachedEntry.value
-
-    try {
-        const refreshedPayload = await fetcher()
-        writeCache(key, refreshedPayload)
-        onUpdate(refreshedPayload, { isFresh: true })
-        return refreshedPayload
-    } catch (error) {
-        if (cachedEntry) return cachedEntry.value
-        throw error
-    }
-}
-
-const ACTIVE_PRODUCTS_KEY = 'melano:home:active-products'
-
 /**
+ * Home-page data loading: a localStorage-backed stale-while-revalidate cache and
+ * the active-product request primed from `main.jsx`.
+ *
+ * Split into focused modules — storage, the stale-while-revalidate path, and the
+ * active-product promise — while this file stays the stable entry point every
+ * importer already resolves as `../services/homePageCache.js`.
+ *
  * The live promise for the active-product rows, and the last rows it resolved to.
  *
- * Why this exists
- * ---------------
+ * Why priming exists
+ * ------------------
  * `HomePage` used to start the Supabase read in its own mount effect. Measured on
  * the production build, that read lands *inside* the entrance window and its state
  * update is what the grids re-render against: blocking `*.supabase.co` moved the
@@ -73,56 +27,12 @@ const ACTIVE_PRODUCTS_KEY = 'melano:home:active-products'
  * `fetchActiveProducts()` de-duplicates: while a request is in flight, every caller
  * gets the same promise. Without that, priming and the page's own
  * stale-while-revalidate would fire the same query twice.
+ *
+ * @module services/homePageCache
  */
-let inFlightActiveProducts = null
-let primedActiveProducts = null
-
-/**
- * Start (or join) the active-product request. Called from `main.jsx`.
- * @returns {Promise<Array>} the product rows
- */
-export function fetchActiveProducts() {
-    if (inFlightActiveProducts) return inFlightActiveProducts
-
-    inFlightActiveProducts = activeProductRows()
-        .then((rows) => {
-            primedActiveProducts = rows
-            writeCache(ACTIVE_PRODUCTS_KEY, rows)
-            return rows
-        })
-        .finally(() => {
-            // Released on settle so a later mount still revalidates. The resolved
-            // value is kept in `primedActiveProducts` for a synchronous read.
-            inFlightActiveProducts = null
-        })
-
-    return inFlightActiveProducts
-}
-
-/**
- * Kick the request off before React mounts. Safe to call more than once.
- * @returns {Promise<Array>|null}
- */
-export function primeActiveProducts() {
-    // A cached response is already good enough to render from, and the page's own
-    // revalidation will refresh it.
-    const cached = readCache(ACTIVE_PRODUCTS_KEY)
-    if (cached && Array.isArray(cached.value)) {
-        primedActiveProducts = cached.value
-        return Promise.resolve(cached.value)
-    }
-
-    return fetchActiveProducts().catch((error) => {
-        // The page handles its own error state; priming is best-effort.
-        console.error('Failed to prime home products:', error)
-        return null
-    })
-}
-
-/**
- * What has already arrived, synchronously, for a `useState` initialiser.
- * @returns {Array|null}
- */
-export function readPrimedProducts() {
-    return primedActiveProducts
-}
+export { staleWhileRevalidate } from './homeStaleWhileRevalidate.js'
+export {
+    fetchActiveProducts,
+    primeActiveProducts,
+    readPrimedProducts,
+} from './homeActiveProductsCache.js'

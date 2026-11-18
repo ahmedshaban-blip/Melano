@@ -1,4 +1,17 @@
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { LegalPolicyLayout } from '../components/legal/LegalPolicyLayout.jsx'
+import {
+  termsSectionAcceptance,
+  termsSectionAccounts,
+  termsSectionProducts,
+  termsSectionHygiene,
+} from './termsSections1.jsx'
+import {
+  termsSectionAllergy,
+  termsSectionPricing,
+  termsSectionLimitation,
+  termsSectionContact,
+} from './termsSections2.jsx'
 
 export default function TermsPage() {
   useSeo({
@@ -6,165 +19,23 @@ export default function TermsPage() {
     description: 'شروط الخدمة والاستخدام الخاصة بمتجر ميلانو لمستحضرات التجميل الفاخرة - القواعد والأحكام المنظمة.',
     canonicalUrl: 'https://melano.store/terms',
   })
+
   const sections = [
-    {
-      id: 'acceptance',
-      title: '١. قبول الشروط',
-      content: (
-        <>
-          <p>
-            بوصولكِ إلى موقع <strong>MELANO</strong> واستخدامه، فإنكِ توافقين على الالتزام بشروط الخدمة هذه وبكافة القوانين واللوائح المعمول بها.
-          </p>
-          <p>
-            إذا كنتِ لا توافقين على أي من هذه الشروط، يرجى عدم استخدام هذا الموقع أو الشراء منه. نحن نحتفظ بالحق في تعديل هذه الشروط في أي وقت دون إشعار مسبق.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'accounts',
-      title: '٢. الحسابات والتسجيل',
-      content: (
-        <>
-          <p>
-            عند إنشاء حساب لدينا، يجب عليكِ تزويدنا بمعلومات دقيقة وكاملة وحديثة. يشكل عدم القيام بذلك خرقاً للشروط، مما قد يؤدي إلى إنهاء حسابكِ على موقعنا فوراً.
-          </p>
-          <p>
-            أنتِ مسؤولة عن حماية كلمة المرور التي تستخدمينها للوصول إلى الخدمة وعن أي أنشطة أو إجراءات تتم بموجب كلمة المرور الخاصة بكِ.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'products',
-      title: '٣. المنتجات والخدمات والمحتوى',
-      content: (
-        <>
-          <p>
-            نحن نبذل قصارى جهدنا لعرض ألوان ومواصفات وتفاصيل منتجات التجميل والعناية بالبشرة الخاصة بنا بأكبر قدر ممكن من الدقة على موقعنا.
-          </p>
-          <p>
-            ومع ذلك، لا يمكننا ضمان أن شاشة جهازكِ ستعرض الألوان بدقة تامة. جميع أوصاف المنتجات وأسعارها عرضة للتغيير في أي وقت دون إشعار مسبق، وفقاً لتقديرنا الخاص.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'hygiene',
-      title: '٤. سياسة الاسترجاع والاستبدال للمستحضرات',
-      content: (
-        <>
-          <p>
-            نظراً للطبيعة الحساسة والصحية لمنتجات التجميل ومستحضرات العناية بالبشرة والشعر، وحرصاً على السلامة العامة لجميع عملائنا:
-          </p>
-          <ul>
-            <li><strong>المنتجات المفتوحة:</strong> لا يمكن إرجاع أو استبدال أي منتج تم فتح غلافه الأصلي أو استخدامه أو تجربة ملمسه نهائياً.</li>
-            <li><strong>المنتجات غير المفتوحة:</strong> يمكن طلب الاسترجاع أو الاستبدال في غضون ١٤ يوماً من تاريخ الاستلام، بشرط أن يكون المنتج في حالته الأصلية المغلقة تماماً ومرفقاً بفاتورة الشراء الأصلية.</li>
-            <li><strong>المنتجات التالفة أو الخاطئة:</strong> في حال استلامكِ لمنتج تالف أو خاطئ نتيجة خطأ منا، يرجى التواصل معنا فوراً في غضون ٢٤ ساعة من الاستلام لترتيب عملية الاستبدال أو التعويض دون أي تكلفة إضافية عليكِ.</li>
-          </ul>
-        </>
-      ),
-    },
-    {
-      id: 'allergy',
-      title: '٥. إخلاء مسؤولية الحساسية ومكونات المنتجات',
-      content: (
-        <>
-          <p>
-            تختلف استجابة البشرة للمكونات التجميلية والعضوية من شخص لآخر. نوصي بشدة بقراءة قائمة المكونات المرفقة مع كل منتج على الموقع أو على العبوة الخارجية قبل الاستخدام.
-          </p>
-          <p>
-            الموقع غير مسؤول عن أي ردود فعل تحسسية أو مشاكل جلدية قد تنتج عن استخدام المنتجات. نوصي دائماً بإجراء "اختبار رقعة" (Patch Test) على جزء صغير من الجلد قبل استخدام أي منتج جديد للوجه أو الجسم.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'pricing',
-      title: '٦. الأسعار وطرق الدفع',
-      content: (
-        <>
-          <p>
-            جميع الأسعار المدرجة في موقعنا معروضة بالعملة المحلية (الجنيه المصري) وشاملة للضرائب المعمول بها، باستثناء مصاريف الشحن التي تظهر بشكل منفصل في صفحة إتمام الطلب.
-          </p>
-          <p>نحن نوفر خيارات دفع آمنة ومتعددة تشمل:</p>
-          <ul>
-            <li>الدفع نقداً عند الاستلام (Cash on Delivery).</li>
-            <li>الدفع الإلكتروني عبر البطاقات البنكية المعتمدة.</li>
-          </ul>
-          <p>
-            نحتفظ بالحق في رفض أو إلغاء أي طلب في حال وجود خطأ في تسعير المنتج أو توفره، وسنقوم بالتواصل معكِ فوراً لتوضيح الموقف.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'limitation',
-      title: '٧. حدود المسؤولية',
-      content: (
-        <>
-          <p>
-            لا يتحمل متجر MELANO أو أي من مدرائه أو موظفيه المسؤولية عن أي أضرار غير مباشرة أو عرضية أو تبعية تنتج عن استخدامكِ للموقع أو شرائكِ للمنتجات.
-          </p>
-          <p>
-            تنطبق هذه الحدود إلى أقصى حد يسمح به القانون المعمول به في جمهورية مصر العربية.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: 'contact',
-      title: '٨. معلومات الاتصال',
-      content: (
-        <>
-          <p>
-            إذا كان لديكِ أي استفسار أو شكوى بخصوص شروط الخدمة هذه، يسعدنا تواصلكِ مع فريق دعم عملاء MELANO عبر صفحة اتصلي بنا أو من خلال البريد الإلكتروني ووسائل التواصل الاجتماعي الرسمية للمتجر.
-          </p>
-        </>
-      ),
-    },
+    termsSectionAcceptance,
+    termsSectionAccounts,
+    termsSectionProducts,
+    termsSectionHygiene,
+    termsSectionAllergy,
+    termsSectionPricing,
+    termsSectionLimitation,
+    termsSectionContact,
   ]
 
-  const handleSmoothScroll = (event, id) => {
-    event.preventDefault()
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   return (
-    <>
-      <div className="policy-page" dir="rtl">
-        <header className="policy-hero">
-          <h1>شروط الخدمة</h1>
-          <p className="policy-meta">آخر تحديث: ٣ يوليو ٢٠٢٦</p>
-        </header>
-
-        <div className="policy-nav-layout">
-          <aside className="policy-toc" aria-label="فهرس شروط الخدمة">
-            <h3>محتويات الصفحة</h3>
-            <ul>
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`} onClick={(e) => handleSmoothScroll(e, section.id)}>
-                    {section.title.split(' ')[1] || section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
-
-          <main className="policy-content">
-            {sections.map((section) => (
-              <section key={section.id} id={section.id} className="policy-section">
-                <h2>{section.title}</h2>
-                {section.content}
-              </section>
-            ))}
-          </main>
-        </div>
-      </div>
-    </>
+    <LegalPolicyLayout
+      headerTitle="شروط الخدمة"
+      tocAriaLabel="فهرس شروط الخدمة"
+      sections={sections}
+    />
   )
 }
