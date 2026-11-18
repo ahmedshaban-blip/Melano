@@ -1,5 +1,6 @@
-import { orderStatusLabels } from '../services/orderService.js'
-import { InfiniteScrollPagination } from '../../../shared/ui/InfiniteScrollPagination.jsx'
+import { OrdersTableControls } from './orders-table/OrdersTableControls.jsx'
+import { OrdersTableBody } from './orders-table/OrdersTableBody.jsx'
+import { OrdersTablePagination } from './orders-table/OrdersTablePagination.jsx'
 
 export function OrdersTable({
   isLoading,
@@ -18,34 +19,7 @@ export function OrdersTable({
   const to = page * pageSize + filteredOrders.length
   return (
     <section className="table-controls-wrapper">
-      <div className="controls-bar" style={{ backgroundColor: 'var(--color-surface-container-lowest)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h3 className="font-headline-sm" style={{ fontSize: '20px', margin: 0, fontWeight: '600' }}>سجل الطلبات</h3>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <label htmlFor="table-status-filter" style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--color-on-surface-variant)' }}>
-            الحالة:
-          </label>
-          <select
-            id="table-status-filter"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter && setStatusFilter(e.target.value)}
-            style={{
-              padding: '6px 12px',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--color-outline-variant)',
-              backgroundColor: 'var(--color-surface)',
-              color: 'var(--color-on-surface)',
-              fontWeight: '600',
-              fontSize: '13px',
-              cursor: 'pointer',
-            }}
-          >
-            <option value="all">الكل ({totalOrders})</option>
-            {Object.entries(orderStatusLabels).map(([statusKey, label]) => (
-              <option key={statusKey} value={statusKey}>{label}</option>
-            ))}
-          </select>
-        </div>
-      </div>
+      <OrdersTableControls totalOrders={totalOrders} statusFilter={statusFilter} setStatusFilter={setStatusFilter} />
       <div className="table-responsive">
         <table className="admin-data-table">
           <thead>
@@ -58,66 +32,24 @@ export function OrdersTable({
               <th style={{ textAlign: 'left' }}>الإجراءات</th>
             </tr>
           </thead>
-          <tbody>
-            {isLoading ? (
-              <tr>
-                <td colSpan="6" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
-                  جاري تحميل الطلبات من Supabase...
-                </td>
-              </tr>
-            ) : filteredOrders.length > 0 ? (
-              filteredOrders.map((order) => (
-                <tr key={order.rowId}>
-                  <td data-label="رقم الطلب" style={{ fontWeight: 'bold', color: 'var(--color-primary)' }}>#{order.id}</td>
-                  <td data-label="__identity">
-                    <div className="product-info-cell">
-                      <div className={`profile-avatar ${order.avatarClass}`} style={{ width: '32px', height: '32px', fontSize: '11px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '4px', fontWeight: 'bold' }}>
-                        {order.avatar}
-                      </div>
-                      <span className="product-name-txt" style={{ fontSize: '14px' }}>{order.client}</span>
-                    </div>
-                  </td>
-                  <td data-label="التاريخ">{order.date}</td>
-                  <td data-label="الإجمالي" style={{ fontWeight: '600', color: 'var(--color-on-surface)' }}>{order.total}</td>
-                  <td data-label="الحالة">
-                    <select
-                      className={`status-dropdown-badge status-${order.status}`}
-                      value={order.status}
-                      onChange={(event) => statusChanged(order.rowId, event.target.value)}
-                    >
-                      {Object.entries(orderStatusLabels).map(([status, label]) => (
-                        <option key={status} value={status}>{label}</option>
-                      ))}
-                    </select>
-                  </td>
-                  <td data-label="__actions">
-                    <div className="action-icons-wrapper">
-                      <button className="edit-btn" onClick={() => onRowClicked(order)} style={{ fontSize: '13px', fontWeight: '600', textDecoration: 'underline' }}>
-                        عرض التفاصيل
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="6" style={{ textAlign: 'center', padding: '32px', color: 'rgba(77, 70, 53, 0.5)' }}>
-                  لم يتم العثور على أي طلبات مطابقة لعملية البحث.
-                </td>
-              </tr>
-            )}
-          </tbody>
+          <OrdersTableBody
+            isLoading={isLoading}
+            filteredOrders={filteredOrders}
+            statusChanged={statusChanged}
+            onRowClicked={onRowClicked}
+          />
         </table>
       </div>
 
-      <div className="pagination-bar">
-        <p className="pagination-info">عرض {from} إلى {to} من {totalOrders} طلباً</p>
-        <InfiniteScrollPagination
-          visibleCount={filteredOrders.length}
-          totalCount={totalOrders}
-          onLoadMore={() => onPageChange && hasMore && onPageChange(page + 1)}
-        />
-      </div>
+      <OrdersTablePagination
+        from={from}
+        to={to}
+        totalOrders={totalOrders}
+        filteredOrders={filteredOrders}
+        page={page}
+        hasMore={hasMore}
+        onPageChange={onPageChange}
+      />
     </section>
   )
 }

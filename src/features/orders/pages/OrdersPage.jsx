@@ -2,99 +2,57 @@ import { useOrdersData } from '../hooks/useOrdersData.js'
 import { OrdersMetrics } from '../components/OrdersMetrics.jsx'
 import { OrdersTable } from '../components/OrdersTable.jsx'
 import { OrderDrawerModal } from '../components/OrderDrawerModal.jsx'
+import { OrdersPageHeader } from './orders-page/OrdersPageHeader.jsx'
+import { OrdersErrorBanner } from './orders-page/OrdersErrorBanner.jsx'
 
 export default function OrdersPage() {
-  const {
-    searchTerm,
-    setSearchTerm,
-    statusFilter,
-    setStatusFilter,
-    selectedOrder,
-    isDrawerOpen,
-    setIsDrawerOpen,
-    isLoading,
-    errorMessage,
-    isExporting,
-    totalOrders,
-    newOrders,
-    processingOrders,
-    pendingOrders,
-    shippedOrders,
-    deliveredOrders,
-    completedOrders,
-    cancelledOrders,
-    filteredOrders,
-    statusChanged,
-    handleExport,
-    rowClicked,
-    page,
-    setPage,
-    pageSize,
-    hasMore,
-  } = useOrdersData()
+  const ordersData = useOrdersData()
 
   return (
     <>
-      <header className="dashboard-header">
-        <div>
-          <h2>إدارة الطلبات</h2>
-        </div>
-        <div className="header-actions">
-          <div className="search-input-wrapper">
-            <span className="material-symbols-outlined search-icon">search</span>
-            <input
-              className="search-input"
-              placeholder="البحث في الطلبات..."
-              type="text"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-            />
-          </div>
-          <button className="export-btn" onClick={handleExport} disabled={isExporting}>
-            <span className="material-symbols-outlined" style={{ verticalAlign: 'middle', marginLeft: '6px' }}>download</span>
-            {isExporting ? 'جاري التصدير...' : 'تصدير Excel'}
-          </button>
-        </div>
-      </header>
+      <OrdersPageHeader
+        searchTerm={ordersData.searchTerm}
+        setSearchTerm={ordersData.setSearchTerm}
+        handleExport={ordersData.handleExport}
+        isExporting={ordersData.isExporting}
+      />
 
-      {errorMessage ? (
-        <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
-          {errorMessage}
-        </div>
+      {ordersData.errorMessage ? (
+        <OrdersErrorBanner errorMessage={ordersData.errorMessage} />
       ) : null}
 
       <OrdersMetrics
-        isLoading={isLoading}
-        totalOrders={totalOrders}
-        newOrders={newOrders}
-        processingOrders={processingOrders}
-        pendingOrders={pendingOrders}
-        shippedOrders={shippedOrders}
-        deliveredOrders={deliveredOrders}
-        completedOrders={completedOrders}
-        cancelledOrders={cancelledOrders}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
+        isLoading={ordersData.isLoading}
+        totalOrders={ordersData.totalOrders}
+        newOrders={ordersData.newOrders}
+        processingOrders={ordersData.processingOrders}
+        pendingOrders={ordersData.pendingOrders}
+        shippedOrders={ordersData.shippedOrders}
+        deliveredOrders={ordersData.deliveredOrders}
+        completedOrders={ordersData.completedOrders}
+        cancelledOrders={ordersData.cancelledOrders}
+        statusFilter={ordersData.statusFilter}
+        setStatusFilter={ordersData.setStatusFilter}
       />
 
       <OrdersTable
-        isLoading={isLoading}
-        filteredOrders={filteredOrders}
-        totalOrders={totalOrders}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
-        statusChanged={statusChanged}
-        onRowClicked={rowClicked}
-        page={page}
-        pageSize={pageSize}
-        hasMore={hasMore}
-        onPageChange={setPage}
+        isLoading={ordersData.isLoading}
+        filteredOrders={ordersData.filteredOrders}
+        totalOrders={ordersData.totalOrders}
+        statusFilter={ordersData.statusFilter}
+        setStatusFilter={ordersData.setStatusFilter}
+        statusChanged={ordersData.statusChanged}
+        onRowClicked={ordersData.rowClicked}
+        page={ordersData.page}
+        pageSize={ordersData.pageSize}
+        hasMore={ordersData.hasMore}
+        onPageChange={ordersData.setPage}
       />
 
       <OrderDrawerModal
-        isDrawerOpen={isDrawerOpen}
-        setIsDrawerOpen={setIsDrawerOpen}
-        selectedOrder={selectedOrder}
+        isDrawerOpen={ordersData.isDrawerOpen}
+        setIsDrawerOpen={ordersData.setIsDrawerOpen}
+        selectedOrder={ordersData.selectedOrder}
       />
     </>
   )

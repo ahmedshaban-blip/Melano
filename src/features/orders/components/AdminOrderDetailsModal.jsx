@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react'
-import { formatCurrency } from '../../catalog/index.js'
-import { orderStatusLabels } from '../services/orderService.js'
-import { formatPreciseArabicDate } from '../../../shared/utils/dateFormatting.js'
-import { calculateOrderFinancials, fetchOrderFinancialSettings } from '../services/orderFinancialsService.js'
+import { calculateOrderFinancials } from '../services/orderFinancialsService.js'
+import { useOrderFinancialSettings } from '../hooks/useOrderFinancialSettings.js'
+import { OrderDetailsContent } from './admin-order-details/OrderDetailsContent.jsx'
 
 export function AdminOrderDetailsModal({
   order,
@@ -12,19 +10,7 @@ export function AdminOrderDetailsModal({
   onClose,
   onStatusChange,
 }) {
-  const [financialSettings, setFinancialSettings] = useState({ shippingFee: 50, codFee: 15 })
-
-  useEffect(() => {
-    let isMounted = true
-    fetchOrderFinancialSettings().then((settings) => {
-      if (isMounted) {
-        setFinancialSettings(settings)
-      }
-    })
-    return () => {
-      isMounted = false
-    }
-  }, [])
+  const financialSettings = useOrderFinancialSettings()
 
   if (!order && !isLoading && !error) return null
 
@@ -64,122 +50,18 @@ export function AdminOrderDetailsModal({
               {error}
             </div>
           ) : order ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {/* Status and Action Row */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--color-surface-container-low)', padding: '16px', borderRadius: 'var(--radius-lg)', flexWrap: 'wrap', gap: '12px' }}>
-                <div>
-                  <span style={{ fontSize: '12px', color: 'var(--color-on-surface-variant)', display: 'block' }}>حالة الطلب الحالية</span>
-                  <span className={`status-badge status-${order.status}`} style={{ marginTop: '4px', display: 'inline-block' }}>
-                    {orderStatusLabels[order.status] || order.status}
-                  </span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <label style={{ fontSize: '12px', fontWeight: 'bold' }}>تحديث الحالة:</label>
-                  <select
-                    value={order.status}
-                    disabled={isUpdatingStatus}
-                    onChange={(e) => onStatusChange(order.id, e.target.value)}
-                    style={{
-                      padding: '6px 12px',
-                      borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--color-outline-variant)',
-                      backgroundColor: 'var(--color-surface)',
-                      color: 'var(--color-on-surface)',
-                      fontWeight: 'bold',
-                      fontSize: '13px',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    {Object.entries(orderStatusLabels).map(([key, label]) => (
-                      <option key={key} value={key}>{label}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Customer and Contact Details */}
-              <div className="order-detail-pair" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                  <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>بيانات العميل</h5>
-                  <p style={{ margin: '0 0 4px 0', fontWeight: 'bold', fontSize: '14px' }}>{order.client}</p>
-                  <p style={{ margin: 0, fontSize: '13px', color: 'var(--color-on-surface-variant)', direction: 'ltr', textAlign: 'right' }}>{order.phone}</p>
-                </div>
-                <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                  <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>تاريخ وحالة الدفع</h5>
-                  <p style={{ margin: '0 0 4px 0', fontSize: '13px' }}>التاريخ: <strong>{order.createdAt ? formatPreciseArabicDate(order.createdAt) : order.date}</strong></p>
-                  <p style={{ margin: 0, fontSize: '13px' }}>
-                    طريقة الدفع: <strong>{paymentMethodLabel}</strong>
-                  </p>
-                </div>
-              </div>
-
-              {/* Shipping Address */}
-              <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', padding: '16px', borderRadius: 'var(--radius-md)' }}>
-                <h5 style={{ margin: '0 0 8px 0', fontSize: '13px', color: 'var(--color-primary)', fontWeight: 'bold' }}>عنوان الشحن والتسليم</h5>
-                <p style={{ margin: 0, fontSize: '13px', lineHeight: '1.6' }}>{order.address || 'غير محدد'}</p>
-                {order.notes && (
-                  <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: 'var(--color-on-surface-variant)', background: 'var(--color-surface-container-low)', padding: '8px 12px', borderRadius: '6px' }}>
-                    <strong>ملاحظات العميل:</strong> {order.notes}
-                  </p>
-                )}
-              </div>
-
-              {/* Order Items Table */}
-              <div>
-                <h5 style={{ margin: '0 0 12px 0', fontSize: '14px', fontWeight: 'bold' }}>عناصر الطلب ({order.items ? order.items.length : 0})</h5>
-                <div style={{ border: '1px solid rgba(210, 121, 175, 0.2)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-                    <thead>
-                      <tr style={{ backgroundColor: 'var(--color-surface-container-low)', textAlign: 'right' }}>
-                        <th style={{ padding: '10px 12px' }}>المنتج</th>
-                        <th style={{ padding: '10px 12px', textAlign: 'center' }}>الكمية</th>
-                        <th style={{ padding: '10px 12px', textAlign: 'left' }}>السعر</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {order.items && order.items.map((item, idx) => (
-                        <tr key={idx} style={{ borderBottom: '1px solid rgba(210, 121, 175, 0.1)' }}>
-                          <td style={{ padding: '10px 12px', fontWeight: 'bold' }}>{item.name}</td>
-                          <td style={{ padding: '10px 12px', textAlign: 'center' }}>{item.quantity}</td>
-                          <td style={{ padding: '10px 12px', textAlign: 'left' }}>{item.price}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {/* Price Breakdown */}
-              <div style={{ backgroundColor: 'var(--color-surface-container-low)', padding: '16px', borderRadius: 'var(--radius-lg)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <h5 style={{ margin: '0 0 4px 0', fontSize: '13px', fontWeight: 'bold', color: 'var(--color-on-surface)' }}>التفاصيل المالية</h5>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
-                  <span>المجموع الفرعي</span>
-                  <span>{formatCurrency(subtotal)}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
-                  <span>الشحن</span>
-                  <span style={shippingFee === 0 ? { color: 'var(--color-success, #1e7e34)', fontWeight: '600' } : { color: 'inherit' }}>
-                    {shippingFee > 0 ? formatCurrency(shippingFee) : 'مجاني'}
-                  </span>
-                </div>
-                {(isCashOnDelivery || codFee > 0) && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-on-surface-variant)' }}>
-                    <span>رسوم الدفع عند الاستلام</span>
-                    <span>{formatCurrency(codFee)}</span>
-                  </div>
-                )}
-                {discount > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', color: 'var(--color-success, #1e7e34)' }}>
-                    <span>خصم العروض</span>
-                    <span>-{formatCurrency(discount)}</span>
-                  </div>
-                )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '15px', fontWeight: '800', borderTop: '2px dashed var(--color-outline-variant)', paddingTop: '8px', marginTop: '4px', color: 'var(--color-primary)' }}>
-                  <span>الإجمالي</span>
-                  <span>{formatCurrency(grandTotal > 0 ? grandTotal : Number(order.totalRaw || 0))}</span>
-                </div>
-              </div>
-            </div>
+            <OrderDetailsContent
+              order={order}
+              isUpdatingStatus={isUpdatingStatus}
+              onStatusChange={onStatusChange}
+              subtotal={subtotal}
+              shippingFee={shippingFee}
+              codFee={codFee}
+              discount={discount}
+              grandTotal={grandTotal}
+              isCashOnDelivery={isCashOnDelivery}
+              paymentMethodLabel={paymentMethodLabel}
+            />
           ) : null}
         </div>
 
