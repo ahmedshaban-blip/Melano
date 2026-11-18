@@ -1,0 +1,16 @@
+/* Pre-existing defect fix: on desktop the filters sidebar can be taller than the
+   viewport. A `position: sticky` box taller than the scrollport can only pin its
+   top, so its lower filters stay cut off below the fold, and once the sticky
+   range ends the whole box releases and scrolls away — which reads as the
+   sidebar "moving / flickering" while scrolling. Capping the box to the space
+   below its sticky offset and letting the filters scroll inside keeps it fully
+   pinned and every filter reachable. Mobile (<=900px) uses the fixed drawer and
+   is untouched. */
+@media (min-width: 901px) {
+  .collection-sidebar {
+    max-height: calc(100dvh - 6.5rem - var(--space-2));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+}
