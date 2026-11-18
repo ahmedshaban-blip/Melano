@@ -14,9 +14,10 @@
  * reason (see SearchInsightsVirtualTable.jsx). */
 
 import { memo } from 'react'
-import { InfiniteScrollPagination } from './InfiniteScrollPagination.jsx'
+import { ProductGridLoadMore } from './virtualized-grid/ProductGridLoadMore.jsx'
 import { VirtualProductRow } from './virtualized-grid/VirtualProductRow.jsx'
 import { useVirtualProductRows } from './virtualized-grid/useVirtualProductRows.js'
+import { estimatedRowHeight } from './virtualized-grid/virtualGridConstants.js'
 
 export const VirtualizedProductGrid = memo(function VirtualizedProductGrid({
   products,
@@ -32,45 +33,48 @@ export const VirtualizedProductGrid = memo(function VirtualizedProductGrid({
   onAddToCartClick,
 }) {
   const isListView = viewMode === 'list'
-  const { setGridElement, scrollMargin, rows, rowVirtualizer, virtualRows } =
-    useVirtualProductRows(products, isListView)
+  const { setGridElement, scrollMargin, rows, rowVirtualizer, virtualRows, columnCount, loadedRowCount } =
+    useVirtualProductRows(products, isListView, totalCount)
+  const rowHeight = estimatedRowHeight(columnCount, isListView)
+  // Anchor the sentinel at the real loaded/unloaded boundary one row early
+  // (falls back to the estimate when that row is not mounted yet).
+  const firstUnloaded = virtualRows.find((row) => row.index >= loadedRowCount)
+  const boundary = firstUnloaded ? firstUnloaded.start - scrollMargin : loadedRowCount * rowHeight
+  const sentinelTop = Math.max(0, boundary - rowHeight)
 
   return (
-    <>
-      <div
-        ref={setGridElement}
-        className={`${isListView ? 'collection-list' : 'collection-grid'} collection-products-window`}
-        style={{ height: rowVirtualizer.getTotalSize(), position: 'relative' }}
-        data-testid="virtual-product-grid"
-      >
-        {virtualRows.map((virtualRow) => (
-          <VirtualProductRow
-            key={virtualRow.key}
-            virtualRow={virtualRow}
-            measureElement={rowVirtualizer.measureElement}
-            scrollMargin={scrollMargin}
-            isListView={isListView}
-            viewMode={viewMode}
-            products={rows[virtualRow.index]}
-            wishlistProductIdSet={wishlistProductIdSet}
-            cartProductIdSet={cartProductIdSet}
-            addingProductId={addingProductId}
-            isLoadingSession={isLoadingSession}
-            onQuickBuyClick={onQuickBuyClick}
-            onWishlistClick={onWishlistClick}
-            onAddToCartClick={onAddToCartClick}
-          />
-        ))}
-      </div>
-      {/* Sentinel loading AFTER the virtual container. The container's spacer
-          height keeps the document track exact, so this proven observer
-          re-arms exactly like the pre-virtualization infinite scroll did and
-          can never cascade pages from inside the overscan window. */}
-      <InfiniteScrollPagination
+    <div
+      ref={setGridElement}
+      className={`${isListView ? 'collection-list' : 'collection-grid'} collection-products-window`}
+      style={{ height: rowVirtualizer.getTotalSize(), position: 'relative' }}
+      data-testid="virtual-product-grid"
+    >
+      {virtualRows.map((virtualRow) => (
+        <VirtualProductRow
+          key={virtualRow.key}
+          virtualRow={virtualRow}
+          measureElement={rowVirtualizer.measureElement}
+          scrollMargin={scrollMargin}
+          isListView={isListView}
+          viewMode={viewMode}
+          products={rows[virtualRow.index]}
+          columnCount={columnCount}
+          placeholderHeight={rowHeight}
+          wishlistProductIdSet={wishlistProductIdSet}
+          cartProductIdSet={cartProductIdSet}
+          addingProductId={addingProductId}
+          isLoadingSession={isLoadingSession}
+          onQuickBuyClick={onQuickBuyClick}
+          onWishlistClick={onWishlistClick}
+          onAddToCartClick={onAddToCartClick}
+        />
+      ))}
+      <ProductGridLoadMore
+        top={sentinelTop}
         visibleCount={products.length}
         totalCount={totalCount}
         onLoadMore={onLoadMore}
       />
-    </>
+    </div>
   )
 })

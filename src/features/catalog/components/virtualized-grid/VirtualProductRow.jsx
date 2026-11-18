@@ -11,6 +11,8 @@ export function VirtualProductRow({
   isListView,
   viewMode,
   products,
+  columnCount,
+  placeholderHeight,
   wishlistProductIdSet,
   cartProductIdSet,
   addingProductId,
@@ -19,32 +21,49 @@ export function VirtualProductRow({
   onWishlistClick,
   onAddToCartClick,
 }) {
+  const list = products || []
+  const isPlaceholder = list.length === 0
   return (
     <div
       data-index={virtualRow.index}
       ref={measureElement}
       className={`virtual-product-row${isListView ? ' virtual-product-row--list' : ''}`}
-      style={{ transform: `translateY(${virtualRow.start - scrollMargin}px)` }}
+      style={{
+        transform: `translateY(${virtualRow.start - scrollMargin}px)`,
+        minHeight: isPlaceholder ? placeholderHeight : undefined,
+      }}
     >
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          layout={viewMode}
-          isWishlisted={wishlistProductIdSet.has(product.id)}
-          isWishlistDisabled={isLoadingSession}
-          isInCart={cartProductIdSet.has(product.id)}
-          isAddingToCart={addingProductId === product.id}
-          onQuickBuyClick={onQuickBuyClick}
-          onWishlistClick={onWishlistClick}
-          onAddToCartClick={onAddToCartClick}
-          /* The first visible row is the first screenful, so load its
-             images eagerly and at high priority; everything else stays lazy.
-             Without this no product image was high-priority, so the
-             above-the-fold ones queued behind every other request. */
-          priority={virtualRow.index === 0}
-        />
-      ))}
+      {isPlaceholder
+        ? Array.from({ length: columnCount }).map((_, index) => (
+            <div
+              key={index}
+              className={`skeleton-card skeleton-shimmer${isListView ? ' skeleton-card--list' : ''}`}
+            >
+              <div className="skeleton-card__media" />
+              <div className="skeleton-card__body">
+                <div className="skeleton-line skeleton-line--brand skeleton-shimmer" />
+                <div className="skeleton-line skeleton-line--title skeleton-shimmer" />
+                <div className="skeleton-line skeleton-line--price skeleton-shimmer" />
+              </div>
+            </div>
+          ))
+        : list.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              layout={viewMode}
+              isWishlisted={wishlistProductIdSet.has(product.id)}
+              isWishlistDisabled={isLoadingSession}
+              isInCart={cartProductIdSet.has(product.id)}
+              isAddingToCart={addingProductId === product.id}
+              onQuickBuyClick={onQuickBuyClick}
+              onWishlistClick={onWishlistClick}
+              onAddToCartClick={onAddToCartClick}
+              /* The first visible row is the first screenful, so load its
+                 images eagerly and at high priority; everything else stays lazy. */
+              priority={virtualRow.index === 0}
+            />
+          ))}
     </div>
   )
 }

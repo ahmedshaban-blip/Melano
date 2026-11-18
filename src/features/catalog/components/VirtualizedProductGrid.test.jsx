@@ -75,7 +75,9 @@ describe('VirtualizedProductGrid', () => {
   it('mounts only cards from active rows and stays under the 40-card budget', () => {
     render(<VirtualizedProductGrid {...gridProps()} />)
     expect(screen.getAllByTestId('virtual-product-card')).toHaveLength(28)
-    expect(screen.getByTestId('virtual-product-grid')).toHaveStyle({ height: '12500px' })
+    // Height reserves the whole catalogue (160 / 4 columns = 40 rows), not just
+    // the loaded batch, so the document track never grows as batches append.
+    expect(screen.getByTestId('virtual-product-grid')).toHaveStyle({ height: '20000px' })
   })
 
   it('loads the next batch exactly once via the sentinel observer', () => {

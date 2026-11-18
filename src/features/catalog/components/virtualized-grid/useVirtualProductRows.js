@@ -7,9 +7,19 @@ import { useWindowVirtualizer } from '@tanstack/react-virtual'
 import { useElementDocumentOffset, useResponsiveGridColumns } from '../../../../shared/hooks/useVirtualGridMetrics.js'
 import { GRID_OVERSCAN_ROWS, LIST_OVERSCAN_ROWS, estimatedRowHeight } from './virtualGridConstants.js'
 
-export function useVirtualProductRows(products, isListView) {
+// Shared frozen empty row: a placeholder row keeps a stable identity between
+// renders (a fresh `[]` would re-key and re-measure every frame).
+const EMPTY_ROW = []
+
+export function useVirtualProductRows(products, isListView, totalCount) {
   const columnCount = useResponsiveGridColumns(isListView)
-  const rowCount = Math.ceil(products.length / columnCount)
+  /* Reserve the document track for the WHOLE catalogue, not just the loaded
+     batch: the spacer then never grows as infinite scroll appends, so the
+     sticky filters sidebar is not re-pinned on every batch (it used to jump
+     ~200px each time). Rows with no products yet render placeholders. */
+  const total = Math.max(products.length, totalCount ?? products.length)
+  const rowCount = Math.ceil(total / columnCount)
+  const loadedRowCount = Math.ceil(products.length / columnCount)
   const [gridElement, setGridElement] = useState(null)
   const scrollMargin = useElementDocumentOffset(gridElement)
   // First visible product index, stored together with the column composition
@@ -18,16 +28,18 @@ export function useVirtualProductRows(products, isListView) {
   const previousLayoutRef = useRef(null)
   const rows = useMemo(
     () => Array.from({ length: rowCount }, (_, rowIndex) => (
-      products.slice(rowIndex * columnCount, (rowIndex + 1) * columnCount)
+      rowIndex < loadedRowCount
+        ? products.slice(rowIndex * columnCount, (rowIndex + 1) * columnCount)
+        : EMPTY_ROW
     )),
-    [columnCount, products, rowCount],
+    [columnCount, loadedRowCount, products, rowCount],
   )
   const rowVirtualizer = useWindowVirtualizer({
     count: rowCount,
     estimateSize: () => estimatedRowHeight(columnCount, isListView),
     overscan: isListView ? LIST_OVERSCAN_ROWS : GRID_OVERSCAN_ROWS,
     scrollMargin,
-    getItemKey: (index) => rows[index]?.[0]?.id || index,
+    getItemKey: (index) => rows[index][0]?.id || `placeholder-${index}`,
   })
   const virtualRows = rowVirtualizer.getVirtualItems()
 
@@ -60,5 +72,5 @@ export function useVirtualProductRows(products, isListView) {
     }
   }, [columnCount, virtualRows])
 
-  return { gridElement, setGridElement, scrollMargin, rows, rowVirtualizer, virtualRows }
+  return { gridElement, setGridElement, scrollMargin, rows, rowVirtualizer, virtualRows, columnCount, loadedRowCount }
 }
