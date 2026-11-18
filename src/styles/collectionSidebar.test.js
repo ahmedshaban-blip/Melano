@@ -2,8 +2,11 @@
 // sidebar could be taller than the viewport. A `position: sticky` box taller
 // than the scrollport cannot pin cleanly — its lower filters stay cut off below
 // the fold and the box releases mid-list, which reads as the sidebar moving /
-// flickering while scrolling. It must be capped to the space below its sticky
-// offset so the filters scroll inside instead.
+// flickering while scrolling. It must be given the space below its sticky
+// offset as a FIXED height so the panel fills the page height while scrolling
+// and its filters scroll inside instead. Fixed — not a content-sized height or
+// a `max-height` — so a filter group arriving with the products/brands can
+// never resize the panel and re-flow the page underneath it.
 //
 // jsdom applies no layout, so this pins the declaration contract that produces
 // the fix, the same way the other stylesheet-contract tests do.
@@ -21,10 +24,10 @@ describe('collection filters sidebar (desktop)', () => {
     expect(css).toMatch(/\.collection-sidebar\s*\{[^}]*position:\s*sticky/)
   })
 
-  it('caps an over-tall sidebar to the viewport so it can still pin', () => {
+  it('fixes the panel to the viewport below its sticky offset so it can still pin', () => {
     const desktop = css.match(/@media \(min-width: 901px\)\s*\{([\s\S]*?)\n\}/)
     expect(desktop).toBeTruthy()
-    expect(desktop[1]).toMatch(/\.collection-sidebar\s*\{[^}]*max-height:\s*calc\(100dvh/)
+    expect(desktop[1]).toMatch(/\.collection-sidebar\s*\{[^}]*height:\s*max\(12rem,\s*calc\(100dvh/)
     expect(desktop[1]).toMatch(/overflow-y:\s*auto/)
   })
 })

@@ -1,19 +1,28 @@
-/* Pre-existing defect fix: on desktop the filters sidebar can be taller than the
-   viewport. A `position: sticky` box taller than the scrollport can only pin its
-   top, so its lower filters stay cut off below the fold, and once the sticky
-   range ends the whole box releases and scrolls away — which reads as the
-   sidebar "moving / flickering" while scrolling. Capping the box and letting the
-   filters scroll inside keeps it fully reachable.
+/* On desktop the filters sidebar is `position: sticky`. A sticky box taller
+   than the scrollport can only pin its top, so its lower filters stay cut off
+   below the fold, and once the sticky range ends the whole box releases and
+   scrolls away — which reads as the sidebar "moving / flickering" while
+   scrolling. Giving the box a viewport-derived height and letting the filters
+   scroll inside keeps every filter reachable and pins the panel for the whole
+   length of the page.
 
-   The 8rem allowance covers the collection header stack (breadcrumbs, title and
-   toolbar) that sits above the grid, so the box is fully visible even before it
-   sticks instead of being clipped ~128px until the first scroll. Mobile
+   The height is FIXED rather than a `max-height` or a content-sized `auto`: the
+   panel occupies the same box on the first paint and after products/brands
+   stream in, so a filter group being added (or removed) can never resize it or
+   re-flow the page — that resize is the "jump" seen while new data loads. It
+   runs from the sticky offset (`top: 6.5rem` in
+   part-05-virtual-product-row-list.css) to the viewport bottom minus the same
+   1rem breathing room; `max()` keeps it usable in a very short window. Mobile
    (<=900px) uses the fixed drawer and is untouched. */
 @media (min-width: 901px) {
   .collection-sidebar {
-    max-height: calc(100dvh - 6.5rem - var(--space-2) - 8rem);
+    height: max(12rem, calc(100dvh - 6.5rem - var(--space-2)));
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* Reserve the thumb track so the panel's inner width never shifts, and
+       keep its own scroll offset from being auto-corrected when filters load —
+       both otherwise read as a flicker. */
     scrollbar-gutter: stable;
+    overflow-anchor: none;
   }
 }
