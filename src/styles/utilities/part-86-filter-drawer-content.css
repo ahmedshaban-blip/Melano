@@ -1,0 +1,75 @@
+@media (max-width: 900px) {
+  .filter-drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-4);
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .filter-drawer-footer {
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-outline-variant);
+    background: var(--color-surface-container-lowest);
+    display: flex;
+    gap: var(--space-2);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .filter-drawer-footer button {
+    flex: 1;
+    min-height: 48px;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shopping-cart-header h1 {
+    font-size: var(--font-size-display-mobile);
+  }
+
+  .categories-hero h1 {
+    font-size: var(--font-size-display-mobile);
+  }
+
+  .brands-hero {
+    min-height: 520px;
+  }
+
+  .brands-hero__content h1 {
+    font-size: var(--font-size-display-mobile);
+  }
+
+  .brands-list {
+    gap: var(--space-6);
+  }
+
+  .brand-story,
+  .brand-story--reversed {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .brand-story__image-frame,
+  .brand-story__copy {
+    width: 100%;
+  }
+
+  .brand-story__copy {
+    padding-inline: var(--space-1);
+  }
+
+  .quiz-result-actions {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .quiz-result-actions .button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,76 @@
+@media (max-width: 640px) {
+  .shopping-cart-line__image-frame .optimized-image {
+    aspect-ratio: 1 / 1 !important;
+    height: 100%;
+  }
+
+  .shopping-cart-line__content {
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    gap: var(--space-1);
+    width: 100%;
+    padding: 0.5rem 0.55rem 0.6rem;
+  }
+
+  .shopping-cart-line__details h2 {
+    /* Clamp the title to two lines: a longer name let one tile outgrow its
+       neighbour, and the two cards in a row then ended at different heights. */
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .shopping-cart-line__detail-text {
+    font-size: 0.62rem;
+  }
+
+  .shopping-cart-line__actions {
+    /* Anchor the controls to the tile's bottom edge instead of letting the
+       group float up under the title. The details above can be one or two
+       lines, so pinning the controls here lines the quantity steppers and the
+       price rows up across every card in the row. */
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    width: 100%;
+    margin-block-start: auto;
+  }
+
+  .shopping-cart-line .quantity-stepper {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .shopping-cart-line__prices-block {
+    /* Stack the two figures and pin them to the tile's inline-end. As a row
+       with `space-between`, a card with only a unit price right-aligned it,
+       while a card with a line total split the two to opposite edges — so the
+       same row of tiles showed two different price alignments. Stacked and
+       end-aligned, every card reads the same.
+
+       The block reserves the height of both rows whether or not the line total
+       is present (`quantity > 1`). Because the controls are bottom-anchored,
+       that reserved space is what keeps the quantity steppers level between a
+       single-unit card and a multi-unit one. */
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: end;
+    width: 100%;
+    gap: 2px;
+    min-block-size: calc(var(--font-size-body-lg) * 1.34 + 2px + var(--font-size-label-sm) * 1.34);
+  }
+
+  .shopping-cart-line__select {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    padding: 0.2rem;
+    border-radius: var(--radius-full);
+    background: rgba(255, 251, 252, 0.94);
+  }
+}

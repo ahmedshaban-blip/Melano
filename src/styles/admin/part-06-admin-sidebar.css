@@ -1,0 +1,64 @@
+.admin-sidebar {
+.sidebar-nav {
+    .sidebar-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      min-height: 44px;
+      color: rgba(248, 240, 242, 0.7);
+      font-size: var(--font-size-label-sm);
+      text-decoration: none;
+      transition: background-color 220ms var(--motion-ease-out-quart),
+        color 220ms var(--motion-ease-out-quart),
+        transform 220ms var(--motion-ease-out-quart);
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+
+      /* Label is a real flex item so long two-word names (فحص الصور، بحث العملاء)
+         stay on one line instead of wrapping under the icon. */
+      .sidebar-link__label {
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+      }
+
+      &:hover {
+        background-color: rgba(210, 121, 175, 0.18);
+        color: rgba(248, 240, 242, 0.95);
+        transform: translateX(-4px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--admin-color-primary-fixed);
+        outline-offset: -2px;
+      }
+
+      &.active {
+        background-color: var(--admin-color-primary-fixed);
+        color: var(--admin-color-on-primary-fixed);
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: var(--radius-full);
+        border-bottom-right-radius: var(--radius-full);
+        font-weight: 600;
+
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        &:hover {
+          transform: none;
+        }
+      }
+    }
+}
+}

@@ -1,0 +1,19 @@
+.live-activity-card-wrapper {
+  .view-all-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 8px 0;
+    text-align: center;
+    background-color: transparent;
+    border: 1px solid rgba(176, 75, 134, 0.2);
+    color: var(--color-primary);
+    font-size: var(--font-size-label-md);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 150ms ease;
+
+    &:hover {
+      background-color: rgba(176, 75, 134, 0.05);
+    }
+  }
+}

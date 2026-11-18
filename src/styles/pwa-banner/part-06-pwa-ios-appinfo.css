@@ -1,0 +1,73 @@
+.pwa-ios-appinfo h4 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin: 4px 0 0 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.pwa-ios-appinfo p {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: #b8a0ae; /* Muted rose-tinted subtitle */
+  margin: 0;
+}
+
+/* Premium Step-by-Step cards */
+.pwa-ios-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+  padding: 0 var(--space-1);
+}
+
+.pwa-ios-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: #e8d5df;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(210, 121, 175, 0.1);
+  border-radius: 14px;
+  padding: 12px var(--space-3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pwa-ios-step:hover {
+  transform: translateY(-2px);
+  border-color: rgba(210, 121, 175, 0.35);
+  box-shadow: 0 6px 20px rgba(210, 121, 175, 0.12);
+}
+
+.pwa-ios-step .step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--pink-500) 0%, #a85d8a 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(210, 121, 175, 0.3);
+}
+
+.pwa-ios-step .step-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pwa-ios-step .step-text strong {
+  color: #ffffff;
+  font-weight: 700;
+}

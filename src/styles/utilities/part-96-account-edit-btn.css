@@ -1,0 +1,71 @@
+.account-edit-btn .material-symbols-outlined {
+  font-size: 1rem;
+}
+
+.account-info-display {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.account-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-bottom: 1px solid rgba(210, 121, 175, 0.4);
+  padding-bottom: 0.5rem;
+}
+
+.account-info-item span {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.account-info-item p {
+  font-size: var(--font-size-body-md);
+  color: var(--color-on-surface);
+  overflow-wrap: anywhere;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.account-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.account-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.account-form-group label {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-on-surface-variant);
+}
+
+.account-form-group input {
+  padding: 0.5rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.account-form-group input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.account-form-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: 1rem;
+}

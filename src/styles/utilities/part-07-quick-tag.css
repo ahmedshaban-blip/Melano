@@ -1,0 +1,71 @@
+.quick-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid rgba(176, 75, 134, 0.08);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 180ms var(--motion-ease-out-quart);
+
+  &:hover {
+    background-color: var(--color-surface-container-high);
+    border-color: var(--color-primary-container);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(210, 121, 175, 0.08);
+  }
+}
+
+.search-results-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.search-results-filters {
+  display: grid;
+  gap: 1.5rem;
+  border: 1px solid rgba(210, 121, 175, 0.18);
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-ambient);
+}
+
+.search-results-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding-block-end: var(--space-2);
+}
+
+.search-results-filter-heading h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.search-results-filter-heading button {
+  border: 0;
+  padding: 0;
+  color: var(--color-outline);
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-label-sm);
+  cursor: pointer;
+  transition: color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-primary);
+    outline: 0;
+  }
+}

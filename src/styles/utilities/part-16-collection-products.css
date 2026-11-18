@@ -1,0 +1,60 @@
+.collection-products {
+  flex: 1;
+  min-width: 0;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.collection-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* Products View Header (Mobile Only, Hidden on Desktop) */
+.products-view-header {
+  display: none;
+}
+
+/* View Toggle Control */
+.collection-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-container-lowest);
+}
+
+.view-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  transition: all 180ms ease;
+  padding: 0;
+}
+
+.view-toggle-btn:hover {
+  color: var(--color-primary);
+  background: var(--color-surface-container-low);
+}
+
+.view-toggle-btn--active {
+  color: var(--color-on-primary) !important;
+  background: var(--color-primary) !important;
+}
+
+.view-toggle-btn .material-symbols-outlined {
+  font-size: 1.25rem;
+}

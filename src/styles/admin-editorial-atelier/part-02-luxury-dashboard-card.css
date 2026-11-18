@@ -1,0 +1,62 @@
+.luxury-dashboard-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-details-grid,
+.dashboard-details-grid--equal {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.spotlight-cards-grid {
+  gap: clamp(1rem, 2vw, 1.5rem) !important;
+}
+
+.luxury-product-spotlight-card .image-container img {
+  transition: transform 700ms var(--motion-ease-out-expo), filter 700ms var(--motion-ease-out-expo);
+}
+
+.luxury-product-spotlight-card:hover .image-container img {
+  filter: saturate(1.04);
+}
+
+.timeline-feed .timeline-item,
+.admin-command-palette,
+.modal-content,
+.order-drawer,
+.client-details-drawer {
+  border-radius: 0 !important;
+}
+
+.admin-main-content button,
+.admin-main-content a,
+.admin-sidebar a {
+  transition-duration: 220ms;
+  transition-timing-function: var(--motion-ease-out-quart);
+}
+
+/* Store settings live behind a disclosure: the dashboard leads with
+   operational data, and configuration opens on demand. */
+.admin-settings-panel {
+  margin-bottom: var(--space-4);
+  border: 1px solid rgba(210, 121, 175, 0.18);
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+.admin-settings-panel__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-on-surface);
+}
+
+.admin-settings-panel__summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-settings-panel__summary .material-symbols-outlined:first-child {
+  color: var(--color-primary);
+}

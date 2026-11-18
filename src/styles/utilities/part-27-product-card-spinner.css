@@ -1,0 +1,74 @@
+/* Spinner inside actions overlay */
+.product-card__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: product-card-spin 600ms linear infinite;
+  display: inline-block;
+}
+
+.product-card__action-btn--in-cart .product-card__spinner {
+  border-top-color: var(--color-on-primary);
+}
+
+@keyframes product-card-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Quick Buy Bar at the bottom of the image */
+.product-card__quick-buy-bar {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-storefront-heading), var(--font-heading);
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 -4px 12px rgba(176, 75, 134, 0.12);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--motion-duration-state) var(--motion-ease-out-expo),
+    transform var(--motion-duration-state) var(--motion-ease-out-expo),
+    background-color var(--motion-duration-micro) var(--motion-ease-out-quart);
+}
+
+/* Hover effect on card to show the quick buy bar */
+.product-card:hover .product-card__quick-buy-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card__quick-buy-bar:hover {
+  background: var(--color-primary-container);
+}
+
+.product-card__quick-buy-bar:active {
+  transform: scale(0.98);
+}
+
+.home-arrivals-grid .product-card:nth-child(2),
+.home-sale-grid .product-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.home-arrivals-grid .product-card:nth-child(3),
+.home-sale-grid .product-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.home-arrivals-grid .product-card:nth-child(4),
+.home-sale-grid .product-card:nth-child(4) {
+  animation-delay: 210ms;
+}

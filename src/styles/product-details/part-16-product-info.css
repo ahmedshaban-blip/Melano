@@ -1,0 +1,72 @@
+.product-info {
+.action-block {
+.stepper-row {
+.add-to-cart-btn {
+        flex: 1;
+        min-width: 0;
+        height: 3rem;
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+        border: 0;
+        font-size: var(--font-size-label-md);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-1);
+        box-shadow: 0 4px 12px rgba(210, 121, 175, 0.15);
+        transition: all 180ms ease;
+
+        @media (max-width: 479px) {
+          min-height: 3.25rem;
+          padding-inline: 0.875rem;
+          font-size: var(--font-size-label-sm);
+          letter-spacing: 0.06em;
+          text-align: center;
+          white-space: normal;
+        }
+
+        &:hover:not(:disabled) {
+          background: var(--pink-700, #b04b86);
+          transform: translateY(-1px);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+
+        /* Confirmed: the button keeps its gold weight and swaps the arrow for a
+           settled check — a brief, material acknowledgment at the point of
+           action rather than a distant banner. */
+        &.add-to-cart-btn--confirmed {
+          background: var(--pink-700, #b04b86);
+          box-shadow: 0 0 0 1px rgba(210, 121, 175, 0.35), 0 6px 18px rgba(210, 121, 175, 0.22);
+          opacity: 1;
+          cursor: default;
+        }
+
+        .btn-spinner {
+          width: 1rem;
+          height: 1rem;
+          border: 2px solid rgba(255, 255, 255, 0.4);
+          border-top-color: currentColor;
+          border-radius: var(--radius-full);
+          animation: detailsSpin 0.7s linear infinite;
+        }
+
+        .material-symbols-outlined {
+          font-size: 1.25rem;
+          transition: transform 200ms ease;
+        }
+
+        &:hover:not(:disabled) .material-symbols-outlined {
+          transform: translateX(-4px);
+        }
+}
+}
+}
+}

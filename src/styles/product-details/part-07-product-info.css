@@ -1,0 +1,75 @@
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  min-width: 0;
+
+  /* Rhythm: the identity group (brand, title, meta) is tight; the purchase
+     block opens with more air so price + stock read as the decision, and the
+     supporting cluster is separated by its own hairline. */
+  .purchase-summary {
+    margin-block-start: var(--space-2);
+  }
+
+  @media (min-width: 1024px) {
+    /* The info column reads top-down at its own content height; it no longer
+       stretches to the gallery, so no artificial void opens in the middle. */
+    padding-block-end: var(--space-1);
+  }
+
+  @media (max-width: 767px) {
+    .brand-eyebrow {
+      order: 1;
+    }
+
+    h1 {
+      order: 2;
+    }
+
+    .product-meta {
+      order: 3;
+    }
+
+    .purchase-summary {
+      order: 4;
+    }
+
+    .action-block {
+      order: 5;
+    }
+
+    .product-support {
+      order: 6;
+    }
+
+    .benefits-section {
+      order: 7;
+    }
+  }
+
+  .brand-eyebrow {
+    font-size: var(--font-size-label-md);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-headline-md);
+    color: var(--color-on-surface);
+    margin: 0;
+    overflow-wrap: anywhere;
+
+    @media (min-width: 768px) {
+      font-size: 2.5rem;
+    }
+
+    @media (max-width: 479px) {
+      font-size: clamp(1.75rem, 7vw, 2.125rem);
+      line-height: 1.2;
+    }
+  }
+}

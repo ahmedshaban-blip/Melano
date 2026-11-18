@@ -1,0 +1,41 @@
+/* Detailed Drawer Custom Layouts */
+.drawer-detail-section {
+  background-color: rgba(245, 237, 223, 0.4);
+  padding: 16px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(210, 121, 175, 0.25);
+}
+
+.drawer-detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: var(--font-size-body-md);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .detail-label {
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface-variant);
+    text-transform: uppercase;
+  }
+
+  .detail-val {
+    font-weight: 600;
+    color: var(--color-on-surface);
+
+    &.highlight-val {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.drawer-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}

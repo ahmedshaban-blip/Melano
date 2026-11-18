@@ -1,0 +1,74 @@
+.home-promo img,
+.home-promo picture,
+.home-promo>span {
+  position: absolute;
+  inset: 0;
+}
+
+/* A static gradient scrim replaces `backdrop-filter: blur(2px)`. The banner
+   image underneath is parallaxed on every scroll frame, so the compositor
+   had to re-sample and re-blur the whole 400px banner each frame. The
+   gradient keeps the same legibility for the white copy on top and adds a
+   top-to-bottom falloff the flat rgba never had. */
+.home-promo>span {
+  background:
+    linear-gradient(180deg, rgba(69, 48, 31, 0.18) 0%, rgba(107, 92, 79, 0.34) 52%, rgba(69, 48, 31, 0.22) 100%);
+}
+
+.home-promo__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  max-width: 42rem;
+  color: var(--color-surface-container-lowest, #fffbfc);
+  padding-inline: var(--container-margin-mobile);
+}
+
+.home-promo__content h2 {
+  color: inherit;
+  font-size: var(--font-size-display-lg);
+}
+
+.home-promo__content p {
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+}
+
+.home-promo__content a {
+  justify-self: center;
+  padding: 0.75rem 2.5rem;
+  border: 1px solid currentColor;
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.home-promo__content a:hover {
+  color: var(--color-secondary);
+  background: var(--color-surface-container-lowest, #fffbfc);
+}
+
+/* Translate + opacity only. The previous `scale` on a radial gradient forced a
+   re-raster of a 2.56x-viewport layer every frame; a pure translate is moved by
+   the compositor from one raster. */
+@keyframes home-gold-bloom {
+  from {
+    transform: translate3d(-2%, -1%, 0);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate3d(3%, 2%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes home-cta-sheen {
+  to {
+    transform: translateX(130%);
+  }
+}

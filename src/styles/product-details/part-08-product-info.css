@@ -1,0 +1,66 @@
+.product-info {
+  /* Ratings block */
+  .rating-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface-variant);
+
+    .stars {
+      display: flex;
+      color: var(--color-primary-container);
+
+      .material-symbols-outlined {
+        font-size: 1.25rem;
+      }
+    }
+
+    .rating-count {
+      opacity: 0.8;
+    }
+
+    .category-badge {
+      background: var(--color-secondary-container);
+      color: var(--color-on-surface);
+      padding: 0.15rem 0.5rem;
+      font-size: var(--font-size-label-sm);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  /* Purchase block: price and stock read as one unit, tight inside, and the
+     block itself is separated from the title above by the column rhythm. */
+  .purchase-summary {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  /* Pricing block */
+  .price-summary {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+
+    .current-price {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-headline-sm);
+      color: var(--color-on-surface);
+      font-weight: 600;
+    }
+
+    .original-price {
+      font-size: var(--font-size-body-md);
+      color: var(--color-on-surface-variant);
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .discount-badge {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: var(--font-size-label-md);
+    }
+  }
+}

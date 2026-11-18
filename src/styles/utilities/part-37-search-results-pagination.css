@@ -1,0 +1,75 @@
+.search-results-pagination button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+  padding-inline: 0.75rem;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface-container-lowest);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.search-results-pagination button:hover:not(:disabled),
+.search-results-pagination button[aria-current='page'] {
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.search-results-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.search-results-pagination__ellipsis {
+  min-width: 1.5rem;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+.brand-story__link:hover::after {
+  transform: scaleX(1);
+}
+
+.brand-story__link span {
+  transition: transform 180ms ease;
+}
+
+.brand-story__link:hover span {
+  transform: translateX(-0.25rem);
+}
+
+/* ─── Brands Quiz Section ─── */
+.brands-quiz-section {
+  display: grid;
+  place-items: center;
+  padding-block: 6rem;
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-container-low) 100%);
+  text-align: center;
+}
+
+.brands-quiz-card {
+  width: min(calc(100% - (var(--container-margin-mobile) * 2)), 38rem);
+  background: var(--color-surface);
+  border: 1px solid rgba(210, 121, 175, 0.20);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  box-shadow: 0 12px 40px -12px rgba(176, 75, 134, 0.08);
+}
+
+.quiz-step-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+  width: 100%;
+}
+
+.quiz-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--font-size-label-sm);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

@@ -1,0 +1,78 @@
+.home-hero__gold-bloom {
+  position: absolute;
+  z-index: 1;
+  /* Hero-sized, not 2.56x the viewport. The old `inset: -30%` box was a
+     full-screen-plus raster that the desktop trace charged ~2.2s of RasterTask
+     inside the entrance window. The gradient is re-expressed for the smaller box
+     (centre -30% + 20% x 160% = 2%, 54% -> 56%; radius 29% x 1.6 = 46%), so it
+     reads the same; the drift below stays within the hero's own clip. */
+  inset: 0;
+  background: radial-gradient(circle at 2% 56%, rgba(210, 121, 175, 0.22), transparent 46%);
+  pointer-events: none;
+  /* Started once the reveal gate opens (`--entered`), suspended once the hero
+     scrolls away (`--paused`). The keyframes are translate + opacity only — a
+     compositor move plus a layer-alpha change, never a re-raster.
+     The `animation-delay` holds it back for the whole entrance window: it is a
+     hero-sized layer, and its `opacity 0.5 -> 1` keyframe blends the full hero
+     every frame, so starting it on the same frames the heading/body/CTA slide
+     in is one more full-area blend competing for the budget. The delay is
+     measured in running time, so it begins ~1.3s after the gate opens, i.e.
+     after the entrance has settled (0.02 + 2*0.09 + 1s). Invisible either way
+     on a 7s alternate loop. */
+  animation: home-gold-bloom 7s var(--motion-ease-heading) infinite alternate;
+  animation-delay: 1.3s;
+  animation-fill-mode: backwards;
+  animation-play-state: paused;
+}
+
+.home-hero--entered .home-hero__gold-bloom {
+  animation-play-state: running;
+}
+
+/* The atelier frames drift forever too (`atelier-frame-drift` 8s and
+   `atelier-frame-drift-alt` 9s, both declared in editorial-atelier.css), so
+   they must be suspended with the bloom: measured still `running` at
+   scrollY=4332 with the hero `inViewport=false`. */
+.home-hero--paused .home-hero__gold-bloom,
+.home-hero--paused .home-hero__atelier-frame--skincare,
+.home-hero--paused .home-hero__atelier-frame--fragrance {
+  animation-play-state: paused;
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 36rem;
+  width: min(100%, 36rem);
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  padding-inline-start: clamp(0.25rem, 2vw, 1.5rem);
+  padding-inline-end: min(4vw, 9rem);
+  text-align: right;
+}
+
+.home-hero__content::before {
+  display: none;
+}
+
+.home-hero__content h1 {
+  position: relative;
+  color: var(--color-on-surface);
+  font-size: var(--font-size-display-lg);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  /* Held off until the entrance has settled. `--text-heading-shadow-strong` is
+     a 40px-blur shadow (tokens.css), and a text shadow is painted into the
+     element's own raster — so on this, the most-promoted, most-visible layer of
+     the hero it was re-rastered on every frame of the 1s slide, which is the
+     one per-frame raster cost the other reveals do not share. At rest the glow
+     is restored, so the look is unchanged; during the ~1.2s arrival a 14%-alpha
+     40px blur is imperceptible. The 1.25s delay clears the whole stagger
+     (0.02 + 2*0.09 + 1s). */
+  text-shadow: none;
+  transition: text-shadow 0.01s linear 1.25s;
+  animation: none;
+}

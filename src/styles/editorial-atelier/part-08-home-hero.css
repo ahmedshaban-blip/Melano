@@ -1,0 +1,40 @@
+@media (max-width: 900px) {
+  .home-hero {
+    min-height: 720px;
+  }
+
+  .home-hero__content {
+    /* Taken OUT of absolute positioning on mobile so the flex parent
+       (`.home-hero { display: flex; align-items: center }`) centres it and it
+       sizes to its content. The desktop rule centres it with
+       `top: 50%; transform: translateY(-50%)`, but Framer Motion writes the
+       entrance as an inline `translateX`, and an inline transform replaces the
+       stylesheet's `translateY(-50%)` outright — so the box jumps by half its
+       height the moment the entrance starts. An earlier attempt centred it with
+       `top: 0; bottom: 0; margin-block: auto`, but that over-constrains an
+       absolutely-positioned auto-height box and stretched it to the full hero
+       height (measured 741px vs a 625px content height), making the large
+       semi-transparent panel blend a ~full-screen area on every frame. Relative
+       positioning in the flex parent has neither problem and looks identical. */
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+    margin-inline: var(--container-margin-mobile);
+    padding: var(--space-4);
+  }
+
+  .home-hero__atelier-gallery {
+    display: none;
+  }
+
+  .collection-editorial-header,
+  .shopping-cart-header,
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-sidebar {
+    position: static;
+  }
+}

@@ -1,0 +1,72 @@
+.storefront-main {
+  padding-block-start: 80px;
+}
+
+/* Button variants live in src/styles/variants.css (imported by main.jsx
+   before this file). Contextual overrides below keep working: they all
+   carry higher specificity than the single-class variant definitions. */
+
+.hero-section,
+.page-section {
+  padding-block: var(--space-8);
+}
+
+.hero-actions,
+.form-grid,
+.stack-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hero-actions {
+  grid-template-columns: repeat(2, max-content);
+  margin-block-start: var(--space-3);
+}
+
+.section-header {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 680px;
+}
+
+.section-header,
+.home-section-heading,
+.home-centered-heading,
+.home-promo__content {
+  --heading-accent-width: 4.5rem;
+  --heading-accent-height: 1px;
+  --heading-accent-gap: 0.875rem;
+}
+
+.section-header .eyebrow-label,
+.home-centered-heading p {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--heading-accent-gap);
+  width: fit-content;
+  color: var(--text-accent-warm);
+  text-shadow: 0 0.125rem 0.75rem rgba(210, 121, 175, 0.12);
+}
+
+.section-header .eyebrow-label::before,
+.home-centered-heading p::before {
+  content: '';
+  width: var(--heading-accent-width);
+  height: var(--heading-accent-height);
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, rgba(176, 75, 134, 0), rgba(176, 75, 134, 0.72), rgba(210, 121, 175, 0.5));
+}
+
+.section-header h1 {
+  font-size: var(--font-size-display-lg);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-header p {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+}

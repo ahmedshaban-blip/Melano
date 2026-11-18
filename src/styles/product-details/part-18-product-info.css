@@ -1,0 +1,11 @@
+.product-info {
+.action-block {
+.stepper-row {
+      @media (max-width: 480px) {
+        .add-to-cart-btn {
+          flex-basis: 100%;
+        }
+      }
+}
+}
+}

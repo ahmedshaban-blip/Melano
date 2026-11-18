@@ -1,0 +1,71 @@
+@media (max-width: 640px) {
+.table-controls-wrapper {
+.admin-data-table:not(.search-insights-virtual-table) {
+td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: 6px 0 !important;
+        border: none;
+        text-align: start !important;
+        font-size: var(--font-size-body-md);
+        line-height: 1.45;
+
+        &:not(:last-child) {
+          border-bottom: 1px dashed rgba(210, 121, 175, 0.4);
+        }
+
+        /* The label. Empty data-label (spacer/empty cells) shows nothing. */
+        &[data-label]:not([data-label=''])::before {
+          content: attr(data-label);
+          flex-shrink: 0;
+          font-family: var(--font-admin-heading);
+          font-size: var(--font-size-label-sm);
+          font-weight: 600;
+          letter-spacing: 0.01em;
+          color: var(--color-on-surface-variant);
+          text-transform: none;
+          white-space: nowrap;
+        }
+
+        /* The value column. */
+        > :last-child {
+          margin-inline-start: auto;
+          text-align: end;
+        }
+
+        /* Leading identity cell (product / client / order) reads as a header:
+           full width, no label row, content flows naturally. */
+        &[data-label='__identity'] {
+          padding-bottom: var(--space-2) !important;
+          border-bottom: 1px solid rgba(210, 121, 175, 0.35) !important;
+
+          &::before {
+            display: none;
+          }
+
+          > * {
+            margin-inline-start: 0;
+            text-align: start;
+          }
+        }
+
+        /* Action cells sit on their own line, buttons pushed to the end. */
+        &[data-label='__actions'] {
+          padding-top: var(--space-2) !important;
+
+          &::before {
+            display: none;
+          }
+
+          .action-icons-wrapper {
+            width: 100%;
+            justify-content: flex-end;
+            gap: 4px;
+          }
+        }
+}
+}
+}
+}

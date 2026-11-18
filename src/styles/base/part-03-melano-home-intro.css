@@ -1,0 +1,73 @@
+/* The home splash (.melano-home-intro) is styled inline in index.html so it can
+   paint with the first frame, before this stylesheet matters. */
+
+.floating-whatsapp-button {
+  position: fixed;
+  z-index: 50;
+  right: max(1.5rem, calc(env(safe-area-inset-right) + 1rem));
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 1rem));
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, #25d366 75%, var(--color-surface));
+  border-radius: 50%;
+  background: var(--color-surface-container-lowest);
+  box-shadow: 0 4px 20px rgb(43 23 36 / 12%);
+  transition: bottom 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(43 23 36 / 18%);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+.pwa-install-banner.pwa-visible ~ .floating-whatsapp-button {
+  z-index: 1000;
+  /* The banner's height varies with its message and font, so it is measured in
+     JS and published as --pwa-banner-clearance (see FloatingWhatsAppButton).
+     Add the banner's own bottom offset, which the button must clear too. The
+     fallback keeps the button clear of the tallest banner we ship if the
+     measurement has not run yet. */
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--pwa-banner-clearance, 9rem));
+}
+
+@media (max-width: 767px) {
+  .floating-whatsapp-button {
+    right: max(1rem, calc(env(safe-area-inset-right) + 0.75rem));
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .pwa-install-banner.pwa-visible~.floating-whatsapp-button {
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--pwa-banner-clearance, 9rem));
+  }
+}
+
+.melano-loader-shell {
+  display: grid;
+  place-items: center;
+  gap: var(--space-4, 1rem);
+  width: 100%;
+  padding: var(--space-6, 1.5rem);
+  text-align: center;
+}
+
+.melano-loader-shell--fullscreen {
+  min-height: 100svh;
+}

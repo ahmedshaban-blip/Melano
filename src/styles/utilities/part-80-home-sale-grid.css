@@ -1,0 +1,72 @@
+.home-sale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.home-sale-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  background: var(--color-surface-container);
+  transition: box-shadow 180ms ease;
+}
+
+.home-sale-card:hover {
+  box-shadow: var(--shadow-ambient);
+}
+
+.home-sale-card img {
+  width: 8rem;
+  height: 10rem;
+  flex: 0 0 auto;
+  background: var(--color-surface-container-lowest);
+}
+
+.home-sale-card span {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-on-secondary-container);
+  background: var(--color-secondary-container);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.home-sale-card h3 {
+  margin-block-start: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-md);
+}
+
+.home-sale-card p {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  margin-block-start: 0.25rem;
+}
+
+.home-sale-card del {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-md);
+}
+
+.home-sale-card button {
+  margin-block-start: var(--space-2);
+  border: 0;
+  color: var(--color-primary);
+  background: transparent;
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+}
+
+.home-brands {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 12rem;
+  overflow: hidden;
+  padding-block: var(--space-3);
+  border-block: 1px solid rgba(210, 121, 175, 0.16);
+  background: var(--color-surface-container-lowest, #fffbfc);
+}

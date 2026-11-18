@@ -1,0 +1,11 @@
+.admin-main-content {
+  margin-right: 256px;
+  flex: 1;
+  min-width: 0;
+  /* prevent child tables from expanding container */
+  padding: 4rem;
+  /* margin-desktop */
+  background-color: var(--color-surface);
+  min-height: 100vh;
+  box-sizing: border-box;
+}

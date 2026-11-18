@@ -1,0 +1,77 @@
+/* Editorial Atelier direction — restrained admin layer.
+   Loaded after admin.css, so it only adjusts composition and motion; it does
+   not change the existing Melano palette or data workflows. */
+
+.admin-layout-root {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(210, 121, 175, 0.08), transparent 30rem),
+    linear-gradient(180deg, var(--color-surface-container-low) 0, var(--color-surface) 28rem);
+}
+
+.admin-sidebar {
+  border-left-color: rgba(210, 121, 175, 0.26);
+  box-shadow: -0.8rem 0 2rem rgba(43, 23, 36, 0.08);
+}
+
+.admin-sidebar .sidebar-brand {
+  border-bottom: 1px solid rgba(210, 121, 175, 0.16);
+  margin-inline: 0.75rem;
+  padding-inline: 0.75rem;
+}
+
+.admin-sidebar .sidebar-nav .sidebar-link {
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+.admin-sidebar .sidebar-nav .sidebar-link.active {
+  border-color: rgba(210, 121, 175, 0.24);
+  border-radius: 0;
+}
+
+.admin-main-content {
+  background: transparent;
+}
+
+/* Page title is plain text, not a framed card: the framed header forced a
+   border-in-border composition above every admin page and inflated the title
+   to display scale. The page shell already separates content; the heading
+   carries its own weight without a container. */
+.admin-main-content .dashboard-header {
+  position: relative;
+  align-items: flex-end;
+  padding: 0;
+  margin-bottom: var(--space-4);
+}
+
+.admin-main-content .dashboard-header h2 {
+  font-size: var(--font-size-headline-md);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.admin-main-content .dashboard-header p {
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.metrics-grid-container,
+.search-insights-metrics {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.luxury-dashboard-card,
+.revenue-chart-card-wrapper,
+.live-activity-card-wrapper,
+.luxury-product-spotlight-card,
+.search-insights-metrics article,
+.data-table-wrapper,
+.inventory-table-wrapper,
+.orders-table-wrapper,
+.clients-table-wrapper,
+.admin-settings-panel {
+  border-color: rgba(210, 121, 175, 0.18) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0.8rem 2.5rem rgba(43, 23, 36, 0.055) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+}

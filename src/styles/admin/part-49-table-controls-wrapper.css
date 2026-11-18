@@ -1,0 +1,16 @@
+.table-controls-wrapper {
+.admin-data-table {
+tbody {
+tr {
+        border-bottom: 1px solid rgba(210, 121, 175, 0.08);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          background-color: rgba(210, 121, 175, 0.03);
+          box-shadow: 0 4px 12px rgba(176, 75, 134, 0.04);
+        }
+}
+}
+}
+}

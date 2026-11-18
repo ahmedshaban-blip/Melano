@@ -1,0 +1,59 @@
+/* Touch targets.
+   Phone-sized viewports were tuned to a 32px rhythm, which is a comfortable
+   mouse hit area and an uncomfortable thumb one: the mobile menu toggle and the
+   product-card icon buttons measured 34–36px, and the quantity steppers 32px.
+   On coarse pointers only, lift the primary controls to the 44px touch floor
+   the platform guidance asks for. Desktop keeps its denser metrics because the
+   query keys on pointer capability, not window width — a touchscreen laptop
+   still gets the larger targets, which is the right answer for it. Icons stay
+   their drawn size; only the hit area grows, so the composition does not change
+   beyond a little breathing room. */
+@media (pointer: coarse) {
+
+  .home-nav__toggle,
+  .filter-toggle-btn,
+  .view-toggle-btn,
+  .filter-drawer-close-btn,
+  .product-card__action-btn,
+  .quantity-stepper button,
+  .quantity-stepper input,
+  .shopping-cart-line__remove {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .home-nav__toggle {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .view-toggle-btn,
+  .product-card__action-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Keep the drawn glyph size stable while the pill grows around it. */
+  .product-card__action-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .quantity-stepper input {
+    min-width: 2.75rem;
+    text-align: center;
+  }
+
+  .collection-toolbar__controls select {
+    min-height: 44px;
+  }
+
+  .storefront-search-input {
+    min-height: 44px;
+  }
+
+  .storefront-search-btn {
+    min-height: 44px;
+  }
+}

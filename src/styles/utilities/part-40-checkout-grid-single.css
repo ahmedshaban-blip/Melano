@@ -1,0 +1,77 @@
+/* The shipping step renders a single content column; without this it would
+   reserve an empty sidebar track. */
+.checkout-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-6);
+}
+
+.checkout-shipping-cta {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 34rem;
+  margin-block-start: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-low);
+
+  p {
+    margin: 0;
+    color: var(--color-on-surface-variant);
+    line-height: 1.6;
+  }
+
+  a {
+    justify-self: start;
+    text-decoration: none;
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-md);
+}
+
+.field input,
+.field select {
+  min-height: 48px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding-inline: var(--space-2);
+  color: var(--color-on-surface);
+  background: var(--color-surface-container-lowest);
+}
+
+.radio-card,
+.cart-line,
+.order-card,
+.inventory-line,
+.metric-card,
+.order-summary,
+.empty-state,
+.auth-panel {
+  padding: var(--space-3);
+}
+
+.radio-card,
+.quantity-stepper,
+.inventory-line,
+.cart-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.radio-card,
+.inventory-line {
+  justify-content: space-between;
+}
+
+.payment-page {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(210, 121, 175, 0.11), transparent 26rem),
+    linear-gradient(180deg, rgba(253, 240, 247, 0.96), var(--color-surface));
+}

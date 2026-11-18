@@ -1,0 +1,61 @@
+@media (max-width: 768px) {
+  .orders-table tbody tr:hover {
+    background: var(--color-surface-container-low);
+  }
+
+  .orders-table tr:has(> td[colspan]) {
+    padding: var(--space-4) var(--space-3);
+    background: transparent;
+    border: 0;
+  }
+
+  .orders-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(210, 121, 175, 0.4);
+    text-align: start;
+  }
+
+  .orders-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .orders-table td[data-label]:not([data-label=''])::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: var(--font-size-label-sm);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    white-space: nowrap;
+  }
+
+  .orders-table td[data-label='__identity'] {
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid rgba(210, 121, 175, 0.28);
+    font-size: var(--font-size-headline-sm);
+  }
+
+  .orders-table td[data-label='__identity']::before,
+  .orders-table td[data-label='__actions']::before {
+    display: none;
+  }
+
+  .orders-table td[data-label='__actions'] {
+    justify-content: flex-end;
+    padding-top: var(--space-2);
+    border-bottom: 0;
+  }
+
+  .orders-table td[colspan] {
+    display: block;
+    text-align: center;
+    border-bottom: 0;
+  }
+
+  .payment-address-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,74 @@
+.payment-address dd {
+  line-height: 1.6;
+}
+
+.payment-address-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.payment-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.payment-address-save-toggle,
+.payment-address-edit-toggle {
+  justify-self: start;
+  margin-top: var(--space-2);
+  min-height: 40px;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.payment-address-save-toggle {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 0;
+}
+
+.payment-address-save-toggle:hover:not(:disabled) {
+  background: var(--pink-700, #b04b86);
+}
+
+.payment-address-save-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.payment-address-edit-toggle {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.payment-address-edit-toggle:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.payment-address-display {
+  display: grid;
+  gap: var(--space-2);
+}
+
+
+.payment-sidebar {
+  position: sticky;
+  top: calc(var(--space-6) + 1rem);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.payment-summary {
+  padding: var(--space-4);
+}
+
+.payment-summary h2 {
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding-block-end: var(--space-2);
+}

@@ -1,0 +1,63 @@
+.admin-search-trigger:hover {
+  border-color: rgba(176, 75, 134, 0.34);
+  background-color: var(--color-surface-container);
+}
+
+.admin-search-trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.admin-search-trigger__icon {
+  font-size: 20px;
+  color: var(--color-primary);
+}
+
+.admin-search-trigger__kbd {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+  padding: 3px 8px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.admin-search-trigger__label-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .admin-content-header {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+
+  .admin-content-header h2 {
+    font-size: var(--font-size-headline-sm) !important;
+  }
+
+  .admin-content-header__actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .admin-search-trigger {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 9px 14px !important;
+    gap: 8px !important;
+  }
+
+  /* Long desktop label + Ctrl+K hint are pointer affordances: drop them. */
+  .admin-search-trigger__label,
+  .admin-search-trigger__kbd {
+    display: none;
+  }
+
+  .admin-search-trigger__label-short {
+    display: inline;
+  }
+}

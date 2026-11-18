@@ -1,0 +1,24 @@
+.drawer-form {
+.form-group {
+    .radio-group {
+      display: flex;
+      gap: 24px;
+      margin-top: 4px;
+
+      .radio-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: var(--font-size-body-md);
+        color: var(--color-on-surface);
+        cursor: pointer;
+
+        input[type="radio"] {
+          accent-color: var(--color-primary);
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+}
+}

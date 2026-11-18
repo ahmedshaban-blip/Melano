@@ -1,0 +1,56 @@
+.product-info {
+  .category-badge {
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface-variant);
+    background: var(--color-secondary-container);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-full);
+
+    &.category-badge--muted {
+      background: transparent;
+      border: 1px solid var(--color-outline-variant);
+    }
+  }
+
+  /* Sizes Selector */
+  .sizes-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    .title {
+      font-size: var(--font-size-label-md);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-on-surface);
+    }
+
+    .size-buttons {
+      display: flex;
+      gap: var(--space-1);
+
+      button {
+        padding: 0.5rem 1.5rem;
+        border: 1px solid var(--color-outline-variant);
+        background: transparent;
+        color: var(--color-on-surface-variant);
+        font-size: var(--font-size-label-md);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 180ms ease;
+
+        &:hover {
+          border-color: var(--color-primary);
+          color: var(--color-primary);
+        }
+
+        &.active {
+          border-color: var(--color-primary);
+          border-width: 2px;
+          color: var(--color-primary);
+          background: rgba(210, 121, 175, 0.03);
+        }
+      }
+    }
+  }
+}

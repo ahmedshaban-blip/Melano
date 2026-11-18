@@ -1,0 +1,79 @@
+:root {
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --container-max: 80rem;
+  --container-margin-desktop: 4rem;
+  --container-margin-mobile: 1.25rem;
+  --shadow-ambient: 0 0.25rem 1.25rem rgba(26, 26, 26, 0.05);
+  --text-accent-warm: rgba(210, 121, 175, 0.78);
+  --text-accent-soft: rgba(231, 183, 213, 0.18);
+  /* Soft pink icon/illustration wash — replaces the old gold rgba(115,92,0)
+     gradient that was hardcoded across the empty states. */
+  --accent-soft-gradient: linear-gradient(135deg, rgba(210, 121, 175, 0.14) 0%, rgba(231, 183, 213, 0.10) 100%);
+  --accent-soft-border: rgba(210, 121, 175, 0.20);
+  --divider-soft: rgba(210, 121, 175, 0.18);
+  --text-heading-shadow-soft: 0 0.625rem 1.875rem rgba(210, 121, 175, 0.08);
+  --text-heading-shadow-strong: 0 0.875rem 2.5rem rgba(210, 121, 175, 0.14);
+  --color-primary-rgb: 210, 121, 175;
+  --color-accent-rgb: 231, 183, 213;
+  --text-heading-tracking-luxury: 0.04em;
+  --motion-duration-heading: 220ms;
+  --motion-duration-heading-slow: 420ms;
+  --motion-duration-heading-hero: 620ms;
+  --motion-ease-heading: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-duration-micro: 180ms;
+  --motion-duration-state: 240ms;
+  --motion-duration-reveal: 520ms;
+  --motion-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-lift-subtle: 0 -0.1875rem 0.875rem rgba(var(--color-primary-rgb), 0.12);
+  --motion-glow-primary: 0 0.75rem 1.75rem rgba(var(--color-primary-rgb), 0.16);
+  --z-header: 20;
+  --z-overlay: 40;
+  /* Height of the fixed storefront bar (`.home-nav`). Shared so fixed-position
+     overlays like the toast can clear the nav instead of hard-coding 80px in a
+     second place. */
+  --site-nav-height: 80px;
+
+  /* Phase 3 extended scale — additive only, no existing token changed. */
+  /* Brand metallic accent. Gold is a SECONDARY accent in this system: it is
+     allowed on icon glyphs, premium badges, and the hero bloom, but never on
+     buttons, inputs, or hover fills — those resolve to the pink family
+     (--pink-*, --color-primary-hover). Kept so the admin surfaces that use it
+     keep working; new code should reach for --gold-400 rather than a literal. */
+  --color-gold: var(--gold-400);
+  --color-gold-deep: var(--gold-600);
+  --color-gold-soft: var(--gold-100);
+  /* Loyalty tiers — semantic, not decorative: a "Gold" member must read gold.
+     These are the one place gold/neutral metals are allowed as a fill. */
+  --tier-gold: #735c00;
+  --tier-silver: #524438;
+  --tier-bronze: #7f7663;
+
+  /* Status colors shared by storefront + admin (single source). */
+  --color-success: #1e7e34;
+  --color-success-container: #dff0e2;
+  --color-warning: #9a6b00;
+  --color-warning-container: #ffefc2;
+  --color-danger: #ba1a1a;
+  --color-danger-container: #ffdad6;
+  /* Extended spacing on the 8px (0.5rem) baseline. */
+  --space-half: 0.25rem;
+  --space-5: 2.5rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  /* Breakpoints (reference only — not usable inside @media). */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  /* Elevation + layering above the base header/overlay. */
+  --shadow-raised: 0 0.5rem 1.5rem rgba(26, 26, 26, 0.1);
+  --shadow-overlay: 0 1.5rem 4rem rgba(31, 27, 19, 0.2);
+  --z-dropdown: 30;
+}

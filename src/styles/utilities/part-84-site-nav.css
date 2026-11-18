@@ -1,0 +1,66 @@
+@media (max-width: 900px) {
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-block: var(--space-2);
+  }
+
+  .site-logo {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-header h1 {
+    font-size: var(--font-size-display-mobile);
+  }
+
+  .product-grid,
+  .collection-grid,
+  .metric-grid,
+  .product-detail,
+  .payment-layout,
+  .checkout-grid,
+  .auth-layout,
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-toolbar,
+  .collection-layout,
+  .collection-toolbar__controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-results-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .search-results-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+
+  .search-results-filter-heading {
+    grid-column: 1 / -1;
+  }
+
+  .search-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-toolbar {
+    margin-block-end: var(--space-4);
+  }
+
+  .filter-toggle-btn {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+}

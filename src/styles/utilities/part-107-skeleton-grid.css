@@ -1,0 +1,77 @@
+@media (max-width: 900px) {
+  .skeleton-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-card--list,
+  .skeleton-card--list {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    min-height: 180px;
+  }
+
+  .product-card--list .product-card__media,
+  .skeleton-card--list .skeleton-card__media {
+    flex: 0 0 140px;
+    width: 140px;
+    height: 180px;
+  }
+
+  .product-card--list .product-card__body,
+  .skeleton-card--list .skeleton-card__body {
+    padding-inline: var(--space-3);
+    min-height: 140px;
+  }
+
+  .product-card--list .product-card__list-actions,
+  .skeleton-card--list .skeleton-card__actions {
+    flex: 0 0 160px;
+    padding-inline-start: 0;
+  }
+
+  .collection-toolbar__controls {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
+    width: 100%;
+  }
+
+  /* A native <select> refuses to shrink below its own content width while
+     `min-width` stays `auto`, so `flex: 1` had no effect: at 320px the sort
+     control kept its ~229px intrinsic width beside the filter button and
+     overflowed the row by 48px, pushing the whole page sideways. `min-width: 0`
+     lets the flex basis actually win and the OS truncates the selected label. */
+  .collection-toolbar__controls select {
+    flex: 1 1 10rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Show mobile view header */
+  .products-view-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: var(--space-4);
+    padding-block-end: var(--space-3);
+    border-bottom: 1px solid var(--color-outline-variant);
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .products-count-text {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface-variant);
+    font-weight: 600;
+  }
+
+  /* Hide desktop view toggle inside toolbar on mobile */
+  .collection-view-toggle--desktop {
+    display: none !important;
+  }
+}

@@ -1,0 +1,46 @@
+.product-drawer-container {
+  .drawer-footer {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid rgba(210, 121, 175, 0.15);
+    background: var(--color-surface-container-low);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+
+    button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: var(--radius-lg);
+      font-size: var(--font-size-label-md);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .cancel-btn {
+      background-color: transparent;
+      color: var(--color-on-surface-variant);
+      border: 1px solid var(--color-outline-variant);
+
+      &:hover {
+        background-color: var(--color-surface-container-high);
+        color: var(--color-on-surface);
+      }
+    }
+
+    .submit-btn {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+
+      &:hover:not(:disabled) {
+        background-color: var(--color-secondary);
+        box-shadow: 0 4px 12px rgba(var(--color-primary-rgb), 0.2);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

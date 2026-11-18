@@ -1,0 +1,67 @@
+.live-activity-card-wrapper {
+.timeline-feed {
+.timeline-item {
+      .timeline-content {
+        flex: 1;
+
+        p {
+          margin: 0;
+        }
+
+        .timeline-content__headline-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          margin-bottom: 4px;
+        }
+
+        .timeline-content__meta-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          align-items: center;
+          margin-top: 6px;
+        }
+
+        .timeline-live-chip {
+          padding: 5px 10px;
+          border-radius: 999px;
+          background: rgba(176, 75, 134, 0.12);
+          color: var(--color-primary);
+          font-size: 10px;
+          font-weight: 800;
+          letter-spacing: 0.08em;
+          white-space: nowrap;
+        }
+
+        .item-title {
+          font-size: var(--font-size-label-md);
+          color: var(--color-on-surface);
+          font-weight: 600;
+        }
+
+        .item-desc {
+          font-size: 12px;
+          color: var(--color-on-surface-variant);
+          margin-top: 2px;
+        }
+
+        .item-time {
+          font-size: 10px;
+          color: rgba(77, 70, 53, 0.6);
+          font-weight: bold;
+          text-transform: uppercase;
+
+          &.item-time-absolute {
+            text-transform: none;
+          }
+        }
+      }
+
+      &:last-child .timeline-badge .line {
+        display: none;
+      }
+}
+}
+}

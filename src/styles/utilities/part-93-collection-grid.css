@@ -1,0 +1,75 @@
+@media (max-width: 560px) {
+  /* `.collection-grid` is only the virtualizer's height spacer (display:
+     block); the real product columns live on `.virtual-product-row`, which
+     goes two-up from 640px with its own tightened column-gap. A
+     `grid-template-columns` here was inert — it looked like the two-up rule
+     but never applied to the rendered cards — so it was removed rather than
+     left to mislead the next reader. */
+
+  .shopping-cart-summary__grand-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shopping-cart-summary {
+    padding: var(--space-3);
+  }
+
+  .payment-panel,
+  .payment-address,
+  .payment-summary {
+    padding: var(--space-3);
+  }
+
+  .payment-summary-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .payment-wallet-box strong,
+  .payment-totals__grand dt,
+  .payment-totals__grand dd {
+    font-size: var(--font-size-body-lg);
+  }
+
+  .shopping-cart-summary__grand-total div {
+    justify-items: start;
+  }
+}
+
+/* Account Page Redesign Styles */
+.account-page {
+  padding-block: var(--space-6);
+}
+
+.account-error-message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  padding: 0.75rem var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-container);
+  color: var(--color-error);
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+}
+
+.account-layout {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.account-sidebar {
+  flex: 0 0 18rem;
+}
+
+.account-sidebar__card {
+  background: var(--color-surface-container-low);
+  border: 1px solid rgba(210, 121, 175, 0.16);
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  position: sticky;
+  top: 6rem;
+}

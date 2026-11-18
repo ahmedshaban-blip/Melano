@@ -1,0 +1,50 @@
+.admin-sidebar {
+.sidebar-footer {
+.user-profile {
+      .profile-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+        min-width: 0;
+
+        p {
+          margin: 0;
+          line-height: 1.2;
+        }
+
+        .profile-name {
+          font-size: 15px;
+          font-weight: 700;
+          line-height: 1.6;
+          color: var(--admin-color-inverse-on-surface);
+          overflow: hidden;
+          overflow-wrap: anywhere;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+        }
+
+        .profile-email {
+          font-size: 11.5px;
+          direction: ltr;
+          color: rgba(248, 240, 242, 0.55);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+
+      .user-profile__chevron {
+        flex-shrink: 0;
+        font-size: 16px;
+        color: rgba(248, 240, 242, 0.5);
+        transition: transform 220ms var(--motion-ease-out-quart);
+      }
+
+      &.is-open .user-profile__chevron {
+        transform: rotate(180deg);
+      }
+}
+}
+}

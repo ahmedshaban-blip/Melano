@@ -1,0 +1,5 @@
+/* Sidebar Styling: fixed to the viewport while the content scrolls.
+   (Do NOT convert this to `sticky`: `.admin-layout-root` below uses
+   `overflow-x: hidden`, which makes it a scroll container that disables
+   sticky. Do NOT put a persisting `transform`/`filter` on any ancestor
+   either — see the `.app-route-transition` fill-mode note in base.css.) */

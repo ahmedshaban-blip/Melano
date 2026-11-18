@@ -1,0 +1,21 @@
+.revenue-chart-card-wrapper {
+  .chart-legend {
+    margin-top: 24px;
+    display: flex;
+    gap: 24px;
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--font-size-label-sm);
+      color: var(--color-on-surface-variant);
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: var(--radius-full);
+      }
+    }
+  }
+}

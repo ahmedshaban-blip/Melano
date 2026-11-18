@@ -1,0 +1,63 @@
+/* ============================================================
+   Unified admin control vocabulary
+   ------------------------------------------------------------
+   One button shape, one form-control shape, reused across the
+   admin toolbars and filter panels. Previously every control
+   carried its own inline style block, so the same "action"
+   button looked different on each page.
+   ============================================================ */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface-variant);
+  font: inherit;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.action-btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.action-btn:hover:not(:disabled) {
+  border-color: rgba(176, 75, 134, 0.24);
+  color: var(--color-on-surface);
+}
+
+.action-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.action-btn--accent,
+.action-btn.is-active {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.action-btn--ghost {
+  background-color: transparent;
+  border-color: var(--color-outline-variant);
+}
+
+.toolbar-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background-color: var(--color-surface-container-low);
+  border-bottom: 1px solid rgba(210, 121, 175, 0.15);
+  align-items: end;
+}

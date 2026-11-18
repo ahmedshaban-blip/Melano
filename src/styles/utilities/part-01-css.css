@@ -1,0 +1,80 @@
+/* Storefront webfonts are self-hosted: @font-face rules live in
+   src/styles/fonts-storefront.css (imported first by main.jsx) and the
+   first-screen files are preloaded from index.html. */
+
+/* FILE MAP — src/styles/utilities.css (~7,570 lines, storefront-only).
+   Split candidates live in their own files; only pointers remain here:
+   - Design tokens ............ src/styles/tokens.css
+   - Button/Modal/Badge ....... src/styles/variants.css (moved out, Phase 3)
+   - Admin shell .............. src/styles/admin.css
+   Sections in this file (approximate line numbers):
+   ~5    page shells (.page-shell--storefront/admin), container, eyebrow
+   ~94   sticky site header / .home-nav
+   ~134  (moved) .button family -> variants.css
+   ~170  hero / page sections, grids
+   ~257  entrance-motion ownership rules
+   ~352  storefront search bar + autocomplete dropdown
+   ~413  quick search tags
+   ~660  product notification drawer
+   ~1030 products view header, view toggle, filter drawer (mobile)
+   ~1149 product card list view (RTL luxury)
+   ~1343 wishlist button (list mode), discount badge, skeletons
+   ~1541 home product grids + actions overlay + quick-buy bar
+   ~1960 toast notifications (success/error)
+   ~2000-6340 home sections: hero, categories, quiz, promos, brands,
+         newsletter, footer (search "Home" class prefixes)
+   ~6345 account page redesign (addresses, orders table)
+   ~6804 (moved) .order-status-badge family -> variants.css
+   ~7053 (moved) .order-details-modal__* shell -> variants.css
+   ~7119 order-details content (info grid, summary) — stays here
+   ~7245 load-more pagination, skeleton loading screen
+   When adding styles: prefer tokens.css variables, reuse variants.css,
+   and keep page-specific rules next to their section above. */
+
+.page-shell--storefront {
+  font-family: var(--font-storefront-body);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .site-logo,
+  .eyebrow-label,
+  .section-header h1,
+  .home-hero__content h1,
+  .home-section-heading h2,
+  .home-centered-heading h2,
+  .home-promo__content h2,
+  .home-newsletter h2,
+  .home-footer h2,
+  .home-footer h3 {
+    font-family: var(--font-storefront-heading);
+  }
+
+  p,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  li,
+  label,
+  small {
+    font-family: var(--font-storefront-body);
+  }
+}
+
+.page-shell--admin {
+  font-family: var(--font-admin-body);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-admin-heading);
+  }
+}

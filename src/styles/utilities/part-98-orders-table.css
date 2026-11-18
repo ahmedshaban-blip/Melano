@@ -1,0 +1,75 @@
+.orders-table th {
+  padding: 1rem;
+  font-size: var(--font-size-label-sm);
+  color: var(--color-on-surface-variant);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.orders-table td {
+  padding: 1rem;
+  font-size: var(--font-size-body-md);
+  color: var(--color-on-surface-variant);
+  border-bottom: 1px solid rgba(210, 121, 175, 0.1);
+}
+
+.orders-table tbody tr {
+  transition: background-color 180ms ease;
+}
+
+.orders-table tbody tr:hover {
+  background: rgba(250, 228, 241, 0.3);
+}
+
+.orders-table .order-id {
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.orders-table .order-date {
+  font-size: var(--font-size-body-md);
+}
+
+.orders-table .order-total {
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.orders-table .order-action-btn {
+  color: var(--color-primary);
+  background: transparent;
+  border: 0;
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.orders-table .order-action-btn:hover {
+  text-decoration: underline;
+}
+
+/* Order status badge variants live in src/styles/variants.css. */
+
+.account-addresses-section {
+  width: 100%;
+}
+
+.addresses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.address-card {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid rgba(210, 121, 175, 0.16);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  position: relative;
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-ambient);
+  transition: all 240ms ease;
+}

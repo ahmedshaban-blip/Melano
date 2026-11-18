@@ -1,0 +1,12 @@
+@media (max-width: 640px) {
+.table-controls-wrapper {
+.admin-data-table:not(.search-insights-virtual-table) {
+td {
+        &[colspan] {
+          display: block;
+          text-align: center !important;
+        }
+}
+}
+}
+}

@@ -1,0 +1,67 @@
+.date-picker-popover {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  margin-top: var(--space-1);
+  z-index: 999;
+  min-width: 320px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid rgba(210, 121, 175, 0.25);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+
+  h4 {
+    margin: 0;
+    font-family: var(--font-admin-heading);
+    font-size: var(--font-size-label-md);
+    color: var(--color-on-surface);
+  }
+}
+
+.date-picker-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+
+.date-preset {
+  padding: 8px 12px;
+  background-color: transparent;
+  border: 1px solid rgba(210, 121, 175, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--color-on-surface-variant);
+  font: inherit;
+  font-size: var(--font-size-label-sm);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.date-preset:hover {
+  background-color: var(--color-surface-container);
+}
+
+.date-preset.is-active {
+  background-color: var(--color-primary-container);
+  border-color: transparent;
+  color: var(--color-on-primary-container);
+  font-weight: 600;
+}
+
+.date-picker-custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(210, 121, 175, 0.2);
+
+  p {
+    margin: 0 0 var(--space-half) 0;
+    font-size: var(--font-size-label-sm);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+}

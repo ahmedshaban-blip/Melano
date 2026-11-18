@@ -1,0 +1,13 @@
+@media (max-width: 640px) {
+.table-controls-wrapper {
+    /* The search-insights table is virtualized (absolutely positioned rows)
+       and intentionally scrolls sideways; leave it as a real grid. */
+    .table-responsive:not(.search-insights-virtual-viewport) {
+      overflow-x: visible;
+      border: none;
+      box-shadow: none;
+      background-color: transparent;
+      margin-bottom: var(--space-3);
+    }
+}
+}

@@ -1,0 +1,55 @@
+.drawer-totals-block {
+  border-top: 1px solid rgba(210, 121, 175, 0.3);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .totals-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--color-on-surface-variant);
+
+    &.grand-total {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--color-on-surface);
+      padding-top: 8px;
+
+      .total-val {
+        color: var(--color-primary);
+      }
+    }
+  }
+}
+
+/* Add Product Page Layout & Form Styles */
+.add-product-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-3);
+  margin-top: 24px;
+}
+
+.add-product-main-col {
+  grid-column: span 8 / span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.add-product-side-col {
+  grid-column: span 4 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.form-section-card {
+  background-color: var(--color-surface-container-lowest);
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--admin-shadow-luxury);
+  border: 1px solid rgba(210, 121, 175, 0.2);
+}

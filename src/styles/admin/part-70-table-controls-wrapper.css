@@ -1,0 +1,37 @@
+@media (max-width: 900px) {
+  .table-controls-wrapper {
+    .controls-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-2);
+      padding: var(--space-3);
+
+      .search-input-wrapper {
+        max-width: 100%;
+      }
+
+      .action-buttons {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+
+        .action-btn {
+          flex: 1 1 auto;
+          min-width: 0;
+          justify-content: center;
+          padding: 8px 10px !important;
+          font-size: var(--font-size-label-md) !important;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+
+  .inventory-spotlight-section {
+    .spotlight-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+  }
+}

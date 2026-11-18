@@ -1,0 +1,75 @@
+/* ---------------------------------------------------------------------------
+   Product card — shorter on phones.
+
+   Measured on a 403px phone viewport, two-up collection grid: the card came out
+   395px tall, of which the 4:5 photo was 208px and the body 185px (12px padding,
+   a 3-line title clamp, and a price row pushed down by its own `margin-top:
+   auto`). Two shoppers-worth of card is a long scroll on a phone.
+
+   Two changes, both phone-only, both keeping the brand's own 4:5 catalogue
+   crop on every larger screen:
+
+   1. The photo is a square on phones. `.product-card__media` is 4:5, but the
+      `optimized-image` wrapper inside it carries an INLINE `aspect-ratio: 600 / 750`
+      (set from OptimizedImage's width/height props), which an inline style can
+      only be beaten by `!important` — so the ratio is cleared on the wrapper
+      too, not just the frame, otherwise the wrapper stays portrait and
+      `overflow: hidden` clips an off-centre slice instead of a centred square.
+      The photo keeps `object-fit: cover`, so the square is a centred crop.
+
+   2. The body tightens: 8px horizontal padding, a 1px gap rhythm, the title
+      clamped to two lines, and the quick-buy button's `margin-top` halved. The
+      action buttons and the quick-buy button are untouched.
+
+   Colors, type, borders, the quick-buy control and the tap-to-details wiring are
+   unchanged. The body/type rules are scoped to the GRID card
+   (`:not(.product-card--list)`) because the mobile list row already has its own
+   measured geometry in utilities.css — a 100px thumbnail, a 1.1rem title — and
+   this refinement has no business there. */
+@media (max-width: 640px) {
+  .product-card:not(.product-card--list) .product-card__media,
+  .product-card:not(.product-card--list) .product-card__media .optimized-image {
+    aspect-ratio: 1 / 1 !important;
+  }
+
+  .product-card:not(.product-card--list) .product-card__media .optimized-image {
+    height: 100%;
+  }
+
+  .product-card:not(.product-card--list) .product-card__body {
+    gap: 1px;
+    padding: 0.5rem 0.55rem 0.6rem;
+  }
+
+  .product-card:not(.product-card--list) .product-card__body h3 {
+    -webkit-line-clamp: 2;
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+
+  .product-card:not(.product-card--list) .product-card__body .eyebrow-label {
+    font-size: 0.62rem;
+  }
+
+  .product-card:not(.product-card--list) .product-card__price-row {
+    font-size: 0.88rem;
+  }
+
+  .product-card:not(.product-card--list) .product-card__mobile-quick-buy {
+    height: 32px;
+    margin-top: 0.35rem;
+  }
+
+  /* Touch has no hover, so a tap on the card gave no feedback at all until the
+     route swapped — which reads as "the tap did nothing". A short scale + tint
+     on :active confirms the tap landed before navigation, using the card's own
+     pink hairline rather than a new color. */
+  .product-card:active {
+    border-color: var(--color-primary-container);
+    background: var(--color-surface-container-low);
+  }
+
+  .product-card:active .product-card__image {
+    transform: scale(0.995);
+  }
+}

@@ -1,0 +1,76 @@
+.availability-modal-btn {
+  padding: 8px 18px;
+  border-radius: var(--radius-md, 8px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+  border: none;
+
+  &--cancel {
+    background-color: transparent;
+    color: var(--color-on-surface-variant);
+
+    &:hover {
+      background-color: var(--color-surface-container-high);
+    }
+  }
+
+  &--submit {
+    background-color: var(--color-primary);
+    color: #ffffff;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+/* ============================================================
+   MOBILE ADAPTATION — admin content header
+   ------------------------------------------------------------
+   On phones the title row and the command-palette / notification
+   cluster share one narrow line. The search trigger keeps its
+   icon and drops the long label + keyboard hint, which are
+   desktop affordances a touch device has no use for.
+   ============================================================ */
+.admin-content-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-content-header__title {
+  font-family: var(--font-admin-heading);
+  font-size: var(--font-size-headline-sm);
+  font-weight: 700;
+  color: var(--color-on-surface);
+  margin: 0;
+  margin-inline-end: auto;
+}
+
+.admin-content-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.admin-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid rgba(176, 75, 134, 0.18);
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  font: inherit;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}

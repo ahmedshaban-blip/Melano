@@ -1,0 +1,74 @@
+.request-notes-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--color-surface-container-low);
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  color: var(--color-on-surface-variant);
+  margin-top: 6px;
+  border: 1px solid rgba(210, 121, 175, 0.15);
+  width: fit-content;
+  max-width: 250px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.request-notes-bubble .material-symbols-outlined {
+  font-size: 0.9rem;
+  color: var(--color-outline);
+  flex-shrink: 0;
+}
+
+.phone-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  font-family: var(--font-admin-body);
+  font-weight: 500;
+}
+
+.phone-cell .phone-copy-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--color-outline);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: all 150ms ease;
+}
+
+.phone-cell .phone-copy-btn .material-symbols-outlined {
+  font-size: 1.1rem;
+}
+
+.phone-cell .phone-copy-btn:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-container-high);
+}
+
+.action-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  transition: all 150ms var(--motion-ease-out-quart);
+}
+
+.action-pill-btn .material-symbols-outlined {
+  font-size: 1.1rem;
+}

@@ -1,0 +1,72 @@
+/* ---------------------------------------------------------------------------
+   Home grids — layout refinement.
+
+   Three card grids sit one after another on the homepage: category tiles,
+   "وصل حديثاً" arrivals, and "عروض الموسم" sale. One structural problem showed
+   in the render:
+
+   Ragged product rows. `.product-card` is `flex: 0 1 auto` with no height, so
+   inside a stretched grid cell it sized to its own content instead of the row.
+   A card whose title wrapped to two lines came out 583px against a 561px
+   one-line sibling, and because `.product-card__price-row` is pinned with
+   `margin-top:auto`, the prices in a row sat at different heights. The cards
+   now fill their cell (`height:100%`), so a row shares one height and the price
+   rows line up.
+
+   Colors, borders, radii and framing are untouched on purpose: the incumbent
+   palette is the brand identity and stays exactly as it is. Composition,
+   markup, copy, grid counts and breakpoints are untouched too. */
+.home-arrivals-grid .product-card,
+.home-sale-grid .product-card {
+  height: 100%;
+}
+
+/* One rhythm for the three grids: the same gap between tiles everywhere, so the
+   category row and the product rows share a cadence rather than each drifting.
+   Scoped above the 900px breakpoint on purpose — below it the product grids go
+   two-up and carry their own tighter column-gap from the 900px block. */
+@media (min-width: 901px) {
+  .home-category-grid,
+  .home-arrivals-grid,
+  .home-sale-grid {
+    gap: clamp(1rem, 2.4vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__atelier-frame--skincare,
+  .home-hero__atelier-frame--fragrance {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Home sections after the grids — layout refinement.
+
+   Three sections follow the product grids: the promo banner, the brand marquee,
+   and the beauty-consultation panel. Their colors are the incumbent brand
+   palette and stay exactly as they are; what follows is structure only.
+
+   1. The brand marquee hard-clipped its names at both viewport edges. In RTL the
+      track flows right-to-left, so a name entered and left the strip as a
+      sliced half-word — it read as a broken strip rather than a flowing one. An
+      edge mask fades names in and out so nothing is ever cut mid-letter.
+
+   2. The marquee and the consultation panel both reserve a placeholder height
+      for `content-visibility: auto`, but those placeholders were far off the
+      real heights (192px reserved vs 86px rendered; 512px vs 338px). Until the
+      section first scrolls in, everything below it is mispositioned and then
+      jumps by up to 174px. The reserved sizes now match the rendered heights.
+
+   Copy, colors, type, motion and markup are untouched. */
+.home-brands {
+  /* Fade the marquee at both edges instead of slicing names. Mask, not a color
+     overlay, so the palette underneath is unchanged. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6rem, #000 calc(100% - 6rem), transparent 100%);
+  contain-intrinsic-size: auto 5.5rem;
+}
+
+.home-newsletter {
+  contain-intrinsic-size: auto 21.5rem;
+}

@@ -1,0 +1,73 @@
+@media (max-width: 900px) {
+  .cart-line {
+    align-items: center;
+  }
+
+  .login-main {
+    grid-template-columns: 1fr;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .login-panel {
+    min-height: calc(100svh - 80px);
+    padding: var(--container-margin-mobile);
+  }
+
+  .login-footer,
+  .login-footer nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .signup-page {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .signup-mobile-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3);
+  }
+
+  .signup-mobile-logo a {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: var(--font-size-headline-md);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  .signup-visual {
+    display: none;
+  }
+
+  .signup-panel {
+    min-height: auto;
+    height: auto;
+    padding: var(--space-4) var(--container-margin-mobile) var(--space-6);
+    overflow: visible;
+  }
+
+  .signup-card {
+    max-height: none;
+    overflow: visible;
+    padding-inline-end: 0;
+    direction: rtl;
+  }
+
+  .signup-name-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-container,
+  .home-footer__grid {
+    width: calc(100% - (var(--container-margin-mobile) * 2));
+  }
+}

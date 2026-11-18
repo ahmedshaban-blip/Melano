@@ -1,0 +1,37 @@
+@media (max-width: 640px) {
+  .shopping-cart-line__remove {
+    left: auto;
+    right: 0.5rem;
+    top: 0.5rem;
+    background: rgba(255, 251, 252, 0.94);
+  }
+
+  .shopping-cart-line__remove:hover {
+    /* The frosted chip is already on the image; keep the hover fill but skip
+       the scale so the 44px coarse-pointer target does not jump under the
+       finger. */
+    transform: none;
+  }
+
+  /* Touch has no hover, so tapping a tile previously gave no feedback until the
+     product page swapped in — which reads as "the tap did nothing". A short
+     tint confirms the tap landed, using the tile's own hairline rather than a
+     new color. Mirrors `.product-card:active`. */
+  .shopping-cart-line:active {
+    border-color: var(--color-primary-container);
+    background: var(--color-surface-container-low);
+  }
+
+  .shopping-cart-line:active .shopping-cart-line__image {
+    transform: scale(0.995);
+  }
+
+  .home-category-card-wrap:nth-child(n) .home-category-card {
+    height: auto;
+  }
+
+  .home-category-card picture,
+  .home-category-card-wrap:nth-child(n) .home-category-card picture {
+    height: 340px;
+  }
+}

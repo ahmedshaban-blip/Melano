@@ -1,0 +1,75 @@
+.home-hero--entered .home-hero__content h1 {
+  text-shadow: var(--text-heading-shadow-strong);
+}
+
+.home-hero__content h1::after {
+  display: none;
+}
+
+.home-hero__content h1 span {
+  color: var(--color-primary);
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding-inline: 0.2rem 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.home-hero__content p {
+  max-width: 30rem;
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-lg);
+  font-weight: 500;
+  line-height: 1.85;
+  /* Same reasoning as the h1 above, though this blur is small (8px). Held off
+     during the arrival and restored with it, so the moving layer stays free of
+     any shadow re-raster. */
+  text-shadow: none;
+  transition: text-shadow 0.01s linear 1.25s;
+  animation: none;
+}
+
+.home-hero--entered .home-hero__content p {
+  text-shadow: 0 1px 8px rgba(253, 240, 247, 0.4);
+}
+
+.home-hero__cta {
+  padding-block-start: var(--space-1);
+  justify-self: start;
+  animation: none;
+}
+
+.home-hero__content>a,
+.home-hero__cta>a,
+.home-newsletter button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--color-primary);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms var(--motion-ease-heading), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.home-hero__content>a:hover,
+.home-hero__cta>a:hover,
+.home-newsletter button:hover {
+  background: var(--pink-700, #b04b86);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(210, 121, 175, 0.28);
+}
+
+.home-hero__cta>a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(253, 240, 247, 0.42) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: home-cta-sheen 1.1s 0.8s var(--motion-ease-heading) both;
+}

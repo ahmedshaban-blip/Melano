@@ -1,0 +1,18 @@
+/* Layout Grid */
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-block-end: 0;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-6);
+    /* start, not stretch: the info column keeps its own content height and
+       reads top-down in one rhythm, instead of being stretched to the gallery
+       and stranding the trust row at the column floor. */
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+}

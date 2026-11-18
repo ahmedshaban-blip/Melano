@@ -1,0 +1,78 @@
+.payment-upload {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  border: 2px dashed var(--color-outline-variant);
+  padding: var(--space-6);
+  background: var(--color-surface-container-lowest);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 180ms ease;
+}
+
+.payment-upload:hover {
+  border-color: var(--color-primary);
+}
+
+.payment-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.payment-upload .payment-icon {
+  color: var(--color-outline);
+  font-size: 3rem;
+}
+
+.payment-upload strong {
+  color: var(--color-on-surface);
+  font-size: var(--font-size-label-md);
+}
+
+.payment-upload span:last-child {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-sm);
+}
+
+.payment-whatsapp {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.25rem;
+  color: #1b7d3b;
+  background: rgba(37, 211, 102, 0.1);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color 180ms ease;
+}
+
+.payment-whatsapp:hover {
+  background: rgba(37, 211, 102, 0.18);
+}
+
+.payment-address {
+  padding: var(--space-4);
+  background: var(--color-surface-container-low);
+}
+
+.payment-address h2 {
+  margin-block-end: var(--space-3);
+}
+
+.payment-address dl,
+.payment-address dd {
+  margin: 0;
+}
+
+.payment-address dl div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.payment-address__wide {
+  grid-column: 1 / -1;
+}

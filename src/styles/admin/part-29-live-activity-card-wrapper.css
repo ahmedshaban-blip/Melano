@@ -1,0 +1,7 @@
+.live-activity-card-wrapper {
+.timeline-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+}

@@ -1,0 +1,71 @@
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface-container-lowest);
+  cursor: pointer;
+  border: 1px solid rgba(210, 121, 175, 0.20);
+  border-radius: var(--radius-lg);
+  box-sizing: border-box;
+  animation: product-card-reveal var(--motion-duration-reveal) var(--motion-ease-out-quart) both;
+  transition: box-shadow var(--motion-duration-state) var(--motion-ease-out-quart),
+    border-color var(--motion-duration-state) var(--motion-ease-out-quart),
+    transform var(--motion-duration-state) var(--motion-ease-out-quart);
+}
+
+.product-card:hover {
+  border-color: var(--color-primary-container);
+  box-shadow: var(--motion-glow-primary);
+  transform: translateY(-3px);
+}
+
+/* Inside the home grids, Framer Motion's RevealGrid already owns the entrance
+   (opacity + x) and the hover lift for every card. The CSS entrance
+   keyframe and the CSS transform transition were driving those SAME properties
+   simultaneously, so each card fought itself: `product-card-reveal` faded it
+   in over 520ms while the parent wrapper was still held at opacity 0, and then
+   the parent animated from scratch on top of it. That double-drive is the
+   juddery, "slow to appear" card.
+   Scoped to the home grids on purpose — pages that render ProductCard without a
+   RevealGrid wrapper still get the original CSS entrance animation. */
+.home-arrivals-grid .product-card,
+.home-sale-grid .product-card {
+  animation: none;
+  transition: box-shadow var(--motion-duration-state) var(--motion-ease-out-quart),
+    border-color var(--motion-duration-state) var(--motion-ease-out-quart);
+}
+
+.home-arrivals-grid .product-card:hover,
+.home-sale-grid .product-card:hover {
+  transform: none;
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-surface-container-lowest);
+}
+
+.product-card__media::after {
+  display: none;
+  /* Keep image bright and premium */
+}
+
+.product-detail__media {
+  display: grid;
+  aspect-ratio: 4 / 5;
+  place-items: center;
+  color: var(--color-primary);
+  background: linear-gradient(145deg, var(--color-surface-container), var(--color-secondary-container));
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-md);
+}
+
+.product-card__image,
+.product-detail__media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}

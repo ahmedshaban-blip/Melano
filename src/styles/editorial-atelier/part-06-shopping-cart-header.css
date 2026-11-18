@@ -1,0 +1,73 @@
+.shopping-cart-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+}
+
+.shopping-cart-header h1 {
+  max-width: 11ch;
+  color: var(--color-on-surface);
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: -0.055em;
+}
+
+.shopping-cart-header span {
+  width: min(16rem, 30vw);
+  height: 1px;
+}
+
+.shopping-cart-layout {
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.shopping-cart-line {
+  /* A single inline accent (3px on the start edge) read as a stray stripe once
+     the line became a two-up tile, and an asymmetric colored border above 1px
+     is the wrong depth cue for a card. A symmetric hairline in the accent tone
+     keeps the atelier's pink thread without the costume. */
+  border-color: rgba(210, 121, 175, 0.28);
+}
+
+/* Declared after the hairline so a selected line still reads as chosen; equal
+   specificity means source order decides, and this stylesheet loads last. */
+.shopping-cart-line--selected {
+  border-color: var(--color-primary-container);
+}
+
+.shopping-cart-summary {
+  background:
+    linear-gradient(180deg, rgba(255, 251, 252, 0.92), rgba(253, 240, 247, 0.92));
+}
+
+.shopping-cart-summary h2 {
+  color: var(--pink-700);
+}
+
+.auth-layout {
+  grid-template-columns: minmax(0, 0.95fr) minmax(24rem, 0.75fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: stretch;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(210, 121, 175, 0.12), transparent 30rem),
+    var(--color-surface-container-low);
+}
+
+.auth-editorial {
+  position: relative;
+  padding: clamp(2rem, 6vw, 5rem);
+  border: 1px solid rgba(210, 121, 175, 0.2);
+  background: var(--color-surface-container-lowest);
+  overflow: hidden;
+}
+
+.auth-editorial::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% 8% auto;
+  width: min(18rem, 52vw);
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(176, 75, 134, 0.18);
+  background:
+    linear-gradient(180deg, rgba(255, 251, 252, 0.2), rgba(255, 251, 252, 0.86)),
+    url('/images/hero_pink_cosmetics.webp') center / cover;
+}

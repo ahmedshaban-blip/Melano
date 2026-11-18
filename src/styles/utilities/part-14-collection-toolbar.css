@@ -1,0 +1,74 @@
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+
+.collection-breadcrumbs,
+.collection-toolbar__controls {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-label-md);
+}
+
+.collection-breadcrumbs {
+  gap: 0.5rem;
+  color: var(--color-outline);
+}
+
+.collection-breadcrumbs a {
+  transition: color 180ms ease;
+}
+
+.collection-breadcrumbs a:hover,
+.collection-breadcrumbs span:last-child {
+  color: var(--color-on-surface-variant);
+  font-weight: 600;
+}
+
+.collection-toolbar__controls {
+  gap: var(--space-2);
+  color: var(--color-on-surface-variant);
+}
+
+.collection-toolbar__controls select {
+  border: 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding: 0.25rem 0.5rem 0.25rem 2rem;
+  color: var(--color-on-surface);
+  background: transparent;
+  font-weight: 600;
+}
+
+.collection-toolbar__controls select:focus {
+  border-color: var(--color-primary-container);
+  outline: 0;
+}
+
+.collection-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.collection-sidebar {
+  display: grid;
+  flex: 0 0 16rem;
+  gap: var(--space-6);
+}
+
+.collection-filter-group {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.collection-filter-group h2 {
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

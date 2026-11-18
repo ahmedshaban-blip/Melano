@@ -1,0 +1,70 @@
+.home-section {
+  padding-block: var(--space-8);
+  /* `content-visibility: auto` was removed here on purpose. Chrome is the only
+     engine that implements it, and with it Chrome skips layout/paint for the
+     whole off-screen subtree — which also holds back the images inside it. On a
+     phone the product grids therefore started downloading only once their
+     section reached the viewport, on top of `loading="lazy"`, so the cards sat
+     as empty frames far longer than on Safari/Firefox (which ignore
+     `content-visibility` and load the same images early). `contain` keeps the
+     invalidation benefit the comment below wants without the deferred-image
+     penalty. */
+  contain: layout paint style;
+}
+
+.home-section--muted {
+  background: var(--color-surface-container-low);
+}
+
+/* Placeholder shown while a below-fold section is deferred (it mounts after the
+   hero entrance settles, so the opening commit is the hero alone). The heights
+   are approximations passed inline per section; exactness does not matter for
+   CLS because the swap happens before the visitor can scroll there — nothing
+   visible moves. The sheen is transform-only, so it stays on the compositor,
+   and it lives only for the ~2s wait, then unmounts with the skeleton. */
+.home-skeleton {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(210, 121, 175, 0.16);
+  border-radius: var(--radius-lg, 12px);
+  background: linear-gradient(135deg, var(--color-surface-container-low) 0%, var(--color-surface-container) 100%);
+}
+
+.home-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(210, 121, 175, 0.16) 50%, transparent 75%);
+  transform: translateX(100%);
+  animation: home-skeleton-sheen 1.6s linear infinite;
+}
+
+@keyframes home-skeleton-sheen {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-skeleton::after {
+    animation: none;
+  }
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.home-section-heading h2,
+.home-centered-heading h2,
+.home-newsletter h2 {
+  font-size: var(--font-size-headline-md);
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  text-shadow: var(--text-heading-shadow-soft);
+}

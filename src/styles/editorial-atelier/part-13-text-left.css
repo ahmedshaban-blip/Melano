@@ -1,0 +1,78 @@
+/* ---------------------------------------------------------------------------
+   Account page — layout refinement.
+
+   The orders table marks its Total column `.text-left` and its Action column
+   `.text-center`, but neither class is defined in any stylesheet, so every cell
+   fell back to the RTL default of `text-align: right`. The Total column — the
+   one figure a shopper reads down the column to compare orders — was therefore
+   aligned the same as every other column, and the Action cell's button sat hard
+   against the right edge instead of centred.
+
+   Defining the two alignment roles here fixes the columns; nothing about the
+   palette, typography, borders or the responsive table→cards behaviour at
+   ≤768px changes. Scoped above 768px because that is where the table is still a
+   table: below it the rows become stacked cards whose cells use `text-align:
+   start`, and a physical `left` here would override that and flip the label
+   column on phones. */
+@media (min-width: 769px) {
+  .orders-table .text-left {
+    text-align: left;
+  }
+
+  .orders-table .text-center {
+    text-align: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Order tracker modal — distill (strip to essence).
+
+   The modal is a single scrollable panel. It shipped with two scroll regions
+   stacked inside each other: the body scrolls (1057px of content in a 468px
+   window), and the shipment-items list carried its own `max-height: 15rem` +
+   `overflow-y: auto`, so a short list still scrolled inside the already-scrolling
+   body. This removes the inner scroll container so the body is the one place
+   that scrolls — the list now grows naturally and the modal reads top to bottom.
+
+   The re-order / support row was a card painted inside the modal card
+   (`--color-surface-variant` fill + its own radius), the "nested cards" shape
+   this world avoids. It now sits as a plain action row separated by the panel's
+   own rule instead of a second surface, and its buttons keep the same colors —
+   including the WhatsApp green, which is the affordance's own signal and stays.
+
+   Colors, copy, content, markup structure and the rest of the panel are
+   otherwise untouched. */
+.order-details-items {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.order-tracker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.25rem;
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.order-tracker-actions__reorder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-md);
+}
+
+.order-tracker-actions__support {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  color: #25d366;
+  font-weight: 600;
+  text-decoration: none;
+}

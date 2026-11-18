@@ -1,0 +1,74 @@
+.home-brands div {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  white-space: nowrap;
+  /* No permanent `will-change`. It was the only one left on the home page, and a
+     permanent will-change never releases its compositor layer - this is a
+     `width: max-content` track of 24 spans held for the whole session. The
+     marquee itself is a composited keyframe and does not need the hint. */
+  animation: home-brands-marquee 40s linear infinite;
+  animation-play-state: paused;
+}
+
+.home-brands--in-view div {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The brand strip is a deliberate, narrow exception to the global
+     reduced-motion reset in `base.css`. Freezing it does not read as
+     "motion disabled", it reads as "the strip is broken" - every logo sits
+     still in a section whose only content is the scroll. So it keeps moving,
+     at a third of normal speed (measured 20 px/s against 61 px/s), which is a
+     slow crawl rather than the usual sweep, and it still stops the moment it
+     scrolls out of view via `.home-brands--in-view` above.
+     `!important` is required because base.css sets duration and iteration
+     count on `*` with `!important`; a plain declaration here would lose.
+     Play state is untouched on purpose - the visibility gating above already
+     covers it and needs no override. */
+  .home-brands div {
+    animation-duration: 120s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* One full cycle is exactly one copy of the list: four identical copies, so
+   25% of the track is the same pixel width as a copy. Percentages (not a px
+   length) keep the loop exact if the brand names ever change width.
+   The sign is positive because the page is RTL: the track starts flush with the
+   right edge and extends left, so a negative translate slid it out of the
+   viewport and the strip sat empty for most of the cycle - the "gap between
+   the first and last logo". Moving right keeps content flowing the reading
+   direction and leaves the track covering the box at every phase. */
+@keyframes home-brands-marquee {
+  to {
+    transform: translateX(25%);
+  }
+}
+
+.home-brands span {
+  margin-inline: 3rem;
+  color: var(--color-outline-variant);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+}
+
+.home-newsletter {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
+  padding-block: var(--space-8);
+  background: rgba(244, 223, 206, 0.3);
+  text-align: center;
+}
+
+.home-newsletter>div {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-inline: var(--container-margin-mobile);
+}

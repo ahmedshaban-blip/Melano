@@ -1,0 +1,47 @@
+.product-gallery {
+  /* Main image wrapper */
+  .product-main-image {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    background: var(--color-surface-container-lowest);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: var(--shadow-ambient);
+
+    @media (max-width: 479px) {
+      aspect-ratio: 1 / 1.15;
+      min-height: 16rem;
+    }
+
+    @media (min-width: 480px) and (max-width: 767px) {
+      aspect-ratio: 4 / 4.6;
+    }
+
+    .badge-spotlight {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      background: var(--color-primary-container);
+      color: var(--color-on-primary-container);
+      padding: 0.25rem 0.75rem;
+      font-size: var(--font-size-label-sm);
+      font-weight: 700;
+      border-radius: var(--radius-full);
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 700ms ease, opacity 200ms ease;
+    }
+
+    &:hover img {
+      transform: scale(1.08);
+    }
+  }
+}

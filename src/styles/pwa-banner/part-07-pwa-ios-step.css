@@ -1,0 +1,40 @@
+.pwa-ios-step .ios-icon-inline {
+  background: rgba(210, 121, 175, 0.12);
+  border: 1px solid rgba(210, 121, 175, 0.25);
+  border-radius: 6px;
+  padding: 2px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.pwa-ios-step .ios-icon-inline .material-symbols-outlined {
+  font-size: 1.15rem;
+  color: var(--pink-500);
+}
+
+/* Responsive Hidden on Desktop screen sizes */
+@media (min-width: 769px) {
+  .pwa-install-banner {
+    display: none !important;
+  }
+  .pwa-ios-overlay {
+    display: none !important;
+  }
+}
+
+/* The entrance is opacity/transform only, but it is still motion: drop both
+   animations here while keeping the overlay and sheet fully visible and
+   interactive (the `ios-visible` rules carry the end state). The banner's
+   infinite install pulse also stops. */
+@media (prefers-reduced-motion: reduce) {
+  .pwa-ios-overlay.ios-visible,
+  .pwa-ios-overlay.ios-visible .pwa-ios-sheet {
+    animation: none;
+  }
+
+  .pwa-install-banner .pwa-btn-install {
+    animation: none;
+  }
+}

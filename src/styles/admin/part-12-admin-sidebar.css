@@ -1,0 +1,11 @@
+.admin-sidebar {
+  @media (max-height: 720px) {
+    .sidebar-brand {
+      padding: 1.25rem 1.5rem 0.75rem;
+    }
+
+    .sidebar-footer {
+      padding: 1.25rem 1.5rem;
+    }
+  }
+}

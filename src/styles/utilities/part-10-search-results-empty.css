@@ -1,0 +1,22 @@
+.search-results-empty .button {
+  min-width: 12rem;
+  justify-content: center;
+}
+
+/* Storefront Product Notification Drawer Styles */
+.product-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(43, 23, 36, 0.62);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, visibility 300ms ease;
+  display: flex;
+  justify-content: flex-end;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}

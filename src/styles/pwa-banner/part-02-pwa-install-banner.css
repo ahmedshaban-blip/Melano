@@ -1,0 +1,75 @@
+/* Floating Banner */
+/* `backdrop-filter: blur(12px)` removed: this banner is position:fixed, so the
+   blur re-sampled and re-blurred the page behind it on every scroll frame. The
+   background is already 94% opaque, so the frosted look is preserved without
+   the per-frame cost. */
+.pwa-install-banner {
+  position: fixed;
+  /* A fixed overlay must not be able to invalidate the document under it. */
+  contain: layout paint style;
+  /* Shared with .floating-whatsapp-button so the button clears the banner by
+     the banner's real height (published as --pwa-banner-clearance in JS). */
+  --pwa-banner-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  bottom: var(--pwa-banner-bottom);
+  left: 50%;
+  transform: translate(-50%, 140%);
+  backface-visibility: hidden;
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  background: rgba(43, 23, 36, 0.97);
+  border: 1px solid rgba(210, 121, 175, 0.25);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(210, 121, 175, 0.12) inset;
+  z-index: 999;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+  direction: rtl;
+}
+
+/* The banner stays mounted for the whole session but is off-screen most of the
+   time. `metallicShimmer` (6s) and `roseGlow` (3s) are infinite, so they used
+   to keep repainting a fixed layer for the entire visit even while the banner
+   was translated out of view. Pause them until it is actually shown. */
+.pwa-install-banner:not(.pwa-visible) .pwa-logo-container,
+.pwa-install-banner:not(.pwa-visible) .pwa-btn-install {
+  animation-play-state: paused;
+}
+
+.pwa-install-banner.pwa-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Two tiers: the message owns the full width on top, actions sit below it.
+   A single row could not hold a 56px logo, the 254px default message, the
+   install pill and a 44px dismiss button inside a 343px banner, so it crushed
+   the message into a two-line clamp and collided the two buttons. */
+.pwa-install-banner .pwa-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Top tier: logo + message. */
+.pwa-install-banner .pwa-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The banner's logo is a smaller sibling of the iOS guide's 4.5rem squircle. */
+.pwa-install-banner .pwa-info .pwa-logo-container {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 11px;
+}
+
+.pwa-install-banner .pwa-copy {
+  flex: 1;
+  min-width: 0;
+}

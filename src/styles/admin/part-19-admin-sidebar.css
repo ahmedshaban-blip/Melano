@@ -1,0 +1,24 @@
+@media (prefers-reduced-motion: reduce) {
+
+  .admin-sidebar .sidebar-brand h1,
+  .admin-main-content .dashboard-header h2,
+  .admin-main-content .dashboard-header p {
+    animation: none;
+  }
+
+  .admin-sidebar .sidebar-nav .sidebar-link {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .admin-sidebar .sidebar-nav .sidebar-link:hover {
+    transform: none;
+  }
+}
+
+/* Luxury Metric Cards */
+.metrics-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}

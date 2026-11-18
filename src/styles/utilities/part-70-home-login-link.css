@@ -1,0 +1,64 @@
+.home-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1.15rem;
+  border: 1px solid rgba(176, 75, 134, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(253, 240, 247, 0.96), rgba(250, 228, 241, 0.92));
+  box-shadow: 0 0.625rem 1.5rem rgba(176, 75, 134, 0.08);
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  width: auto !important;
+  height: auto !important;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 700px;
+  height: 100svh;
+  padding-block-start: 5rem;
+  overflow: hidden;
+  background: var(--pink-100, #fae4f1);
+  /* Clips the oversized bloom's invalidation rect to the hero box. */
+  contain: paint;
+}
+
+.home-hero>picture,
+.home-hero>picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* No `will-change` on the hero <picture> any more, even though it is the one
+   element Framer Motion writes `transform` to on every scroll frame.
+   A permanent will-change never releases its compositor layer, so this one
+   rule held a full-viewport texture alive for the whole session - including
+   while the hero was scrolled off screen - which is what exhausts GPU memory
+   on mobile and surfaces as lagging scroll. Framer Motion promotes the
+   element itself for the duration of the animation, so the hint did no work
+   beyond the cost. */
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  background: linear-gradient(90deg, rgba(253, 240, 247, 0.62) 0%, rgba(253, 240, 247, 0.14) 58%, rgba(71, 25, 54, 0.12) 100%);
+}

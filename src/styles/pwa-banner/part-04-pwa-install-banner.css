@@ -1,0 +1,74 @@
+.pwa-install-banner .pwa-btn-install:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
+}
+
+.pwa-install-banner .pwa-btn-close {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e8d5df;
+  cursor: pointer;
+  padding: var(--space-1);
+  /* 44px minimum touch target; the icon keeps its size, the hit area grows. */
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pwa-install-banner .pwa-btn-close:hover,
+.pwa-install-banner .pwa-btn-close:active {
+  background-color: rgba(210, 121, 175, 0.15);
+  color: var(--pink-500);
+  border-color: rgba(210, 121, 175, 0.3);
+}
+
+.pwa-install-banner .pwa-btn-close:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
+}
+
+.pwa-install-banner .pwa-btn-close .material-symbols-outlined {
+  font-size: 1.15rem;
+}
+
+/* iOS Instruction Modal */
+/* `display: none` — not `opacity: 0` — is what takes this overlay out of the
+   compositor tree. It stays mounted for the whole session, so `display: flex`
+   kept a full-viewport fixed layer with a `backdrop-filter` blur alive even
+   when closed (measured `running` animations on its children with
+   `inViewport=false` at both scrollY=0 and the page bottom). Only `display`
+   removes the subtree from layout, paint and composite. The entrance therefore
+   cannot be a `transition` any more; it is the `pwaIosOverlayFade` /
+   `pwaIosSheetSlide` animations declared below. */
+.pwa-ios-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(43, 23, 36, 0.6); /* Rose-tinted dark overlay */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pwa-ios-overlay.ios-visible {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  animation: pwaIosOverlayFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* `transform: translateY(0)` stays for the reduced-motion case, where the
+   slide is switched off and the keyframe end state would not apply. */
+.pwa-ios-overlay.ios-visible .pwa-ios-sheet {
+  transform: translateY(0);
+  animation: pwaIosSheetSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

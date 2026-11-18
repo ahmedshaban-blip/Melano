@@ -1,0 +1,16 @@
+@media (max-width: 640px) {
+.table-controls-wrapper {
+.admin-data-table:not(.search-insights-virtual-table) {
+      /* Multi-value cells (price + struck-through original) stack cleanly. */
+      .cell-price {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+      }
+
+      .product-info-cell {
+        gap: var(--space-3);
+      }
+}
+}
+}

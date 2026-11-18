@@ -1,0 +1,77 @@
+.signup-background-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.signup-background-decor span {
+  position: absolute;
+  border-radius: var(--radius-full);
+  filter: blur(80px);
+}
+
+.signup-background-decor span:first-child {
+  inset-block-start: -10%;
+  inset-inline-start: -5%;
+  width: 400px;
+  height: 400px;
+  background: rgba(176, 75, 134, 0.05);
+}
+
+.signup-background-decor span:last-child {
+  inset-block-end: -10%;
+  inset-inline-end: 45%;
+  width: 300px;
+  height: 300px;
+  background: rgba(244, 223, 206, 0.32);
+}
+
+.home-page {
+  min-height: 100svh;
+  overflow-x: hidden;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+}
+
+.home-container {
+  width: min(calc(100% - (var(--container-margin-desktop) * 2)), var(--container-max));
+  margin-inline: auto;
+}
+
+/* `backdrop-filter: blur(12px)` was removed here on purpose. This bar is
+   position:fixed across the full viewport width, so every frame of scrolling
+   forced the compositor to re-sample and re-blur the entire page underneath
+   it. That single rule was the largest source of scroll jank on the home
+   page, on desktop and mobile alike. The background is now opaque enough to
+   look the same, which keeps the frosted appearance at a fraction of the
+   per-frame cost. */
+.home-nav {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: min(100%, var(--container-max));
+  height: var(--site-nav-height);
+  margin-inline: auto;
+  padding-inline: var(--container-margin-desktop);
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(210, 121, 175, 0.3);
+  background: rgba(253, 240, 247, 0.97);
+  box-shadow: 0 0.25rem 1rem rgba(26, 26, 26, 0.04);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.home-nav__toggle {
+  display: none;
+}
+
+.home-search--mobile {
+  display: none;
+}

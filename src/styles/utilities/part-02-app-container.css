@@ -1,0 +1,76 @@
+.app-container {
+  width: min(calc(100% - (var(--container-margin-desktop) * 2)),
+      var(--container-max));
+  margin-inline: auto;
+
+  @media (max-width: 768px) {
+    width: calc(100% - (var(--container-margin-mobile) * 2));
+  }
+}
+
+.eyebrow-label {
+  color: var(--color-primary);
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-shell {
+  min-height: 100svh;
+  background: var(--color-surface);
+}
+
+.surface-card {
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-ambient);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Same reasoning as .home-nav: a sticky, full-width translucent bar with a
+   backdrop blur re-blurs the content scrolling beneath it on every frame.
+   Raised to a near-opaque background instead. */
+.site-header,
+.checkout-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  border-bottom: 1px solid var(--color-outline-variant);
+  background: rgba(253, 240, 247, 0.97);
+}
+
+.site-nav,
+.checkout-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+}
+
+.site-logo {
+  margin-inline: auto;
+  color: var(--color-primary);
+  font-size: var(--font-size-headline-sm);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.site-footer {
+  padding-block: var(--space-6);
+  color: var(--color-on-surface-variant);
+  /* Always below the first screen: skip its layout/paint until it nears view. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20rem;
+}

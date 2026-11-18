@@ -1,0 +1,74 @@
+.payment-order-number__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+
+  &:hover {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .payment-icon {
+    font-size: 1.1rem;
+  }
+}
+
+@keyframes payment-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.cart-line {
+  align-items: stretch;
+}
+
+.shopping-cart-page {
+  padding-block: var(--space-6);
+}
+
+.shopping-cart-header {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-6);
+}
+
+.shopping-cart-header h1 {
+  color: var(--color-primary);
+  font-size: var(--font-size-display-lg);
+  line-height: 1.1;
+}
+
+.shopping-cart-header span {
+  width: 6rem;
+  height: 0.25rem;
+  background: var(--color-primary-container);
+}
+
+.shopping-cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(20rem, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.shopping-cart-lines {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.shopping-cart-table-header {
+  display: none;
+  /* Hide header for new card layout */
+}

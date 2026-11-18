@@ -1,0 +1,77 @@
+.account-nav-item.account-nav-item--active {
+  background: rgba(244, 223, 206, 0.2);
+  color: var(--color-primary);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.account-nav-item.account-nav-item--logout {
+  color: var(--color-error);
+}
+
+.account-nav-item.account-nav-item--logout:hover {
+  background: rgba(186, 26, 26, 0.05);
+}
+
+.account-nav-item .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.account-nav-divider {
+  height: 1px;
+  background: var(--color-outline-variant);
+  opacity: 0.3;
+  margin-block: 0.5rem;
+}
+
+.account-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.account-info-card {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid rgba(210, 121, 175, 0.16);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-ambient);
+}
+
+.account-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.account-info-header h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-sm);
+  color: var(--color-primary);
+}
+
+.account-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-primary);
+  background: transparent;
+  border: 0;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+}
+
+.account-edit-btn:hover {
+  text-decoration: underline;
+}
+
+.account-edit-btn:focus-visible,
+.orders-view-all:focus-visible,
+.orders-table .order-action-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

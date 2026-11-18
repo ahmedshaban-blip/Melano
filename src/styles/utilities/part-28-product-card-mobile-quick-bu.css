@@ -1,0 +1,78 @@
+@keyframes product-card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide mobile quick buy button on desktop */
+.product-card__mobile-quick-buy {
+  display: none;
+}
+
+/* Mobile responsive visibility for actions overlay and quick buy bar */
+@media (max-width: 768px) {
+  .product-card__actions-overlay {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    inset-block-start: 10px !important;
+    inset-inline-start: 8px !important;
+    gap: 4px !important;
+  }
+
+  .product-card__badge {
+    inset-block-start: 16px !important;
+    inset-inline-end: 8px !important;
+    padding: 0.2rem 0.5rem !important;
+  }
+
+  .product-card__action-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .product-card__action-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .product-card__spinner {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  .product-card__quick-buy-bar {
+    display: none !important;
+  }
+
+  .product-card__mobile-quick-buy {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 34px;
+    margin-top: 0.5rem;
+    background: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary-container);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    /* `all` -> what :active below actually changes. */
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+    box-sizing: border-box;
+  }
+
+  .product-card__mobile-quick-buy:active {
+    background: rgba(176, 75, 134, 0.08);
+    transform: scale(0.98);
+  }
+}

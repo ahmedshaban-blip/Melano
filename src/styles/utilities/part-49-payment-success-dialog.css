@@ -1,0 +1,77 @@
+.payment-success__dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: min(100%, 27rem);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-6);
+  background: rgba(253, 240, 247, 0.96);
+  box-shadow: 0 1.5rem 4rem rgba(31, 27, 19, 0.18);
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-outline-variant) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: 3px;
+  }
+}
+
+.payment-success__dialog > .payment-icon {
+  font-size: 4.5rem;
+}
+
+/* The dismiss control must stay small and tappable even though the dialog's
+   hero check icon is oversized. */
+.payment-success__dialog > button .payment-icon {
+  font-size: 1.5rem;
+}
+
+.payment-success__dialog h2 {
+  font-size: var(--font-size-headline-md);
+  line-height: 1.2;
+}
+
+.payment-success__dialog p {
+  color: var(--color-on-surface-variant);
+  line-height: 1.6;
+}
+
+.payment-success__dialog a {
+  width: 100%;
+}
+
+/* Order-number keepsake inside the success dialog. */
+.payment-order-number {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px dashed var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-high);
+}
+
+.payment-order-number__value {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  user-select: all;
+  overflow-wrap: anywhere;
+}

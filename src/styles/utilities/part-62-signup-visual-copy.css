@@ -1,0 +1,67 @@
+.signup-visual__copy p {
+  max-width: 34rem;
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.signup-panel {
+  display: grid;
+  flex: 1;
+  min-height: 100svh;
+  height: 100svh;
+  place-items: center;
+  padding: var(--space-6) var(--container-margin-desktop);
+  overflow: hidden;
+}
+
+.signup-card {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 448px);
+  max-height: calc(100svh - (var(--space-6) * 2));
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-inline-end: 0.375rem;
+  direction: ltr;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(176, 75, 134, 0.38) rgba(250, 228, 241, 0.55);
+
+  >* {
+    direction: rtl;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(250, 228, 241, 0.55);
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(176, 75, 134, 0.38);
+    border-radius: 999px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgba(176, 75, 134, 0.52);
+  }
+}
+
+.signup-intro {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-3);
+}
+
+.signup-intro h2 {
+  font-size: var(--font-size-headline-md);
+}
+
+.signup-intro p,
+.signup-footer {
+  color: var(--color-on-surface-variant);
+  line-height: 1.6;
+}

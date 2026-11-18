@@ -1,0 +1,9 @@
+.luxury-dashboard-card {
+  background-color: var(--color-surface-container-lowest);
+  padding: 24px;
+  /* stack-md */
+  border-radius: var(--radius-xl);
+  box-shadow: var(--admin-shadow-luxury);
+  border: 1px solid rgba(210, 121, 175, 0.15);
+  box-sizing: border-box;
+}

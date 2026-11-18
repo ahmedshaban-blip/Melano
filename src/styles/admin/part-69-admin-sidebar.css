@@ -1,0 +1,62 @@
+@media (max-width: 900px) {
+  .admin-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(26, 26, 26, 0.68);
+    z-index: 45;
+  }
+
+  .metrics-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .dashboard-details-grid,
+  .dashboard-details-grid--equal {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .add-product-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .add-product-main-col,
+  .add-product-side-col {
+    grid-column: span 12 / span 12;
+  }
+
+  /* Specificity-aligned nested overrides */
+  .admin-main-content {
+    margin-right: 0;
+    padding: var(--space-3);
+    margin-top: 60px;
+
+    .dashboard-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+
+      .header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-2);
+
+        .date-badge,
+        .export-btn,
+        .add-product-btn {
+          width: 100%;
+          justify-content: center;
+          margin: 0;
+        }
+      }
+    }
+  }
+}

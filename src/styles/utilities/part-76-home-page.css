@@ -1,0 +1,72 @@
+@keyframes hero-copy-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+    letter-spacing: -0.015em;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.04em;
+  }
+}
+
+@keyframes hero-image-settle {
+  from {
+    transform: scale(1.035);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.home-page {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* These sections used to carry a permanent `will-change: transform, opacity`.
+   A permanent will-change never releases its compositor layer, so the browser
+   kept ~13 promoted textures alive for the whole session — including three
+   nested full-viewport layers for the hero alone (.home-hero, its <picture>,
+   and the <img> inside it). On mobile that exhausts GPU memory and shows up
+   as the sluggish, lagging scroll. Framer Motion promotes elements itself
+   while they animate, so these hints were doing no work beyond the cost.
+   backface-visibility stays: it is a cheap compositing hint, not a layer. */
+.home-hero,
+.home-category-card,
+.home-promo,
+.home-newsletter {
+  backface-visibility: hidden;
+}
+
+.home-category-card-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-md, 8px);
+}
+
+.home-category-card {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: var(--radius-md, 8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 350ms ease, border-color 350ms ease;
+}
+
+.home-category-card:hover {
+  box-shadow: 0 16px 36px rgba(176, 75, 134, 0.16);
+}
+
+.home-promo {
+  position: relative;
+  /* No `content-visibility: auto` — same reason as `.home-section`: Chrome would
+     hold back this section's image until it scrolls in, while Safari/Firefox
+     ignore the property and load it early. `contain` alone already keeps its
+     contents from invalidating the rest of the page. */
+  overflow: hidden;
+  border-radius: var(--radius-lg, 12px);
+  contain: layout paint style;
+}

@@ -1,0 +1,78 @@
+/* Shared UI variants — Button / Modal / Badge.
+   Extracted from src/styles/utilities.css (Phase 3) so the canonical variant
+   definitions live in one place instead of scattered across a 7,500-line file.
+   Imported by src/main.jsx BEFORE utilities.css; contextual overrides inside
+   utilities.css (e.g. `.search-results-empty .button`) keep winning because
+   they all carry higher specificity than these single-class definitions.
+   Do not duplicate these rules elsewhere — extend here. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-label-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.button--primary {
+  border: 1px solid var(--color-primary);
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+}
+
+.button--secondary {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.button--outline {
+  border: 1px solid currentColor;
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.button--ghost {
+  border: 0;
+  color: var(--color-primary);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Generic modal shell (order-details modal family). Page-specific modal
+   content (address forms, summaries) stays with its page styles. */
+.order-details-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(52, 48, 39, 0.44);
+  backdrop-filter: blur(4px);
+}
+
+.order-details-modal__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 36rem);
+  max-height: 85vh;
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-lowest, #fffbfc);
+  box-shadow: 0 1.5rem 4rem rgba(31, 27, 19, 0.2);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}

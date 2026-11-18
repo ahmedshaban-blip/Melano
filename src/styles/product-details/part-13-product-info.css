@@ -1,0 +1,17 @@
+.product-info {
+.action-block {
+.stepper-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+
+      /* Explain the focus ring once for every control in the buy row. */
+      .add-to-cart-btn:focus-visible,
+      .quantity-stepper button:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+      }
+}
+}
+}

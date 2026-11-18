@@ -1,0 +1,11 @@
+.product-info {
+.action-block {
+.stepper-row {
+.add-to-cart-btn {
+        &.add-to-cart-btn--confirmed .material-symbols-outlined {
+          transform: none;
+        }
+}
+}
+}
+}

@@ -1,0 +1,76 @@
+/* Circular glassmorphic action buttons */
+.product-card__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(210, 121, 175, 0.3);
+  /* The `backdrop-filter: blur(8px)` that used to sit here is gone. Two
+     reasons, one of them a shipping bug:
+
+     1. This button paints on top of the product photo at 0.85 white, so only
+        15% of the blurred backdrop ever reached the eye.
+     2. The rule also carried a hand-written `-webkit-backdrop-filter` twin.
+        lightningcss (Vite 8's CSS minifier) sees both, concludes the prefixed
+        form already satisfies the target, and emits ONLY the prefixed
+        declaration — which Chromium does not implement. Verified: the built
+        `index-*.css` shipped `.product-card__action-btn{-webkit-backdrop-filter:blur(8px)}`
+        with no unprefixed twin, and `CSS.supports('-webkit-backdrop-filter','blur(8px)')`
+        is false. So production was already blurring nothing, while dev blurred.
+        Dropping the pair removes the trap instead of leaving it to be re-armed. */
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(176, 75, 134, 0.05);
+  transition:
+    background-color var(--motion-duration-micro) var(--motion-ease-out-quart),
+    border-color var(--motion-duration-micro) var(--motion-ease-out-quart),
+    box-shadow var(--motion-duration-micro) var(--motion-ease-out-quart),
+    color var(--motion-duration-micro) var(--motion-ease-out-quart),
+    transform var(--motion-duration-micro) var(--motion-ease-out-quart);
+  padding: 0;
+}
+
+.product-card__action-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: stroke 200ms ease, fill 200ms ease;
+}
+
+.product-card__action-btn:hover {
+  transform: translateY(-1px) scale(1.04);
+  background: var(--color-surface-container-lowest);
+  border-color: var(--color-primary-container);
+  color: var(--color-primary);
+}
+
+.product-card__action-btn:active {
+  transform: scale(0.96);
+}
+
+/* Active wishlist state */
+.product-card__action-btn--wishlist-active {
+  color: var(--color-primary);
+}
+
+/* In-cart state: gold filled background with bold white checkmark — unmistakably clear */
+.product-card__action-btn--cart.product-card__action-btn--in-cart {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(176, 75, 134, 0.3);
+}
+
+.product-card__action-btn--cart.product-card__action-btn--in-cart svg {
+  stroke: #fff;
+  fill: none;
+}
+
+.product-card__action-btn--cart.product-card__action-btn--in-cart:hover {
+  background: rgba(176, 75, 134, 0.85);
+  border-color: var(--color-primary);
+  color: #fff;
+  transform: scale(1.08);
+}

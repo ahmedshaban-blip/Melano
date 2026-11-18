@@ -1,0 +1,74 @@
+@media (max-width: 640px) {
+  .home-hero__content h1,
+  .collection-editorial-header h2,
+  .shopping-cart-header h1,
+  .auth-editorial h1 {
+    font-size: clamp(2.5rem, 15vw, 4rem);
+  }
+
+  .home-category-grid,
+  .home-arrivals-grid,
+  .home-sale-grid,
+  .collection-grid,
+  .product-grid,
+  .search-results-grid {
+    /* Products sit two-up on phones so a shopper can compare a screenful at
+       once; at 1fr each card consumed nearly a whole viewport. Category tiles
+       are intentionally excluded and stay full-bleed — they are navigation
+       imagery, not comparable products. The old `home-sale-grid` 2-up rule in
+       the 400px block contradicted this 1fr, so the sale rail was two-up below
+       400px and one-up between 401–640px. `.product-grid` (wishlist) joins at
+       the same breakpoint so saved items match the collection listing instead
+       of falling back to the single-column rule in utilities.css. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(0.6rem, 3vw, 1rem);
+  }
+
+  .home-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .virtual-product-row:not(.virtual-product-row--list) {
+    /* Two-up, matching MOBILE_COLUMNS in useVirtualGridMetrics.js. The
+       column-gap also tightens so the smaller cards keep their image area
+       instead of paying desktop spacing. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(0.6rem, 3vw, 1rem);
+  }
+
+  /* Cart lines follow the collection listing: two products per row on phones
+     so a shopper can review the whole bag without a long scroll, instead of
+     one full-width card at a time. The line becomes a compact vertical tile —
+     image on top, details and controls stacked below — matching the product
+     card the item was added from. utilities.css still stacks the line at
+     ≤900px; this later stylesheet re-columns it at the same breakpoint the
+     product grids switch, so the whole storefront agrees on two-up. */
+  .shopping-cart-lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(0.6rem, 3vw, 1rem);
+    row-gap: clamp(0.6rem, 3vw, 1rem);
+  }
+
+  .shopping-cart-line {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .shopping-cart-line__image-frame {
+    flex: none;
+    width: 100%;
+    /* Square on phones, matching `.product-card__media`, so the two surfaces
+       present the same crop. The wrapper inside carries an INLINE
+       `aspect-ratio: 88 / 110` (from OptimizedImage's width/height props), which
+       only `!important` can override — without clearing it the wrapper stays
+       portrait, `overflow: hidden` clips an off-centre slice, and the frame's
+       own square is ignored. `object-fit: cover` keeps the crop centred. */
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+    overflow: hidden;
+  }
+}

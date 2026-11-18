@@ -1,0 +1,51 @@
+.luxury-product-spotlight-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid rgba(210, 121, 175, 0.15);
+  box-shadow: var(--admin-shadow-luxury);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  .image-container {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background-color: var(--color-surface-variant);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+
+    .spotlight-stock-badge {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: var(--space-2);
+      inset-inline-end: var(--space-2);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+      &.status-available {
+        background-color: var(--admin-color-secondary-fixed);
+        color: var(--admin-color-on-secondary-fixed-variant);
+      }
+
+      &.status-low {
+        background-color: var(--admin-color-primary-fixed-dim);
+        color: var(--admin-color-on-primary-fixed);
+      }
+    }
+  }
+}

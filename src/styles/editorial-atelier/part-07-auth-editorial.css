@@ -1,0 +1,61 @@
+.auth-editorial h1 {
+  max-width: 10ch;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.auth-editorial p {
+  max-width: 36ch;
+  color: var(--color-on-surface-variant);
+  line-height: 1.9;
+}
+
+.auth-panel {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.site-footer.app-container {
+  margin-block-start: clamp(4rem, 8vw, 7rem);
+  padding-block: var(--space-4);
+  background: rgba(255, 251, 252, 0.8);
+}
+
+/* ---------------------------------------------------------------------------
+   Header keeps the app's pink identity (`--color-primary` #d279af) exactly as the
+   brand defines it; this block changes no color at all. The logo mark gets its
+   drawn frame back — the hairline plate around the badge — taken from the app's
+   own pink accent so it belongs to the header.
+
+   The rest of the bar already sits on one rhythm: the logo's right edge lands
+   exactly on the nav's 64px inline padding, the three groups are vertically
+   centred, and their gaps are a single 24px value; the login pill's 7px inset
+   from that line is its own visual padding, not a spacing defect. Nothing else
+   here needed moving, so nothing else moved.
+
+   Composition, markup, copy, colors and behavior are untouched. */
+.home-logo__mark {
+  border: 1px solid rgba(210, 121, 175, 0.32);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+@media (max-width: 1100px) {
+  .home-hero__atelier-gallery {
+    opacity: 0.38;
+    width: min(44vw, 25rem);
+  }
+
+  .home-category-grid,
+  .home-arrivals-grid,
+  .home-sale-grid,
+  .collection-grid,
+  .search-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .virtual-product-row:not(.virtual-product-row--list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

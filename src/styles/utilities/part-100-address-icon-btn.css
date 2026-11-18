@@ -1,0 +1,35 @@
+.address-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-micro) ease, color var(--motion-duration-micro) ease;
+}
+
+.address-icon-btn:hover {
+  background: var(--color-surface-container-high);
+}
+
+.address-icon-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.address-icon-btn .material-symbols-outlined {
+  font-size: 1.2rem;
+}
+
+.address-icon-btn--danger {
+  color: var(--color-error);
+}
+
+.address-icon-btn--danger:hover {
+  background: var(--color-danger-container);
+}

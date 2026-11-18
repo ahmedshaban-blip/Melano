@@ -11,11 +11,11 @@
 //    mobile rule must not do that.
 //
 // Comments are stripped before parsing so the prose above is not read as CSS.
-import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { readStylesheet } from '../test/readStylesheet.js'
 
-const read = (name) => readFile(join(import.meta.dirname, name), 'utf8')
+const read = (name) => readStylesheet(join(import.meta.dirname, name))
 const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '')
 
 describe('hero mobile-motion contract', () => {

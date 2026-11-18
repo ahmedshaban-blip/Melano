@@ -1,0 +1,51 @@
+/* PWA Install Banner & iOS instructions styling */
+
+/* Animations */
+/* roseGlow is gone: it animated box-shadow, which the compositor cannot do, so
+   every frame was a repaint. rosePulse keeps the same 3s rhythm using transform
+   and opacity only. Disabled under prefers-reduced-motion (see the media query
+   at the end of this file). */
+@keyframes rosePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.94;
+  }
+}
+
+@keyframes metallicShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* The iOS guide entrance runs as animations, not transitions, because the
+   overlay is `display: none` while closed and a transition cannot start from
+   a non-rendered element. Opacity and transform only, so both stay on the
+   compositor. */
+@keyframes pwaIosOverlayFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pwaIosSheetSlide {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

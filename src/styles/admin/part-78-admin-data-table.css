@@ -1,0 +1,11 @@
+/* ============================================================
+   MOBILE ADAPTATION — admin data tables as cards
+   ------------------------------------------------------------
+   Below 640px every `.admin-data-table` stops being a grid and
+   becomes a stack of labeled rows. Each `<td>` carries
+   `data-label="<column>"`; the label renders as a small caption
+   above the value so operators keep full column context while
+   scanning on a phone. Header row is removed from the visual
+   flow, not from the a11y tree (it stays as a real <thead>).
+   The pagination + controls bars also reflow to a single column.
+   ============================================================ */

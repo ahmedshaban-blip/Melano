@@ -1,0 +1,77 @@
+.shopping-cart-line .quantity-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  padding: 0.15rem 0.25rem;
+  background: var(--color-surface-container-low);
+  height: 2.25rem;
+  direction: ltr;
+  transition: all 180ms ease;
+}
+
+.shopping-cart-line .quantity-stepper:focus-within {
+  border-color: var(--color-primary-container);
+  box-shadow: 0 0 0 2px var(--text-accent-soft);
+}
+
+.shopping-cart-line .quantity-stepper button {
+  border: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-full);
+  font-weight: bold;
+  font-size: var(--font-size-body-lg);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.shopping-cart-line .quantity-stepper button:hover:not(:disabled) {
+  background-color: var(--text-accent-soft);
+}
+
+.shopping-cart-line .quantity-stepper button:disabled {
+  color: var(--color-outline-variant);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.shopping-cart-line .quantity-stepper input,
+.shopping-cart-line .quantity-stepper span {
+  width: 2rem;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  font-weight: 700;
+  font-size: var(--font-size-body-md);
+  color: var(--color-on-surface);
+  outline: none;
+}
+
+.shopping-cart-line__remove {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  background: transparent;
+  border: 0;
+  color: var(--color-outline);
+  cursor: pointer;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: all 180ms ease;
+}
+
+.shopping-cart-line__remove svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  display: block;
+  pointer-events: none;
+}

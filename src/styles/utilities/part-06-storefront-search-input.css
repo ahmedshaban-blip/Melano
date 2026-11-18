@@ -1,0 +1,62 @@
+.storefront-search-input {
+  flex-grow: 1;
+  /* Without this the input's min-content width (the placeholder) plus the
+     fixed-width submit button overrun the bar at 320px; the button was pushed
+     off the left edge by 4px. */
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 10px 16px;
+  color: var(--color-on-surface);
+  font-family: inherit;
+  font-size: var(--font-size-body-md);
+  outline: none;
+  text-align: right;
+}
+
+.storefront-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 10px 24px;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-micro) ease,
+    transform var(--motion-duration-micro) ease;
+
+  &:hover {
+    background-color: var(--color-secondary);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Quick Search Tags */
+.quick-search-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+.quick-search-title {
+  font-size: var(--font-size-label-sm);
+  color: var(--color-on-surface-variant);
+  font-weight: 600;
+}
+
+.quick-search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,59 @@
+.action-pill-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(71, 25, 54, 0.05);
+}
+
+.action-pill-btn:active {
+  transform: translateY(0);
+}
+
+.action-pill-btn--whatsapp {
+  color: #25d366;
+  border-color: rgba(37, 211, 102, 0.25);
+  background-color: rgba(37, 211, 102, 0.06);
+}
+
+.action-pill-btn--whatsapp:hover {
+  background-color: rgba(37, 211, 102, 0.12);
+  box-shadow: 0 4px 8px rgba(37, 211, 102, 0.1);
+}
+
+.action-pill-btn--phone {
+  color: var(--color-primary);
+  border-color: rgba(210, 121, 175, 0.25);
+  background-color: rgba(210, 121, 175, 0.06);
+}
+
+.action-pill-btn--phone:hover {
+  background-color: rgba(210, 121, 175, 0.12);
+}
+
+.action-pill-btn--contacted {
+  color: var(--color-secondary);
+  border-color: rgba(124, 93, 110, 0.25);
+  background-color: rgba(124, 93, 110, 0.06);
+}
+
+.action-pill-btn--contacted:hover {
+  background-color: rgba(124, 93, 110, 0.12);
+}
+
+.action-pill-btn--available {
+  color: var(--color-success, #1e7e34);
+  border-color: rgba(16, 185, 129, 0.25);
+  background-color: rgba(16, 185, 129, 0.06);
+}
+
+.action-pill-btn--available:hover {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+.action-pill-btn--close {
+  color: var(--color-error);
+  border-color: rgba(186, 26, 26, 0.25);
+  background-color: rgba(186, 26, 26, 0.06);
+}
+
+.action-pill-btn--close:hover {
+  background-color: rgba(186, 26, 26, 0.12);
+}

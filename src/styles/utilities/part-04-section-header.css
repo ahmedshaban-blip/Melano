@@ -1,0 +1,76 @@
+.section-header h1,
+.home-section-heading h2,
+.home-centered-heading h2,
+.home-promo__content h2 {
+  position: relative;
+  display: inline-block;
+  text-shadow: var(--text-heading-shadow-soft);
+}
+
+.section-header h1::after,
+.home-section-heading h2::after,
+.home-centered-heading h2::after,
+.home-promo__content h2::after {
+  content: '';
+  position: absolute;
+  inset-inline: auto 0;
+  inset-block-end: -0.4rem;
+  width: 72%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(210, 121, 175, 0), rgba(210, 121, 175, 0.4) 35%, var(--color-primary-container) 100%);
+  pointer-events: none;
+}
+
+/* One owner per entrance, on purpose. `text-lift-in` is kept only for
+   `.section-header`, which no animation library drives. The three home groups
+   below used to run this same keyframe on their children WHILE their wrapper
+   was a `motion.*` element animating opacity + transform: the wrapper was held
+   at opacity 0 by the reveal gate, so every child animated invisibly for the
+   full ~700ms and then landed before its parent was even visible - the heading
+   appeared already settled rather than arriving with the rest of the block. That
+   is also two animators per frame on the same paint for no visible gain.
+   Framer Motion now owns the whole group, so the keyframe stands down. */
+.section-header h1,
+.section-header .eyebrow-label {
+  animation: text-lift-in var(--motion-duration-heading-slow) var(--motion-ease-heading) both;
+}
+
+.section-header .eyebrow-label {
+  animation-duration: var(--motion-duration-heading);
+}
+
+/* Explicit reset: these wrappers are `motion.*` elements, so their children must
+   not carry a competing entrance animation of their own. */
+.home-section-heading h2,
+.home-section-heading a,
+.home-centered-heading h2,
+.home-centered-heading p,
+.home-promo__content h2,
+.home-promo__content p,
+.home-promo__content a {
+  animation: none;
+}
+
+@keyframes text-lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}

@@ -1,8 +1,8 @@
-import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { readStylesheet } from '../test/readStylesheet.js'
 
-const baseStyles = await readFile(resolve(process.cwd(), 'src/styles/base.css'), 'utf8')
+const baseStyles = await readStylesheet(resolve(process.cwd(), 'src/styles/base.css'))
 
 describe('floating WhatsApp button styles', () => {
   it('lifts the button above a visible PWA install banner using the measured clearance', () => {

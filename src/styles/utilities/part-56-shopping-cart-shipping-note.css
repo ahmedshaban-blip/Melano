@@ -1,0 +1,77 @@
+.shopping-cart-shipping-note p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shopping-cart-shipping-note span {
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.shopping-cart-payment-methods {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-start: var(--space-3);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.shopping-cart-payment-methods p {
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shopping-cart-payment-methods div {
+  display: flex;
+  gap: var(--space-2);
+  opacity: 0.5;
+  filter: grayscale(1);
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease;
+}
+
+.shopping-cart-payment-methods:hover div {
+  opacity: 1;
+  filter: grayscale(0);
+}
+
+.cart-line__image {
+  width: clamp(96px, 22vw, 140px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  background: var(--color-surface-container);
+}
+
+.cart-line__content {
+  display: grid;
+  align-content: center;
+  gap: var(--space-1);
+}
+
+.quantity-stepper {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+}
+
+.quantity-stepper button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  background: var(--color-surface-container-low);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 180ms ease, color 180ms ease;
+}

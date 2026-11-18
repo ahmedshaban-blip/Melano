@@ -1,0 +1,9 @@
+.admin-sidebar {
+.sidebar-footer {
+    position: relative;
+    margin-top: auto;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+}

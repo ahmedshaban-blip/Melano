@@ -1,0 +1,38 @@
+.admin-main-content {
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+
+    h2 {
+      font-family: var(--font-admin-heading);
+      font-size: var(--font-size-headline-md);
+      color: var(--color-on-surface);
+      margin: 0;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      font-weight: 700;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-end: -0.35rem;
+        width: clamp(3rem, 24%, 4.5rem);
+        height: 1px;
+        border-radius: var(--radius-full);
+        background: linear-gradient(90deg, rgba(176, 75, 134, 0.6), rgba(210, 121, 175, 0.28));
+      }
+    }
+
+    p {
+      color: var(--color-on-surface-variant);
+      margin: 4px 0 0 0;
+      max-width: 48ch;
+      font-family: var(--font-admin-body);
+    }
+}
+}

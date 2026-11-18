@@ -2,11 +2,11 @@
 // this config) or `import.meta.url` (Vite rewrites that to a non-file URL
 // under Vitest, so `fs` rejects it). Importing the stylesheet directly does not
 // work either: the test config leaves CSS unprocessed, so it arrives empty.
-import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { readStylesheet } from '../test/readStylesheet.js'
 
-const utilities = await readFile(join(import.meta.dirname, 'utilities.css'), 'utf8')
+const utilities = await readStylesheet(join(import.meta.dirname, 'utilities.css'))
 
 // Comments are stripped before parsing: several rules in this stylesheet carry
 // prose that mentions selectors and property names, and a naive regex reads

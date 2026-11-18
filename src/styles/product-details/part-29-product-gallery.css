@@ -1,0 +1,30 @@
+@keyframes detailsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: drop the decorative gallery zoom, the arrow nudge and the
+   button lift — the UI state changes stay legible through color alone. The
+   loading spinners keep turning (a frozen spinner reads as a broken control),
+   so they are exempted from the global shrink of animation durations. */
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery .product-main-image:hover img {
+    transform: none;
+  }
+
+  .product-info .add-to-cart-btn:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .product-info .add-to-cart-btn:hover:not(:disabled) .material-symbols-outlined {
+    transform: none;
+  }
+
+  .product-info .add-to-cart-btn .btn-spinner,
+  .product-info .quantity-stepper .btn-spinner,
+  .spinner {
+    animation-duration: 0.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

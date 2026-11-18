@@ -1,0 +1,78 @@
+.pwa-ios-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(43, 23, 36, 0.96); /* Dark rose matching banner */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 24px 24px 0 0;
+  border-top: 1px solid rgba(210, 121, 175, 0.3);
+  padding: var(--space-4) var(--space-3) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(210, 121, 175, 0.1) inset;
+  transform: translateY(100%);
+  direction: rtl;
+  text-align: center;
+  position: relative;
+}
+
+.pwa-ios-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.pwa-ios-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--pink-500);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.pwa-ios-header .pwa-ios-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e8d5df;
+  cursor: pointer;
+  padding: var(--space-1);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pwa-ios-header .pwa-ios-close:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 2px;
+}
+
+.pwa-ios-header .pwa-ios-close:hover,
+.pwa-ios-header .pwa-ios-close:active {
+  background-color: rgba(210, 121, 175, 0.15);
+  color: var(--pink-500);
+  border-color: rgba(210, 121, 175, 0.3);
+}
+
+.pwa-ios-appinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* iOS App Info Squircle Image */
+.pwa-ios-appinfo .pwa-logo-container {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 18px;
+  padding: 2.5px;
+}
+
+.pwa-ios-appinfo .pwa-logo {
+  border-radius: 15px;
+}

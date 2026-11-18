@@ -1,0 +1,73 @@
+@media (max-width: 900px) {
+  .home-nav__links.home-nav__links--open .home-search--mobile input:focus {
+    outline: 0;
+  }
+
+  .home-nav__links.home-nav__links--open .home-search--mobile .home-search__dropdown {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline: 0;
+    width: auto;
+    max-height: min(50svh, 24rem);
+    z-index: 50;
+  }
+
+  .home-search {
+    display: none;
+  }
+
+  .home-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-inline-end: auto;
+    margin-inline-start: var(--space-1);
+    overflow: hidden;
+    font-size: clamp(1.15rem, 6vw, var(--font-size-headline-sm));
+    letter-spacing: 0.14em;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .home-nav__actions {
+    flex: 0 0 auto;
+    gap: var(--space-1);
+    padding-inline-start: 0;
+  }
+
+  .home-nav__actions a {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .home-nav__actions a .material-symbols-outlined {
+    font-size: 1.35rem;
+  }
+
+  .home-login-link {
+    display: none;
+  }
+
+  /* Guest layout on mobile only */
+  .home-nav__actions--guest .nav-action-icon {
+    display: flex !important;
+  }
+
+  .home-nav__actions--guest .home-login-link {
+    display: inline-flex !important;
+  }
+
+  /* At ~360px and below the toggle, the two brand letters and the guest
+     "تسجيل الدخول" pill cannot all fit: the pill claimed 118px and squeezed
+     .home-logo to 74px against its 129px content, clipping the brand to "NO".
+     The mobile drawer already offers the same login entry, so drop the pill on
+     the narrowest phones and give the wordmark back its room. */
+  @media (max-width: 400px) {
+    .home-nav__actions--guest .home-login-link {
+      display: none !important;
+    }
+
+    .home-logo {
+      letter-spacing: 0.1em;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@media (max-width: 640px) {
+.table-controls-wrapper {
+.admin-data-table:not(.search-insights-virtual-table) {
+      thead {
+        /* Keep the header in the accessibility tree but out of layout:
+           screen readers still announce the column names. */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      tbody {
+        display: block;
+      }
+
+      tr {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding: var(--space-3) var(--space-3);
+        margin-bottom: var(--space-2);
+        background-color: var(--color-surface-container-lowest);
+        border: 1px solid rgba(176, 75, 134, 0.1);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--admin-shadow-luxury);
+
+        /* Hover lift is a pointer affordance; keep it off on touch. */
+        &:hover {
+          transform: none;
+          box-shadow: var(--admin-shadow-luxury);
+          background-color: var(--color-surface-container-lowest);
+        }
+
+        /* Empty-state and loading rows span the width; no label scaffolding. */
+        &:has(> td[colspan]) {
+          padding: var(--space-4) var(--space-3);
+        }
+      }
+}
+}
+}

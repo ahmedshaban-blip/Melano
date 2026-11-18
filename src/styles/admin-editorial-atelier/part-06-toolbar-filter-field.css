@@ -1,0 +1,67 @@
+.toolbar-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: var(--font-size-label-sm);
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+  }
+
+  select {
+    padding: 8px 12px;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    font: inherit;
+    font-size: var(--font-size-label-md);
+  }
+
+  select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+  }
+}
+
+.toolbar-filter-field--action .action-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Period picker (dashboard + analytics share this control). */
+.date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 8px 16px;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid rgba(210, 121, 175, 0.3);
+  border-radius: var(--radius-lg);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.date-badge:hover {
+  border-color: rgba(210, 121, 175, 0.6);
+}
+
+.date-badge .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.date-badge__chevron {
+  font-size: 16px !important;
+  color: var(--color-on-surface-variant);
+}
+
+.date-picker-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+}

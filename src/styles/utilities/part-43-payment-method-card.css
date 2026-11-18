@@ -1,0 +1,76 @@
+.payment-method-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-height: 9rem;
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-2);
+  color: var(--color-on-surface);
+  background: rgba(255, 255, 255, 0.34);
+  text-align: center;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.payment-method-card:hover,
+.payment-method-card:focus-visible,
+.payment-method-card--active {
+  border-color: var(--color-primary);
+  background: rgba(244, 223, 206, 0.28);
+}
+
+.payment-method-card:focus-visible,
+.payment-confirm:focus-visible,
+.payment-wallet-box button:focus-visible,
+.payment-success__dialog a:focus-visible,
+.payment-whatsapp:focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 3px;
+}
+
+.payment-method-card:active {
+  transform: scale(0.99);
+}
+
+.payment-method-card__icon {
+  font-size: 2.5rem;
+}
+
+.payment-method-card strong,
+.payment-method-card small {
+  display: block;
+}
+
+.payment-method-card strong {
+  font-size: var(--font-size-label-md);
+  letter-spacing: 0.05em;
+}
+
+.payment-method-card small {
+  margin-block-start: 0.35rem;
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-label-sm);
+}
+
+.payment-cash-note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  border: 1px solid rgba(176, 75, 134, 0.18);
+  padding: var(--space-2);
+  background: var(--color-surface-container-low);
+}
+
+.payment-cash-note p {
+  color: var(--color-on-surface);
+  line-height: 1.7;
+}
+
+.payment-wallet-grid,
+.payment-address dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}

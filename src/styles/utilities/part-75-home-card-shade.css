@@ -1,0 +1,67 @@
+.home-card-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  transition: background-color 180ms ease;
+}
+
+.home-category-card:hover .home-card-shade {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.home-category-card div {
+  position: absolute;
+  inset-inline-end: var(--space-6);
+  inset-block-end: var(--space-6);
+  color: var(--color-surface-container-lowest, #fffbfc);
+}
+
+.home-category-card h3 {
+  color: inherit;
+  font-size: var(--font-size-headline-sm);
+}
+
+.home-category-card p {
+  display: inline-block;
+  margin-block-start: 0.5rem;
+  border-bottom: 1px solid currentColor;
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.home-centered-heading {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-6);
+  text-align: center;
+  place-items: center;
+}
+
+.home-centered-heading p {
+  font-size: var(--font-size-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.home-promo__content h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.home-promo__content p {
+  max-width: 34ch;
+}
+
+.home-promo__content a {
+  position: relative;
+  width: fit-content;
+}
+
+.home-newsletter h2,
+.home-footer h2,
+.home-footer h3,
+.home-category-card h3 {
+  text-shadow: var(--text-heading-shadow-soft);
+}

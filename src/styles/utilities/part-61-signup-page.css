@@ -1,0 +1,73 @@
+.signup-page {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  height: 100svh;
+  max-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+}
+
+.signup-mobile-logo {
+  display: none;
+}
+
+.signup-visual {
+  position: sticky;
+  top: 0;
+  width: 50%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-surface-container);
+}
+
+.signup-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 10s ease-out;
+}
+
+.signup-visual:hover img {
+  transform: scale(1.08);
+}
+
+.signup-visual__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(253, 240, 247, 0.2), rgba(31, 27, 19, 0.4));
+}
+
+.signup-visual__logo,
+.signup-visual__copy {
+  position: absolute;
+  z-index: 1;
+  color: var(--color-surface-container-lowest);
+}
+
+.signup-visual__logo {
+  inset-block-start: var(--container-margin-desktop);
+  inset-inline-end: var(--container-margin-desktop);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-md);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.signup-visual__copy {
+  inset-inline: var(--container-margin-desktop);
+  inset-block-end: var(--container-margin-desktop);
+  display: grid;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+
+.signup-visual__copy h1 {
+  color: inherit;
+  font-size: var(--font-size-display-lg);
+  line-height: 1.1;
+}

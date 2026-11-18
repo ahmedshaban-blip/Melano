@@ -1,0 +1,74 @@
+.address-card:hover {
+  border-color: var(--color-primary);
+}
+
+.address-card.address-card--add-new {
+  background: var(--color-surface-container-low);
+  border: 1px dashed var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+}
+
+.address-card.address-card--add-new:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.address-card.address-card--add-new .material-symbols-outlined {
+  font-size: 2.5rem;
+}
+
+.address-card.address-card--add-new p {
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+}
+
+.address-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.address-card-header h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-sm);
+  color: var(--color-on-surface);
+}
+
+.address-default-badge {
+  display: inline-block;
+  background: var(--color-secondary-container);
+  color: var(--color-on-surface-variant);
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.address-card-body {
+  margin-top: 0.75rem;
+}
+
+.address-card-body p {
+  font-size: var(--font-size-body-md);
+  color: var(--color-on-surface-variant);
+  line-height: 1.6;
+}
+
+.address-card-body .recipient-name {
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.address-card-actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}

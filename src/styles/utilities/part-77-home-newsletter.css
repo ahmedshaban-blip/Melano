@@ -1,0 +1,75 @@
+.home-newsletter {
+  position: relative;
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: 0 8px 30px rgba(176, 75, 134, 0.08);
+  /* No `paint` containment here: it would clip the box-shadow. */
+  contain: layout style;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-hero>picture,
+  .home-hero__gold-bloom,
+  .home-hero__content::before,
+  .home-hero__content h1,
+  .home-hero__content p,
+  .home-hero__cta {
+    animation: none;
+  }
+
+  /* No entrance to wait for, so restore the heading/body glow immediately
+     instead of after the 0.95s motion delay. */
+  .home-hero__content h1,
+  .home-hero__content p {
+    transition: none;
+  }
+
+  .section-header h1,
+  .section-header .eyebrow-label,
+  .home-section-heading h2,
+  .home-section-heading a,
+  .home-centered-heading h2,
+  .home-centered-heading p,
+  .home-promo__content h2,
+  .home-promo__content p,
+  .home-promo__content a {
+    animation: none;
+  }
+
+  .home-section-heading a,
+  .home-promo__content a {
+    transition: none;
+  }
+
+  .home-hero__cta>a::after {
+    animation: none;
+  }
+}
+
+.home-arrivals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.home-product__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-block-end: var(--space-2);
+  overflow: hidden;
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-ambient);
+}
+
+.home-product__media span {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  padding: 0.25rem 0.75rem;
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}

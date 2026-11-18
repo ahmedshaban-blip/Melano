@@ -1,0 +1,76 @@
+.skeleton-card--list {
+  display: grid !important;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "media body"
+    "media actions";
+  align-items: start;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  min-height: auto;
+  height: auto;
+  box-sizing: border-box;
+}
+
+.skeleton-card--list .skeleton-card__media {
+  grid-area: media;
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-md);
+  justify-self: start;
+}
+
+.skeleton-card--list .skeleton-card__body {
+  grid-area: body;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.skeleton-card--list .skeleton-card__actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 380px;
+  margin-top: var(--space-3);
+}
+
+.skeleton-card--list .skeleton-line--btn {
+  flex: 1;
+  height: 42px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 767px) {
+  .skeleton-card--list {
+    grid-template-columns: 100px 1fr !important;
+    grid-template-rows: auto auto !important;
+    grid-template-areas:
+      "media body"
+      "actions actions" !important;
+    gap: var(--space-2) var(--space-3) !important;
+    padding: var(--space-3) !important;
+  }
+
+  .skeleton-card--list .skeleton-card__media {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .skeleton-card--list .skeleton-card__actions {
+    grid-area: actions !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: var(--space-2) !important;
+  }
+
+  .skeleton-card--list .skeleton-line--btn {
+    height: 40px !important;
+  }
+}

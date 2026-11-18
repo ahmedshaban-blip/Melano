@@ -1,0 +1,78 @@
+.account-btn-primary,
+.account-btn-secondary {
+  padding: 0.75rem var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  transition: all 180ms ease;
+  cursor: pointer;
+}
+
+.account-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 0;
+}
+
+.account-btn-primary:hover {
+  background: var(--pink-700, #b04b86);
+}
+
+.account-btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.account-btn-secondary:hover {
+  background: rgba(210, 121, 175, 0.05);
+}
+
+.account-orders-section {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid rgba(210, 121, 175, 0.16);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-ambient);
+  overflow: hidden;
+}
+
+.orders-header {
+  padding: var(--space-3);
+  border-bottom: 1px solid rgba(210, 121, 175, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orders-header h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-headline-sm);
+  color: var(--color-primary);
+}
+
+.orders-view-all {
+  color: var(--color-primary);
+  background: transparent;
+  border: 0;
+  font-size: var(--font-size-label-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.orders-view-all:hover {
+  text-decoration: underline;
+}
+
+.orders-table-wrapper {
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.orders-table thead {
+  background: var(--color-surface-container-low);
+}

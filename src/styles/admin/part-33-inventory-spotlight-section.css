@@ -1,0 +1,31 @@
+/* Spotlight Inventory Section */
+.inventory-spotlight-section {
+  margin-top: var(--space-6);
+
+  .spotlight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+
+    h4 {
+      font-size: 24px;
+      color: var(--color-on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .spotlight-link {
+      color: var(--color-primary);
+      font-size: var(--font-size-label-md);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+  }
+
+  .spotlight-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+}

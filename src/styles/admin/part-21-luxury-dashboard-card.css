@@ -1,0 +1,72 @@
+.luxury-dashboard-card {
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: 8px;
+
+    .card-title {
+      margin: 0;
+    }
+
+    .card-link-arrow {
+      font-size: 18px;
+      color: var(--color-primary);
+      opacity: 0.7;
+      transition: transform 200ms var(--motion-ease-out-quart);
+    }
+
+    .icon-wrapper {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      display: grid;
+      place-items: center;
+
+      .material-symbols-outlined {
+        font-size: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        margin: 0;
+      }
+
+      &.sales-icon {
+        background-color: rgba(210, 121, 175, 0.15);
+        color: var(--color-primary);
+      }
+
+      &.orders-icon {
+        background-color: var(--color-secondary-container);
+        color: var(--color-secondary);
+      }
+
+      &.customers-icon {
+        background-color: var(--admin-color-tertiary-container);
+        color: var(--admin-color-tertiary);
+      }
+
+      &.best-icon {
+        background-color: rgba(176, 75, 134, 0.1);
+        color: var(--color-primary);
+      }
+    }
+
+    .trend-indicator {
+      font-size: var(--font-size-label-sm);
+      font-weight: bold;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+
+      &.highlight-badge {
+        padding: 2px 8px;
+        background-color: rgba(176, 75, 134, 0.1);
+        border-radius: var(--radius-sm);
+      }
+    }
+}
+}

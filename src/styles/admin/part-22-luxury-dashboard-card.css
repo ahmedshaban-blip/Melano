@@ -1,0 +1,41 @@
+.luxury-dashboard-card {
+  .card-title {
+    font-size: var(--font-size-label-md);
+    color: var(--color-on-surface-variant);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 0 0 4px 0;
+  }
+
+  .card-value {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-headline-sm);
+    color: var(--color-on-surface);
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .card-value--alert {
+    color: var(--color-error);
+  }
+
+  .card-footer-text {
+    font-size: var(--font-size-label-sm);
+    color: var(--color-on-surface-variant);
+    margin: 12px 0 0 0;
+    line-height: 1.5;
+  }
+
+  a.luxury-dashboard-card {
+    text-decoration: none;
+    transition: border-color 200ms var(--motion-ease-out-quart);
+
+    &:hover {
+      border-color: rgba(210, 121, 175, 0.4);
+    }
+
+    &:hover .card-link-arrow {
+      transform: translateX(-3px);
+    }
+  }
+}

@@ -1,0 +1,78 @@
+.product-card--list .product-card__list-actions .button {
+  flex: 1;
+  min-height: 42px;
+  height: 42px;
+  font-size: var(--font-size-label-sm);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0 1rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  /* `all` -> what the two :hover rules below actually change: background,
+     border-color and box-shadow. */
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.product-card--list .product-card__list-add-to-cart {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.product-card--list .product-card__list-add-to-cart:hover:not(:disabled) {
+  background: var(--pink-700, #b04b86);
+  border-color: var(--pink-700, #b04b86);
+  box-shadow: 0 4px 12px rgba(210, 121, 175, 0.24);
+}
+
+.product-card--list .product-card__list-add-to-cart--in {
+  background: var(--color-surface-container-high) !important;
+  color: var(--color-on-surface-variant) !important;
+  border-color: var(--color-outline-variant) !important;
+}
+
+.product-card--list .product-card__list-quick-buy {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.product-card--list .product-card__list-quick-buy:hover {
+  background: rgba(176, 75, 134, 0.05);
+  box-shadow: 0 4px 12px rgba(176, 75, 134, 0.05);
+}
+
+/* Wishlist Button styling in list mode */
+.product-card--list .product-card__wishlist,
+.product-card--list .product-card__remove-wishlist {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(210, 121, 175, 0.4);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  /* `all` -> what :hover below and :active (transform only) actually change.
+     Matters most here: this element carries `backdrop-filter: blur(4px)`, and
+     `all` also opened a transition on backdrop-filter itself, so any sampled
+     change to the backdrop below re-blurred the region mid-transition. */
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  font-size: 1.25rem;
+}

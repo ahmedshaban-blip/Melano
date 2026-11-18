@@ -1,0 +1,74 @@
+@media (max-width: 640px) {
+  /* Inline 1fr/1fr grids on the product form stack on phones so long
+     Arabic labels ("السعر قبل الخصم (ج.م)") are never truncated. */
+  .add-product-main-col .form-section-card .form-row,
+  .add-product-main-col .form-section-card .form-row--pricing {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2) !important;
+  }
+
+  .add-product-grid {
+    gap: var(--space-2) !important;
+  }
+
+  .form-section-card {
+    padding: var(--space-3) !important;
+  }
+
+  /* Dashboard store-settings panels: the 320px min track squeezes at
+     phone width, so collapse to a single column. */
+  .admin-settings-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2) !important;
+  }
+
+  /* Customer + payment detail pair inside the order details drawer. */
+  .order-detail-pair {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-2) !important;
+  }
+
+  /* Analytics date-filter popover: never wider than the viewport. */
+  .date-picker-popover {
+    min-width: 0 !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+  }
+
+  /* Stock-alert dropdown anchors to the bell at the top-left cluster;
+     at phone width pin it to the viewport so it cannot overflow. */
+  .admin-notification-dropdown {
+    position: fixed !important;
+    top: 68px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
+
+  /* Keyboard shortcut hints and the ESC badge are pointer affordances. */
+  .command-palette__shortcuts,
+  .command-palette__esc {
+    display: none !important;
+  }
+}
+
+/* Floating Toast Notification */
+.admin-toast-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-surface-container-highest);
+  border: 1px solid var(--color-primary);
+  color: var(--color-on-surface);
+  padding: 12px 24px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--admin-shadow-luxury);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  animation: admin-toast-slide-up 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  direction: rtl;
+}
