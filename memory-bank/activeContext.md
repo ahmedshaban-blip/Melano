@@ -1,16 +1,23 @@
 # Active Context — Melano
 
-## Current focus (2026-10-15)
-- Memory-First bootstrap executed: `memory-bank/` initialized from live codebase inspection (package.json, README, PRODUCT.md, AGENTS.md, vite.config.js, src tree, git log).
-- Baseline state: repo on feature-sliced layout; `src/services/` empty and `src/pages/` absent (AGENTS.md stale on those two points); last commit `231ae60 feat(app): launch editorial atelier and secure data`.
+## Current focus (2026-11-18)
+- Repo-wide 80-line decomposition refactor landed across all features, styles, and shared/app layers (commits `b913568`…`a96d10b`, `4f643c4`).
+- Storefront motion-smoothness + product-image performance work landed over rounds 1–5b (artifacts in `.agents/workspace/motion-smoothness/`).
+- Self-improving-agent pass: curated `memory-bank/lessons.md`, added scoped rules under `.agents/rules/`, and corrected the stale file paths in `AGENTS.md`.
 
 ## Recent changes (from git log)
-- Editorial atelier launch + secure data; dashboard period/activity routing hooks extracted; inventory hook split into composed concern hooks; account profile/address hooks; cart service split; order tracker modal + orders data hook split; analytics service split; admin dashboard data/presentation splits.
+- Editorial atelier launch + secure data; dashboard/analytics/admin splits; inventory + account + cart + orders service and hook splits.
+- Motion/perf: hero slide `100vw`→`32vw`, duration `1s`→`0.72s`, no `scale` in large reveals; service worker prod-only + `CACHE_NAME` v3; h1 text-shadow held off during the entrance; mobile hero panel content-sized; product-image pipeline (Photon unwrap, preconnect, corrected `sizes`, eager first row); `content-visibility` removed from image sections; `'use no memo'` on virtualizers.
+- Admin: image-audit page that finds non-displaying product images; toast lifecycle + stock-ceiling reporting.
 
 ## Active decisions
-- Source of truth for architecture is live `src/` tree + this memory bank, not stale AGENTS.md service/page paths.
-- New data access goes to `src/features/*/services/` or `src/shared/services/`; never `src/services/`.
-- New pages wired in `src/app/routes.jsx`; admin screens behind `AdminRoute`.
+- Source of truth for architecture is the live `src/` tree + this memory bank. (AGENTS.md paths were stale and are now corrected.)
+- New data access goes to `src/features/*/services/` or `src/shared/services/`; never `src/services/` (empty dir, not used). There is no `src/pages/` and no `src/data/`.
+- New pages wired in `src/app/routes.jsx`; admin screens behind `src/app/routes/guards/AdminRoute.jsx`.
+- React Compiler is on: components wrapping a library that owns its own render scheduling carry `'use no memo'`.
+
+## Known pitfalls
+- Read `memory-bank/lessons.md` (L1–L10) and the scoped rules in `.agents/rules/*.md` before touching motion, images, PWA, or virtualized lists.
 
 ## Next steps
-- Awaiting user task. On next task: ingest this bank (no full-repo rescan), implement minimally per systemPatterns, then sync activeContext + progress.
+- Awaiting user task. On next task: ingest this bank (no full-repo rescan), implement minimally per `systemPatterns.md`, then sync `activeContext.md` + `progress.md`.
