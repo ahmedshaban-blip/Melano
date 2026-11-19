@@ -18,11 +18,12 @@
 
 ## Backlog / known issues
 - [x] AGENTS.md stale paths (`src/services/`, `src/pages/`, `src/data/`, admin/order/notification paths) — corrected 2026-11-18.
+- [x] Image #8 (`taypharmacies.com`, ~256 KB PNG): uploads are now downscaled to WebP; the existing asset still needs one re-upload to benefit.
+- [ ] Collection payload still ~2.2 MB on mobile: the wsrv proxy is deliberately OFF (`.env` `VITE_IMAGE_PROXY=off`) because some Egyptian ISP networks cannot reach wsrv.nl. Decision pending.
 - [ ] Confirm intent of the empty `src/services/` directory (remove vs. keep as placeholder).
-- [ ] Image #8 (`taypharmacies.com`, ~256 KB PNG) still slow: re-upload a compressed asset, or compress on upload in `src/features/catalog/services/productImageService.js`.
-- [ ] `perf-lab/out/image-lab.json` is stale (predates `imageSrcSet.js`); re-run `perf-lab/image-lab.mjs` on a throttled mobile profile.
 - [ ] agentmemory MCP server (localhost:3111) is not running; memory saves fall back to a local file the server does not read.
 
 ## Milestones
 - 2026-10-15: Memory bank initialized (6 files) + `.clinerules` written.
 - 2026-11-18: 80-line decomposition refactor; motion/image rounds 1–5b; `lessons.md` + `.agents/rules/` added; `AGENTS.md` paths corrected.
+- 2026-11-19: Round 6 — product images compressed on upload; collection grid fixed to 2 columns on phones.

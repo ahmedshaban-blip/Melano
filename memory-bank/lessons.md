@@ -66,3 +66,9 @@ Format: S / RC / F / P = Symptom / Root cause / Fix / Prevention rule.
 - **RC**: It predates `imageSrcSet.js` / the current `OptimizedImage`.
 - **F**: Flagged stale; must be re-run before use.
 - **P**: Check an artifact's timestamp against the code it measures before trusting it.
+
+## L11 — Virtualized row column count must match the CSS
+- **S**: On a 390px phone the collection row rendered four ~165px cards, half of every row a skeleton placeholder, and the lab flagged those cards as 0.5× undersized.
+- **RC**: `.collection-grid` is only the virtualizer's height spacer; the real columns live on `.virtual-product-row`. Its `grid-template-columns: repeat(4, …)` was never overridden, while `useResponsiveGridColumns()` returned `MOBILE_COLUMNS = 2` and sliced products into rows of two. The intended two-up rule sat in `part-93-collection-grid.css` on the wrong selector and at the wrong breakpoint (560px vs the hook's 640px).
+- **F**: Added a real `@media (max-width: 640px)` two-column rule on `.virtual-product-row` (extracted to `part-04b-virtual-product-row.css` to stay inside 80 lines) and aligned the hook comment.
+- **P**: The rendered column count and the virtualizer's `columnCount` must come from the same breakpoints — change one, change the other, and verify with a computed `grid-template-columns` check, not by eye.

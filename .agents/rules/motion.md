@@ -18,7 +18,6 @@ paths:
 - Anti-pattern: centring an animated box with a `transform`; Framer writes inline `transform` and clobbers it (L5).
 - Anti-pattern: a large-blur `text-shadow` or full-viewport `filter` on a moving layer — hold it off during the move, restore on settle.
 - Anti-pattern: `content-visibility: auto` on a section that contains images (L7).
-
 ## Commands
 - Verify: `npx vitest run` (motion guards), `npx eslint` on touched files; then confirm on a physical phone (L9).
 

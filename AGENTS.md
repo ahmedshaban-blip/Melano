@@ -22,7 +22,8 @@ The code in this repository ships to production: **this is essential and very ri
 - **React Compiler is on**: any component wrapping a library that owns its own render scheduling (e.g. TanStack Virtual) must carry `'use no memo'`. Never remove that directive or the accompanying `react-hooks/incompatible-library` comment.
 - **Service worker is production-only**: register `/sw.js` only under `import.meta.env.PROD`; bump `CACHE_NAME` when the caching strategy changes.
 - **Motion**: never use a CSS maths function (`min`/`max`/`clamp`) as a Framer Motion tween endpoint, and never hand-roll `will-change` for an element Framer animates.
-- **Images**: no `content-visibility: auto` on sections that contain images; the wsrv URL carries no `&default=`.
+- **Images**: no `content-visibility: auto` on sections that contain images; the wsrv URL carries no `&default=`; uploaded product images are downscaled to WebP on upload (`productImageCompress.js`).
+- **List layout**: the collection grid column count lives on `.virtual-product-row` CSS and MUST equal `MOBILE_COLUMNS`/`gridColumnSnapshot` in `useVirtualGridMetrics.js`, or virtualized rows render half-filled skeleton slots.
 - **Verification**: confirm motion/perf changes on a physical device and record "NOT MEASURED" honestly. Scoped detail: `.agents/rules/*.md`.
 
 - This is a React 19 + Vite 8 storefront/admin app with Supabase integration, Vitest, and Playwright; available scripts are `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`, `npm run test`, and `npm run test:e2e`. `npm run build` also runs `scripts/generate-sitemap.js`.

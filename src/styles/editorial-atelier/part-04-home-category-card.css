@@ -64,14 +64,3 @@
   display: block;
   width: 100%;
 }
-
-.virtual-product-row {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2.4vw, 2rem);
-  padding-block-end: clamp(1rem, 2.4vw, 2rem);
-  box-sizing: border-box;
-}

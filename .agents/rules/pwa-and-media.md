@@ -18,6 +18,8 @@ paths:
 - Preferred: unwrap Photon hosts (`i0.wp.com`…) to their real origin before proxying to `wsrv.nl`.
 - Preferred: `<link rel="preconnect" href="https://wsrv.nl" crossorigin>` + `dns-prefetch` in `index.html`.
 - Current truth: the wsrv URL carries **no** `&default=` parameter. It was added in round 4 and removed in round 5b because it forced a slow full-size proxy fetch for sources wsrv cannot reach (L8).
+- Uploaded product images are downscaled + re-encoded to WebP before upload (`src/features/catalog/services/productImageCompress.js`); it returns the original file on any failure, so uploads never break.
+- The collection grid column count lives on `.virtual-product-row` and MUST equal `MOBILE_COLUMNS`/`gridColumnSnapshot` in `src/shared/hooks/useVirtualGridMetrics.js` (L11).
 - Anti-pattern: `sizes` that disagrees with the real CSS column count; keep it in sync with `editorial-atelier.css`.
 - Anti-pattern: gating the image reveal on `await image.decode()` — reveal on `load` instead.
 
