@@ -1,5 +1,9 @@
 export const BASE_TITLE = 'ميلانو لمستحضرات التجميل'
 
+// Default social preview. Product pages override with their own photo; every
+// other page shares this branded 1200×630 card.
+export const DEFAULT_OG_IMAGE = 'https://melano.store/og-image.jpg'
+
 /**
  * Upsert — or remove, when the content is nullish — a meta tag selected by its
  * `name` (default) or `property` attribute. Central to every tag managed below.
@@ -48,6 +52,7 @@ export function updateCanonicalLink(canonicalUrl) {
  *   7. robots indexing
  */
 export function applySeoMetaTags({ fullTitle, description, canonicalUrl, ogType, ogImage, noindex }) {
+    const resolvedOgImage = ogImage || DEFAULT_OG_IMAGE
     updateMetaTag('description', description)
     updateMetaTag('og:description', description, 'property')
     updateMetaTag('twitter:description', description)
@@ -56,10 +61,10 @@ export function applySeoMetaTags({ fullTitle, description, canonicalUrl, ogType,
     updateMetaTag('twitter:title', fullTitle)
 
     updateMetaTag('og:type', ogType, 'property')
-    updateMetaTag('twitter:card', ogImage ? 'summary_large_image' : 'summary')
+    updateMetaTag('twitter:card', 'summary_large_image')
 
-    updateMetaTag('og:image', ogImage, 'property')
-    updateMetaTag('twitter:image', ogImage)
+    updateMetaTag('og:image', resolvedOgImage, 'property')
+    updateMetaTag('twitter:image', resolvedOgImage)
 
     updateCanonicalLink(canonicalUrl)
 

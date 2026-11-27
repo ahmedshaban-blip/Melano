@@ -15,13 +15,52 @@
     content="اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. متجر ميلانو يوفر لكِ أحدث مستحضرات التجميل والعناية الفاخرة والعطور الساحرة." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://melano.store/" />
-  <meta property="og:image" content="https://melano.store/favicon.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://melano.store/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ميلانو — مستحضرات التجميل والعناية الفاخرة" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://melano.store/og-image.jpg" />
   <meta name="twitter:title" content="ميلانو | مستحضرات التجميل والعناية الفاخرة" />
   <meta name="twitter:description"
     content="اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. متجر ميلانو يوفر لكِ أحدث مستحضرات التجميل والعناية الفاخرة والعطور الساحرة." />
   <link rel="canonical" href="https://melano.store/" />
   <link rel="manifest" href="/manifest.json" />
+  <!-- Organization + WebSite structured data: identity for the whole site and
+       the site-search box Google can surface. Page-level graphs (Product,
+       BreadcrumbList) are injected per navigation by src/shared/hooks/schemaMarkup.js -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://melano.store/#organization",
+          "name": "ميلانو لمستحضرات التجميل",
+          "url": "https://melano.store",
+          "logo": "https://melano.store/icon-512.png",
+          "image": "https://melano.store/favicon.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://melano.store/#website",
+          "url": "https://melano.store",
+          "name": "ميلانو لمستحضرات التجميل",
+          "inLanguage": "ar",
+          "publisher": { "@id": "https://melano.store/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://melano.store/search?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />

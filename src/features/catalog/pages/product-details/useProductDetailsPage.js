@@ -1,5 +1,7 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useSeo } from '../../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../../shared/constants/site.js'
+import { applyStructuredData, breadcrumbSchema, productSchema } from '../../../../shared/hooks/schemaMarkup.js'
 import { productCardFromRow } from '../../services/productService.js'
 import { buildImageList, productDiscountInfo } from './productDetailsDerivations.js'
 import { createProductActions } from './productDetailsActions.js'
@@ -14,6 +16,28 @@ export function useProductDetailsPage(productId, commerce) {
   const resolved = resolveProductDetailsCommerce(commerce)
 
   useSeo(productDetailsSeoArgs(product))
+
+  // Product + Breadcrumb structured data, keyed to the loaded product so the
+  // graph is replaced (never merged) as the shopper moves between products.
+  useEffect(() => {
+    const schema = productSchema(product)
+    if (!schema) {
+      applyStructuredData(null)
+      return
+    }
+    applyStructuredData({
+      '@context': 'https://schema.org',
+      '@graph': [
+        schema,
+        breadcrumbSchema([
+          { name: 'الرئيسية', url: `${SITE_URL}/` },
+          { name: 'المجموعة', url: `${SITE_URL}/collection` },
+          { name: product.title, url: `${SITE_URL}/product/${product.id}` },
+        ]),
+      ],
+    })
+    return () => applyStructuredData(null)
+  }, [product])
 
   const images = useMemo(() => buildImageList(product), [product])
   const formattedRelated = useMemo(
