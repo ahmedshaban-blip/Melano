@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import {
+  fetchInventoryMinStockLevel,
   inventoryProductFromRow,
   productRows,
 } from '../../../catalog/index.js'
@@ -9,7 +10,9 @@ import { getInventoryLoadErrorMessage } from './inventoryDataTransforms.js'
  * Loads the inventory rows and maps them to the admin view model.
  *
  * The mount effect and the refresh used by the discount actions share one
- * fetch so a refresh path can never drift from the initial load.
+ * fetch so a refresh path can never drift from the initial load. The store
+ * `min_stock_level` setting is read alongside the rows so products without a
+ * per-product threshold inherit it instead of the hardcoded fallback.
  */
 export function useInventoryProducts() {
   const [products, setProducts] = useState([])
@@ -17,8 +20,11 @@ export function useInventoryProducts() {
   const [errorMessage, setErrorMessage] = useState('')
 
   const fetchInventoryProducts = useCallback(async () => {
-    const inventoryRows = await productRows()
-    return inventoryRows.map(inventoryProductFromRow)
+    const [inventoryRows, storeMinStockLevel] = await Promise.all([
+      productRows(),
+      fetchInventoryMinStockLevel(),
+    ])
+    return inventoryRows.map((row) => inventoryProductFromRow(row, storeMinStockLevel))
   }, [])
 
   const loadProducts = useCallback(async () => {

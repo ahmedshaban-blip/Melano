@@ -3,6 +3,7 @@ import { useProductFormFields } from './useProductFormFields.js'
 import { useProductFormImage } from './useProductFormImage.js'
 import { useProductFormStatus } from './useProductFormStatus.js'
 import { useProductFormLoad } from './useProductFormLoad.js'
+import { useStoreMinStockLevel } from './useStoreMinStockLevel.js'
 import { createProductFormFieldActions } from './productFormFieldActions.js'
 import { useProductFormSubmit } from './useProductFormSubmit.js'
 
@@ -21,6 +22,7 @@ export function useProductForm() {
   const fields = useProductFormFields()
   const image = useProductFormImage()
   const status = useProductFormStatus(isEditMode)
+  const storeMinStockLevel = useStoreMinStockLevel()
 
   useProductFormLoad({ isEditMode, productId, fields, image, status })
 
@@ -48,6 +50,7 @@ export function useProductForm() {
     isLoadingProduct: status.isLoadingProduct,
     isCustomBrand: fields.isCustomBrand,
     saveStatus: status.saveStatus,
+    storeMinStockLevel,
     inputChanged,
     brandSelectionChanged,
     tagSubmitted,

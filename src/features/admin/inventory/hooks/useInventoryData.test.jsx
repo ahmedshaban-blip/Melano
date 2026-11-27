@@ -5,6 +5,7 @@ import { deleteProduct, productRows } from '../../../catalog/index.js'
 
 vi.mock('../../../catalog/services/productService.js', () => ({
   productRows: vi.fn(),
+  fetchInventoryMinStockLevel: vi.fn().mockResolvedValue(5),
   inventoryProductFromRow: vi.fn((row) => ({
     id: row.id,
     title: row.title,

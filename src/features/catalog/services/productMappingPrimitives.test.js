@@ -75,4 +75,12 @@ describe('dashboardProductFromRow & inventoryProductFromRow', () => {
     expect(inventoryProductFromRow(baseRow, 10).status).toBe('مخزون منخفض')
     expect(inventoryProductFromRow(baseRow, 5).status).toBe('متوفر')
   })
+
+  it('[AC-01][AC-02] null per-product threshold inherits the store level; an explicit value overrides it', () => {
+    const inherited = { ...baseRow, quantity: 9, min_stock_level: null }
+    expect(inventoryProductFromRow(inherited, 10).status).toBe('مخزون منخفض')
+
+    const explicit = { ...baseRow, quantity: 9, min_stock_level: 3 }
+    expect(inventoryProductFromRow(explicit, 10).status).toBe('متوفر')
+  })
 })

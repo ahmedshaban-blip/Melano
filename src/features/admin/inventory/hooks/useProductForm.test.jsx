@@ -9,6 +9,8 @@ vi.mock('../../../catalog/index.js', () => ({
   productRow: vi.fn(),
   productImageUrlFallback: () => '/images/product-unavailable.jpeg',
   uploadedProductImageUrl: vi.fn(),
+  DEFAULT_MIN_STOCK: 5,
+  fetchInventoryMinStockLevel: vi.fn().mockResolvedValue(5),
 }))
 
 const verifyImageDisplays = vi.fn()

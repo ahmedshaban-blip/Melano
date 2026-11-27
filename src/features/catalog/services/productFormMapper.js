@@ -11,7 +11,9 @@ export function productFormFromRow(productRow) {
         price: productRow.price ? String(productRow.price) : '',
         originalPrice: productRow.original_price ? String(productRow.original_price) : '',
         quantity: String(productRow.quantity ?? 0),
-        minStockLevel: String(productRow.min_stock_level ?? 5),
+        // Empty means "inherit settings.min_stock_level"; only an explicit
+        // per-product value is shown, so saving without typing keeps null.
+        minStockLevel: productRow.min_stock_level == null ? '' : String(productRow.min_stock_level),
         collection: productRow.collection || 'مجموعة الصيف',
         status: productRow.status || 'نشط',
     }

@@ -21,6 +21,7 @@ export default function AddProductPage() {
     isLoadingProduct,
     isCustomBrand,
     saveStatus,
+    storeMinStockLevel,
     inputChanged,
     brandSelectionChanged,
     tagSubmitted,
@@ -52,6 +53,7 @@ export default function AddProductPage() {
           setTagInput={setTagInput}
           tagSubmitted={tagSubmitted}
           tagRemoved={tagRemoved}
+          storeMinStockLevel={storeMinStockLevel}
         />
 
         <div className="add-product-side-col">

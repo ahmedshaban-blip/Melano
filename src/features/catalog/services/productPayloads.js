@@ -6,6 +6,18 @@ function numericField(inputValue) {
     return Number(inputValue)
 }
 
+// Empty/invalid input means "inherit the store-wide threshold", stored as null
+// so the product keeps following settings.min_stock_level. Only an explicit
+// integer >= 1 is pinned onto the product.
+function minStockLevelPayload(inputValue) {
+    if (inputValue === '' || inputValue === null || inputValue === undefined) {
+        return null
+    }
+
+    const parsed = Number(inputValue)
+    return Number.isInteger(parsed) && parsed >= 1 ? parsed : null
+}
+
 export function resolveImageSourceType(sourceType, imageUrls = []) {
     if (sourceType === 'upload' || (imageUrls && imageUrls[0] && imageUrls[0].includes('supabase.co'))) {
         return 'upload'
@@ -22,7 +34,7 @@ export function productInsertPayload(productForm, createdByUserId) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
-        min_stock_level: Number(productForm.minStockLevel || 5),
+        min_stock_level: minStockLevelPayload(productForm.minStockLevel),
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags || [],
@@ -41,7 +53,7 @@ export function productPayload(productForm) {
         price: Number(productForm.price),
         original_price: numericField(productForm.originalPrice),
         quantity: Number(productForm.quantity || 0),
-        min_stock_level: Number(productForm.minStockLevel || 5),
+        min_stock_level: minStockLevelPayload(productForm.minStockLevel),
         collection: productForm.collection,
         status: productForm.status,
         tags: productForm.tags || [],

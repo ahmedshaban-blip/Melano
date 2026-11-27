@@ -13,6 +13,7 @@ export function ProductFormFields({
   setTagInput,
   tagSubmitted,
   tagRemoved,
+  storeMinStockLevel,
 }) {
   return (
     <>
@@ -23,7 +24,11 @@ export function ProductFormFields({
           isCustomBrand={isCustomBrand}
           brandSelectionChanged={brandSelectionChanged}
         />
-        <ProductPricingSection formData={formData} inputChanged={inputChanged} />
+        <ProductPricingSection
+          formData={formData}
+          inputChanged={inputChanged}
+          storeMinStockLevel={storeMinStockLevel}
+        />
       </div>
 
       <div className="add-product-side-col">

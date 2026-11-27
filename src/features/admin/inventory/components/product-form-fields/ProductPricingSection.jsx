@@ -1,4 +1,4 @@
-export function ProductPricingSection({ formData, inputChanged }) {
+export function ProductPricingSection({ formData, inputChanged, storeMinStockLevel }) {
   return (
     <section className="form-section-card">
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
@@ -50,12 +50,13 @@ export function ProductPricingSection({ formData, inputChanged }) {
           <label className="font-label-md text-on-surface-variant">حد أمان المخزون (للتنبيهات)</label>
           <input
             className="form-input"
-            placeholder="5"
+            placeholder={String(storeMinStockLevel ?? 5)}
             type="number"
             name="minStockLevel"
-            value={formData.minStockLevel ?? '5'}
+            value={formData.minStockLevel ?? ''}
             onChange={inputChanged}
           />
+          <small className="text-on-surface-variant">اتركه فاضي لوراثة حد أمان المتجر ({storeMinStockLevel ?? 5} قطعة).</small>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ export function useProductFormFields() {
     price: '',
     originalPrice: '',
     quantity: '100',
-    minStockLevel: '5',
+    minStockLevel: '',
     collection: 'مجموعة الصيف',
     status: 'نشط'
   })
