@@ -7,6 +7,7 @@ export const SETTINGS_KEYS = [
   'payment_wallet_number',
   'payment_instapay_address',
   'payment_instapay_phone',
+  'min_stock_level',
 ]
 
 const SETTINGS_INPUT_NORMALIZERS = {

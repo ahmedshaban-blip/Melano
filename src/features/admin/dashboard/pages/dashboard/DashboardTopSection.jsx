@@ -4,8 +4,13 @@ import { AdminLowStockAlertCard } from '../../components/AdminLowStockAlertCard.
 
 export function DashboardTopSection({ dashboard, period, realtime, onOpenActivityDrawer, onSelectLowStockProduct }) {
   const {
-    isDatePickerOpen, setIsDatePickerOpen, periodLabel,
-    closeDatePicker, selectPresetPeriod, applyCustomPeriod, resetPeriod,
+    isDatePickerOpen,
+    setIsDatePickerOpen,
+    periodLabel,
+    closeDatePicker,
+    selectPresetPeriod,
+    applyCustomPeriod,
+    resetPeriod,
   } = period
 
   return (
@@ -35,12 +40,15 @@ export function DashboardTopSection({ dashboard, period, realtime, onOpenActivit
       </AdminDashboardHeader>
 
       {dashboard.dashboardError ? (
-        <div className="luxury-dashboard-card" style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}>
+        <div
+          className="luxury-dashboard-card"
+          style={{ marginBottom: '24px', color: 'var(--color-error)', padding: '16px' }}
+        >
           {dashboard.dashboardError}
         </div>
       ) : null}
 
-      <AdminLowStockAlertCard onSelectProduct={onSelectLowStockProduct} />
+      <AdminLowStockAlertCard onSelectProduct={onSelectLowStockProduct} refreshKey={dashboard.refreshKey} />
     </>
   )
 }

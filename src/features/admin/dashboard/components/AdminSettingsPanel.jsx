@@ -2,14 +2,39 @@ import { SettingsPanelSummary } from './settings-panel/SettingsPanelSummary.jsx'
 import { SettingsPanelBody } from './settings-panel/SettingsPanelBody.jsx'
 
 export function AdminSettingsPanel({
-  shippingFeeInput, setShippingFeeInput, isSavingFee, onSaveShippingFee,
-  codFeeInput, setCodFeeInput, isSavingCodFee, onSaveCodFee,
-  phoneInput, setPhoneInput, isSavingPhone, onSavePhone,
-  freeShippingThresholdInput, setFreeShippingThresholdInput,
-  freeShippingActiveInput, setFreeShippingActiveInput, isSavingThreshold, onSaveFreeShippingSettings,
-  walletNumberInput, setWalletNumberInput, isSavingWallet, onSaveWalletNumber,
-  instapayAddressInput, setInstapayAddressInput, instapayPhoneInput, setInstapayPhoneInput,
-  isSavingInstapay, onSaveInstapay,
+  shippingFeeInput,
+  setShippingFeeInput,
+  isSavingFee,
+  onSaveShippingFee,
+  codFeeInput,
+  setCodFeeInput,
+  isSavingCodFee,
+  onSaveCodFee,
+  phoneInput,
+  setPhoneInput,
+  isSavingPhone,
+  onSavePhone,
+  freeShippingThresholdInput,
+  setFreeShippingThresholdInput,
+  freeShippingActiveInput,
+  setFreeShippingActiveInput,
+  isSavingThreshold,
+  onSaveFreeShippingSettings,
+  walletNumberInput,
+  setWalletNumberInput,
+  isSavingWallet,
+  onSaveWalletNumber,
+  instapayAddressInput,
+  setInstapayAddressInput,
+  instapayPhoneInput,
+  setInstapayPhoneInput,
+  isSavingInstapay,
+  onSaveInstapay,
+  minStockLevelInput,
+  setMinStockLevelInput,
+  isSavingMinStock,
+  onSaveMinStockLevel,
+  handleSaveMinStockLevel,
 }) {
   return (
     <details className="admin-settings-panel">
@@ -43,6 +68,10 @@ export function AdminSettingsPanel({
         setInstapayPhoneInput={setInstapayPhoneInput}
         isSavingInstapay={isSavingInstapay}
         onSaveInstapay={onSaveInstapay}
+        minStockLevelInput={minStockLevelInput}
+        setMinStockLevelInput={setMinStockLevelInput}
+        isSavingMinStock={isSavingMinStock}
+        onSaveMinStockLevel={onSaveMinStockLevel ?? handleSaveMinStockLevel}
       />
     </details>
   )

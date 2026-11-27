@@ -25,11 +25,17 @@ export function useAdminDashboardData() {
 
   const { setDashboardError, ...overviewState } = overview
   const settings = useDashboardSettingSavers({
-    shippingFeeInput: overview.shippingFeeInput, codFeeInput: overview.codFeeInput,
-    phoneInput: overview.phoneInput, freeShippingThresholdInput: overview.freeShippingThresholdInput,
-    freeShippingActiveInput: overview.freeShippingActiveInput, walletNumberInput: overview.walletNumberInput,
-    instapayAddressInput: overview.instapayAddressInput, instapayPhoneInput: overview.instapayPhoneInput,
+    shippingFeeInput: overview.shippingFeeInput,
+    codFeeInput: overview.codFeeInput,
+    phoneInput: overview.phoneInput,
+    freeShippingThresholdInput: overview.freeShippingThresholdInput,
+    freeShippingActiveInput: overview.freeShippingActiveInput,
+    walletNumberInput: overview.walletNumberInput,
+    instapayAddressInput: overview.instapayAddressInput,
+    instapayPhoneInput: overview.instapayPhoneInput,
+    minStockLevelInput: overview.minStockLevelInput,
     setDashboardError,
+    onSettingsRefresh: () => filterState.setRefreshKey((k) => k + 1),
   })
   const restock = useDashboardRestock(filterState.setRefreshKey)
   const exportApi = useDashboardExport({

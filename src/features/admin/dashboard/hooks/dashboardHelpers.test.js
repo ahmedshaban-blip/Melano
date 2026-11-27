@@ -1,8 +1,19 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import { paginateActivities } from './activitiesPagination.js'
 import { createFilterParams, hasFilterParamsChanged } from './dashboardFilters.js'
-import { applySettingsInputOverrides, readSettingsInputOverrides, toSettingsMap } from './dashboardSettings.js'
+import {
+  applySettingsInputOverrides,
+  readSettingsInputOverrides,
+  SETTINGS_KEYS,
+  toSettingsMap,
+} from './dashboardSettings.js'
 import { createSettingSaver } from './settingSaver.js'
+import { buildMinStockSettingSaver, validateMinStockInput } from './minStockSettingSaver.js'
+import { upsertDashboardSetting } from '../services/dashboardService.js'
+
+vi.mock('../services/dashboardService.js', () => ({
+  upsertDashboardSetting: vi.fn(),
+}))
 
 describe('toSettingsMap', () => {
   it('maps rows by key and tolerates missing data', () => {
@@ -131,5 +142,141 @@ describe('createSettingSaver', () => {
     expect(alert).not.toHaveBeenCalled()
     expect(setError).toHaveBeenLastCalledWith('فشل: boom')
     expect(setSaving).toHaveBeenLastCalledWith(false)
+  })
+
+  it('[EC-02] aborts before setSaving or steps when validate returns an error', async () => {
+    vi.stubGlobal('alert', vi.fn())
+    const step = vi.fn()
+    const localSetSaving = vi.fn()
+    const localSetError = vi.fn()
+
+    await createSettingSaver({
+      validate: () => 'قيمة غير صالحة',
+      steps: [step],
+      successMessage: 'تم الحفظ.',
+      errorPrefix: 'فشل: ',
+      setSaving: localSetSaving,
+      setError: localSetError,
+    })()
+
+    expect(localSetError).toHaveBeenCalledWith('قيمة غير صالحة')
+    expect(localSetSaving).not.toHaveBeenCalled()
+    expect(step).not.toHaveBeenCalled()
+    expect(alert).not.toHaveBeenCalled()
+  })
+
+  it('[AC-03] calls onSuccess callback after all steps succeed', async () => {
+    vi.stubGlobal('alert', vi.fn())
+    const onSuccess = vi.fn()
+    const step = vi.fn().mockResolvedValue({ error: null })
+
+    await createSettingSaver({
+      steps: [step],
+      successMessage: 'تم الحفظ.',
+      errorPrefix: 'فشل: ',
+      setSaving: vi.fn(),
+      setError: vi.fn(),
+      onSuccess,
+    })()
+
+    expect(onSuccess).toHaveBeenCalledTimes(1)
+    expect(alert).toHaveBeenCalledWith('تم الحفظ.')
+  })
+})
+
+describe('min_stock_level settings & saver', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.clearAllMocks()
+  })
+
+  it('[AC-02] includes min_stock_level in SETTINGS_KEYS and maps it through overrides', () => {
+    expect(SETTINGS_KEYS).toContain('min_stock_level')
+    const overrides = readSettingsInputOverrides(toSettingsMap([{ key: 'min_stock_level', value: '8' }]))
+    expect(overrides).toEqual({ min_stock_level: '8' })
+
+    const setMinStockLevelInput = vi.fn()
+    applySettingsInputOverrides(overrides, { min_stock_level: setMinStockLevelInput })
+    expect(setMinStockLevelInput).toHaveBeenCalledWith('8')
+  })
+
+  it('[EC-02] validateMinStockInput rejects empty, 0, negative, decimal, and non-numeric inputs', () => {
+    const expectedMsg = 'يرجى إدخال رقم صحيح أكبر من أو يساوي 1 للحد الأدنى للمخزون.'
+    expect(validateMinStockInput('')).toBe(expectedMsg)
+    expect(validateMinStockInput('   ')).toBe(expectedMsg)
+    expect(validateMinStockInput('0')).toBe(expectedMsg)
+    expect(validateMinStockInput('-5')).toBe(expectedMsg)
+    expect(validateMinStockInput('2.5')).toBe(expectedMsg)
+    expect(validateMinStockInput('abc')).toBe(expectedMsg)
+    expect(validateMinStockInput('1')).toBe('')
+    expect(validateMinStockInput(' 10 ')).toBe('')
+  })
+
+  it('[EC-02] buildMinStockSettingSaver blocks DB upsert on invalid input', async () => {
+    vi.stubGlobal('alert', vi.fn())
+    const setIsSavingMinStock = vi.fn()
+    const setDashboardError = vi.fn()
+    const onRefresh = vi.fn()
+
+    const { handleSaveMinStockLevel } = buildMinStockSettingSaver({
+      minStockLevelInput: '0',
+      setIsSavingMinStock,
+      setDashboardError,
+      onRefresh,
+    })
+
+    await handleSaveMinStockLevel()
+
+    expect(upsertDashboardSetting).not.toHaveBeenCalled()
+    expect(setIsSavingMinStock).not.toHaveBeenCalled()
+    expect(onRefresh).not.toHaveBeenCalled()
+    expect(setDashboardError).toHaveBeenCalledWith(
+      'يرجى إدخال رقم صحيح أكبر من أو يساوي 1 للحد الأدنى للمخزون.'
+    )
+  })
+
+  it('[AC-03] buildMinStockSettingSaver upserts min_stock_level and triggers onRefresh on valid integer', async () => {
+    vi.stubGlobal('alert', vi.fn())
+    upsertDashboardSetting.mockResolvedValueOnce({ error: null })
+    const setIsSavingMinStock = vi.fn()
+    const setDashboardError = vi.fn()
+    const onRefresh = vi.fn()
+
+    const { handleSaveMinStockLevel } = buildMinStockSettingSaver({
+      minStockLevelInput: ' 12 ',
+      setIsSavingMinStock,
+      setDashboardError,
+      onRefresh,
+    })
+
+    await handleSaveMinStockLevel()
+
+    expect(upsertDashboardSetting).toHaveBeenCalledWith('min_stock_level', '12')
+    expect(setIsSavingMinStock.mock.calls).toEqual([[true], [false]])
+    expect(setDashboardError).toHaveBeenCalledWith('')
+    expect(onRefresh).toHaveBeenCalledTimes(1)
+    expect(alert).toHaveBeenCalledWith('تم حفظ الحد الأدنى للمخزون بنجاح.')
+  })
+
+  it('[AC-06][EC-01] buildMinStockSettingSaver surfaces localized Arabic error on DB failure', async () => {
+    vi.stubGlobal('alert', vi.fn())
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    upsertDashboardSetting.mockResolvedValueOnce({ error: new Error('RLS denied') })
+    const setIsSavingMinStock = vi.fn()
+    const setDashboardError = vi.fn()
+    const onRefresh = vi.fn()
+
+    const { handleSaveMinStockLevel } = buildMinStockSettingSaver({
+      minStockLevelInput: '7',
+      setIsSavingMinStock,
+      setDashboardError,
+      onRefresh,
+    })
+
+    await handleSaveMinStockLevel()
+
+    expect(setDashboardError).toHaveBeenLastCalledWith('تعذر حفظ الحد الأدنى للمخزون: RLS denied')
+    expect(onRefresh).not.toHaveBeenCalled()
+    expect(alert).not.toHaveBeenCalled()
   })
 })

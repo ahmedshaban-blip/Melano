@@ -3,11 +3,28 @@ import { render, screen, fireEvent, waitFor, within } from '@testing-library/rea
 import '@testing-library/jest-dom/vitest'
 import { MemoryRouter } from 'react-router-dom'
 import AdminDashboardPage from './AdminDashboardPage.jsx'
+import { AdminSettingsPanel } from '../components/AdminSettingsPanel.jsx'
+import { AdminLowStockAlertCard } from '../components/AdminLowStockAlertCard.jsx'
+import { useAdminDashboardData } from '../hooks/useAdminDashboardData.js'
 import { fetchCustomerById } from '../../../account/index.js'
+import { fetchStockNotifications } from '../../notifications/index.js'
 
 vi.mock('../../../../shared/hooks/useSeo.js', () => ({
   useSeo: vi.fn(),
 }))
+
+vi.mock('../../notifications/index.js', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    fetchStockNotifications: vi.fn().mockResolvedValue({
+      notifications: [],
+      outOfStockCount: 0,
+      lowStockCount: 0,
+      totalAlerts: 0,
+    }),
+  }
+})
 
 vi.mock('../../notifications/store/AdminRealtimeContext.jsx', () => ({
   useAdminRealtime: vi.fn(() => ({
@@ -44,6 +61,7 @@ vi.mock('../hooks/useAdminDashboardData.js', () => ({
     setAppliedCustomStart: vi.fn(),
     appliedCustomEnd: null,
     setAppliedCustomEnd: vi.fn(),
+    refreshKey: 0,
     metrics: {
       totalSales: 15000,
       totalOrders: 42,
@@ -91,6 +109,9 @@ vi.mock('../hooks/useAdminDashboardData.js', () => ({
     instapayPhoneInput: '',
     setInstapayPhoneInput: vi.fn(),
     isSavingInstapay: false,
+    minStockLevelInput: '5',
+    setMinStockLevelInput: vi.fn(),
+    isSavingMinStock: false,
     isExporting: false,
     selectedRestockProduct: null,
     setSelectedRestockProduct: vi.fn(),
@@ -107,6 +128,7 @@ vi.mock('../hooks/useAdminDashboardData.js', () => ({
     handleSaveFreeShippingSettings: vi.fn(),
     handleSaveWalletNumber: vi.fn(),
     handleSaveInstapay: vi.fn(),
+    handleSaveMinStockLevel: vi.fn(),
     handleSaveStock: vi.fn(),
   })),
 }))
@@ -203,6 +225,148 @@ describe('AdminDashboardPage - Customer Activity Entry', () => {
       expect(screen.getAllByText('01099998888').length).toBeGreaterThan(0)
       // The real customer row was never returned, so its name must not appear.
       expect(screen.queryByText('فاطمة الزهراء')).not.toBeInTheDocument()
+    })
+  })
+})
+
+describe('AdminSettingsPanel - MinStockLevelRow', () => {
+  const baseProps = {
+    shippingFeeInput: '50',
+    setShippingFeeInput: vi.fn(),
+    isSavingFee: false,
+    onSaveShippingFee: vi.fn(),
+    codFeeInput: '15',
+    setCodFeeInput: vi.fn(),
+    isSavingCodFee: false,
+    onSaveCodFee: vi.fn(),
+    phoneInput: '01000000000',
+    setPhoneInput: vi.fn(),
+    isSavingPhone: false,
+    onSavePhone: vi.fn(),
+    freeShippingThresholdInput: '250',
+    setFreeShippingThresholdInput: vi.fn(),
+    freeShippingActiveInput: 'true',
+    setFreeShippingActiveInput: vi.fn(),
+    isSavingThreshold: false,
+    onSaveFreeShippingSettings: vi.fn(),
+    walletNumberInput: '01000000000',
+    setWalletNumberInput: vi.fn(),
+    isSavingWallet: false,
+    onSaveWalletNumber: vi.fn(),
+    instapayAddressInput: '',
+    setInstapayAddressInput: vi.fn(),
+    instapayPhoneInput: '',
+    setInstapayPhoneInput: vi.fn(),
+    isSavingInstapay: false,
+    onSaveInstapay: vi.fn(),
+    minStockLevelInput: '5',
+    setMinStockLevelInput: vi.fn(),
+    isSavingMinStock: false,
+    onSaveMinStockLevel: vi.fn(),
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('[AC-01] renders min_stock_level input with unit قطعة and triggers change and save handlers', () => {
+    render(<AdminSettingsPanel {...baseProps} />)
+
+    const input = screen.getByLabelText('الحد الأدنى للمخزون')
+    expect(input).toHaveAttribute('type', 'number')
+    expect(input).toHaveAttribute('min', '1')
+    expect(input).toHaveAttribute('step', '1')
+    expect(input).toHaveValue(5)
+
+    const row = input.closest('.admin-setting-row')
+    expect(within(row).getByText('قطعة')).toBeInTheDocument()
+
+    fireEvent.change(input, { target: { value: '10' } })
+    expect(baseProps.setMinStockLevelInput).toHaveBeenCalledWith('10')
+
+    const saveBtn = within(row).getByRole('button', { name: 'حفظ' })
+    fireEvent.click(saveBtn)
+    expect(baseProps.onSaveMinStockLevel).toHaveBeenCalledTimes(1)
+  })
+
+  it('[EC-03] disables save button and shows جاري الحفظ... while saving min stock', () => {
+    render(<AdminSettingsPanel {...baseProps} isSavingMinStock={true} />)
+
+    const input = screen.getByLabelText('الحد الأدنى للمخزون')
+    const row = input.closest('.admin-setting-row')
+    const savingBtn = within(row).getByRole('button', { name: 'جاري الحفظ...' })
+
+    expect(savingBtn).toBeDisabled()
+  })
+
+  it('[AC-06] AdminDashboardPage displays localized Arabic error banner when dashboardError is set', async () => {
+    const currentMock = useAdminDashboardData.getMockImplementation()
+    useAdminDashboardData.mockImplementationOnce(() => ({
+      ...currentMock(),
+      dashboardError: 'يرجى إدخال رقم صحيح أكبر من أو يساوي 1 للحد الأدنى للمخزون.',
+    }))
+
+    render(
+      <MemoryRouter>
+        <AdminDashboardPage />
+      </MemoryRouter>
+    )
+
+    expect(
+      screen.getByText('يرجى إدخال رقم صحيح أكبر من أو يساوي 1 للحد الأدنى للمخزون.')
+    ).toBeInTheDocument()
+
+    await waitFor(() => {
+      expect(fetchStockNotifications).toHaveBeenCalled()
+    })
+  })
+})
+
+describe('AdminLowStockAlertCard - refreshKey reactivity', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('[AC-04] re-fetches stock notifications when refreshKey increments', async () => {
+    fetchStockNotifications
+      .mockResolvedValueOnce({
+        notifications: [
+          { id: 'low-1', productId: '1', title: 'سيروم', type: 'low_stock', quantity: 4, minLevel: 5 },
+        ],
+        outOfStockCount: 0,
+        lowStockCount: 1,
+        totalAlerts: 1,
+      })
+      .mockResolvedValueOnce({
+        notifications: [
+          { id: 'low-1', productId: '1', title: 'سيروم', type: 'low_stock', quantity: 4, minLevel: 10 },
+          { id: 'low-2', productId: '2', title: 'كريم', type: 'low_stock', quantity: 8, minLevel: 10 },
+        ],
+        outOfStockCount: 0,
+        lowStockCount: 2,
+        totalAlerts: 2,
+      })
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <AdminLowStockAlertCard onSelectProduct={vi.fn()} refreshKey={0} />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(fetchStockNotifications).toHaveBeenCalledTimes(1)
+      expect(screen.getByText('سيروم')).toBeInTheDocument()
+    })
+
+    rerender(
+      <MemoryRouter>
+        <AdminLowStockAlertCard onSelectProduct={vi.fn()} refreshKey={1} />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(fetchStockNotifications).toHaveBeenCalledTimes(2)
+      expect(screen.getByText('كريم')).toBeInTheDocument()
     })
   })
 })

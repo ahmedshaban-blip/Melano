@@ -1,5 +1,5 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest'
-import { renderHook, waitFor } from '@testing-library/react'
+import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
+import { act, renderHook, waitFor } from '@testing-library/react'
 import { useAdminDashboardData } from './useAdminDashboardData.js'
 import { dashboardOverview } from '../services/dashboardService.js'
 import { supabase } from '../../../../lib/supabaseClient.js'
@@ -120,5 +120,102 @@ describe('useAdminDashboardData hook - Settings mapping', () => {
     })
 
     expect(result.current.dashboardError).toBe('Database connection error')
+  })
+})
+
+describe('useAdminDashboardData hook - min_stock_level', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    vi.stubGlobal('alert', vi.fn())
+
+    dashboardOverview.mockResolvedValue({
+      metrics: { totalSales: 1000, totalOrders: 5 },
+      chartData: [],
+      spotlightProducts: [],
+    })
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('[AC-02][EC-04] defaults minStockLevelInput to 5 when absent and populates persisted value when present', async () => {
+    const mockIn = vi.fn().mockResolvedValue({
+      data: [{ key: 'min_stock_level', value: '12' }],
+      error: null,
+    })
+
+    supabase.from.mockReturnValue({
+      select: vi.fn().mockReturnValue({ in: mockIn }),
+    })
+
+    const { result } = renderHook(() => useAdminDashboardData())
+    expect(result.current.minStockLevelInput).toBe('5')
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    expect(mockIn).toHaveBeenCalledWith('key', expect.arrayContaining(['min_stock_level']))
+    expect(result.current.minStockLevelInput).toBe('12')
+  })
+
+  it('[AC-03] handleSaveMinStockLevel upserts min_stock_level and triggers refreshKey increment', async () => {
+    const mockIn = vi.fn().mockResolvedValue({ data: [], error: null })
+    const mockUpsert = vi.fn().mockResolvedValue({ error: null })
+
+    supabase.from.mockReturnValue({
+      select: vi.fn().mockReturnValue({ in: mockIn }),
+      upsert: mockUpsert,
+    })
+
+    const { result } = renderHook(() => useAdminDashboardData())
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    const initialOverviewCalls = dashboardOverview.mock.calls.length
+
+    act(() => {
+      result.current.setMinStockLevelInput('9')
+    })
+
+    await act(async () => {
+      await result.current.handleSaveMinStockLevel()
+    })
+
+    expect(mockUpsert).toHaveBeenCalledWith({ key: 'min_stock_level', value: '9' })
+    expect(alert).toHaveBeenCalledWith('تم حفظ الحد الأدنى للمخزون بنجاح.')
+    await waitFor(() => {
+      expect(dashboardOverview.mock.calls.length).toBeGreaterThan(initialOverviewCalls)
+    })
+  })
+
+  it('[EC-02] handleSaveMinStockLevel sets dashboardError and skips upsert on invalid input', async () => {
+    const mockIn = vi.fn().mockResolvedValue({ data: [], error: null })
+    const mockUpsert = vi.fn().mockResolvedValue({ error: null })
+
+    supabase.from.mockReturnValue({
+      select: vi.fn().mockReturnValue({ in: mockIn }),
+      upsert: mockUpsert,
+    })
+
+    const { result } = renderHook(() => useAdminDashboardData())
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false)
+    })
+
+    act(() => {
+      result.current.setMinStockLevelInput('0')
+    })
+
+    await act(async () => {
+      await result.current.handleSaveMinStockLevel()
+    })
+
+    expect(mockUpsert).not.toHaveBeenCalled()
+    expect(result.current.dashboardError).toBe('يرجى إدخال رقم صحيح أكبر من أو يساوي 1 للحد الأدنى للمخزون.')
   })
 })

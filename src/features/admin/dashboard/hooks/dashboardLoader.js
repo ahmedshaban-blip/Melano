@@ -1,5 +1,10 @@
 import { dashboardOverview, fetchDashboardSettings } from '../services/dashboardService.js'
-import { applySettingsInputOverrides, readSettingsInputOverrides, SETTINGS_KEYS, toSettingsMap } from './dashboardSettings.js'
+import {
+  applySettingsInputOverrides,
+  readSettingsInputOverrides,
+  SETTINGS_KEYS,
+  toSettingsMap,
+} from './dashboardSettings.js'
 
 // Loads the overview + store settings together, bails out when the component has
 // unmounted, then pushes the data and the present settings keys into state.
@@ -33,6 +38,7 @@ export async function loadDashboardData({ timePeriod, appliedCustomStart, applie
       payment_wallet_number: setters.setWalletNumberInput,
       payment_instapay_address: setters.setInstapayAddressInput,
       payment_instapay_phone: setters.setInstapayPhoneInput,
+      min_stock_level: setters.setMinStockLevelInput,
     })
   } catch (dashboardLoadError) {
     if (isActive()) {
