@@ -27,3 +27,4 @@ dist-ssr
 dist
 
 testsprite_tests\tmp\config.json
+.agents/
