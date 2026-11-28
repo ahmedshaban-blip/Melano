@@ -25,9 +25,14 @@ export function resolveImageSourceType(sourceType, imageUrls = []) {
     return 'external_url'
 }
 
+import { slugifyProductTitle } from '../../../shared/utils/productSlug.js'
+
 export function productInsertPayload(productForm, createdByUserId) {
     return {
         title: productForm.title.trim(),
+        // Stable SEO slug from the title; null lets the backfill-style fallback
+        // (`p-<id>`) take over when the title has no usable characters.
+        slug: slugifyProductTitle(productForm.title) || null,
         category: productForm.category,
         brand: productForm.brand,
         description: productForm.description.trim(),

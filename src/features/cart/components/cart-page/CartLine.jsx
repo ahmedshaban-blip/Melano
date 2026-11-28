@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { productImageUrlFallback } from '../../../catalog/index.js'
 import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
+import { productUrlPath } from '../../../../shared/utils/productSlug.js'
 import { CartLineActions } from './CartLineActions.jsx'
 import { CartLineRemoveButton } from './CartLineRemoveButton.jsx'
 
@@ -17,7 +18,7 @@ export function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityC
     if (event.target.closest('button') || event.target.closest('a') || event.target.closest('input')) {
       return
     }
-    navigate(`/product/${product.id}`)
+    navigate(productUrlPath(product))
   }
 
   return (
@@ -36,7 +37,7 @@ export function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityC
       </label>
 
       <div className="shopping-cart-line__image-frame">
-        <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
+        <Link to={productUrlPath(product)} style={{ display: 'block', width: '100%', height: '100%' }}>
           <OptimizedImage className="shopping-cart-line__image" src={product.imageUrl || productImageUrlFallback()} alt={product.imageAlt} width="88" height="110" widths={[88, 176]} sizes="(max-width: 640px) 45vw, 88px" />
         </Link>
       </div>
@@ -44,7 +45,7 @@ export function CartLine({ cartLine, isSelected, onSelect, onRemove, onQuantityC
       <div className="shopping-cart-line__content">
         <div className="shopping-cart-line__details">
           <h2>
-            <Link to={`/product/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+            <Link to={productUrlPath(product)} style={{ color: 'inherit', textDecoration: 'none' }}>
               {product.title}
             </Link>
           </h2>

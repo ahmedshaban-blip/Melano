@@ -1,4 +1,5 @@
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { LegalPolicyLayout } from '../components/legal/LegalPolicyLayout.jsx'
 import {
   termsSectionAcceptance,
@@ -17,7 +18,7 @@ export default function TermsPage() {
   useSeo({
     title: 'شروط الخدمة والاستخدام',
     description: 'شروط الخدمة والاستخدام الخاصة بمتجر ميلانو لمستحضرات التجميل الفاخرة - القواعد والأحكام المنظمة.',
-    canonicalUrl: 'https://melano.store/terms',
+    canonicalUrl: `${SITE_URL}/terms`,
   })
 
   const sections = [

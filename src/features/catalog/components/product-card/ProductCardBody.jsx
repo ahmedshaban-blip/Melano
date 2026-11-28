@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { formatCurrency } from '../../services/productService.js'
+import { productUrlPath } from '../../../../shared/utils/productSlug.js'
 
 export function ProductCardBody({ product, layout, onQuickBuyClick }) {
   return (
     <div className="product-card__body">
       <span className="eyebrow-label">{product.brand}</span>
       <h3>
-        <Link to={`/product/${product.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+        <Link to={productUrlPath(product)} style={{ color: 'inherit', textDecoration: 'none' }}>
           {product.title}
         </Link>
       </h3>

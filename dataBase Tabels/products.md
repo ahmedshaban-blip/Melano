@@ -5,6 +5,7 @@
 | Name | Type | Constraints |
 |------|------|-------------|
 | `id` | `uuid` | Primary |
+| `slug` | `text` | Unique — SEO URL (`/product/<slug>`)، يُولَّد من العنوان تلقائياً |
 | `title` | `text` |  |
 | `category` | `text` |  |
 | `brand` | `text` |  |

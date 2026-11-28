@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { OptimizedImage } from '../../../../shared/ui/OptimizedImage.jsx'
+import { productUrlPath } from '../../../../shared/utils/productSlug.js'
 
 export function ProductCardImage({ product, priority = false, eager = false }) {
   return (
-    <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
+    <Link to={productUrlPath(product)} style={{ display: 'block', width: '100%', height: '100%' }}>
       <OptimizedImage
         className="product-card__image"
         src={product.imageUrl}

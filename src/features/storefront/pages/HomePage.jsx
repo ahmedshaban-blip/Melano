@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useDeferredSections } from '../../../shared/hooks/useDeferredSections.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { useAuthInterception, useAuthSession } from '../../auth/index.js'
 import { useCart, useCartMembership } from '../../cart/index.js'
 import { Toast } from '../../../shared/ui/Toast.jsx'
@@ -15,7 +16,7 @@ export default function HomePage() {
   useSeo({
     title: 'الرئيسية',
     description: 'اكتشفي الجمال عالي الأداء المصمم للذوق الرفيع. متجر ميلانو يوفر لكِ أحدث مستحضرات التجميل والعناية الفاخرة والعطور الساحرة.',
-    canonicalUrl: 'https://melano.store/',
+    canonicalUrl: `${SITE_URL}/`,
   })
 
   const { products, isLoading, homeErrorMessage, customerPhone } = useHomeProducts()

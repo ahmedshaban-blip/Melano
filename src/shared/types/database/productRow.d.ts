@@ -1,6 +1,7 @@
 /** Row of the `products` table. */
 export interface ProductRow {
   id: string
+  slug: string | null
   title: string
   category: string
   brand: string

@@ -1,4 +1,5 @@
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { brands } from './brands/brandsData.js'
 import { BrandArticle } from './brands/BrandArticle.jsx'
 import { BrandMatcherQuiz } from './brands/BrandMatcherQuiz.jsx'
@@ -7,7 +8,7 @@ export default function BrandsPage() {
     useSeo({
         title: 'العلامات التجارية الفاخرة',
         description: 'تسوقي منتجات التجميل والعناية من أشهر الماركات العالمية والمحلية الفاخرة المتوفرة في متجر ميلانو.',
-        canonicalUrl: 'https://melano.store/brands',
+        canonicalUrl: `${SITE_URL}/brands`,
     })
     return (
         <>

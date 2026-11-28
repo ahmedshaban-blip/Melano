@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 
 export function useCollectionFiltersSeo(selectedCategories, selectedBrands) {
   const dynamicSeoTitle = useMemo(() => {
@@ -22,7 +23,7 @@ export function useCollectionFiltersSeo(selectedCategories, selectedBrands) {
   useSeo({
     title: dynamicSeoTitle,
     description: dynamicSeoDescription,
-    canonicalUrl: 'https://melano.store/collection',
+    canonicalUrl: `${SITE_URL}/collection`,
   })
 
   return dynamicSeoTitle

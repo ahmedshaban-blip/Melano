@@ -1,4 +1,5 @@
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { categories } from './categories/categoriesData.js'
 import { CategoryCard } from './categories/CategoryCard.jsx'
 import { CategoriesFeature } from './categories/CategoriesFeature.jsx'
@@ -7,7 +8,7 @@ export default function CategoriesPage() {
     useSeo({
         title: 'تصفح الفئات والمجموعات',
         description: 'اكتشفي فئات متجر ميلانو المتنوعة من مكياج، وعطور، وعناية بالبشرة والشعر والجسم لتجربة تسوق متكاملة.',
-        canonicalUrl: 'https://melano.store/categories',
+        canonicalUrl: `${SITE_URL}/categories`,
     })
     return (
         <>

@@ -11,6 +11,7 @@ export function productCardFromRow(productRow) {
 
     return {
         id: productRow.id,
+        slug: productRow.slug || null,
         brand: productRow.brand,
         title: productRow.title,
         price,

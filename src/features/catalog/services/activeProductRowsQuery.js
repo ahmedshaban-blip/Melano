@@ -15,7 +15,7 @@ export async function activeProductRows() {
     inFlightActiveProductRows = (async () => {
         const { data: activeProducts, error: listError } = await supabase
             .from('products')
-            .select('id,title,brand,category,description,price,original_price,quantity,tags,image_urls,created_at')
+            .select('id,slug,title,brand,category,description,price,original_price,quantity,tags,image_urls,created_at')
             .eq('status', 'نشط')
             .order('created_at', { ascending: false })
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { useStoredViewMode } from '../hooks/useStoredViewMode.js'
 import { useOffersListing } from './offers/useOffersListing.js'
 import { OffersListingView } from './offers/OffersListingView.jsx'
@@ -11,7 +12,7 @@ export default function OffersPage({ commerce = {} }) {
   useSeo({
     title: 'عروض الموسم والتخفيضات الحصرية',
     description: 'استمتعي بخصومات وتخفيضات حصرية على أفضل منتجات العناية بالبشرة والمكياج والعطور الفاخرة من ميلانو.',
-    canonicalUrl: 'https://melano.store/offers',
+    canonicalUrl: `${SITE_URL}/offers`,
   })
 
   const { viewMode, handleViewModeChange } = useStoredViewMode()

@@ -1,4 +1,5 @@
 import { SITE_URL } from '../constants/site.js'
+import { productAbsoluteUrl } from '../utils/productSlug.js'
 
 export function breadcrumbSchema(items) {
   return {
@@ -36,7 +37,7 @@ export function productSchema(product) {
   const price = Number(product.price)
   if (!Number.isFinite(price)) return null
 
-  const url = `${SITE_URL}/product/${product.id}`
+  const url = productAbsoluteUrl(product, SITE_URL)
   const schema = {
     '@type': 'Product',
     '@id': url,

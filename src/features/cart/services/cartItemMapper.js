@@ -22,6 +22,7 @@ export function cartItemFromRow(row) {
         product: row.products
             ? {
                 id: row.products.id,
+                slug: row.products.slug || null,
                 title: row.products.title,
                 brand: row.products.brand,
                 price: Number(row.products.price),

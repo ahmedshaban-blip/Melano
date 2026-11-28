@@ -56,7 +56,7 @@ async function run() {
   if (supabaseUrl && supabaseKey) {
     console.log('🔄 Fetching active products from Supabase to generate dynamic routes...')
     try {
-      const response = await fetch(`${supabaseUrl}/rest/v1/products?select=id,updated_at&status=eq.نشط`, {
+      const response = await fetch(`${supabaseUrl}/rest/v1/products?select=id,slug,updated_at&status=eq.نشط`, {
         headers: {
           'apikey': supabaseKey,
           'Authorization': `Bearer ${supabaseKey}`
@@ -68,8 +68,10 @@ async function run() {
         console.log(`✅ Fetched ${products.length} active products.`)
         dynamicRoutes = products.map(product => {
           const lastModDate = product.updated_at ? product.updated_at.split('T')[0] : today
+          // Slug URLs (Arabic kept readable in browsers) are percent-encoded
+          // here — sitemap <loc> values must stay ASCII/escaped for crawlers.
           return {
-            path: `/product/${product.id}`,
+            path: `/product/${encodeURIComponent(product.slug || product.id)}`,
             lastmod: lastModDate,
             changefreq: 'weekly',
             priority: '0.7'

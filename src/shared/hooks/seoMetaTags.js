@@ -1,8 +1,10 @@
+import { SITE_URL } from '../constants/site.js'
+
 export const BASE_TITLE = 'ميلانو لمستحضرات التجميل'
 
 // Default social preview. Product pages override with their own photo; every
 // other page shares this branded 1200×630 card.
-export const DEFAULT_OG_IMAGE = 'https://melano.store/og-image.jpg'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
 /**
  * Upsert — or remove, when the content is nullish — a meta tag selected by its

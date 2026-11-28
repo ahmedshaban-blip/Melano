@@ -1,3 +1,5 @@
+import { productUrlPath } from '../utils/productSlug.js'
+
 export const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://melano.store'
 
 export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || ''
@@ -9,7 +11,7 @@ export const ROUTES = {
   OFFERS: '/offers',
   CATEGORIES: '/categories',
   BRANDS: '/brands',
-  PRODUCT_DETAILS: (productId) => `/product/${productId}`,
+  PRODUCT_DETAILS: (productOrId) => productUrlPath(productOrId),
   WISHLIST: '/wishlist',
   CART: '/cart',
   SHIPPING: '/checkout/shipping',

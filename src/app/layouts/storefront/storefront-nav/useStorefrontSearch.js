@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { searchProducts, searchSuggestionsFromProducts } from '../../../../features/catalog/index.js'
+import { productUrlPath } from '../../../../shared/utils/productSlug.js'
 
 const SEARCH_DEBOUNCE_MS = 250
 const createEmptySuggestions = () => ({ products: [], brands: [], categories: [] })
@@ -59,7 +60,7 @@ export function useStorefrontSearch({ onCloseMobileMenu }) {
     }
   }
   const submitSearch = (event) => { event.preventDefault(); const query = searchValue.trim(); if (!query) return; closeSearch(); navigate(`/search?q=${encodeURIComponent(query)}`) }
-  const selectProduct = (productId) => { closeSearch(); navigate(`/product/${productId}`) }
+  const selectProduct = (product) => { closeSearch(); navigate(productUrlPath(product)) }
   const selectFilter = (key, value) => { closeSearch(); navigate(`/search?q=${encodeURIComponent(searchValue.trim())}&${key}=${encodeURIComponent(value)}`) }
 
   return {

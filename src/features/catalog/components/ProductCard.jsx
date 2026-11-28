@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { productUrlPath } from '../../../shared/utils/productSlug.js'
 import { ProductCardView } from './product-card/ProductCardView.jsx'
 
 export const ProductCard = memo(function ProductCard({
@@ -28,7 +29,7 @@ export const ProductCard = memo(function ProductCard({
     if (e.target.closest('button') || e.target.closest('a')) {
       return
     }
-    navigate(`/product/${product.id}`)
+    navigate(productUrlPath(product))
   }
 
   return (

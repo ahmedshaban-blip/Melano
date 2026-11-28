@@ -1,4 +1,5 @@
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { LegalPolicyLayout } from '../components/legal/LegalPolicyLayout.jsx'
 import {
   privacySectionIntro,
@@ -17,7 +18,7 @@ export default function PrivacyPolicyPage() {
   useSeo({
     title: 'سياسة الخصوصية',
     description: 'سياسة الخصوصية لمتجر ميلانو لمستحضرات التجميل الفاخرة - التزامنا بحماية سرية وسلامة بياناتك.',
-    canonicalUrl: 'https://melano.store/privacy-policy',
+    canonicalUrl: `${SITE_URL}/privacy-policy`,
   })
 
   const sections = [

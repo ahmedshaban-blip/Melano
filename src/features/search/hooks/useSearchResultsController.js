@@ -1,5 +1,6 @@
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
+import { SITE_URL } from '../../../shared/constants/site.js'
 import { useCart } from '../../cart/index.js'
 import { useAuthSession } from '../../auth/index.js'
 import { recordSearchEventSafely } from '../services/searchAnalyticsService.js'
@@ -29,7 +30,7 @@ export function useSearchResultsController() {
   useSeo({
     title: query ? `نتائج البحث عن ${query}` : 'البحث',
     description: 'ابحثي في منتجات ميلانو حسب الاسم أو العلامة التجارية أو الفئة.',
-    canonicalUrl: 'https://melano.store/search',
+    canonicalUrl: `${SITE_URL}/search`,
   })
 
   const handleResultClick = (productId) => {
