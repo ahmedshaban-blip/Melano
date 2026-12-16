@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { markProxyHostDown } from '../../utils/imageProxyBreaker.js'
 import { computeOriginHost, resolveSrcSet } from './imageSourceChain.js'
 import { useDeadProxyWatchdog } from './useDeadProxyWatchdog.js'
@@ -18,13 +18,17 @@ export function useOptimizedImageSource({ rawSrc, fallbackSrc, isProxied, loadTi
     [proxy, quality, rawSrc, sourceStage, srcSetProp, widths],
   )
 
-  // Degrades one step down the chain, shared by `onError` and the watchdog so
-  // the two can never disagree about where the component is.
+  // Skip the post-paint fade state flip when the image is already cached/decoded
+  // (e.g. warmed by useHomeImageWarmup) so scrolling grids don't trigger extra repaints.
+  useLayoutEffect(() => {
+    const img = imageRef.current
+    if (img && img.complete && img.naturalWidth > 0) {
+      isSettledRef.current = true
+      setIsLoaded(true)
+    }
+  }, [rawSrc, sourceStage])
+
   const degradeSource = useCallback((target) => {
-    // Leaving the proxy stage means wsrv could not serve this origin: record it
-    // so every other image on the same host goes straight to the origin instead
-    // of repeating the failed round trip. Done before the state update (not in
-    // the updater) so it stays a plain, idempotent side effect.
     if (sourceStage === 'optimized' && isProxied) {
       markProxyHostDown(originHost)
     }
@@ -50,16 +54,7 @@ export function useOptimizedImageSource({ rawSrc, fallbackSrc, isProxied, loadTi
     onLoad?.(event)
     isSettledRef.current = true
     const image = event.currentTarget
-
-    // Reveal on `load` rather than after `await image.decode()`. Gating the fade
-    // on decode() serialised [network → decode → React state → 300ms fade]; on a
-    // mid phone that is strictly more time-to-visible than the decode itself
-    // costs, with no bandwidth benefit. `decoding="async"` keeps decode off the
-    // main thread and the pulse skeleton still covers the frame before the raster
-    // paints, so dropping the gate cannot flash a blank box. decode() is still
-    // *kicked off* so the browser has a head start.
     image.decode?.().catch(() => {})
-
     setIsLoaded(true)
   }
 

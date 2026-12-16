@@ -1,22 +1,21 @@
+import { useCallback, useEffect, useRef } from 'react'
 import { addWishlistItem, removeWishlistItem } from '../../wishlist/index.js'
 
-export function useHomeActions({
-  user,
-  handleAction,
-  navigate,
-  cartItems,
-  addItem,
-  removeItem,
-  wishlistProductIdSet,
-  setWishlistProductIdSet,
-  notifyWishlist,
-  clearWishlistMessage,
-}) {
-  const handleWishlistClick = (product) => {
+export function useHomeActions(deps) {
+  const latestRef = useRef(deps)
+
+  useEffect(() => {
+    latestRef.current = deps
+  })
+
+  const handleWishlistClick = useCallback((product) => {
+    const {
+      user, handleAction, wishlistProductIdSet,
+      setWishlistProductIdSet, notifyWishlist, clearWishlistMessage,
+    } = latestRef.current
     clearWishlistMessage()
     handleAction('ADD_TO_WISHLIST', product, async () => {
-      const isWishlisted = wishlistProductIdSet.has(product.id)
-      if (isWishlisted) {
+      if (wishlistProductIdSet.has(product.id)) {
         try {
           await removeWishlistItem({ productId: product.id, userId: user.id })
           setWishlistProductIdSet((currentIds) => {
@@ -40,15 +39,20 @@ export function useHomeActions({
         }
       }
     })
-  }
+  }, [])
 
-  const handleQuickBuyClick = (product) => {
+  const handleQuickBuyClick = useCallback((product) => {
+    const { handleAction, navigate } = latestRef.current
     handleAction('QUICK_BUY', product, () => {
       navigate(`/checkout/payment?quick_buy=${product.id}`)
     })
-  }
+  }, [])
 
-  const handleAddToCartClick = (product) => {
+  const handleAddToCartClick = useCallback((product) => {
+    const {
+      handleAction, cartItems, addItem, removeItem,
+      notifyWishlist, clearWishlistMessage,
+    } = latestRef.current
     clearWishlistMessage()
     handleAction('ADD_TO_CART', product, async () => {
       const existingItem = cartItems.find((item) => item.product.id === product.id)
@@ -70,7 +74,7 @@ export function useHomeActions({
         }
       }
     })
-  }
+  }, [])
 
   return { handleWishlistClick, handleQuickBuyClick, handleAddToCartClick }
 }
