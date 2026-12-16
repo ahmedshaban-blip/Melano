@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDeferredSections } from '../../../shared/hooks/useDeferredSections.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
@@ -24,11 +25,8 @@ export default function HomePage() {
 
   const navigate = useNavigate()
   const { isLoadingSession, user } = useAuthSession()
-  const { addItem, removeItem, cartItems, addingProductId } = useCart()
   const { handleAction } = useAuthInterception()
-  // `StorefrontLayout` already resets scroll on every pathname change, for
-  // every storefront page. Repeating it here ran a second forced layout in the
-  // same commit, on the one page that then has a full-viewport hero to lay out.
+  const { items: cartItems, addItem, removeItem, addingProductId } = useCart()
 
   const cartProductIdSet = useCartMembership(cartItems)
 
@@ -47,7 +45,7 @@ export default function HomePage() {
 
   useHomeImageWarmup(products, dynamicArrivals, dynamicSaleItems)
 
-  const gridProps = {
+  const gridProps = useMemo(() => ({
     wishlistProductIdSet,
     isLoadingSession,
     cartProductIdSet,
@@ -55,7 +53,15 @@ export default function HomePage() {
     onQuickBuyClick: handleQuickBuyClick,
     onWishlistClick: handleWishlistClick,
     onAddToCartClick: handleAddToCartClick,
-  }
+  }), [
+    wishlistProductIdSet,
+    isLoadingSession,
+    cartProductIdSet,
+    addingProductId,
+    handleQuickBuyClick,
+    handleWishlistClick,
+    handleAddToCartClick,
+  ])
 
   return (
     <>
