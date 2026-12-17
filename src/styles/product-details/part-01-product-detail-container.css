@@ -1,12 +1,13 @@
 /* Product Details Styling - Modern Italian Opulence */
 
 .product-detail-container {
-  padding-block: var(--space-6);
+  padding-block: var(--space-3) var(--space-10);
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--container-margin-mobile);
 
   @media (min-width: 768px) {
+    padding-block: var(--space-6);
     padding-inline: var(--container-margin-desktop);
   }
 }
@@ -44,11 +45,15 @@
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-1);
-  margin-block-end: var(--space-4);
+  margin-block-end: var(--space-2);
   font-size: var(--font-size-label-sm);
   color: var(--color-on-surface-variant);
   opacity: 0.8;
   row-gap: 0.35rem;
+
+  @media (min-width: 768px) {
+    margin-block-end: var(--space-4);
+  }
 
   a {
     color: inherit;

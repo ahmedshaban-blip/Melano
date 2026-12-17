@@ -5,47 +5,26 @@
   padding-block: var(--space-1);
   min-width: 0;
 
-  /* Rhythm: the identity group (brand, title, meta) is tight; the purchase
-     block opens with more air so price + stock read as the decision, and the
-     supporting cluster is separated by its own hairline. */
+  /* Rhythm: identity group tight, purchase block separated, support after hairline. */
   .purchase-summary {
-    margin-block-start: var(--space-2);
+    margin-block-start: var(--space-1);
+    @media (min-width: 768px) {
+      margin-block-start: var(--space-2);
+    }
   }
 
   @media (min-width: 1024px) {
-    /* The info column reads top-down at its own content height; it no longer
-       stretches to the gallery, so no artificial void opens in the middle. */
     padding-block-end: var(--space-1);
   }
 
   @media (max-width: 767px) {
-    .brand-eyebrow {
-      order: 1;
-    }
-
-    h1 {
-      order: 2;
-    }
-
-    .product-meta {
-      order: 3;
-    }
-
-    .purchase-summary {
-      order: 4;
-    }
-
-    .action-block {
-      order: 5;
-    }
-
-    .product-support {
-      order: 6;
-    }
-
-    .benefits-section {
-      order: 7;
-    }
+    .brand-eyebrow { order: 1; }
+    h1 { order: 2; }
+    .product-meta { order: 3; }
+    .purchase-summary { order: 4; }
+    .action-block { order: 5; }
+    .product-support { order: 6; }
+    .benefits-section { order: 7; }
   }
 
   .brand-eyebrow {
@@ -64,11 +43,15 @@
     overflow-wrap: anywhere;
 
     @media (min-width: 768px) {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+    }
+
+    @media (min-width: 1024px) {
       font-size: 2.5rem;
     }
 
     @media (max-width: 479px) {
-      font-size: clamp(1.75rem, 7vw, 2.125rem);
+      font-size: clamp(1.5rem, 6vw, 1.85rem);
       line-height: 1.2;
     }
   }

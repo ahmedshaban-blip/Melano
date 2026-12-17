@@ -52,26 +52,26 @@
     max-width: 62ch;
   }
 
-  .product-tags {
-    display: flex;
+  .description-usage {
+    display: grid;
     gap: var(--space-1);
-    flex-wrap: wrap;
-
-    span {
-      font-size: var(--font-size-label-sm);
-      color: var(--color-primary);
-      background: var(--color-secondary-container);
-      padding: 0.15rem 0.6rem;
-      border-radius: var(--radius-full);
-    }
+    max-width: 62ch;
   }
 
-  /* Meta chips: category and (only when distinct) collection, read as a quiet
-     inline row rather than stacked blocks. */
-  .product-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-2);
+  .description-usage__title {
+    margin: 0;
+    font-size: var(--font-size-label-lg);
+    font-weight: 700;
+    color: var(--color-on-surface);
+  }
+
+  .description-usage__steps {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--font-size-body-md);
+    color: var(--color-on-surface-variant);
+    line-height: 1.7;
   }
 }

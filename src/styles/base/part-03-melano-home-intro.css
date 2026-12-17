@@ -48,15 +48,19 @@
 
 @media (max-width: 767px) {
   .floating-whatsapp-button {
-    right: max(1rem, calc(env(safe-area-inset-right) + 0.75rem));
-    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));
-    width: 3.25rem;
-    height: 3.25rem;
+    right: max(0.75rem, calc(env(safe-area-inset-right) + 0.5rem));
+    bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .pwa-install-banner.pwa-visible~.floating-whatsapp-button {
     bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--pwa-banner-clearance, 9rem));
   }
+}
+
+[dir='rtl'] .mirror-rtl {
+  transform: scaleX(-1);
 }
 
 .melano-loader-shell {

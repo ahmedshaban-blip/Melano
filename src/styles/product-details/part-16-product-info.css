@@ -3,8 +3,10 @@
 .stepper-row {
 .add-to-cart-btn {
         flex: 1;
-        min-width: 0;
+        min-width: 10rem;
         height: 3rem;
+        padding-inline: var(--space-2);
+        white-space: nowrap;
         background: var(--color-primary);
         color: var(--color-on-primary);
         border: 0;
@@ -21,12 +23,12 @@
         transition: all 180ms ease;
 
         @media (max-width: 479px) {
+          min-width: 0;
           min-height: 3.25rem;
           padding-inline: 0.875rem;
           font-size: var(--font-size-label-sm);
           letter-spacing: 0.06em;
           text-align: center;
-          white-space: normal;
         }
 
         &:hover:not(:disabled) {
@@ -39,9 +41,6 @@
           cursor: not-allowed;
         }
 
-        /* Confirmed: the button keeps its gold weight and swaps the arrow for a
-           settled check — a brief, material acknowledgment at the point of
-           action rather than a distant banner. */
         &.add-to-cart-btn--confirmed {
           background: var(--pink-700, #b04b86);
           box-shadow: 0 0 0 1px rgba(210, 121, 175, 0.35), 0 6px 18px rgba(210, 121, 175, 0.22);
