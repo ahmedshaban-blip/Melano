@@ -3,17 +3,22 @@
   font-weight: 700;
 
   .payment-step__mark {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    border-color: var(--pink-700, #9b3672);
+    color: var(--pink-700, #9b3672);
     box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.14);
   }
 }
 
 .payment-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1.35fr) minmax(15.5rem, 19rem);
+  gap: var(--space-4);
   align-items: start;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
+    gap: var(--space-5);
+  }
 }
 
 /* Content column: address is the primary task (largest, first), payment is
@@ -22,7 +27,11 @@
 .payment-content,
 .payment-wallet-details {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
+
+  @media (min-width: 1024px) {
+    gap: var(--space-5);
+  }
 }
 
 .payment-panel,
@@ -51,7 +60,7 @@
 }
 
 .payment-icon {
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   line-height: 1;
 }

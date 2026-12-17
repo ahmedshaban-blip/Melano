@@ -37,7 +37,7 @@
 }
 
 .payment-summary-item strong {
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   font-size: var(--font-size-label-md);
 }
 

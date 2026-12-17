@@ -1,11 +1,13 @@
 .payment-main {
-  padding-block: var(--space-8);
+  padding-block: var(--space-4) var(--space-10);
+  @media (min-width: 768px) { padding-block: var(--space-8); }
 }
 
 .payment-hero {
   display: grid;
   gap: var(--space-2);
-  margin-block-end: var(--space-6);
+  margin-block-end: var(--space-4);
+  @media (min-width: 768px) { margin-block-end: var(--space-6); }
 }
 
 .payment-hero h1 {
@@ -19,31 +21,35 @@
   line-height: 1.6;
 }
 
-/* Checkout step rail — orientation for a multi-part task, drawn from the
-   brand palette rather than a stock progress bar. */
+/* Checkout step rail — orientation for a multi-part task. */
 .payment-steps {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-1) var(--space-2);
   margin: var(--space-2) 0 0;
   padding: 0;
   list-style: none;
+  overflow-x: auto;
+  @media (min-width: 768px) { flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
 }
 
 .payment-step {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
   color: var(--color-on-surface-variant);
-  font-size: var(--font-size-label-md);
+  font-size: var(--font-size-label-sm);
+  white-space: nowrap;
+  @media (min-width: 768px) { gap: 0.5rem; font-size: var(--font-size-label-md); }
 
   &:not(:first-child)::before {
     content: '';
-    width: clamp(1.5rem, 5vw, 3rem);
+    width: 1rem;
     height: 1px;
-    margin-inline-end: var(--space-2);
+    margin-inline-end: 0.25rem;
     background: var(--color-outline-variant);
+    @media (min-width: 768px) { width: clamp(1.5rem, 5vw, 3rem); margin-inline-end: var(--space-2); }
   }
 }
 
@@ -61,12 +67,6 @@
 }
 
 .payment-step--done {
-  color: var(--color-primary);
-
-  .payment-step__mark {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    font-size: 1rem;
-  }
+  color: var(--pink-700, #9b3672);
+  .payment-step__mark { border-color: var(--pink-700, #9b3672); background: var(--pink-700, #9b3672); color: #fff; font-size: 1rem; }
 }

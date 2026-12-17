@@ -1,0 +1,15 @@
+[dir='rtl'] .floating-whatsapp-button {
+  right: auto;
+  left: max(1.5rem, calc(env(safe-area-inset-left) + 1rem));
+}
+
+@media (max-width: 767px) {
+  [dir='rtl'] .floating-whatsapp-button {
+    right: auto;
+    left: max(0.75rem, calc(env(safe-area-inset-left) + 0.5rem));
+  }
+}
+
+[dir='rtl'] .mirror-rtl {
+  transform: scaleX(-1);
+}

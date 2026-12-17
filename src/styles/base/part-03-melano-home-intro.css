@@ -59,19 +59,19 @@
   }
 }
 
+[dir='rtl'] .floating-whatsapp-button {
+  right: auto;
+  left: max(1.5rem, calc(env(safe-area-inset-left) + 1rem));
+}
+
+@media (max-width: 767px) {
+  [dir='rtl'] .floating-whatsapp-button {
+    right: auto;
+    left: max(0.75rem, calc(env(safe-area-inset-left) + 0.5rem));
+  }
+}
+
 [dir='rtl'] .mirror-rtl {
   transform: scaleX(-1);
 }
 
-.melano-loader-shell {
-  display: grid;
-  place-items: center;
-  gap: var(--space-4, 1rem);
-  width: 100%;
-  padding: var(--space-6, 1.5rem);
-  text-align: center;
-}
-
-.melano-loader-shell--fullscreen {
-  min-height: 100svh;
-}

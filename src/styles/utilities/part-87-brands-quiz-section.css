@@ -1,7 +1,5 @@
 @media (max-width: 900px) {
-  .brands-quiz-section {
-    padding-block: 4rem;
-  }
+  .brands-quiz-section { padding-block: 4rem; }
 
   .brands-quiz-card {
     width: 100%;
@@ -9,9 +7,7 @@
     border-radius: var(--radius-md);
   }
 
-  .brands-quiz-card h2 {
-    line-height: 1.25;
-  }
+  .brands-quiz-card h2 { line-height: 1.25; }
 
   .brands-quiz-card p {
     max-width: 100%;
@@ -23,9 +19,7 @@
     padding: var(--space-3);
   }
 
-  .option-title {
-    font-size: var(--font-size-body-sm);
-  }
+  .option-title { font-size: var(--font-size-body-sm); }
 
   .quiz-back-btn {
     position: static;
@@ -33,43 +27,28 @@
     margin-bottom: var(--space-1);
   }
 
-
-  .categories-grid {
-    grid-template-columns: 1fr;
-  }
+  .categories-grid { grid-template-columns: 1fr; }
 
   .categories-card--wide,
   .categories-card--tall,
-  .categories-card--half {
-    grid-column: auto;
-  }
+  .categories-card--half { grid-column: auto; }
 
   .categories-card__media--wide,
   .categories-card__media--tall,
-  .categories-card__media--square {
-    aspect-ratio: 4 / 5;
-  }
+  .categories-card__media--square { aspect-ratio: 4 / 5; }
 
-  .shopping-cart-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .payment-layout,
+  .shopping-cart-layout,
   .payment-method-grid,
   .payment-wallet-grid,
-  .payment-address dl {
-    grid-template-columns: 1fr;
-  }
+  .payment-address dl { grid-template-columns: 1fr; }
 
+  .payment-main { padding-block: var(--space-6); }
+  .payment-hero h1 { font-size: var(--font-size-display-mobile); }
+}
+
+@media (max-width: 767px) {
   .payment-layout {
+    grid-template-columns: 1fr;
     gap: var(--space-4);
-  }
-
-  .payment-main {
-    padding-block: var(--space-6);
-  }
-
-  .payment-hero h1 {
-    font-size: var(--font-size-display-mobile);
   }
 }

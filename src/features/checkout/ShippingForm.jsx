@@ -26,8 +26,7 @@ export default function ShippingForm({
   handleDeleteAddress,
   handleConfirmDeleteAddress,
 }) {
-  const closeAddressModal = () => setAddressModalOpen(false)
-  const cancelDeleteAddress = () => setAddressToDeleteId(null)
+  const hasSelectedSavedCard = Boolean(user && addresses?.length > 0 && selectedAddressId)
 
   return (
     <>
@@ -52,10 +51,12 @@ export default function ShippingForm({
             onToggleEdit={() => setIsEditingAddress(false)}
           />
         ) : (
-          <ShippingAddressDisplay
-            addressForm={addressForm}
-            onToggleEdit={() => setIsEditingAddress(true)}
-          />
+          !hasSelectedSavedCard && (
+            <ShippingAddressDisplay
+              addressForm={addressForm}
+              onToggleEdit={() => setIsEditingAddress(true)}
+            />
+          )
         )}
       </section>
 
@@ -64,13 +65,13 @@ export default function ShippingForm({
           editingAddress={editingAddress}
           addressModalForm={addressModalForm}
           setAddressModalForm={setAddressModalForm}
-          onClose={closeAddressModal}
+          onClose={() => setAddressModalOpen(false)}
           onSubmit={handleSaveAddress}
         />
       )}
       {addressToDeleteId && (
         <DeleteAddressConfirmDialog
-          onCancel={cancelDeleteAddress}
+          onCancel={() => setAddressToDeleteId(null)}
           onConfirm={handleConfirmDeleteAddress}
         />
       )}
