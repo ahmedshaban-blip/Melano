@@ -1,4 +1,4 @@
-﻿@media (max-width: 900px) {
+@media (max-width: 900px) {
   .home-nav__links.home-nav__links--open .home-search--mobile input:focus {
     outline: 0;
   }
@@ -52,7 +52,7 @@
   }
 
   /* Guest layout on mobile only */
-  .home-nav__actions--guest .nav-action-icon {
+  .home-nav__actions--guest .nav-action-icon:not(.home-nav__mobile-search) {
     display: flex !important;
   }
 

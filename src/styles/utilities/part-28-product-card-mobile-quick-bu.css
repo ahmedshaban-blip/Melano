@@ -10,8 +10,30 @@
   }
 }
 
-/* Hide mobile quick buy button on desktop */
+/* Show quick buy button consistently across desktop, tablet, and mobile */
 .product-card__mobile-quick-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  margin-top: 0.5rem;
+  background: transparent;
+  color: var(--pink-700);
+  border: 1px solid rgba(176, 75, 134, 0.38);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+  box-sizing: border-box;
+}
+
+.product-card__mobile-quick-buy:hover {
+  background: rgba(176, 75, 134, 0.08);
+}
+
+.product-card__quick-buy-bar {
   display: none;
 }
 
@@ -46,29 +68,8 @@
     height: 13px !important;
   }
 
-  .product-card__quick-buy-bar {
-    display: none !important;
-  }
-
   .product-card__mobile-quick-buy {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
     height: 34px;
-    margin-top: 0.5rem;
-    background: transparent;
-    color: var(--pink-700);
-    border: 1px solid rgba(176, 75, 134, 0.38);
-    border-radius: var(--radius-sm);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    cursor: pointer;
-    /* `all` -> what :active below actually changes. */
-    transition:
-      background-color 180ms ease,
-      transform 180ms ease;
-    box-sizing: border-box;
   }
 
   .product-card__mobile-quick-buy:active {

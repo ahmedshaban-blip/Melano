@@ -14,13 +14,17 @@
 }
 
 .collection-breadcrumbs {
-  gap: 0.5rem;
+  gap: 0.35rem;
+  color: var(--color-on-surface-variant);
+}
+
+.collection-breadcrumbs__sep {
+  font-size: 1rem;
+  line-height: 1;
   color: var(--color-outline);
 }
 
-.collection-breadcrumbs a {
-  transition: color 180ms ease;
-}
+.collection-breadcrumbs a { transition: color 180ms ease; }
 
 .collection-breadcrumbs a:hover,
 .collection-breadcrumbs span:last-child {
@@ -34,17 +38,21 @@
 }
 
 .collection-toolbar__controls select {
-  border: 0;
-  border-bottom: 1px solid var(--color-outline-variant);
-  padding: 0.25rem 0.5rem 0.25rem 2rem;
+  width: auto;
+  max-width: 14rem;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.75rem 0.4rem 1.75rem;
   color: var(--color-on-surface);
-  background: transparent;
+  background: var(--color-surface-container-lowest);
   font-weight: 600;
+  cursor: pointer;
 }
 
-.collection-toolbar__controls select:focus {
-  border-color: var(--color-primary-container);
-  outline: 0;
+.collection-toolbar__controls select:focus-visible {
+  border-color: var(--color-primary);
+  outline: 2px solid rgba(176, 75, 134, 0.25);
+  outline-offset: 2px;
 }
 
 .collection-layout {
@@ -59,10 +67,7 @@
   gap: var(--space-6);
 }
 
-.collection-filter-group {
-  display: grid;
-  gap: var(--space-2);
-}
+.collection-filter-group { display: grid; gap: var(--space-2); }
 
 .collection-filter-group h2 {
   color: var(--color-primary);

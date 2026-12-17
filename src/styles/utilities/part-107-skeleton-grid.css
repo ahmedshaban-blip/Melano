@@ -1,7 +1,5 @@
 @media (max-width: 900px) {
-  .skeleton-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .skeleton-grid { grid-template-columns: repeat(2, 1fr); }
 
   .product-card--list,
   .skeleton-card--list {
@@ -51,7 +49,6 @@
     max-width: 100%;
   }
 
-  /* Show mobile view header */
   .products-view-header {
     display: flex;
     align-items: center;
@@ -63,6 +60,8 @@
     box-sizing: border-box;
   }
 
+  .products-view-header .collection-view-toggle { display: inline-flex; }
+
   .products-count-text {
     font-family: var(--font-body);
     font-size: var(--font-size-body-md);
@@ -71,7 +70,5 @@
   }
 
   /* Hide desktop view toggle inside toolbar on mobile */
-  .collection-view-toggle--desktop {
-    display: none !important;
-  }
+  .collection-view-toggle--desktop { display: none !important; }
 }

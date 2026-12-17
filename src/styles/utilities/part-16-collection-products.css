@@ -1,6 +1,7 @@
 .collection-products {
   flex: 1;
   min-width: 0;
+  padding-block-end: 5rem;
 }
 
 .collection-grid {
@@ -18,7 +19,22 @@
 
 /* Products View Header (Mobile Only, Hidden on Desktop) */
 .products-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-3);
+  padding-block-end: var(--space-2);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.products-view-header .collection-view-toggle {
   display: none;
+}
+
+.products-count-text {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-body-md);
+  font-weight: 600;
 }
 
 /* View Toggle Control */

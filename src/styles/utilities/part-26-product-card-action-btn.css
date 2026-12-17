@@ -6,7 +6,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(210, 121, 175, 0.3);
+  border: 1px solid rgba(176, 75, 134, 0.25);
   /* The `backdrop-filter: blur(8px)` that used to sit here is gone. Two
      reasons, one of them a shipping bug:
 
@@ -20,10 +20,10 @@
         with no unprefixed twin, and `CSS.supports('-webkit-backdrop-filter','blur(8px)')`
         is false. So production was already blurring nothing, while dev blurred.
         Dropping the pair removes the trap instead of leaving it to be re-armed. */
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--color-on-surface-variant);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(176, 75, 134, 0.05);
+  box-shadow: 0 2px 8px rgba(43, 23, 36, 0.14);
   transition:
     background-color var(--motion-duration-micro) var(--motion-ease-out-quart),
     border-color var(--motion-duration-micro) var(--motion-ease-out-quart),

@@ -46,8 +46,8 @@
   inset-inline-start: 8px;
   display: flex;
   gap: 4px;
-  opacity: 0;
-  transform: translateY(-8px);
+  opacity: 0.94;
+  transform: translateY(0);
   transition: opacity var(--motion-duration-state) var(--motion-ease-out-expo), transform var(--motion-duration-state) var(--motion-ease-out-expo);
 }
 

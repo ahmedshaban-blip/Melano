@@ -21,7 +21,7 @@ function subscribeToGridBreakpoints(onChange) {
 function gridColumnSnapshot() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 4
   if (window.matchMedia(MOBILE_QUERY).matches) return MOBILE_COLUMNS
-  if (window.matchMedia(TABLET_QUERY).matches) return 2
+  if (window.matchMedia(TABLET_QUERY).matches) return 3
   return 4
 }
 
