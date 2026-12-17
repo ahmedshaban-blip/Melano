@@ -64,10 +64,11 @@
 .login-visual {
   position: relative;
   display: grid;
-  align-items: end;
+  align-items: center;
   min-height: calc(100svh - 80px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 18% 18%, rgba(210, 121, 175, 0.22), transparent 28rem),
+    radial-gradient(circle at 22% 28%, rgba(210, 121, 175, 0.24), transparent 28rem),
+    radial-gradient(circle at 78% 76%, rgba(210, 121, 175, 0.14), transparent 24rem),
     linear-gradient(135deg, var(--color-surface-container-low), var(--color-surface));
 }

@@ -7,7 +7,7 @@
   width: min(100%, 28rem);
   padding: var(--space-5);
   border: 1px solid var(--color-outline-variant);
-  border-top: 4px solid var(--color-primary);
+  border-top: 4px solid var(--pink-700, #9b3672);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: 0 20px 25px -5px rgba(26, 26, 26, 0.12), 0 10px 10px -5px rgba(26, 26, 26, 0.06);
@@ -33,20 +33,27 @@
   inset-inline-end: var(--space-2);
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-outline-variant);
   border-radius: var(--radius-full);
   color: var(--color-on-surface-variant);
-  background: transparent;
-  font-size: 1.5rem;
+  background: var(--color-surface-container-low);
+  font-size: 1.35rem;
+  line-height: 1;
   cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .login-required-window__close:hover {
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
+  border-color: var(--pink-700, #9b3672);
   background: var(--color-surface-container-high);
+}
+
+.login-required-window__close:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .login-required-window__icon {
@@ -55,7 +62,7 @@
   width: 4.5rem;
   height: 4.5rem;
   border-radius: var(--radius-full);
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   background: var(--color-surface-container-low);
   border: 1px solid var(--color-outline-variant);
   font-size: 2.25rem;
@@ -63,7 +70,7 @@
 }
 
 .login-required-window__panel h2 {
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   font-family: var(--font-heading);
   font-size: var(--font-size-headline-sm);
   font-weight: 700;

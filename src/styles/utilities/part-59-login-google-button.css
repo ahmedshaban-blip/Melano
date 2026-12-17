@@ -28,7 +28,7 @@
 
 .login-divider p,
 .login-field span {
-  color: var(--color-outline);
+  color: var(--color-on-surface-variant);
   font-size: var(--font-size-label-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -63,15 +63,16 @@
 }
 
 .login-field--password input {
-  padding-inline-end: 0;
-  padding-inline-start: 2.5rem;
+  padding-inline-start: 0;
+  padding-inline-end: 2.5rem;
 }
 
 .login-field--password button {
   position: absolute;
   inset-block-end: 0.65rem;
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   border: 0;
-  color: var(--color-outline);
+  color: var(--color-on-surface-variant);
   background: transparent;
+  cursor: pointer;
 }

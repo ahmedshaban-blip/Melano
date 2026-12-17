@@ -76,7 +76,7 @@ describe('AuthBarrierContext', () => {
         expect(pending).toEqual({ type: 'ADD_TO_CART', productId: mockProduct.id })
 
         // Modal matches exact Arabic text
-        expect(screen.getByText('برجاء تسجيل الدخول لاتمام عمليتك')).toBeInTheDocument()
+        expect(screen.getByText('برجاء تسجيل الدخول لإتمام عمليتك')).toBeInTheDocument()
         expect(screen.getByRole('button', { name: 'تسجيل الدخول' })).toBeInTheDocument()
     })
 

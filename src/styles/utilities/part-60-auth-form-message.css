@@ -12,7 +12,7 @@
 }
 
 .auth-form-message--success {
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   background: rgba(210, 121, 175, 0.14);
 }
 
@@ -27,11 +27,11 @@
 
 .login-forgot-link {
   justify-self: start;
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   font-size: var(--font-size-label-sm);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(210, 121, 175, 0.35);
+  text-decoration-color: rgba(155, 54, 114, 0.45);
   text-underline-offset: 0.35em;
 }
 
@@ -53,9 +53,9 @@
 }
 
 .login-signup-copy a {
-  color: var(--color-primary);
+  color: var(--pink-700, #9b3672);
   font-weight: 700;
-  border-bottom: 1px solid rgba(176, 75, 134, 0.2);
+  border-bottom: 1px solid rgba(155, 54, 114, 0.35);
 }
 
 .login-footer {

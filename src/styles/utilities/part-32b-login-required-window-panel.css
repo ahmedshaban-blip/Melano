@@ -1,0 +1,10 @@
+.login-required-window__panel .button--primary {
+  background: var(--pink-700, #9b3672);
+  border-color: var(--pink-700, #9b3672);
+  color: #ffffff;
+}
+
+.login-required-window__panel .button--primary:hover {
+  background: #7e295b;
+  border-color: #7e295b;
+}
