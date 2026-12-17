@@ -49,17 +49,15 @@
 
 .home-brands span {
   margin-inline: 3rem;
-  color: var(--color-outline-variant);
+  color: var(--color-on-surface-variant);
   font-family: var(--font-heading);
   font-size: var(--font-size-headline-sm);
   font-weight: 600;
   letter-spacing: 0.12em;
-  opacity: 0.55;
+  opacity: 0.68;
 }
 
 .home-newsletter {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 32rem;
   padding-block: var(--space-8);
   background: rgba(244, 223, 206, 0.3);
   text-align: center;

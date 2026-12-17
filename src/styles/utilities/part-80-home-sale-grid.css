@@ -63,8 +63,6 @@
 }
 
 .home-brands {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 12rem;
   overflow: hidden;
   padding-block: var(--space-3);
   border-block: 1px solid rgba(210, 121, 175, 0.16);

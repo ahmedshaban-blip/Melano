@@ -1,9 +1,9 @@
 .home-section-heading a {
   position: relative;
-  color: var(--color-primary);
-  font-size: var(--font-size-label-md);
+  color: var(--pink-700, #9b3a72);
+  font-size: clamp(0.875rem, 1.1vw, 0.95rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   transition: color 180ms ease, transform 180ms ease;
 }
 

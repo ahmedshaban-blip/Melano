@@ -8,12 +8,12 @@
 
 /* Automatic Luxury Discount Badge */
 .product-card__badge--discount {
-  background: var(--color-error) !important;
+  background: var(--pink-700) !important;
   color: var(--color-on-primary) !important;
-  border-radius: var(--radius-sm);
+  border-radius: 999px; padding: 0.25rem 0.65rem;
   font-weight: bold;
   letter-spacing: normal;
-  box-shadow: 0 4px 10px rgba(186, 26, 26, 0.25);
+  box-shadow: 0 4px 12px rgba(176, 75, 134, 0.28);
 }
 
 /* Mobile responsive styles */

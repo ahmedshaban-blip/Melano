@@ -32,6 +32,6 @@
 
   .home-category-card picture,
   .home-category-card-wrap:nth-child(n) .home-category-card picture {
-    height: 340px;
+    height: clamp(170px, 42vw, 240px);
   }
 }

@@ -66,6 +66,10 @@
   display: none;
 }
 
+.home-nav__mobile-search {
+  display: none !important;
+}
+
 .home-search .material-symbols-outlined {
   font-size: 1.25rem;
   color: var(--color-outline);

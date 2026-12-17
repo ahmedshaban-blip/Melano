@@ -51,6 +51,7 @@ export function StorefrontNav() {
     </div>
     <div className={`home-nav__actions ${!isLoadingSession && !user ? 'home-nav__actions--guest' : ''}`}>
       <SearchAutocomplete instanceKey="desktop" isVisible={activeSearchSurface === 'desktop'} onFocus={() => setActiveSearchSurface('desktop')} {...searchProps} />
+      <Link className="nav-action-icon home-nav__mobile-search" to="/search" aria-label="بحث"><span className="material-symbols-outlined">search</span></Link>
       {isLoadingSession || user ? <>
         <Link className="nav-action-icon" to="/wishlist" aria-label="المفضلة"><span className="material-symbols-outlined">favorite</span></Link>
         <Link className="home-bag-link nav-action-icon" to="/cart" aria-label={`سلة التسوق (${cartCount})`}><span className="material-symbols-outlined" aria-hidden="true">shopping_bag</span><span className="home-bag-link__count">{cartCount}</span></Link>

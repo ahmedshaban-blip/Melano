@@ -12,7 +12,7 @@
 .home-centered-heading::after,
 .collection-editorial-header::after,
 .shopping-cart-header span {
-  content: '';
+  content: ''; position: absolute; inset-block-end: -0.75rem; inset-inline-start: 0;
   display: block;
   width: min(8rem, 30vw);
   height: 1px;

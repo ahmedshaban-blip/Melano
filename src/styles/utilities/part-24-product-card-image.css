@@ -26,7 +26,7 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   font-size: 1rem;
   line-height: 1.35;
   font-weight: 500;
@@ -42,14 +42,14 @@
 }
 
 .product-card__price-row p {
-  color: var(--color-primary);
+  color: var(--pink-700);
   font-weight: 700;
   margin: 0;
 }
 
 .product-card__price-row span {
-  color: var(--color-outline);
-  font-size: var(--font-size-label-sm);
+  color: var(--color-on-surface-variant); opacity: 0.72;
+  font-size: 0.8125rem;
   text-decoration: line-through;
   margin: 0;
 }
@@ -73,5 +73,5 @@
 }
 
 .product-card__wishlist:hover {
-  color: var(--color-primary);
+  color: var(--pink-700);
 }

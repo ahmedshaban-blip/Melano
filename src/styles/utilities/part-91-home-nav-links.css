@@ -1,4 +1,4 @@
-@media (max-width: 900px) {
+﻿@media (max-width: 900px) {
   .home-nav__links.home-nav__links--open .home-search--mobile input:focus {
     outline: 0;
   }
@@ -13,7 +13,11 @@
   }
 
   .home-search {
-    display: none;
+    display: flex; width: auto; } .home-search input { width: 9.5rem; }
+  .home-nav__mobile-search { display: none !important; }
+  @media (max-width: 640px) {
+    .home-search:not(.home-search--mobile) { display: none; }
+    .home-nav__mobile-search { display: inline-flex !important; }
   }
 
   .home-logo {
@@ -57,7 +61,7 @@
   }
 
   /* At ~360px and below the toggle, the two brand letters and the guest
-     "تسجيل الدخول" pill cannot all fit: the pill claimed 118px and squeezed
+     "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„" pill cannot all fit: the pill claimed 118px and squeezed
      .home-logo to 74px against its 129px content, clipping the brand to "NO".
      The mobile drawer already offers the same login entry, so drop the pill on
      the narrowest phones and give the wordmark back its room. */

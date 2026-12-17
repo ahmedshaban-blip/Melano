@@ -38,8 +38,10 @@
   max-width: 100%;
   margin-block-start: 0;
   padding-block-end: 0.25rem;
-  border-bottom: 1px solid rgba(176, 75, 134, 0.5);
-  color: var(--color-on-surface-variant);
+  border-bottom: 1px solid rgba(176, 75, 134, 0.55);
+  color: var(--color-on-surface, #2b1724);
+  font-size: 0.9rem;
+  font-weight: 500;
   line-height: 1.7;
   text-shadow: none;
   white-space: normal;

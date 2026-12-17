@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ProductCard } from '../../../catalog/index.js'
 import { RevealGrid, ScrollReveal } from './homeMotion.jsx'
 import { PRIORITY_CARD_COUNT } from './productSectionsConstants.js'
@@ -18,9 +19,9 @@ export function ArrivalGrid({
   return (
     <section className="home-section home-section--muted">
       <div className="home-container">
-        <ScrollReveal className="home-centered-heading" direction="right">
-          <p>أحدث الابتكارات</p>
+        <ScrollReveal className="home-section-heading" direction="right">
           <h2>وصل حديثاً</h2>
+          <Link to="/collection">عرض الكل ←</Link>
         </ScrollReveal>
         {isLoading ? (
           <HomeGridLoadingNote message="جاري تحميل المنتجات..." />

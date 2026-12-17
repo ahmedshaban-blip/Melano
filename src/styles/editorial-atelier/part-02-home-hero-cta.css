@@ -44,7 +44,7 @@
 }
 
 .home-hero__atelier-frame--fragrance {
-  inset-block-end: 0;
+  inset-block-end: 1.5rem;
   inset-inline-end: 0;
   width: 48%;
   height: 42%;
@@ -53,9 +53,9 @@
 
 .home-hero__atelier-note {
   position: absolute;
-  inset-inline-start: 0;
-  inset-block-end: 3rem;
-  width: min(17rem, 72%);
+  inset-inline-start: 9%;
+  inset-block-end: 1.5rem;
+  width: 40%;
   margin: 0;
   padding: 1rem;
   color: var(--color-on-surface-variant);

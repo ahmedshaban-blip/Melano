@@ -9,7 +9,7 @@ export function SearchAutocomplete({ instanceKey, isVisible, value, onChange, on
   return (
     <form className={`home-search${instanceKey === 'mobile' ? ' home-search--mobile' : ''}`} onSubmit={onSubmit}>
       <span className="material-symbols-outlined">search</span>
-      <input placeholder="ابحثي عن منتج أو علامة..." type="search" value={value} onChange={(event) => onChange(event.target.value)} onFocus={onFocus} aria-label="بحث عن المنتجات" aria-expanded={isDropdownOpen} aria-controls={isDropdownOpen ? listboxId : undefined} aria-autocomplete="list" autoComplete="off" />
+      <input placeholder="ابحثي عن منتج..." type="search" value={value} onChange={(event) => onChange(event.target.value)} onFocus={onFocus} aria-label="بحث عن المنتجات" aria-expanded={isDropdownOpen} aria-controls={isDropdownOpen ? listboxId : undefined} aria-autocomplete="list" autoComplete="off" />
       {isDropdownOpen ? <div className="home-search__dropdown" role="presentation">
         {isLoading ? <div className="home-search__status" role="status">جاري البحث...</div> : null}
         {error ? <div className="home-search__status" role="alert">{error}</div> : null}
