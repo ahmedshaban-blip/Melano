@@ -1,26 +1,20 @@
-/* App Logo in Squircle Shape with Metallic Rose Border */
+/* App Logo in Squircle Shape with Soft Rose Frame */
 .pwa-logo-container {
   position: relative;
   width: 3.5rem;
   height: 3.5rem;
   padding: 2px;
-  border-radius: 14px; /* iOS-like squircle */
-  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--pink-500) 30%, var(--pink-300) 50%, var(--pink-500) 70%, var(--color-secondary) 100%);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff 0%, rgba(210, 121, 175, 0.35) 100%);
+  box-shadow: 0 0 0 1px rgba(176, 75, 134, 0.16), 0 8px 18px rgba(176, 75, 134, 0.14);
   flex-shrink: 0;
   overflow: hidden;
-  /* `animation: metallicShimmer` (animating background-position) used to live
-     here. background-position is a PAINT property, so this position:fixed bar
-     repainted a slab of the viewport on every frame it was on screen - measured
-     277-410ms of Paint over 377-455 paint events attributed to the banner alone,
-     landing inside the hero's entrance window. The gradient is static now; at a
-     3.5rem square behind an opaque logo the shimmer was barely legible. */
 }
 
 .pwa-install-banner .pwa-logo {
   width: 100%;
   height: 100%;
-  border-radius: 9px;
+  border-radius: 11px;
   background: var(--color-surface);
   object-fit: cover;
   display: block;
@@ -28,21 +22,30 @@
 
 .pwa-install-banner .pwa-info h3 {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
-  color: var(--pink-500); /* Primary rose heading */
-  margin: 0 0 2px 0;
+  font-size: 1rem;
+  color: var(--color-on-surface);
+  margin: 0 0 3px 0;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
 .pwa-install-banner .pwa-info p {
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  color: #e8d5df; /* Light rose-tinted body text */
+  font-size: 0.8125rem;
+  color: var(--color-on-surface-variant);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
   white-space: normal;
   overflow: hidden;
+}
+
+.pwa-install-banner--hint .pwa-info p {
+  color: var(--color-on-surface);
+  background: rgba(176, 75, 134, 0.08);
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin-top: 4px;
 }
 
 .pwa-install-banner .pwa-actions {
@@ -53,25 +56,25 @@
 
 .pwa-install-banner .pwa-btn-install {
   flex: 1;
-  background: linear-gradient(135deg, var(--pink-500) 0%, #a85d8a 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  background: linear-gradient(135deg, var(--pink-700, #b04b86) 0%, var(--color-primary) 100%);
   color: #ffffff;
   border: none;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  padding: 0.6rem 1.35rem;
-  border-radius: 10px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(210, 121, 175, 0.3);
-  transition: transform 0.2s ease, filter 0.2s ease;
-  /* `animation: roseGlow` animated box-shadow - also a paint property, also
-     infinite, also on screen during the entrance. The pulse is now carried by
-     transform + opacity, which stay on the compositor. */
-  animation: rosePulse 3s infinite ease-in-out;
+  box-shadow: 0 8px 18px rgba(176, 75, 134, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   white-space: nowrap;
 }
 
-.pwa-install-banner .pwa-btn-install:active {
-  transform: scale(0.95);
-  filter: brightness(0.9);
+.pwa-install-banner .pwa-btn-install .material-symbols-outlined {
+  font-size: 1.15rem;
 }

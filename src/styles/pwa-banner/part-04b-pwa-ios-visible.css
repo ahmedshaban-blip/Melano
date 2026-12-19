@@ -1,0 +1,13 @@
+.pwa-ios-overlay.ios-visible {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+  animation: pwaIosOverlayFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* `transform: translateY(0)` stays for the reduced-motion case, where the
+   slide is switched off and the keyframe end state would not apply. */
+.pwa-ios-overlay.ios-visible .pwa-ios-sheet {
+  transform: translateY(0);
+  animation: pwaIosSheetSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
