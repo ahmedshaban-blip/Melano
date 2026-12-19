@@ -32,7 +32,7 @@ export function OrderTrackerHeader({ order, orderNumber, onClose }) {
   return (
     <header className="order-details-modal__header">
       <div>
-        <h2 id="order-tracker-modal-title">تتبع الطلب #{orderNumber}</h2>
+        <h2 id="order-tracker-modal-title">تتبع الطلب <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>#{orderNumber}</span></h2>
         <span style={{ fontSize: 'var(--font-size-body-sm)', color: 'var(--color-on-surface-variant)' }}>
           {orderDateLabel(order)}
         </span>

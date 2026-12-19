@@ -1,8 +1,8 @@
 .account-nav-item.account-nav-item--active {
-  background: rgba(244, 223, 206, 0.2);
-  color: var(--color-primary);
+  background: rgba(210, 121, 175, 0.12);
+  color: #6e2853;
   font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--color-primary);
+  box-shadow: inset -3px 0 0 #9f4078;
 }
 
 .account-nav-item.account-nav-item--logout {
@@ -50,14 +50,14 @@
 .account-info-header h2 {
   font-family: var(--font-heading);
   font-size: var(--font-size-headline-sm);
-  color: var(--color-primary);
+  color: #2b1824;
 }
 
 .account-edit-btn {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--color-primary);
+  color: #6e2853;
   background: transparent;
   border: 0;
   font-size: var(--font-size-label-md);

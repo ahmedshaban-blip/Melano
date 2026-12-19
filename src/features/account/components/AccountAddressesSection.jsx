@@ -2,10 +2,10 @@ export function AccountAddressesSection({ addresses, onAddAddress, onDeleteAddre
   return (
     <section className="account-addresses-section">
       <div className="addresses-grid">
-        <div className="address-card address-card--add-new" onClick={onAddAddress} style={{ cursor: 'pointer' }}>
+        <button type="button" className="address-card address-card--add-new" onClick={onAddAddress} style={{ cursor: 'pointer', width: '100%' }}>
           <span className="material-symbols-outlined">add_location_alt</span>
           <p>إضافة عنوان جديد</p>
-        </div>
+        </button>
 
         {addresses.map((address) => (
           <div key={address.id} className="address-card">

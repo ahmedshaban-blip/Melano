@@ -33,7 +33,9 @@ export function AccountOrdersSection({ activeSection, onSectionChange, onSelectO
             ) : (
               orders.map((order) => (
                 <tr key={order.id}>
-                  <td className="order-id" data-label="__identity">#{order.order_number || order.id.slice(0, 8)}</td>
+                  <td className="order-id" data-label="__identity">
+                    <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>#{order.order_number || order.id.slice(0, 8)}</span>
+                  </td>
                   <td className="order-date" data-label="التاريخ">{new Date(order.placed_at || order.created_at).toLocaleDateString('ar-EG')}</td>
                   <td data-label="الحالة">
                     <span

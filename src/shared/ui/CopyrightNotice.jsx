@@ -4,7 +4,7 @@ export default function CopyrightNotice({ className = '', as: Component = 'p', s
 
   return (
     <Component className={className}>
-      © {yearDisplay} ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.
+      <span dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'bidi-override', display: 'inline-block' }}>© {yearDisplay}</span> ميلانو لمستحضرات التجميل الفاخرة. جميع الحقوق محفوظة.
     </Component>
   )
 }
