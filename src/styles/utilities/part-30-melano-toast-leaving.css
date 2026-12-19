@@ -46,6 +46,16 @@
   }
 }
 
+@media (max-width: 640px) {
+  .melano-toast {
+    top: auto;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    width: max-content;
+    padding: 10px 18px;
+    background: rgba(255, 253, 252, 0.98);
+  }
+}
+
 .collection-status-message {
   margin-block-end: var(--space-3);
 }

@@ -10,7 +10,7 @@
     flex: 1;
     gap: var(--space-1);
     width: 100%;
-    padding: 0.5rem 0.55rem 0.6rem;
+    padding: 0;
   }
 
   .shopping-cart-line__details h2 {
@@ -33,16 +33,17 @@
        group float up under the title. The details above can be one or two
        lines, so pinning the controls here lines the quantity steppers and the
        price rows up across every card in the row. */
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-1);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     width: 100%;
-    margin-block-start: auto;
   }
 
   .shopping-cart-line .quantity-stepper {
-    justify-content: space-between;
-    width: 100%;
+    justify-content: center;
+    width: auto;
   }
 
   .shopping-cart-line__prices-block {
@@ -59,18 +60,15 @@
     flex-direction: column;
     align-items: flex-end;
     text-align: end;
-    width: 100%;
+    width: auto;
     gap: 2px;
-    min-block-size: calc(var(--font-size-body-lg) * 1.34 + 2px + var(--font-size-label-sm) * 1.34);
+    min-block-size: auto;
   }
 
   .shopping-cart-line__select {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
+    position: static;
     z-index: 2;
-    padding: 0.2rem;
-    border-radius: var(--radius-full);
-    background: rgba(255, 251, 252, 0.94);
+    flex: none;
+    padding: 0;
   }
 }

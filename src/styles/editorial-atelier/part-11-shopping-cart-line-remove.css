@@ -1,9 +1,13 @@
 @media (max-width: 640px) {
   .shopping-cart-line__remove {
-    left: auto;
-    right: 0.5rem;
+    left: 0.5rem;
+    right: auto;
     top: 0.5rem;
-    background: rgba(255, 251, 252, 0.94);
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 251, 252, 0.96);
+    border: 1px solid rgba(210, 121, 175, 0.25);
   }
 
   .shopping-cart-line__remove:hover {

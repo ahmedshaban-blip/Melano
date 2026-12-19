@@ -12,15 +12,17 @@
 }
 
 .shopping-cart-summary__grand-total strong {
-  color: var(--color-primary);
+  color: var(--color-on-surface);
   font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  font-weight: 800;
 }
 
 .shopping-cart-summary__grand-total small {
   color: var(--color-on-surface-variant);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .shopping-cart-checkout {
@@ -54,20 +56,20 @@
   padding: var(--space-2);
   border: 1px solid rgba(210, 121, 175, 0.3);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.68);
 }
 
 .free-shipping-progress-container {
-  background: var(--color-outline-variant);
+  background: rgba(176, 75, 134, 0.14);
   border-radius: var(--radius-full);
-  height: 6px;
+  height: 8px;
   width: 100%;
   margin-block: 2px;
   overflow: hidden;
 }
 
 .free-shipping-progress-bar {
-  background: var(--color-primary-container);
+  background: var(--color-primary);
   height: 100%;
   width: 100%;
   border-radius: var(--radius-full);

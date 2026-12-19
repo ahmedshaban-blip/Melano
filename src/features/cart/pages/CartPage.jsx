@@ -7,6 +7,7 @@ import { CartLine } from '../components/cart-page/CartLine.jsx'
 import { CartActions } from '../components/cart-page/CartActions.jsx'
 import { CartSummary } from '../components/cart-page/CartSummary.jsx'
 import { EmptyCartState } from '../components/cart-page/EmptyCartState.jsx'
+import { CartLoadingSkeleton } from '../components/cart-page/CartLoadingSkeleton.jsx'
 
 export default function CartPage() {
   useSeo({
@@ -32,9 +33,7 @@ export default function CartPage() {
     <>
       <section className="shopping-cart-page app-container">
         <CartHeader />
-        {isLoadingCart ? (
-          <p className="text-on-surface-variant font-body-md">جاري تحميل حقيبة التسوق...</p>
-        ) : null}
+        {isLoadingCart ? <CartLoadingSkeleton /> : null}
         {/* A stock/quantity error has to be seen from wherever the shopper is
             looking. This used to be a plain paragraph at the TOP of the page, so
             on a phone the `+` button on a card further down raised a message

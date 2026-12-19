@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
+import { reactClickToComponent } from 'vite-plugin-react-click-to-component'
 
 // Split the two biggest runtime vendors out of the entry chunk so the browser
 // can download and parse them in parallel with the app shell, instead of
@@ -49,9 +50,11 @@ function homeChunkPreload() {
 export default defineConfig({
   plugins: [
     react(),
+    reactClickToComponent(),
     babel({ presets: [reactCompilerPreset()] }),
     homeChunkPreload(),
   ],
+
   build: {
     chunkSizeWarningLimit: 600,
     rollupOptions: {

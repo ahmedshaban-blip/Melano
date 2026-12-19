@@ -48,23 +48,21 @@
      ≤900px; this later stylesheet re-columns it at the same breakpoint the
      product grids switch, so the whole storefront agrees on two-up. */
   .shopping-cart-lines {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(0.6rem, 3vw, 1rem);
-    row-gap: clamp(0.6rem, 3vw, 1rem);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.85rem;
   }
 
   .shopping-cart-line {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0;
-    gap: 0;
-    overflow: hidden;
+    flex-direction: row;
+    align-items: center;
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+    gap: 0.75rem;
     border-radius: var(--radius-lg);
   }
 
   .shopping-cart-line__image-frame {
     flex: none;
-    width: 100%;
+    width: 76px;
     /* Square on phones, matching `.product-card__media`, so the two surfaces
        present the same crop. The wrapper inside carries an INLINE
        `aspect-ratio: 88 / 110` (from OptimizedImage's width/height props), which
@@ -72,7 +70,7 @@
        portrait, `overflow: hidden` clips an off-centre slice, and the frame's
        own square is ignored. `object-fit: cover` keeps the crop centred. */
     aspect-ratio: 1 / 1;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     overflow: hidden;
   }
 }

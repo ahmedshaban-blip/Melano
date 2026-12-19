@@ -10,8 +10,9 @@
 }
 
 .shopping-cart-shipping-note span {
-  font-size: 0.75rem;
-  line-height: 1.7;
+  color: var(--color-on-surface);
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
 .shopping-cart-payment-methods {

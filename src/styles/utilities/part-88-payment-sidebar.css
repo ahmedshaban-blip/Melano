@@ -5,6 +5,7 @@
 
   .shopping-cart-summary {
     position: static;
+    padding-inline: 3.5rem;
   }
 
   .shopping-cart-checkout {
@@ -16,16 +17,18 @@
   }
 
   .shopping-cart-actions {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1);
+    justify-content: space-between;
+    gap: 0.75rem;
     margin-block-end: var(--space-4);
   }
 
   .shopping-cart-actions a,
   .shopping-cart-actions button {
-    width: 100%;
-    max-width: 320px;
+    flex: 1 1 auto;
+    min-width: 0;
     justify-content: center;
     padding: 0.625rem var(--space-2);
     border: 1px solid var(--color-outline-variant);
@@ -45,17 +48,19 @@
   }
 
   .shopping-cart-line {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: var(--space-3);
-    gap: var(--space-3);
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
   }
 
   .shopping-cart-line__content {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    gap: var(--space-3);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: var(--space-2);
     padding-left: 0;
   }
 

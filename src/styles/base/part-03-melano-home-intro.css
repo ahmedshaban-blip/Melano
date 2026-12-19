@@ -46,7 +46,7 @@
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px) + var(--pwa-banner-clearance, 9rem));
 }
 
-@media (max-width: 767px) {
+@media (max-width: 900px) {
   .floating-whatsapp-button {
     right: max(0.75rem, calc(env(safe-area-inset-right) + 0.5rem));
     bottom: max(0.75rem, calc(env(safe-area-inset-bottom) + 0.5rem));
@@ -64,7 +64,7 @@
   left: max(1.5rem, calc(env(safe-area-inset-left) + 1rem));
 }
 
-@media (max-width: 767px) {
+@media (max-width: 900px) {
   [dir='rtl'] .floating-whatsapp-button {
     right: auto;
     left: max(0.75rem, calc(env(safe-area-inset-left) + 0.5rem));
