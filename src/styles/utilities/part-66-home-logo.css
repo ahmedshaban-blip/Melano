@@ -4,9 +4,6 @@
   font-size: var(--font-size-headline-md);
   font-weight: 700;
   letter-spacing: 0.18em;
-}
-
-.home-logo {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -26,6 +23,10 @@
   gap: var(--space-3);
 }
 
+.home-nav__links {
+  gap: clamp(0.85rem, 1.4vw, var(--space-3));
+}
+
 .home-nav__actions {
   padding-inline-end: 1.75rem;
 }
@@ -35,6 +36,7 @@
   color: var(--color-on-surface-variant);
   font-size: var(--font-size-label-md);
   font-weight: 600;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
