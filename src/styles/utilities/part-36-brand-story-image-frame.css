@@ -40,22 +40,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.35rem;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 999px;
   color: var(--color-primary);
-  font-size: var(--font-size-label-md);
+  font-size: 0.9375rem;
   font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-.brand-story__link::after {
-  position: absolute;
-  inset-block-end: -0.125rem;
-  inset-inline-start: 0;
-  width: 100%;
-  height: 1px;
+.brand-story__link:hover {
   background: var(--color-primary);
-  content: '';
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 300ms ease;
+  color: var(--color-on-primary);
 }
 
 .search-results-pagination {

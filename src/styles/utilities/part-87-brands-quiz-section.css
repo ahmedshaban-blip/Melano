@@ -27,7 +27,7 @@
     margin-bottom: var(--space-1);
   }
 
-  .categories-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .categories-card--wide,
   .categories-card--tall,
@@ -44,6 +44,10 @@
 
   .payment-main { padding-block: var(--space-6); }
   .payment-hero h1 { font-size: var(--font-size-display-mobile); }
+}
+
+@media (max-width: 600px) {
+  .categories-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 767px) {

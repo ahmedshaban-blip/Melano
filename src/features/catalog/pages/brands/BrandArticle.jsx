@@ -4,7 +4,7 @@ export function BrandArticle({ brand }) {
     return (
         <article className={`brand-story ${brand.reversed ? 'brand-story--reversed' : ''}`}>
             <div className="brand-story__image-frame">
-                <img src={brand.imageUrl} alt={brand.imageAlt} loading="lazy" decoding="async" />
+                <img src={brand.imageUrl} alt={brand.imageAlt} loading="eager" decoding="sync" />
             </div>
             <div className="brand-story__copy">
                 <span>{brand.collection}</span>

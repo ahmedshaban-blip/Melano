@@ -4,7 +4,7 @@ export function CategoryCard({ category }) {
     return (
         <article className={`categories-card ${category.size}`}>
             <div className={`categories-card__media ${category.ratio}`}>
-                <img src={category.imageUrl} alt={category.imageAlt} loading="lazy" decoding="async" />
+                <img src={category.imageUrl} alt={category.imageAlt} loading="eager" decoding="sync" />
             </div>
             <div className="categories-card__overlay">
                 <h2>{category.title}</h2>

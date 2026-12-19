@@ -10,17 +10,21 @@
   align-items: center;
   gap: 0.5rem;
   width: fit-content;
-  font-size: var(--font-size-label-md);
+  min-height: 36px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(31, 27, 19, 0.48);
+  backdrop-filter: blur(4px);
+  color: var(--color-on-primary);
+  font-size: 0.9375rem;
   font-weight: 700;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-.categories-card__overlay a span:first-child {
-  border-bottom: 1px solid currentColor;
-  transition: border-color 180ms ease;
-}
-
-.categories-card__overlay a:hover span:first-child {
-  border-color: var(--color-primary-container);
+.categories-card__overlay a:hover {
+  border-color: var(--color-on-primary);
+  background: var(--color-primary);
 }
 
 .categories-feature {

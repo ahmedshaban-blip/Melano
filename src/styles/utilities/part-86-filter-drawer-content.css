@@ -49,10 +49,23 @@
     gap: var(--space-6);
   }
 
+  .brand-story { gap: var(--space-4); }
+
+  .quiz-result-actions {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .quiz-result-actions .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
   .brand-story,
   .brand-story--reversed {
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .brand-story__image-frame,
@@ -62,14 +75,5 @@
 
   .brand-story__copy {
     padding-inline: var(--space-1);
-  }
-
-  .quiz-result-actions {
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-
-  .quiz-result-actions .button {
-    width: 100%;
   }
 }

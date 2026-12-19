@@ -27,10 +27,6 @@
   text-align: center;
 }
 
-.brand-story__link:hover::after {
-  transform: scaleX(1);
-}
-
 .brand-story__link span {
   transition: transform 180ms ease;
 }
