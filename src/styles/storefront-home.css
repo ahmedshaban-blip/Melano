@@ -45,8 +45,24 @@
 @import './editorial-atelier/part-02-home-hero-cta.css';
 @import './editorial-atelier/part-03-home-section.css';
 @import './editorial-atelier/part-04-home-category-card.css';
+/* The full editorial barrel, eager, in original order. The lazy
+   storefront-extra chunk re-serves these same files, so Home's first paint
+   already carries every rule that navigation used to inject late — card media
+   frames (part-05), the ≤900px footer rhythm (part-06), the logo plate and
+   tablet grid columns (part-07), and the ≤640px category-card reshape
+   (part-11). Without this, Home rendered a different shape until the visitor
+   opened any lazy route and returned. */
+@import './editorial-atelier/part-04b-virtual-product-row.css';
+@import './editorial-atelier/part-05-virtual-product-row-list.css';
+@import './editorial-atelier/part-05b-collection-sidebar-scroll.css';
+@import './editorial-atelier/part-06-shopping-cart-header.css';
+@import './editorial-atelier/part-07-auth-editorial.css';
 @import './editorial-atelier/part-08-home-hero.css';
 @import './editorial-atelier/part-09-home-hero-content.css';
+@import './editorial-atelier/part-10-shopping-cart-line-image-fra.css';
+@import './editorial-atelier/part-11-shopping-cart-line-remove.css';
 @import './editorial-atelier/part-12-product-card.css';
+@import './editorial-atelier/part-13-text-left.css';
+@import './editorial-atelier/part-14-order-tracker-actions-icon.css';
 @import './editorial-atelier/part-15-product-card-media.css';
 @import './home-reveal.css';
