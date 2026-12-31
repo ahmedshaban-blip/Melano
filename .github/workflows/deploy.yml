@@ -1,0 +1,77 @@
+name: Deploy React App to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two production deployments at once; a new push cancels the stale one.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        # VITE_SITE_URL must be absolute for canonical URLs; Vercel sets it,
+        # CI must set it explicitly. Publishable Supabase key is public by design.
+        env:
+          VITE_SITE_URL: https://melano.store
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
+          test -d dist/assets   || { echo "::error::dist/assets missing"; exit 1; }
+          echo "dist contents:"
+          find dist -maxdepth 1 -type f -printf '%f\n'
+          echo "Total size: $(du -sh dist | cut -f1)"
+
+      - name: Check deployment secrets
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          USER: ${{ secrets.HOSTINGER_USERNAME }}
+          PASS: ${{ secrets.HOSTINGER_PASSWORD }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ]; then
+            echo "::error::Missing secrets. Add HOSTINGER_HOST, HOSTINGER_USERNAME, HOSTINGER_PASSWORD (and HOSTINGER_PORT=65002) under Settings > Secrets and variables > Actions, then re-run this workflow."
+            exit 1
+          fi
+
+      - name: Deploy to Hostinger (SFTP)
+        # Uploads/overwrites dist contents only; never deletes remote files,
+        # so unrelated hosting files and stale hashed assets are preserved.
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
+          port: ${{ secrets.HOSTINGER_PORT || 65002 }}
+          local_path: dist/*
+          remote_path: /home/u743744466/domains/melano.store/public_html/
+          sftp_only: true
+
+      - name: Verify production website
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://melano.store)
+          echo "HTTPS status: $code"
+          [ "$code" = "200" ] || { echo "::error::Production site not OK"; exit 1; }
+          curl -s https://melano.store | grep -q '<div id="root">' \
+            || { echo "::error::Unexpected index.html served"; exit 1; }

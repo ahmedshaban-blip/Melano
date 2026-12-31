@@ -71,7 +71,8 @@ describe('OrderTrackerModal', () => {
 
     render(<OrderTrackerModal order={order} onClose={vi.fn()} onReorder={vi.fn()} />)
 
-    expect(screen.getByText(`تتبع الطلب #${ORDER_NUMBER}`)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: `تتبع الطلب #${ORDER_NUMBER}` })).toBeInTheDocument()
+    expect(screen.getByText(`#${ORDER_NUMBER}`)).toBeInTheDocument()
     expect(screen.getByText('قيد التجهيز')).toBeInTheDocument()
     expect(screen.getByText('سيروم فيتامين سي')).toBeInTheDocument()
     expect(screen.getByText('التفاصيل المالية')).toBeInTheDocument()
@@ -93,8 +94,10 @@ describe('OrderTrackerModal', () => {
 
     render(<OrderTrackerModal order={viewOrder()} onClose={vi.fn()} onReorder={vi.fn()} />)
 
-    expect(screen.getByText(`تتبع الطلب #${ORDER_NUMBER}`)).toBeInTheDocument()
-    expect(screen.queryByText(`تتبع الطلب #${ORDER_NUMBER.slice(0, 8)}`)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: `تتبع الطلب #${ORDER_NUMBER}` })).toBeInTheDocument()
+    // The number renders inside an RTL-isolating <span>; the truncation guard
+    // therefore checks the span text, not the combined heading text.
+    expect(screen.queryByText(`#${ORDER_NUMBER.slice(0, 8)}`)).not.toBeInTheDocument()
   })
 
   it('keeps the 1-click re-order button enabled for a view-model order', async () => {
