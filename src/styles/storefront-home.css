@@ -32,6 +32,10 @@
 @import './utilities/part-82-home-newsletter.css';
 @import './utilities/part-83-home-socials.css';
 @import './utilities/part-84-site-nav.css';
+/* Eager copy of the ≤900px home-container rule: part-89 also ships in the lazy
+   storefront-extra chunk, so without this the fresh Home load fell back to the
+   desktop container margins and every card grid rendered inset on phones. */
+@import './utilities/part-89-cart-line.css';
 @import './utilities/part-90-home-nav.css';
 @import './utilities/part-91-home-nav-links.css';
 @import './utilities/part-92-home-nav-links.css';
