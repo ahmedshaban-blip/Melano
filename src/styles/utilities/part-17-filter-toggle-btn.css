@@ -1,7 +1,11 @@
-/* Filter Toggle Button (Mobile Only) */
+/* Filter Toggle Button (Mobile Only) — hidden ≥901px; ≤900px the eager part-84
+   shows it. This file is lazy and loads after part-84, so an unscoped
+   display:none here used to keep the button invisible on phones. */
+@media (min-width: 901px) {
+  .filter-toggle-btn { display: none; }
+}
+
 .filter-toggle-btn {
-  display: none;
-  /* Hidden on desktop */
   align-items: center;
   gap: 0.5rem;
   min-height: 2.25rem;
