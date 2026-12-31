@@ -41,7 +41,11 @@
   padding: 2px;
 }
 
-@media (max-width: 1100px) {
+/* 641px floor: this partial ships in the lazy storefront-extra chunk, which is
+   appended to <head> AFTER the eager home styles (part-09's ≤640px two-up rule).
+   Unfloored, the repeat(3) rule also matched phones and, arriving later in the
+   cascade, overrode the two-up grid on Home after any lazy route was visited. */
+@media (min-width: 641px) and (max-width: 1100px) {
   .home-hero__atelier-gallery {
     opacity: 0.38;
     width: min(44vw, 25rem);
