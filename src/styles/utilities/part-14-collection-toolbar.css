@@ -55,11 +55,11 @@
   outline-offset: 2px;
 }
 
-.collection-layout {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
+.collection-layout { display: flex; }
+/* Desktop-only alignment: ≤900px stacks via the eager part-84, and this lazy
+   file loads after it, so an unscoped flex-start squeezed the products column
+   to its content width on phones. */
+@media (min-width: 901px) { .collection-layout { align-items: flex-start; gap: var(--space-3); } }
 
 .collection-sidebar {
   display: grid;

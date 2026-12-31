@@ -50,8 +50,14 @@
 
 .search-results-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+/* ≥641px only: on phones the eager editorial two-up (part-09) must win — this
+   lazy file loads after it, and an unscoped repeat(3) crammed three cards into
+   a phone row. */
+@media (min-width: 641px) {
+  .search-results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .search-result-product {

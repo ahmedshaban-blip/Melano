@@ -11,9 +11,14 @@
 
 .payment-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(15.5rem, 19rem);
   gap: var(--space-4);
   align-items: start;
+
+  /* ≥901px only: ≤900px stacks via the eager part-84; this lazy file loads
+     after it, so an unscoped two-column template crushed phones. */
+  @media (min-width: 901px) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(15.5rem, 19rem);
+  }
 
   @media (min-width: 1024px) {
     grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);

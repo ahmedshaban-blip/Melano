@@ -70,8 +70,8 @@
   gap: var(--space-4);
 }
 
-.product-detail,
-.checkout-grid,
-.auth-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+/* ≥901px only: ≤900px stacks via the eager part-84; this lazy file loads after
+   it, so the unscoped two-column template crushed these pages on phones. */
+@media (min-width: 901px) {
+  .product-detail, .checkout-grid, .auth-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); }
 }

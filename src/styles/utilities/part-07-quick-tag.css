@@ -22,9 +22,17 @@
 
 .search-results-layout {
   display: grid;
-  grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* ≥901px only: ≤900px stacks via the eager part-84; this lazy file loads after
+   it, so the unscoped sidebar+content columns crushed the search page on
+   phones and forced horizontal overflow. */
+@media (min-width: 901px) {
+  .search-results-layout {
+    grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
 }
 
 .search-results-filters {
