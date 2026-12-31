@@ -1,0 +1,84 @@
+{
+  "skill": "web-performance-optimization",
+  "mode": "audit",
+  "scope": {
+    "type": "page",
+    "route": "/",
+    "file": "src/features/storefront/pages/HomePage.jsx",
+    "note": "One page chosen by user. Reads the page, the layout/providers it renders inside, and the shared chunks that page loads."
+  },
+  "project": {
+    "framework": "react",
+    "router": "react-router-dom (src/app/routes.jsx)",
+    "versions": {
+      "react": "^19.2.6",
+      "react-dom": "^19.2.6",
+      "vite": "^8.0.12",
+      "react_compiler": "via @rolldown/plugin-babel reactCompilerPreset() in vite.config.js",
+      "build": "vite build + scripts/generate-sitemap.js",
+      "css": "plain CSS with native nesting, @import barrels under src/styles/"
+    }
+  },
+  "profile": {
+    "name": "mobile-slow4g",
+    "device": "Mobile emulation: Pixel 7 UA, 412x823, DPR 2.625, touch, locale ar-EG",
+    "viewport": "412x823 (mobile)",
+    "cpu_throttle": "4x",
+    "network": "Slow 4G (1.6 Mbps down / 750 Kbps up / 150ms RTT)",
+    "cache": "disabled for first visit; repeat visit measured separately with warm cache"
+  },
+  "thresholds": {
+    "source": "https://web.dev/articles/vitals (opened 2026-12-29) and https://web.dev/articles/defining-core-web-vitals-thresholds (opened 2026-12-29)",
+    "date": "2026-12-29",
+    "set": {
+      "LCP": { "good": "<=2500 ms", "poor": ">4000 ms", "percentile": 75 },
+      "INP": { "good": "<=200 ms", "poor": ">500 ms", "percentile": 75 },
+      "CLS": { "good": "<=0.1", "poor": ">0.25", "percentile": 75 }
+    },
+    "retired": {
+      "FID": "replaced by INP",
+      "TTI": "removed from Lighthouse; Lighthouse score is a lab summary, not a Core Web Vital"
+    },
+    "field_data": "Chrome UX Report or project RUM; project has no RUM (perf_map rum=false)"
+  },
+  "detection": {
+    "map": ".perf/map.json",
+    "counts": { "files": 1322, "pages": 68, "signals": 291, "third_party_hosts": 7 },
+    "site": {
+      "config_files": ["vite.config.js"],
+      "header_files": ["vercel.json"],
+      "rum": false,
+      "service_worker": "public/sw.js",
+      "source_maps": false,
+      "third_party_hosts": [
+        "cdn.tailwindcss.com?plugins=forms,container-queries",
+        "fonts.googleapis.com",
+        "lh3.googleusercontent.com",
+        "melano.store",
+        "wsrv.nl",
+        "www.facebook.com",
+        "www.instagram.com"
+      ]
+    },
+    "home_signals": [
+      { "case": "M6", "file": "src/features/storefront/pages/useHomeActions.js", "line": 1 },
+      { "case": "R10", "file": "src/features/storefront/pages/useHomeImageWarmup.js", "line": 38 },
+      { "case": "R10", "file": "src/features/storefront/pages/useHomeSections.js", "line": 24 },
+      { "case": "R10", "file": "src/features/storefront/components/home/ArrivalGrid.jsx", "line": 32 },
+      { "case": "R10", "file": "src/features/storefront/components/home/BrandsMarquee.jsx", "line": 55 },
+      { "case": "R10", "file": "src/features/storefront/components/home/CategoryCards.jsx", "line": 25 },
+      { "case": "R10", "file": "src/features/storefront/components/home/homeMotion.jsx", "line": 43 },
+      { "case": "R10", "file": "src/features/storefront/components/home/SaleGrid.jsx", "line": 33 },
+      { "case": "I3", "file": "src/styles/utilities/part-76-home-page.css", "line": 34 },
+      { "case": "I4", "file": "src/styles/utilities/part-76-home-page.css", "line": 34 },
+      { "case": "M1", "file": "src/main.jsx", "line": 41 },
+      { "case": "I3", "file": "src/shared/ui/FloatingWhatsAppButton.jsx", "line": 51 },
+      { "case": "I4", "file": "src/shared/ui/FloatingWhatsAppButton.jsx", "line": 51 },
+      { "case": "I3", "file": "src/shared/ui/pwa/PWAInstallBar.jsx", "line": 23 },
+      { "case": "I4", "file": "src/shared/ui/pwa/PWAInstallBar.jsx", "line": 23 },
+      { "case": "M6", "file": "src/shared/ui/AppRouteTransition.jsx", "line": 1 },
+      { "case": "M6", "file": "src/shared/ui/InfiniteScrollPagination.jsx", "line": 1 },
+      { "case": "M6", "file": "src/shared/ui/pwa/usePwaInstallBanner.js", "line": 1 }
+    ]
+  }
+}

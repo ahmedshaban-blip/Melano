@@ -34,12 +34,11 @@ function OptimizedImageContent({
     () => optimizeImageUrl(rawSrc, { width: optimizationWidth, quality, proxy }) || fallbackSrc,
     [fallbackSrc, optimizationWidth, proxy, quality, rawSrc],
   )
-  const isProxied = optimizedSrc !== rawSrc
 
   const { imageRef, isLoaded, srcSet, sourceStage, handleError, handleLoad } = useOptimizedImageSource({
     rawSrc,
+    optimizedSrc,
     fallbackSrc,
-    isProxied,
     loadTimeoutMs,
     quality,
     proxy,

@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useDeferredSections } from '../../../shared/hooks/useDeferredSections.js'
 import { useSeo } from '../../../shared/hooks/useSeo.js'
@@ -12,6 +11,7 @@ import { useHomeProducts } from './useHomeProducts.js'
 import { useHomeSections } from './useHomeSections.js'
 import { useHomeInteractions } from './useHomeInteractions.js'
 import { useHomeImageWarmup } from './useHomeImageWarmup.js'
+import { useHomeGridProps } from './useHomeGridProps.js'
 
 export default function HomePage() {
   useSeo({
@@ -45,15 +45,7 @@ export default function HomePage() {
 
   useHomeImageWarmup(products, dynamicArrivals, dynamicSaleItems)
 
-  const gridProps = useMemo(() => ({
-    wishlistProductIdSet,
-    isLoadingSession,
-    cartProductIdSet,
-    addingProductId,
-    onQuickBuyClick: handleQuickBuyClick,
-    onWishlistClick: handleWishlistClick,
-    onAddToCartClick: handleAddToCartClick,
-  }), [
+  const gridProps = useHomeGridProps({
     wishlistProductIdSet,
     isLoadingSession,
     cartProductIdSet,
@@ -61,7 +53,7 @@ export default function HomePage() {
     handleQuickBuyClick,
     handleWishlistClick,
     handleAddToCartClick,
-  ])
+  })
 
   return (
     <>

@@ -1,13 +1,24 @@
 import { supabase } from '../../../lib/supabaseClient.js'
+import { activeHomeProductRows } from './homeActiveProductRowsQuery.js'
 
 let inFlightActiveProductRows = null
+let inFlightHomeProductRows = null
 
 /**
  * Loads active products on a narrow projection for the storefront.
  * Concurrent callers share one in-flight request (StrictMode-safe).
+ * `{ compactForHome: true }` uses the two-step home projection.
  * @returns {Promise<import('../../../shared/types/database.js').ProductRow[]>}
  */
-export async function activeProductRows() {
+export async function activeProductRows(options = {}) {
+    if (options?.compactForHome) {
+        if (!inFlightHomeProductRows) {
+            inFlightHomeProductRows = activeHomeProductRows().finally(() => {
+                inFlightHomeProductRows = null
+            })
+        }
+        return inFlightHomeProductRows
+    }
     // De-duplicated: concurrent callers (StrictMode double-mount, priming +
     // page load) share one request instead of firing the same query twice.
     if (inFlightActiveProductRows) return inFlightActiveProductRows

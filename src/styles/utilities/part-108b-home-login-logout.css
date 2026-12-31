@@ -1,0 +1,23 @@
+/* Home-nav login/logout states, split out of part-108 at its original cascade
+   position (after part-107/108, before part-109) because home loads a CSS subset. */
+.home-login-link:hover {
+  background: var(--pink-700);
+  border-color: var(--pink-700);
+  box-shadow: 0 0.875rem 1.75rem rgba(176, 75, 134, 0.16);
+  color: var(--color-on-primary);
+  transform: translateY(-1px);
+}
+
+.home-login-link--logout {
+  border-color: rgba(77, 70, 53, 0.22);
+  background: linear-gradient(135deg, rgba(253, 240, 247, 0.92), rgba(231, 183, 213, 0.92));
+  color: var(--color-on-surface);
+  box-shadow: 0 0.5rem 1.25rem rgba(31, 27, 19, 0.06);
+}
+
+.home-login-link--logout:hover {
+  background: rgba(77, 70, 53, 0.92);
+  border-color: rgba(77, 70, 53, 0.46);
+  box-shadow: 0 0.875rem 1.75rem rgba(31, 27, 19, 0.14);
+  color: var(--color-surface-container-lowest);
+}

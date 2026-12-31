@@ -33,10 +33,10 @@ export function buildImageSrcSet(url, widths = DEFAULT_IMAGE_WIDTHS, quality = D
   const trimmed = url.trim()
   const candidates = normalizeImageWidths(widths)
   if (candidates.length === 0) return undefined
-  const firstCandidate = optimizeImageUrl(trimmed, { width: candidates[0], quality, proxy })
-  if (!firstCandidate || firstCandidate === trimmed) return undefined
+  const entries = candidates
+    .map((width) => ({ width, url: optimizeImageUrl(trimmed, { width, quality, proxy }) }))
+    .filter(({ url }) => url && url !== trimmed)
+  if (entries.length === 0) return undefined
 
-  return candidates
-    .map((width) => `${optimizeImageUrl(trimmed, { width, quality, proxy })} ${width}w`)
-    .join(', ')
+  return entries.map(({ width, url }) => `${url} ${width}w`).join(', ')
 }

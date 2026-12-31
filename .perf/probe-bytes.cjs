@@ -1,0 +1,5 @@
+const https=require('https');
+function info(u){return new Promise(res=>{https.get(u,r=>{let n=0;r.on('data',c=>n+=c.length);r.on('end',()=>res([r.statusCode,n,r.headers['content-type'],r.headers['content-length']]));}).on('error',()=>res(['err']));});}
+const azi='https://azizonline.com/wp-content/uploads/2024/06/1717243816_599.jpg';
+const elg='https://elghazawy.b-cdn.net/270406/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%AD%D9%8A%D8%A7%D9%87-%D8%B3%D8%AA%D8%B1%D8%A7%D9%84%D9%8A%D9%86-%D8%BA%D8%B3%D9%88%D9%84-%D9%84%D9%84%D9%88%D8%AC%D9%87-%D9%88%D8%A7%D9%84%D8%AC%D8%B3%D9%85%2B-%D8%AD%D9%84%D9%8A%D8%A8-%D8%A7%D9%84%D9%85%D8%B1%D8%B7%D8%A8-%D9%84%D9%84%D8%AC%D8%B3%D9%85%2B--%D9%83%D8%B1%D9%8A%D9%85-%D9%84%D9%84%D9%8A%D8%AF%D9%8A%D9%86%2B-%D9%85%D8%B1%D8%B7%D8%A8-%D9%84%D9%84%D8%B4%D9%81%D8%A7%D9%87.webp';
+(async()=>{for(const u of [azi,azi+'?width=400',azi+'?w=400',azi.replace(/\.jpg$/,'-150x150.jpg'),elg,elg+'?width=400',elg+'?width=400&format=webp']) console.log(await info(u),u.slice(-60));})();

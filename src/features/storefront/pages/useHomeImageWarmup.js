@@ -12,17 +12,12 @@ function scheduleIdle(callback, timeout, fallbackDelay) {
 
 function warmBatch(urls, retained) {
   for (const rawUrl of urls) {
-    // Resolves direct origin (unwraps Photon hosts) without enabling wsrv.nl
-    // when VITE_IMAGE_PROXY=off, so the cache key matches OptimizedImage.
-    const url = optimizeImageUrl(rawUrl) || rawUrl
+    // Same width as the card's 600w candidate so host-native transforms and the
+    // srcset choice share one cache entry; no forced off-DOM decode here.
+    const url = optimizeImageUrl(rawUrl, { width: 600 }) || rawUrl
     const img = new Image()
     img.decoding = 'async'
-    const triggerDecode = () => {
-      img.decode?.().catch(() => {})
-    }
-    img.onload = triggerDecode
     img.src = url
-    if (img.complete) triggerDecode()
     retained.push(img)
   }
 }

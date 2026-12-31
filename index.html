@@ -80,15 +80,10 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/tajawal-500-arabic.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-arabic-600-latin.woff2">
-
-  <!-- Product images are proxied through wsrv.nl (see src/shared/utils/imageOptimizer.js),
-       so every product image is a cross-origin request to a host the page has not
-       touched yet at paint time. On a cold phone the first image had to pay DNS +
-       TCP + TLS to wsrv.nl before a single byte moved. Warm the connection as soon
-       as the document starts parsing. `crossorigin` matches the anonymous image
-       fetch so the pre-opened connection is reused. -->
-  <link rel="preconnect" href="https://wsrv.nl" crossorigin>
-  <link rel="dns-prefetch" href="https://wsrv.nl">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/material-symbols-subset.woff2">
+  <!-- LCP: start the hero AVIF in parallel with the entry scripts instead of waiting
+       for React to mount HeroPictures; it is the largest paint on the landing page. -->
+  <link rel="preload" as="image" type="image/avif" href="/images/hero_pink_cosmetics.avif" fetchpriority="high">
 
   <!-- The home splash is plain HTML + CSS so it paints with the very first frame,
        before any JavaScript runs. Its whole lifetime (500ms hold + 250ms fade) is

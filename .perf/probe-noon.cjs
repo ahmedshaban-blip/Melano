@@ -1,0 +1,7 @@
+const fs=require('fs');const https=require('https');
+const env=Object.fromEntries(fs.readFileSync('.env','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')&&l.includes('=')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i).trim(), l.slice(i+1).trim()];}));
+const active='\u0646\u0634\u0637';
+function head(u){return new Promise(res=>{const req=https.get(u,{headers:{Accept:'image/avif,image/webp,image/*'}},r=>{let n=0;r.on('data',c=>{n+=c.length;if(n>500000)r.destroy();});r.on('end',()=>res([r.statusCode,n,r.headers['content-type']]));r.on('close',()=>res([r.statusCode,n,r.headers['content-type']]));});req.on('error',()=>res(['err']));req.setTimeout(12000,()=>{req.destroy();res(['timeout']);});});}
+(async()=>{const url=env.VITE_SUPABASE_URL,key=env.VITE_SUPABASE_PUBLISHABLE_KEY;const res=await fetch(`${url}/rest/v1/products?select=id,image_urls&status=eq.${encodeURIComponent(active)}&order=created_at.desc`,{headers:{apikey:key,Authorization:`Bearer ${key}`}});const rows=await res.json();const noon=rows.map(r=>r.image_urls?.[0]).find(u=>u&&u.includes('nooncdn'));console.log('noon sample',noon);if(noon){const u=new URL(noon);for(const w of [300,400,600,800]){u.searchParams.set('width',w);u.searchParams.set('format','webp');console.log(w,await head(u.toString()));}}
+const dr=rows.map(r=>r.image_urls?.[0]).find(u=>u&&u.includes('drcosmo'));console.log('drcosmo',dr);if(dr){const u=new URL(dr);u.searchParams.set('width',400);console.log('dr width',await head(u.toString()));}
+})();

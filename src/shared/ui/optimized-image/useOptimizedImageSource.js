@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { IMAGE_PROXY_ORIGIN } from '../../utils/imageOptimizer.constants.js'
 import { markProxyHostDown } from '../../utils/imageProxyBreaker.js'
 import { computeOriginHost, resolveSrcSet } from './imageSourceChain.js'
 import { useDeadProxyWatchdog } from './useDeadProxyWatchdog.js'
@@ -6,8 +7,13 @@ import { FALLBACK_MARKER } from './constants.js'
 
 // Owns the optimized -> raw -> fallback source chain, the settle/load state, and
 // the dead-proxy watchdog. See OptimizedImage.jsx and constants.js for the why.
-export function useOptimizedImageSource({ rawSrc, fallbackSrc, isProxied, loadTimeoutMs, quality, proxy, widths, srcSetProp, onLoad, onError }) {
+export function useOptimizedImageSource({ rawSrc, optimizedSrc, fallbackSrc, loadTimeoutMs, quality, proxy, widths, srcSetProp, onLoad, onError }) {
   const originHost = useMemo(() => computeOriginHost(rawSrc), [rawSrc])
+  /* "Optimized" covers both strategies (wsrv proxy and host-native resize), but
+     only a wsrv URL failure means the proxy is down — an origin-native URL that
+     fails says nothing about wsrv, so it must not trip the breaker. */
+  const isWsrvProxied = Boolean(optimizedSrc?.startsWith(IMAGE_PROXY_ORIGIN))
+  const isOptimizedTransformed = Boolean(optimizedSrc) && optimizedSrc !== rawSrc
   const [sourceStage, setSourceStage] = useState('optimized')
   const [isLoaded, setIsLoaded] = useState(false)
   const isSettledRef = useRef(false)
@@ -29,19 +35,19 @@ export function useOptimizedImageSource({ rawSrc, fallbackSrc, isProxied, loadTi
   }, [rawSrc, sourceStage])
 
   const degradeSource = useCallback((target) => {
-    if (sourceStage === 'optimized' && isProxied) {
+    if (sourceStage === 'optimized' && isWsrvProxied) {
       markProxyHostDown(originHost)
     }
 
     setSourceStage((current) => {
-      if (current === 'optimized' && isProxied) return 'raw'
+      if (current === 'optimized' && isOptimizedTransformed) return 'raw'
       if (current !== 'fallback' && rawSrc !== fallbackSrc) {
         target?.setAttribute(FALLBACK_MARKER, 'true')
         return 'fallback'
       }
       return current
     })
-  }, [fallbackSrc, isProxied, originHost, rawSrc, sourceStage])
+  }, [fallbackSrc, isOptimizedTransformed, isWsrvProxied, originHost, rawSrc, sourceStage])
 
   const handleError = (event) => {
     const target = event.currentTarget
@@ -59,7 +65,7 @@ export function useOptimizedImageSource({ rawSrc, fallbackSrc, isProxied, loadTi
   }
 
   useDeadProxyWatchdog({
-    isActive: sourceStage === 'optimized' && isProxied,
+    isActive: sourceStage === 'optimized' && isOptimizedTransformed,
     isSettledRef,
     imageRef,
     degradeSource,

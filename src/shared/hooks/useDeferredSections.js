@@ -20,22 +20,25 @@ import { usePrefersReducedMotion } from './usePrefersReducedMotion.js'
  */
 export const SECTIONS_SETTLE_MS = 1500
 const SECTIONS_SETTLE_REDUCED_MS = 300
+const SECTION_PHASE_STEP_MS = 350
 
+/* Returns a staggered phase (0 -> 3) so the below-fold sections mount across
+   three small commits instead of one long task on the same frame. */
 export function useDeferredSections() {
   const gateOpen = useRevealGate()
   const reduceMotion = usePrefersReducedMotion()
-  const [ready, setReady] = useState(false)
+  const [phase, setPhase] = useState(0)
 
   useEffect(() => {
-    if (!gateOpen || ready) return undefined
-    const id = window.setTimeout(
-      () => setReady(true),
-      reduceMotion ? SECTIONS_SETTLE_REDUCED_MS : SECTIONS_SETTLE_MS,
-    )
+    if (!gateOpen || phase >= 3) return undefined
+    const delay = phase === 0
+      ? (reduceMotion ? SECTIONS_SETTLE_REDUCED_MS : SECTIONS_SETTLE_MS)
+      : (reduceMotion ? 100 : SECTION_PHASE_STEP_MS)
+    const id = window.setTimeout(() => setPhase((current) => current + 1), delay)
     return () => window.clearTimeout(id)
-  }, [gateOpen, ready, reduceMotion])
+  }, [gateOpen, phase, reduceMotion])
 
-  return ready
+  return phase
 }
 
 export default useDeferredSections

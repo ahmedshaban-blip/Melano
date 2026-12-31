@@ -30,3 +30,4 @@ testsprite_tests\tmp\config.json
 .agents/
 .web-hillclimb/
 .hillclimb/
+# Local performance audit artifacts (scripts/perf-budget.mjs reads dist/ only).perf/

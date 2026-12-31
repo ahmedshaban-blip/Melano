@@ -42,12 +42,12 @@ export function CinematicHero() {
         <picture className="home-hero__atelier-frame home-hero__atelier-frame--skincare">
           <source srcSet="/images/home-categories/skincare.avif" type="image/avif" />
           <source srcSet="/images/home-categories/skincare.webp" type="image/webp" />
-          <img src="/images/home-categories/skincare.jpg" alt="" width="700" height="700" loading="eager" decoding="async" />
+          <img src="/images/home-categories/skincare.jpg" alt="" width="700" height="700" loading="lazy" decoding="async" />
         </picture>
         <picture className="home-hero__atelier-frame home-hero__atelier-frame--fragrance">
           <source srcSet="/images/home-categories/fragrance.avif" type="image/avif" />
           <source srcSet="/images/home-categories/fragrance.webp" type="image/webp" />
-          <img src="/images/home-categories/fragrance.jpg" alt="" width="700" height="700" loading="eager" decoding="async" />
+          <img src="/images/home-categories/fragrance.jpg" alt="" width="700" height="700" loading="lazy" decoding="async" />
         </picture>
         <p className="home-hero__atelier-note">اختيارات محررة بعناية من روتين الجمال اليومي.</p>
       </div>

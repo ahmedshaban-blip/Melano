@@ -13,7 +13,7 @@ let primedActiveProducts = null
 export function fetchActiveProducts() {
     if (inFlightActiveProducts) return inFlightActiveProducts
 
-    inFlightActiveProducts = activeProductRows()
+    inFlightActiveProducts = activeProductRows({ compactForHome: true })
         .then((rows) => {
             primedActiveProducts = rows
             writeCache(ACTIVE_PRODUCTS_KEY, rows)

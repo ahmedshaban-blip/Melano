@@ -1,13 +1,15 @@
 import { Children, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useInView } from 'framer-motion'
 import { useRevealGate } from '../../../../shared/utils/revealGate.js'
 import { useFrameGate } from '../../../../shared/hooks/useFrameGate.js'
-import { cardStaggerCap, cardStaggerDelay, revealTransition, REVEAL_CARD_HOVER } from './homeRevealConstants.js'
+import { cardStaggerCap, cardStaggerDelay, REVEAL_CARD_HOVER } from './homeRevealConstants.js'
 
 export { SectionSkeleton } from './SectionSkeleton.jsx'
 
-/* ScrollReveal animates opacity + translate only (never scale) to avoid
-   per-frame raster scale invalidation on large subtrees. */
+/* CSS transitions (home-reveal.css) drive the entrance on the compositor with
+   the same distance, duration, easing and stagger the Framer props used, so
+   first-scroll reveals no longer write inline transforms from the main thread.
+   Opacity + translate only (never scale) to avoid subtree re-raster. */
 export function ScrollReveal({ children, className, delay = 0, direction = 'right', once = true }) {
   const initialX = direction === 'right' ? 48 : direction === 'left' ? -48 : 0
   const initialY = direction === 'up' ? 36 : 0
@@ -18,15 +20,17 @@ export function ScrollReveal({ children, className, delay = 0, direction = 'righ
   const shouldAnimate = useFrameGate(ready && isInView)
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      className={className}
-      initial={{ opacity: 0, x: initialX, y: initialY }}
-      animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: initialX, y: initialY }}
-      transition={{ ...revealTransition, delay: shouldAnimate ? delay : 0 }}
+      className={`${className} home-reveal${shouldAnimate ? ' home-reveal--visible' : ''}`}
+      style={{
+        '--reveal-x': `${initialX}px`,
+        '--reveal-y': `${initialY}px`,
+        '--reveal-delay': `${shouldAnimate ? delay : 0}s`,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
@@ -44,17 +48,22 @@ export function RevealGrid({ children, className, itemClassName, direction = 'ri
         const itemDirection = typeof direction === 'function' ? direction(index) : direction
         const x = itemDirection === 'right' ? 40 : -40
         const resolvedClassName = typeof itemClassName === 'function' ? itemClassName(index) : itemClassName
+        const hover = hoverEffect || REVEAL_CARD_HOVER
+        const delay = Math.min(index, cardStaggerCap) * cardStaggerDelay
 
         return (
-          <motion.div
-            className={resolvedClassName}
-            initial={{ opacity: 0, x, y: 20 }}
-            animate={shouldAnimate ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y: 20 }}
-            transition={{ ...revealTransition, delay: shouldAnimate ? Math.min(index, cardStaggerCap) * cardStaggerDelay : 0 }}
-            whileHover={hoverEffect || REVEAL_CARD_HOVER}
+          <div
+            className={`${resolvedClassName || ''} home-reveal home-reveal--hover${shouldAnimate ? ' home-reveal--visible' : ''}`}
+            style={{
+              '--reveal-x': `${x}px`,
+              '--reveal-y': '20px',
+              '--reveal-delay': `${shouldAnimate ? delay : 0}s`,
+              '--hover-y': `${hover.y}px`,
+              '--hover-scale': hover.scale,
+            }}
           >
             {child}
-          </motion.div>
+          </div>
         )
       })}
     </div>

@@ -12,10 +12,10 @@ import './styles/base.css'
    expects. Re-run the script after adding an icon name anywhere in src/. */
 import './styles/material-symbols-subset.css'
 import './styles/variants.css'
-import './styles/utilities.css'
-import './styles/editorial-atelier.css'
+import './styles/storefront-home.css'
 import App from './app/App.jsx'
 import { primeActiveProducts } from './features/storefront/index.js'
+import { initWebVitals } from './shared/utils/webVitals.js'
 
 /* Start the home page's product read here, in parallel with the route chunk,
    instead of after HomePage mounts. Measured on the production build, letting
@@ -25,6 +25,7 @@ import { primeActiveProducts } from './features/storefront/index.js'
    hero's entrance. This is best-effort: HomePage still owns its loading and error
    state, and joins this request rather than starting a second one. */
 primeActiveProducts()
+initWebVitals()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

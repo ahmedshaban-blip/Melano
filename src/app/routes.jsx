@@ -5,10 +5,7 @@ import { registerRouterNavigation } from '../shared/utils/routerNavigation.js'
 import { StorefrontLayout } from './layouts/storefront/StorefrontLayout.jsx'
 import { CheckoutRoute } from './routes/guards/CheckoutRoute.jsx'
 import { routeImporters } from './routePrefetch.js'
-
-const lazyRoute = (importPage) => async () => ({
-  Component: (await importPage()).default,
-})
+import { lazyRoute } from './lazyRoute.js'
 
 export const router = createBrowserRouter([
   {
@@ -21,7 +18,7 @@ export const router = createBrowserRouter([
       {
         element: <StorefrontLayout />,
         children: [
-          { path: '/', lazy: lazyRoute(() => import('../features/storefront/pages/HomePage.jsx')) },
+          { path: '/', lazy: lazyRoute(() => import('../features/storefront/pages/HomePage.jsx'), false) },
           { path: '/collection', lazy: lazyRoute(routeImporters['/collection']) },
           { path: '/search', lazy: lazyRoute(() => import('../features/search/pages/SearchResultsPage.jsx')) },
           { path: '/offers', lazy: lazyRoute(routeImporters['/offers']) },

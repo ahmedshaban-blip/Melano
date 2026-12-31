@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useInView } from 'framer-motion'
 
 const brandNames = [
   'شيجلام',
@@ -43,19 +43,16 @@ export function BrandsMarquee() {
      picture. A translate keyframe is composited without either. */
 
   return (
-    <motion.section
+    <section
       ref={marqueeRef}
-      className={`home-brands${isMarqueeInView ? ' home-brands--in-view' : ''}`}
+      className={`home-brands${isMarqueeInView ? ' home-brands--in-view' : ''}${hasEntered ? ' home-brands--entered' : ''}`}
       aria-label="العلامات التجارية"
-      initial={{ opacity: 0, x: 80 }}
-      animate={hasEntered ? { opacity: 1, x: 0 } : undefined}
-      transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
     >
       <div>
         {marqueeBrandNames.map((brandName, index) => (
           <span key={`${brandName}-${index}`}>{brandName}</span>
         ))}
       </div>
-    </motion.section>
+    </section>
   )
 }

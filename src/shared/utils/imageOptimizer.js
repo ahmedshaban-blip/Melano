@@ -10,6 +10,7 @@ import {
     normalizeInteger,
 } from './imageOptimizer.constants.js'
 import { unwrapPhotonSource } from './photonSource.js'
+import { hostTransformedImageUrl } from './imageHostTransforms.js'
 
 // Keep the strategy constants/predicate resolvable from this stable entry point.
 export {
@@ -57,8 +58,9 @@ export function optimizeImageUrl(source, options = {}) {
     const direct = unwrapped || trimmed
 
     const useProxy = typeof options.proxy === 'boolean' ? options.proxy : isImageProxyEnabled()
+    const width = normalizeInteger(options.width, DEFAULT_IMAGE_WIDTH, 1, 5000)
     if (!useProxy) {
-        return direct
+        return hostTransformedImageUrl(direct, width)
     }
 
     // Circuit breaker: in proxy mode, a host wsrv has already failed for this
@@ -68,7 +70,6 @@ export function optimizeImageUrl(source, options = {}) {
         return direct
     }
 
-    const width = normalizeInteger(options.width, DEFAULT_IMAGE_WIDTH, 1, 5000)
     const quality = normalizeInteger(options.quality, DEFAULT_IMAGE_QUALITY, 1, 100)
 
     // Deliberately NO `default=` parameter: when wsrv cannot fetch a source it
